@@ -526,6 +526,26 @@
     </div>
   </section>
 </main>
+<div id="biscuit-share" style="text-align:center;padding:26px 16px 6px;font-family:Barlow,Arial,sans-serif">
+  <p style="margin:0 0 10px;font-size:16px;color:#4A4234">Know an RVer who&rsquo;d like this?</p>
+  <button type="button" id="biscuit-share-btn" style="display:inline-flex;align-items:center;gap:9px;background:transparent;border:1px solid rgba(26,23,18,.35);color:#1A1712;font:600 15px/1 Barlow,Arial,sans-serif;padding:13px 18px;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>Share this page</span></button>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('biscuit-share-btn'); if (!b) return;
+  b.addEventListener('click', function () {
+    var url = location.origin + location.pathname, title = document.title;
+    try { if (typeof gtag === 'function') gtag('event', 'page_share', { page_path: location.pathname }); } catch (e) {}
+    if (navigator.share) { navigator.share({ title: title, text: title, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        var s = b.querySelector('span'); s.textContent = 'Link copied!';
+        setTimeout(function () { s.textContent = 'Share this page'; }, 2500);
+      }).catch(function () {});
+    }
+  });
+})();
+</script>
 <footer>
   <p>Biscuit the Camping Bulldog partners with Cravot. Orders placed through links on this page may earn us a commission at no extra cost to you.</p>
 </footer>
