@@ -149,8 +149,6 @@ function biscuit_page_text($html, $flag) {
     'hhSaleOn' => $now < strtotime('2027-01-13T00:00:00-05:00'),
     'hhSaleOff' => $now >= strtotime('2027-01-13T00:00:00-05:00'),
     'giftBoxOn' => $now < strtotime('2026-12-26T00:00:00-05:00'),
-    'waterstopSale' => $now < strtotime('2026-12-01T00:00:00-05:00'),
-    'waterstopSaleOver' => $now >= strtotime('2026-12-01T00:00:00-05:00'),
   );
   for ($i = 0; $i < 40; $i++) {
     $n = preg_replace('#<sc-for\b[^>]*>(?:(?!<sc-for\b).)*?</sc-for>#s', '', $b);
@@ -378,4 +376,10 @@ if (isset($PAGES[$path])) {
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
+/* Speed (2026-12-01): give each page a fingerprint. A phone that already has this exact page
+   gets a tiny "nothing changed" answer instead of the whole page again. */
+$etag = md5($html);
+header('ETag: "' . $etag . '"');
+$inm = isset($_SERVER['HTTP_IF_NONE_MATCH']) ? $_SERVER['HTTP_IF_NONE_MATCH'] : '';
+if ($inm !== '' && strpos($inm, $etag) !== false) { http_response_code(304); exit; }
 echo $html;
