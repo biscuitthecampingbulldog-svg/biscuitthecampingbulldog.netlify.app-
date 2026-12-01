@@ -101,10 +101,105 @@
   })();
 </script>
 <script>
+  /* Biscuit's QR codes (2026-12-01, daddy's ask): one tap on the QR button in the top bar (or the /qr page)
+     shows her Website, Facebook page and Pack group codes big on a bright white screen, so someone at the
+     campground can scan them. Swipe or tap the tabs to switch. Codes live in images/qr/ and are saved for no signal. */
+  (function () {
+    var CODES = [
+      { key: 'website', tab: 'Website', src: '/images/qr/biscuit-qr-website.png', line: 'My website: vet finder, gear and stories' },
+      { key: 'facebook', tab: 'Facebook', src: '/images/qr/biscuit-qr-facebook.png', line: 'My Facebook page' },
+      { key: 'pack', tab: 'Pack Group', src: '/images/qr/biscuit-qr-pack-group.png', line: 'Join The Pack, my Facebook group' }
+    ];
+    var PINK = '#C41E5F', box = null, cur = 0, lock = null, pushed = false;
+    function wake() {
+      try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {}); } catch (e) {}
+    }
+    function onVis() { if (box && document.visibilityState === 'visible') wake(); }
+    function draw() {
+      if (!box) return;
+      var c = CODES[cur];
+      var img = box.querySelector('#bqr-img');
+      img.src = c.src; img.alt = "Biscuit's " + c.tab + ' QR code';
+      box.querySelector('#bqr-line').textContent = c.line;
+      var tabs = box.querySelectorAll('[data-bqr]');
+      for (var i = 0; i < tabs.length; i++) {
+        var on = i === cur;
+        tabs[i].style.background = on ? PINK : '#FFFFFF';
+        tabs[i].style.color = on ? '#FFFFFF' : PINK;
+        tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    function pick(i, how) {
+      cur = (i + CODES.length) % CODES.length; draw();
+      if (window.gtag) gtag('event', 'qr_switch', { 'event_category': 'qr', 'event_label': CODES[cur].key, 'method': how || 'tab' });
+    }
+    function shut(fromBack) {
+      if (!box) return;
+      box.parentNode.removeChild(box); box = null;
+      document.documentElement.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('visibilitychange', onVis);
+      try { if (lock) lock.release(); } catch (e) {} lock = null;
+      if (pushed && !fromBack) { pushed = false; try { history.back(); } catch (e) {} }
+      pushed = false;
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowRight') pick(cur + 1, 'key');
+      else if (e.key === 'ArrowLeft') pick(cur - 1, 'key');
+    }
+    window.addEventListener('popstate', function () { if (box && pushed) { pushed = false; shut(true); } });
+    window.biscuitShowQR = function (start) {
+      if (box) return;
+      cur = 0;
+      for (var k = 0; k < CODES.length; k++) if (CODES[k].key === start) cur = k;
+      var tabs = '';
+      for (var i = 0; i < CODES.length; i++) tabs += '<button type="button" data-bqr="' + i + '" style="flex:1 1 0;min-width:0;border:2px solid ' + PINK + ';font:700 15px/1.1 Barlow,Helvetica,Arial,sans-serif;padding:13px 4px;cursor:pointer;border-radius:999px">' + CODES[i].tab + '</button>';
+      box = document.createElement('div');
+      box.id = 'biscuit-qr';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', "Biscuit's QR codes");
+      box.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:#FFFFFF;color:#1A1712;display:flex;flex-direction:column;align-items:center;overflow:auto;-webkit-tap-highlight-color:transparent';
+      box.innerHTML = '<div style="width:100%;max-width:560px;box-sizing:border-box;padding:12px 14px 0;display:flex;align-items:center;gap:10px">'
+        + '<div style="flex:1;font:400 19px/1.15 \'Alfa Slab One\',Georgia,serif;color:' + PINK + '">Scan me!</div>'
+        + '<button type="button" id="bqr-close" aria-label="Close" style="flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #1A1712;background:#FFFFFF;color:#1A1712;font:400 30px/1 Helvetica,Arial,sans-serif;cursor:pointer;padding:0">&times;</button></div>'
+        + '<div style="width:100%;max-width:560px;box-sizing:border-box;padding:10px 14px 0;display:flex;gap:8px">' + tabs + '</div>'
+        + '<div id="bqr-stage" style="flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px 18px;box-sizing:border-box;touch-action:pan-y">'
+        + '<img id="bqr-img" src="" alt="" style="display:block;width:100%;max-width:520px;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);object-fit:contain" />'
+        + '<div id="bqr-line" style="font:600 17px/1.35 Barlow,Helvetica,Arial,sans-serif;color:#4A4234;text-align:center;margin-top:6px"></div>'
+        + '<div style="font:400 14px/1.35 Barlow,Helvetica,Arial,sans-serif;color:#7A6E5B;text-align:center;margin-top:4px">Point your phone&rsquo;s camera here. Swipe for the next one.</div></div>';
+      document.body.appendChild(box);
+      document.documentElement.style.overflow = 'hidden';
+      box.querySelector('#bqr-close').addEventListener('click', function () { shut(); });
+      var tb = box.querySelectorAll('[data-bqr]');
+      for (var j = 0; j < tb.length; j++) tb[j].addEventListener('click', function () { pick(+this.getAttribute('data-bqr'), 'tab'); });
+      var sx = null, sy = null, st = box.querySelector('#bqr-stage');
+      st.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+      st.addEventListener('touchend', function (e) {
+        if (sx === null) return;
+        var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1), 'swipe');
+      }, { passive: true });
+      document.addEventListener('keydown', onKey);
+      document.addEventListener('visibilitychange', onVis);
+      for (var p = 0; p < CODES.length; p++) { var pre = new Image(); pre.src = CODES[p].src; }
+      draw(); wake();
+      try { history.pushState(history.state, '', location.href); pushed = true; } catch (e) { pushed = false; }
+      if (window.gtag) gtag('event', 'qr_open', { 'event_category': 'qr', 'event_label': CODES[cur].key, 'page': location.pathname });
+      try { box.querySelector('#bqr-close').focus({ preventScroll: true }); } catch (e) {}
+    };
+    /* The /qr page opens the codes full screen straight away (fastest from a home-screen shortcut). */
+    function autoOpen() { if (/^\/qr\/?$/.test(location.pathname)) window.biscuitShowQR(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoOpen); else autoOpen();
+  })();
+</script>
+<script>
   /* Page titles: each page gets its own browser tab title (and its own name in Google Analytics).
      Pattern for every new page or review: "Page Name | Biscuit the Camping Bulldog". Add new pages here. */
   window.BISCUIT_HOME_TITLE = "Biscuit the Camping Bulldog \u2014 vet-first travel for every pet";
   window.BISCUIT_TITLES = {
+    "/qr": "Biscuit's QR Codes | Biscuit the Camping Bulldog",
     "/vets": "Find a Vet Near You | Biscuit the Camping Bulldog",
     "/heat": "Pet Heat Safety Guide | Biscuit the Camping Bulldog",
     "/pet-weather-safety": "Pet Weather Safety in an RV | Biscuit the Camping Bulldog",
@@ -355,10 +450,12 @@ a:hover{color:#A8352A}
           <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
             <button type="button" onClick="{{ n.go }}" style="background:transparent;border:none;border-bottom:2px solid {{ n.line }};color:{{ n.fg }};font:600 14px/1 Barlow,sans-serif;padding:11px 12px;cursor:pointer;white-space:nowrap" style-hover="color:#FFFFFF">{{ n.label }}</button>
           </sc-for>
-          <button type="button" onClick="{{ goInstall }}" style="margin-left:12px;background:#C6A15B;border:none;color:#1A1712;font:600 14px/1 Barlow,sans-serif;padding:14px 17px;cursor:pointer;white-space:nowrap" style-hover="background:#D8B571">Get the app</button>
+          <button type="button" onClick="{{ showQR }}" aria-label="Show Biscuit's QR codes to scan" style="margin-left:12px;background:#C41E5F;border:none;color:#FFFFFF;font:600 14px/1 Barlow,sans-serif;padding:11px 14px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px" style-hover="background:#A8184F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1" stroke-linecap="square"></path></svg><span>QR codes</span></button>
+          <button type="button" onClick="{{ goInstall }}" style="margin-left:8px;background:#C6A15B;border:none;color:#1A1712;font:600 14px/1 Barlow,sans-serif;padding:14px 17px;cursor:pointer;white-space:nowrap" style-hover="background:#D8B571">Get the app</button>
         </div>
       </sc-if>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ showQR }}" aria-label="Show Biscuit's QR codes to scan" style="position:fixed;right:14px;bottom:22px;z-index:9000;width:60px;height:60px;border-radius:50%;background:#C41E5F;border:3px solid #FFFFFF;box-shadow:0 3px 12px rgba(26,23,18,.35);color:#FFFFFF;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:700 11px/1 Barlow,sans-serif" style-hover="background:#A8184F"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1" stroke-linecap="square"></path></svg><span>QR</span></button>
         <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="flex:none;width:48px;height:48px;background:rgba(239,224,196,.1);border:1px solid rgba(239,224,196,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px" style-hover="background:rgba(239,224,196,.22)">
           <i style="display:block;width:20px;height:2px;background:#EFE0C4"></i>
           <i style="display:block;width:20px;height:2px;background:#EFE0C4"></i>
@@ -1853,6 +1950,33 @@ a:hover{color:#A8352A}
       </div>
     </sc-if>
 
+    <sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="background:#C41E5F;color:#FFFFFF;padding:{{ secPad }}">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.85">Scan me</div>
+          <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Biscuit&rsquo;s QR codes</h1>
+          <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch">Hi, it&rsquo;s Biscuit! Point your phone&rsquo;s camera at a code to open my website, my Facebook page or The Pack, my Facebook group.</p>
+          <button type="button" onClick="{{ showQR }}" style="margin-top:20px;background:#FFFFFF;border:none;color:#C41E5F;font:700 16px/1 Barlow,sans-serif;padding:16px 22px;cursor:pointer" style-hover="background:#FBE6EE">Show them full screen</button>
+        </div>
+        <div style="padding:{{ secPad }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+            <div style="background:#FFFFFF;border:1px solid rgba(26,23,18,.18);padding:16px;text-align:center">
+              <img src="images/qr/biscuit-qr-website.png" alt="Biscuit&rsquo;s website QR code" width="740" height="880" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto" />
+              <div style="font:600 16px/1.4 Barlow,sans-serif;color:#4A4234;margin-top:6px">My website: vet finder, gear and stories</div>
+            </div>
+            <div style="background:#FFFFFF;border:1px solid rgba(26,23,18,.18);padding:16px;text-align:center">
+              <img src="images/qr/biscuit-qr-facebook.png" alt="Biscuit&rsquo;s Facebook page QR code" width="740" height="880" loading="lazy" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto" />
+              <div style="font:600 16px/1.4 Barlow,sans-serif;color:#4A4234;margin-top:6px">My Facebook page</div>
+            </div>
+            <div style="background:#FFFFFF;border:1px solid rgba(26,23,18,.18);padding:16px;text-align:center">
+              <img src="images/qr/biscuit-qr-pack-group.png" alt="Biscuit&rsquo;s Pack group QR code" width="740" height="880" loading="lazy" style="display:block;width:100%;max-width:340px;height:auto;margin:0 auto" />
+              <div style="font:600 16px/1.4 Barlow,sans-serif;color:#4A4234;margin-top:6px">Join The Pack, my Facebook group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isBorder }}" hint-placeholder-val="{{ false }}">
       <div>
         <div style="background:#3C5A46;color:#FFF9EE;padding:{{ secPad }}">
@@ -2829,7 +2953,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'ECO-WORTHY': ['ecoWorthyReview', 'Read our ECO-WORTHY review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3725,7 +3849,7 @@ areaSelectEl: this.buildAreaSelect(place),
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
-      isCold: p === 'cold', isPetAlone: p === 'petAlone', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border',
+      isCold: p === 'cold', isPetAlone: p === 'petAlone', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
@@ -3749,6 +3873,7 @@ areaSelectEl: this.buildAreaSelect(place),
       sharePage: this.sharePage,
       showSaveApp: !(window.biscuitIsSaved && window.biscuitIsSaved()),
       saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
+      showQR: () => { if (window.biscuitShowQR) window.biscuitShowQR(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
       showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets'].indexOf(p) === -1,
       isInstall: p === 'install',
