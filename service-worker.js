@@ -1,11 +1,14 @@
 // Biscuit the Camping Bulldog -- offline support.
 // Bump CACHE_VERSION any time the site's core files change materially,
 // so visitors' phones pick up the new version instead of a stale cache.
-const CACHE_VERSION = 'biscuit-v22';
+const CACHE_VERSION = 'biscuit-v23';
 const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/vets',
   '/vet-data.js',
+  '/zip3.js',
+  '/images/biscuit-logo-2026-450.webp',
   '/manifest.json',
   '/support.js',
   '/lib/react-18.3.1.min.js',
@@ -14,8 +17,9 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
+    // Save each file on its own, so one slow or missing file doesn't stop the rest (2026-12-01).
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) => Promise.all(CORE_ASSETS.map((u) => cache.add(u).catch(() => {}))))
       .catch(() => {})
   );
   self.skipWaiting();
@@ -29,6 +33,19 @@ self.addEventListener('activate', (event) => {
   );
   self.clients.claim();
 });
+
+// No signal (2026-12-01, "Save the vet finder to your phone"): use the saved copy of this exact
+// address; else the same file without its ?v= ending (vet-data.js?v=..., zip3.js?v=...); else, for a
+// page, the saved vet finder page. Every page is drawn from the same index.html, so the saved copy
+// shows whichever vet page (state or RV area) the address asks for.
+function offlineCopy(request) {
+  return caches.match(request)
+    .then((r) => r || caches.match(request, { ignoreSearch: true }))
+    .then((r) => {
+      if (r || request.mode !== 'navigate') return r;
+      return caches.match('/vets').then((v) => v || caches.match('/'));
+    });
+}
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
@@ -48,7 +65,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match(event.request))
+      }).catch(() => offlineCopy(event.request))
     );
     return;
   }

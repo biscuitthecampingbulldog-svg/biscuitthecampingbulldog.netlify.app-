@@ -26,6 +26,81 @@
   }
 </script>
 <script>
+  /* "Save the vet finder to your phone" button (added 2026-12-01, Jeffrey's "Add the save button").
+     Android Chrome: keeps the phone's own install offer so one tap installs Biscuit's icon.
+     iPhone and everything else: shows a short how-to card, since those phones have no one-tap install.
+     The button hides itself once the site is opened from the home screen icon. */
+  (function () {
+    var offer = null;
+    window.addEventListener('beforeinstallprompt', function (e) { offer = e; });
+    window.addEventListener('appinstalled', function () {
+      offer = null;
+      if (window.gtag) gtag('event', 'save_app_done', { 'event_category': 'app', 'event_label': 'installed' });
+    });
+    window.biscuitIsSaved = function () {
+      try { return navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches); } catch (e) { return false; }
+    };
+    function closeSheet() { var o = document.getElementById('biscuit-save-sheet'); if (o) o.parentNode.removeChild(o); }
+    function showSheet(steps, kind) {
+      closeSheet();
+      var o = document.createElement('div');
+      o.id = 'biscuit-save-sheet';
+      o.setAttribute('role', 'dialog');
+      o.setAttribute('aria-label', 'How to save Biscuit to your phone');
+      o.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(26,23,18,.55);display:flex;align-items:flex-end;justify-content:center';
+      var li = '';
+      for (var i = 0; i < steps.length; i++) li += '<li style="margin-bottom:8px">' + steps[i] + '</li>';
+      o.innerHTML = '<div style="background:#F5ECDC;color:#1A1712;width:100%;max-width:520px;box-sizing:border-box;padding:22px 22px 26px;border-top:4px solid #3C5A46">'
+        + '<div style="display:flex;align-items:center;gap:12px"><img src="images/biscuit-logo-2026-450.webp" alt="Biscuit logo" style="width:44px;height:44px;border-radius:50%;flex:none" />'
+        + '<div style="font:400 20px/1.2 \'Alfa Slab One\',serif">Keep me on your phone</div></div>'
+        + '<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:12px">Then I&rsquo;m one tap away, and my vet list still opens at the campground with no signal.</div>'
+        + '<ol style="margin:14px 0 0;padding-left:22px;font:400 16.5px/1.5 Barlow,sans-serif">' + li + '</ol>'
+        + '<button type="button" id="biscuit-save-close" style="margin-top:14px;width:100%;background:#3C5A46;border:none;color:#F1EDE1;font:600 16px/1 Barlow,sans-serif;padding:16px;cursor:pointer">Got it</button></div>';
+      o.addEventListener('click', function (e) { if (e.target === o || e.target.id === 'biscuit-save-close') closeSheet(); });
+      document.body.appendChild(o);
+      if (window.gtag) gtag('event', 'save_app_help', { 'event_category': 'app', 'event_label': kind });
+    }
+    window.biscuitSaveApp = function () {
+      if (window.gtag) gtag('event', 'save_app_click', { 'event_category': 'app', 'event_label': location.pathname });
+      if (offer) {
+        var o = offer;
+        try {
+          o.prompt();
+          if (o.userChoice) o.userChoice.then(function (c) { if (c && c.outcome === 'accepted') offer = null; });
+          return;
+        } catch (e) {}
+      }
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var inApp = /FBAN|FBAV|FB_IAB|Instagram|TikTok|Line\//.test(ua);
+      var share = 'the Share button (the square with the arrow pointing up)';
+      if (inApp) {
+        showSheet([
+          'This page is open inside another app, which can&rsquo;t save me. Tap the <strong>&middot;&middot;&middot;</strong> menu and choose <strong>Open in ' + (ios ? 'Safari' : 'browser') + '</strong>.',
+          ios ? 'In Safari, tap ' + share + ', then <strong>Add to Home Screen</strong>, then <strong>Add</strong>.' : 'Then tap the <strong>&#8942;</strong> menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.'
+        ], 'in-app');
+      } else if (ios) {
+        showSheet([
+          'Tap ' + share + '. In Safari it&rsquo;s at the bottom of the screen (or at the top on an iPad).',
+          'Scroll down and tap <strong>Add to Home Screen</strong>.',
+          'Tap <strong>Add</strong>. My face shows up on your home screen.'
+        ], 'iphone');
+      } else if (/Android/.test(ua)) {
+        showSheet([
+          'Tap the <strong>&#8942;</strong> menu (three dots) at the top corner of the screen.',
+          'Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.',
+          'Tap <strong>Install</strong> or <strong>Add</strong>. My face shows up on your home screen.'
+        ], 'android');
+      } else {
+        showSheet([
+          'In Chrome or Edge, click the small install icon at the right end of the address bar, then <strong>Install</strong>.',
+          'On a phone, open biscuitthecampingbulldog.com/vets and tap this button again.'
+        ], 'computer');
+      }
+    };
+  })();
+</script>
+<script>
   /* Page titles: each page gets its own browser tab title (and its own name in Google Analytics).
      Pattern for every new page or review: "Page Name | Biscuit the Camping Bulldog". Add new pages here. */
   window.BISCUIT_HOME_TITLE = "Biscuit the Camping Bulldog \u2014 vet-first travel for every pet";
@@ -358,6 +433,9 @@ a:hover{color:#A8352A}
               </div>
 <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:16px">Or pick a popular RV area</div>
 {{ areaSelectEl }}
+<sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1.2 Barlow,sans-serif;padding:14px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-align:left" style-hover="background:#324C3B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Save the vet finder to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">One tap keeps me on your home screen, and my vet list opens even with no signal.</span></div>
+</sc-if>
             </div>
           </div>
           <div style="border-left:{{ wideBorder }};min-height:{{ heroImgH }};background:#E3D6BC">
@@ -915,6 +993,9 @@ a:hover{color:#A8352A}
           <div style="flex:none;font:600 11px/1 Barlow,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#3C5A46;border:1px solid rgba(60,90,70,.45);padding:9px 11px">Confirmed by hand</div>
         </div>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button></div>
+<sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1.2 Barlow,sans-serif;padding:14px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-align:left" style-hover="background:#324C3B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Save the vet finder to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">One tap keeps me on your home screen, and my vet list opens even with no signal.</span></div>
+</sc-if>
         <div style="border:1px solid rgba(26,23,18,.2);padding:16px 18px;margin-top:22px">
           <div style="display:flex;gap:9px;flex-wrap:wrap">
             <input type="text" placeholder="Type a town or clinic name" value="{{ vetQuery }}" onChange="{{ onVetQuery }}" style="flex:1;min-width:190px;box-sizing:border-box;font:400 16px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.28);padding:15px 14px" style-focus="outline:2px solid #8A4A20;outline-offset:1px">
@@ -1657,6 +1738,9 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">The app</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Get her app.</h1>
         <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:58ch">Keep me in your pocket for the next trip. No app store, no account, no updates to download &mdash; and the vet list still works even where your phone has no signal.</p>
+<sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1.2 Barlow,sans-serif;padding:14px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-align:left" style-hover="background:#324C3B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Save the vet finder to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">One tap keeps me on your home screen, and my vet list opens even with no signal.</span></div>
+</sc-if>
         <div style="display:grid;grid-template-columns:{{ threeCols }};gap:18px;margin-top:30px">
           <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
@@ -3663,6 +3747,8 @@ areaSelectEl: this.buildAreaSelect(place),
       wxTemp: WX.temp, wxBand: WX.band, wxColor: WX.color, wxAdvice: WX.advice, wxStamp: WX.stamp,
       getWeather: this.getWeather,
       sharePage: this.sharePage,
+      showSaveApp: !(window.biscuitIsSaved && window.biscuitIsSaved()),
+      saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
       showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets'].indexOf(p) === -1,
       isInstall: p === 'install',
