@@ -230,6 +230,7 @@
     "/gift-guide": "Biscuit's Christmas Gift Guide | Biscuit the Camping Bulldog",
     "/cold": "Pet Cold Weather Guide | Biscuit the Camping Bulldog",
     "/leaving-pet-in-rv": "Leaving Your Pet in the RV | Biscuit the Camping Bulldog",
+    "/checklist": "Pet Camping & RV Packing Checklist | Biscuit the Camping Bulldog",
     "/spring": "Spring Pet Safety Guide | Biscuit the Camping Bulldog",
     "/fall": "Fall Pet Safety Guide | Biscuit the Camping Bulldog"
   };
@@ -944,6 +945,7 @@ a:hover{color:#A8352A}
             <div style="font:400 {{ h2Size }}/1.12 'Alfa Slab One',serif;color:#1A1712;margin-top:12px;text-wrap:pretty">Get our free Packing Checklist</div>
             <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:12px">Biscuit&rsquo;s Pet Camping &amp; RV Packing Checklist &mdash; no email required, just click and go.</div>
             <a href="https://biscuitthecampingbulldog.com/biscuit-packing-checklist.pdf" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','checklist_download',{'event_category':'engagement','event_label':'free_packing_checklist'});}" style="display:block;box-sizing:border-box;width:100%;margin-top:18px;text-align:center;text-decoration:none;background:#8A4A20;border:none;color:#FFF3E2;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#733D1A">Download the free checklist &rsaquo;</a>
+            <a href="/checklist" style="display:block;margin-top:10px;text-align:center;font:600 15px/1.3 Barlow,sans-serif;color:#8A4A20;text-decoration:underline">Or read the checklist online &rsaquo;</a>
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C;margin-top:26px">Join the pack</div>
             <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Occasional gear picks and trail stories by email &mdash; no spam, just bulldog snorts.</div>
             <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:18px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.3);padding:18px 14px" style-focus="outline:2px solid #3C5A46;outline-offset:1px">
@@ -1086,6 +1088,9 @@ a:hover{color:#A8352A}
           </div>
           <div style="flex:none;font:600 11px/1 Barlow,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#3C5A46;border:1px solid rgba(60,90,70,.45);padding:9px 11px">Confirmed by hand</div>
         </div>
+<sc-if value="{{ vetUpdated }}" hint-placeholder-val="{{ false }}">
+<div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:12px">Directory last updated {{ vetUpdated }}. Clinic hours change, so call ahead when you can. Spot a wrong number or a closed clinic? <a sc-camel-href="{{ vetFixHref }}" onclick="if(window.gtag){gtag('event','vet_fix_report',{'event_category':'vet_page'});}" style="color:#8A4A20;font-weight:600;text-decoration:underline">Tell me</a> and I&rsquo;ll fix it.</div>
+</sc-if>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button></div>
 <sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1.2 Barlow,sans-serif;padding:14px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-align:left" style-hover="background:#324C3B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Save the vet finder to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">One tap keeps me on your home screen, and my vet list opens even with no signal.</span></div>
@@ -1240,6 +1245,17 @@ a:hover{color:#A8352A}
         <sc-if value="{{ noVetMatches }}" hint-placeholder-val="{{ false }}">
           <div style="border:1px dashed rgba(26,23,18,.3);padding:24px 22px;margin-top:22px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Nothing matches that here. Try a different spelling, clear the emergency filter, or pick another state below.</div>
         </sc-if>
+<div id="lost-pet" role="region" aria-label="Lost pet at the campground" style="margin-top:34px;border:2px solid #3C5A46;background:#F5ECDC;padding:18px 20px">
+<div style="font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3C5A46">Pet lost at the campground?</div>
+<ol style="margin:10px 0 0;padding-left:22px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">
+<li style="margin-bottom:5px"><strong>Search close by first.</strong> Scared pets often hide nearby. Check under your rig, in the truck and around the next few sites, and call their name calmly.</li>
+<li style="margin-bottom:5px"><strong>Tell the campground office and camp hosts.</strong> Ask your neighbors to watch for them, and leave your door open with their bed or one of your shirts outside.</li>
+<li style="margin-bottom:5px"><strong>Call local animal control and the nearest shelters.</strong> Give them a photo and your cell number.</li>
+<li style="margin-bottom:5px"><strong>Call your pet&rsquo;s microchip company.</strong> Report them lost and make sure your phone number on file is current.</li>
+<li><strong>Post a photo</strong> in the local lost-pet and community Facebook groups for the town you&rsquo;re in.</li>
+</ol>
+<div style="font:400 15px/1.45 Barlow,sans-serif;color:#1A1712;margin-top:12px">Keep a current photo and your pet&rsquo;s microchip number in one place. <a href="/pet-papers" style="color:#8A4A20;font-weight:600;text-decoration:underline">Set up your pet&rsquo;s papers card &rsaquo;</a></div>
+</div>
         <div data-biscuit="vet-gear" style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Biscuit&rsquo;s road kit</div>
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0">What keeps me safe on the road</h2>
@@ -1744,6 +1760,73 @@ a:hover{color:#A8352A}
       </div>
     </sc-if>
 
+    <sc-if value="{{ isChecklist }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:{{ secPad }}">
+        <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Free checklist</div>
+        <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Pet camping and RV packing checklist</h1>
+        <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! Here&rsquo;s what to pack for your dog or cat before you roll out, so nothing important gets left at home. Want it on paper? Grab the free printable version. No email needed.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+          <a href="https://biscuitthecampingbulldog.com/biscuit-packing-checklist.pdf" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','checklist_download',{'event_category':'engagement','event_label':'checklist_page'});}" style="background:#8A4A20;color:#FFF3E2;font:600 16px/1 Barlow,sans-serif;padding:16px 20px;text-decoration:none" style-hover="background:#733D1A">Download the printable checklist &rsaquo;</a>
+          <button type="button" onClick="{{ sharePage }}" style="background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>{{ shareLabel }}</span>
+          </button>
+        </div>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Papers and ID</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">Rabies certificate and vaccine records (paper copies plus photos on your phone)</li>
+<li style="margin-bottom:6px">Your pet&rsquo;s microchip number and the chip company&rsquo;s phone number</li>
+<li style="margin-bottom:6px">ID tag with your cell number on their collar</li>
+<li style="margin-bottom:6px">A clear, current photo of your pet</li>
+<li style="margin-bottom:6px">Your regular vet&rsquo;s phone number</li>
+        </ul>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Food and water</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">Their usual food for the whole trip, plus a few extra days (switching food on the road can upset tummies)</li>
+<li style="margin-bottom:6px">Treats and chews</li>
+<li style="margin-bottom:6px">Food and water bowls (collapsible ones save space)</li>
+<li style="margin-bottom:6px">Water for travel days</li>
+<li style="margin-bottom:6px">A scoop and a sealed bin to keep food dry and critters out</li>
+        </ul>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Health and first aid</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">Any medications, with the dose written down</li>
+<li style="margin-bottom:6px">Flea, tick and heartworm prevention</li>
+<li style="margin-bottom:6px">Pet first-aid kit: gauze, vet wrap, saline, a tick remover and a digital thermometer</li>
+<li style="margin-bottom:6px">Pet poison hotline numbers saved in your phone</li>
+<li style="margin-bottom:6px">The emergency vets near each stop (<a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">find them here</a>)</li>
+        </ul>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Walks and the campground</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">Leash and a spare</li>
+<li style="margin-bottom:6px">Harness</li>
+<li style="margin-bottom:6px">Poop bags (more than you think)</li>
+<li style="margin-bottom:6px">An old towel for muddy or wet paws</li>
+<li style="margin-bottom:6px">A light or reflective collar for night walks</li>
+<li style="margin-bottom:6px">A cooling vest for hot days or a coat for cold ones</li>
+        </ul>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Comfort and sleep</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">Their bed or a blanket that smells like home</li>
+<li style="margin-bottom:6px">Crate or travel carrier</li>
+<li style="margin-bottom:6px">A favorite toy or two</li>
+<li style="margin-bottom:6px">Something to chew for long drive days</li>
+        </ul>
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Safety in the rig</h2>
+        <ul style="margin:14px 0 0;padding-left:22px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:6px">A temperature monitor if your pet ever stays in the RV alone</li>
+<li style="margin-bottom:6px">A plan for a power outage (<a href="/leaving-pet-in-rv" style="color:#8A4A20;font-weight:600;text-decoration:underline">how we keep Biscuit safe</a>)</li>
+<li style="margin-bottom:6px">Window shades to keep the sun off</li>
+<li style="margin-bottom:6px">Pet seat belt, crate strap or barrier for the tow vehicle</li>
+        </ul>
+        <div style="background:#1A1712;color:#EFE0C4;padding:22px 24px;margin-top:40px;max-width:62ch">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C6A15B">Before you leave</div>
+          <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:10px">Look up the closest emergency vet to every campground on your route, and save the numbers in your phone while you still have signal.</div>
+          <a href="/vets" style="display:inline-block;margin-top:14px;background:#C4707C;color:#1A1712;font:600 16px/1 Barlow,sans-serif;padding:14px 18px;text-decoration:none">Find vets on your route &rsaquo;</a>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isPetAlone }}" hint-placeholder-val="{{ false }}">
       <div style="padding:{{ secPad }}">
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Safety</div>
@@ -2094,6 +2177,8 @@ a:hover{color:#A8352A}
           <sc-if value="{{ gwEnded }}" hint-placeholder-val="{{ false }}">
             <div style="font:400 24px/1.2 'Alfa Slab One',serif;color:#3C5A46;text-align:center;padding:10px 0">This giveaway has ended.</div>
             <div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;text-align:center">Thank you to everyone who entered! Watch Biscuit&rsquo;s Facebook and Instagram for the winner.</div>
+            <a href="/vets?utm_source=website&amp;utm_medium=giveaway_ended&amp;utm_campaign=vet_finder" style="display:block;margin-top:16px;background:#3C5A46;color:#F1EDE1;font:600 16px/1.35 Barlow,sans-serif;padding:14px 16px;text-decoration:none;text-align:center" style-hover="background:#324C3B">Traveling with a pet? Find vets and pet-friendly campgrounds &rsaquo;</a>
+            <a href="/checklist?utm_source=website&amp;utm_medium=giveaway_ended&amp;utm_campaign=checklist" style="display:block;margin-top:10px;background:#FFF9EE;color:#8A4A20;border:2px solid #8A4A20;font:600 16px/1.35 Barlow,sans-serif;padding:12px 16px;text-decoration:none;text-align:center" style-hover="background:#F3E6D0">Get Biscuit&rsquo;s free pet packing checklist &rsaquo;</a>
           </sc-if>
         </div>
         <div style="font:400 13px/1.55 Barlow,sans-serif;color:#6B6152;margin-top:22px">No purchase necessary. Open to US residents 18+. One entry per email address. Giveaway runs October 15 through December 14, 2026. Winner selected at random December 15, 2026, notified by email, must respond within 7 days. Prize shipped directly by Necto. By entering, you agree to receive emails from Biscuit the Camping Bulldog; unsubscribe anytime. Everyone subscribed to Biscuit&rsquo;s Pack email list as of December 14, 2026 receives one entry automatically. Entering again with the same email does not add extra entries. This giveaway is run by Biscuit the Camping Bulldog. The prize is provided and shipped directly by Necto. Biscuit is a Necto affiliate and may earn a commission on Necto purchases. This giveaway is not sponsored, endorsed, or run by Facebook or Instagram.</div>
@@ -2950,7 +3035,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'ECO-WORTHY': ['ecoWorthyReview', 'Read our ECO-WORTHY review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3846,7 +3931,7 @@ areaSelectEl: this.buildAreaSelect(place),
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
-      isCold: p === 'cold', isPetAlone: p === 'petAlone', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
+      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
@@ -3872,7 +3957,9 @@ areaSelectEl: this.buildAreaSelect(place),
       saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
       showQR: () => { if (window.biscuitShowQR) window.biscuitShowQR(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
-      showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets'].indexOf(p) === -1,
+      showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets', 'checklist'].indexOf(p) === -1,
+      vetUpdated: (() => { try { const el = document.querySelector('script[src*="vet-data.js?v="]'); const m = el && /v=(20\d{2})(\d{2})(\d{2})/.exec(el.getAttribute('src')); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''; } catch (e) { return ''; } })(), /* "Directory last updated" line on vet pages, read from the vet-data.js version (added 2026-12-04) */
+      vetFixHref: 'mailto:biscuit@biscuitthecampingbulldog.com?subject=' + encodeURIComponent('Vet finder fix: ' + ((typeof window !== 'undefined' && window.location && window.location.pathname) || '/vets')),
       isInstall: p === 'install',
       isAbout: p === 'about',
       isReviews: p === 'reviews',

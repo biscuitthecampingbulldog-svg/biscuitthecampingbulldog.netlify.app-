@@ -18,7 +18,7 @@ $PAGES = array(
   '/blu-tech-review' => array('Blu Technology Review | Biscuit the Camping Bulldog', 'The leak alarm, water filter and softener that keep our camper water clean and our floor dry: what each one does and why we use it, with a video from Biscuit.', 'picks/pick-blu-tech.jpg'),
   '/necto-temperature-monitor-review' => array('Necto Temperature Monitor Review | Biscuit the Camping Bulldog', 'Why Biscuit stays home safely in the camper: the Necto cell-connected temperature monitor, 2 years of monitoring included, alerts straight to our phones.', 'picks/pick-necto.jpg'),
   '/rvlock-keyless-entry-review' => array('RVLock Keyless Door Lock Review | Biscuit the Camping Bulldog', 'Our RVLock keyless RV door lock review: unlock the camper from a keychain remote, no fumbling for keys with full hands. 5 paws, plus a November 2026 update.', 'picks/pick-rvlock-2.jpg'),
-  '/blu-waterstop-review' => array('Blu Technology WATERSTOP Review | Biscuit the Camping Bulldog', 'A blown water pump seal, a tiny leak puck and an automatic shut-off: why the Blu Technology WATERSTOP kept our RV underbelly dry. Specs and 5 paws.', 'picks/pick-blu-tech.jpg'),
+  '/blu-waterstop-review' => array('Blu Technology WATERSTOP Review | Biscuit the Camping Bulldog', 'A blown water pump seal, a tiny leak puck and an automatic shut-off: why the Blu Technology WATERSTOP kept our RV underbelly dry. Specs, setup and 5 paws.', 'picks/pick-blu-tech.jpg'),
   '/eco-worthy-battery-review' => array('ECO-WORTHY Battery Review | Biscuit the Camping Bulldog', 'Our two ECO-WORTHY 280Ah lithium batteries: six straight days off grid with no solar and battery to spare, no maintenance, and lighter than lead-acid.', 'reviews/eco-worthy-batteries-new-camper.jpg'),
   '/govee-vs-blu-waterstop' => array('Why We Swapped Our Govee Leak Alarm for the Blu WATERSTOP | Biscuit the Camping Bulldog', "Our Govee leak alarm could sound off, but it couldn't stop the water. Here's why we swapped it for the Blu Technology WATERSTOP automatic shut-off in our RV.", 'picks/pick-blu-tech.jpg'),
   '/victron-battery-monitor-review' => array('Victron Battery Monitor Review | Biscuit the Camping Bulldog', 'How the Victron BMV-712 Smart battery monitor showed us our battery during 6 days off-grid at Raystown Lake with no solar coming in. Specs and 5 paws.', 'reviews/victron-battery-bay-new-camper.jpg'),
@@ -34,6 +34,7 @@ $PAGES = array(
   '/crossing-the-border-with-pets' => array('Crossing the Border with Pets | Biscuit the Camping Bulldog', "Taking a dog or cat into Canada or Mexico by RV and back home: rabies papers, Mexico's 2026 screwworm certificates, the CDC Dog Import Form and a checklist.", 'biscuit-hero-smokies.jpg'),
   '/pet-weather-safety' => array('Pet Weather Safety in an RV | Biscuit the Camping Bulldog', "Pet weather safety for RVers, season by season: storms and thunder fear, tornadoes, flash floods, wildfire smoke, heat, cold, and when to call a vet right away.", 'biscuit-hero-smokies.jpg'),
   '/leaving-pet-in-rv' => array('Leaving Your Pet in the RV | Biscuit the Camping Bulldog', "How to leave your dog or cat in the RV safely: a before-you-leave checklist, a plan if campground power goes out, and what to look for in a temp monitor.", 'biscuit-hero-smokies.jpg'),
+  '/checklist' => array('Pet Camping & RV Packing Checklist | Biscuit the Camping Bulldog', "A free packing checklist for camping and RVing with your dog or cat: papers, food, first aid, walks and safety in the rig. Read it online or print it, no email.", 'biscuit-hero-smokies.jpg'),
   '/stories' => array("Biscuit's Stories | Biscuit the Camping Bulldog", 'Stories from the road with Biscuit, an English Bulldog service dog living full-time in an RV in the Great Smoky Mountains of Tennessee with her mama and daddy.', 'adv-service-dog-biscuit.jpg'),
   '/too-many-buttons-new-camper' => array('Too Many Buttons | Biscuit the Camping Bulldog', "Biscuit watches mama and daddy learn the new camper: a new fireplace, water heater, thermostats and lots of touch buttons, while she supervises from her bed.", 'story-fireplace-nap-2026.jpg'),
   '/goodbye-old-camper' => array('Goodbye, Old Camper | Biscuit the Camping Bulldog', "Biscuit says goodbye to her old camper: recliner cuddles with daddy, a Christmas bear in Cades Cove, one last sniff of every corner, and a new chapter ahead.", 'adv-roadtrip.jpg'),
@@ -128,8 +129,54 @@ if ($STATE_KEY !== '') {
     /* Keep Google's summary at 160 characters or less so it isn't cut off (11/20/26). */
     if (strlen($d) > 160) $d = str_replace(' Call or get directions in one tap.', '', $d);
     if (strlen($d) > 160) $d = str_replace(' for RV travelers.', '.', $d);
+    /* Too short for Google's 150-160 range? Add a short true line that fits (12/04/26). */
+    foreach (array(' Free to use, no sign-up.', ' Free, no sign-up.', ' Free to use.') as $add) { if (strlen($d) < 150 && strlen($d . $add) <= 160) { $d .= $add; break; } }
     $PAGES[$path] = array("$nm Vets & Pet-Friendly Campgrounds | Biscuit the Camping Bulldog", $d, 'biscuit-hero-smokies.jpg');
   }
+}
+/* Vet directory "last updated" date, read from the vet-data.js?v=YYYYMMDD version in index.html (added 2026-12-04). */
+$VET_UPDATED = '';
+$VET_SRC = '';
+$ix = @file_get_contents(__DIR__ . '/index.html');
+if ($ix !== false && preg_match("#'(vet-data\.js\?v=(20\d{2})(\d{2})(\d{2})[a-z0-9]*)'#", $ix, $vm)) {
+  $VET_SRC = $vm[1];
+  $VET_UPDATED = date('F j, Y', mktime(12, 0, 0, (int)$vm[3], (int)$vm[4], (int)$vm[2]));
+}
+unset($ix);
+/* The closest other RV areas to one area, in any state, by straight-line miles (added 2026-12-04). */
+function biscuit_nearby_areas($label, $max = 6, $within = 150) {
+  global $STATES;
+  $js = @file_get_contents(__DIR__ . '/vet-data.js');
+  if ($js === false) return array();
+  /* An area's spot is the middle of its campgrounds (its vets can be far away); areas with no campground use their vets. */
+  $pts = array();
+  $parts = explode("\nCAMPS: {", str_replace("\r\n", "\n", $js), 2);
+  foreach (array_reverse($parts) as $part) {
+    $seen = array();
+    if (preg_match_all("#\bcity: '((?:\\\\.|[^'\\\\])*)'.*?\blat: (-?[0-9.]+), lng: (-?[0-9.]+)#", $part, $mm, PREG_SET_ORDER)) {
+      foreach ($mm as $x) {
+        $c = stripslashes($x[1]);
+        if (isset($pts[$c]) && !isset($seen[$c])) continue;
+        $seen[$c] = 1;
+        if (!isset($pts[$c])) $pts[$c] = array(0, 0, 0);
+        $pts[$c][0] += (float)$x[2]; $pts[$c][1] += (float)$x[3]; $pts[$c][2]++;
+      }
+    }
+  }
+  if (!isset($pts[$label])) return array();
+  $la = $pts[$label][0] / $pts[$label][2]; $lo = $pts[$label][1] / $pts[$label][2];
+  $out = array();
+  foreach ($pts as $c => $v) {
+    if ($c === $label || !preg_match('/,\s*([A-Z]{2})$/', $c, $st) || !isset($STATES[$st[1]])) continue;
+    $b = $v[0] / $v[2]; $g = $v[1] / $v[2];
+    $dl = deg2rad($b - $la); $dg = deg2rad($g - $lo);
+    $h = sin($dl / 2) * sin($dl / 2) + cos(deg2rad($la)) * cos(deg2rad($b)) * sin($dg / 2) * sin($dg / 2);
+    $mi = 3959 * 2 * atan2(sqrt($h), sqrt(1 - $h));
+    if ($mi > $within || $mi < 1) continue; /* under a mile apart = same listings under another name */
+    $out[] = array('label' => $c, 'miles' => (int)round($mi), 'url' => '/vets/' . trim(preg_replace('/[^a-z]+/', '-', strtolower($STATES[$st[1]])), '-') . '/' . biscuit_area_slug($c));
+  }
+  usort($out, function ($a, $b) { return $a['miles'] - $b['miles']; });
+  return array_slice($out, 0, $max);
 }
 /* Pull one page's visible words out of index.html as plain HTML for the crawler version (added 2026-11-09). */
 function biscuit_page_text($html, $flag) {
@@ -281,7 +328,7 @@ if ($STATE_KEY !== '') {
 /* Extra schema (added 2026-10-27): breadcrumbs on every subpage, FAQ on the heat guide and pet papers
    (questions answered on those pages), and the gear list. Keep the FAQ answers matching the page text. */
 $LD2 = array();
-$CRUMB_NAMES = array('/qr' => 'QR codes', '/gear' => 'Gear', '/vets' => 'Find a vet', '/heat' => 'Pet heat safety guide', '/pet-papers' => 'Pet papers', '/reviews' => 'Reviews', '/shop' => 'Shop', '/gift-guide' => 'Christmas gift guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety', '/crossing-the-border-with-pets' => 'Crossing the border with pets', '/leaving-pet-in-rv' => 'Leaving your pet in the RV', '/giveaway' => 'Necto giveaway', '/stories' => 'Stories', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
+$CRUMB_NAMES = array('/qr' => 'QR codes', '/gear' => 'Gear', '/vets' => 'Find a vet', '/heat' => 'Pet heat safety guide', '/pet-papers' => 'Pet papers', '/checklist' => 'Packing checklist', '/reviews' => 'Reviews', '/shop' => 'Shop', '/gift-guide' => 'Christmas gift guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety', '/crossing-the-border-with-pets' => 'Crossing the border with pets', '/leaving-pet-in-rv' => 'Leaving your pet in the RV', '/giveaway' => 'Necto giveaway', '/stories' => 'Stories', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
 $CRUMB_PARENT = array('/fxw-dog-fence-review' => '/reviews', '/blu-tech-review' => '/reviews', '/necto-temperature-monitor-review' => '/reviews', '/rvlock-keyless-entry-review' => '/reviews', '/victron-battery-monitor-review' => '/reviews', '/blu-waterstop-review' => '/reviews', '/eco-worthy-battery-review' => '/reviews', '/govee-vs-blu-waterstop' => '/reviews', '/prime-rv-tank-treatment-review' => '/reviews', '/prime-rv-gravity-sewer-hose-review' => '/reviews', '/winter-rv-gear-for-dogs' => '/reviews', '/my-nose-knows-service-dog' => '/stories', '/goodbye-old-camper' => '/stories', '/too-many-buttons-new-camper' => '/stories');
 if ($path !== '/' && $STATE_KEY === '' && isset($PAGES[$path])) {
   $cl = array(array('@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $SITE . '/'));
@@ -322,7 +369,7 @@ if (isset($LD[$path])) {
    Visitors never see it (it sits inside <noscript>); it gives crawlers the real page title, summary,
    links to every page and, on state pages, every vet and campground. */
 $e2 = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
-$NAV = array('/' => 'Home', '/vets' => 'Find a vet near you (all 50 states)', '/heat' => 'Pet heat safety guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety in an RV, season by season', '/leaving-pet-in-rv' => 'Leaving your pet in the RV safely', '/pet-papers' => 'Pet travel papers checklist', '/crossing-the-border-with-pets' => 'Crossing the border with your pet (Canada, Mexico, back home)', '/gear' => "Biscuit's road-tested gear", '/shop' => 'Shop what we use', '/gift-guide' => "Biscuit's Christmas gift guide", '/reviews' => 'Gear reviews', '/winter-rv-gear-for-dogs' => 'Winter RV gear for dogs', '/stories' => "Biscuit's stories", '/giveaway' => 'Necto giveaway', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
+$NAV = array('/' => 'Home', '/vets' => 'Find a vet near you (all 50 states)', '/heat' => 'Pet heat safety guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety in an RV, season by season', '/leaving-pet-in-rv' => 'Leaving your pet in the RV safely', '/pet-papers' => 'Pet travel papers checklist', '/checklist' => 'Pet camping and RV packing checklist', '/crossing-the-border-with-pets' => 'Crossing the border with your pet (Canada, Mexico, back home)', '/gear' => "Biscuit's road-tested gear", '/shop' => 'Shop what we use', '/gift-guide' => "Biscuit's Christmas gift guide", '/reviews' => 'Gear reviews', '/winter-rv-gear-for-dogs' => 'Winter RV gear for dogs', '/stories' => "Biscuit's stories", '/giveaway' => 'Necto giveaway', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
 if (isset($PAGES[$path])) {
   $np = $PAGES[$path];
   $ns = '<noscript><div style="max-width:760px;margin:0 auto;padding:16px;font-family:sans-serif">';
@@ -334,7 +381,16 @@ if (isset($PAGES[$path])) {
     foreach ($SV as $v) $ns .= '<li><strong>' . $e2($v['name']) . '</strong>' . (!empty($v['tag']) ? ' (' . $e2($v['tag']) . ')' : '') . (!empty($v['where']) ? ' &mdash; ' . $e2($v['where']) : '') . (!empty($v['phone']) ? ' &mdash; <a href="tel:' . preg_replace('/[^0-9]/', '', $v['phone']) . '">' . $e2($v['phone']) . '</a>' : '') . $nt($v) . '</li>';
     $ns .= '</ul><h2>Pet-friendly campgrounds and state parks ' . $e2($where) . '</h2><ul>';
     foreach ($SC as $v) $ns .= '<li><strong>' . $e2($v['name']) . '</strong>' . (!empty($v['where']) ? ' &mdash; ' . $e2($v['where']) : '') . (!empty($v['phone']) ? ' &mdash; ' . $e2($v['phone']) : '') . $nt($v) . '</li>';
-    $ns .= '</ul><p>Hours and services change. Call ahead when you can. In an emergency, go to the nearest open clinic.</p>';
+    $ns .= '</ul><p>Hours and services change. Call ahead when you can. In an emergency, go to the nearest open clinic.' . ($VET_UPDATED !== '' ? ' Directory last updated ' . $e2($VET_UPDATED) . '.' : '') . ' Spot a wrong number or a closed clinic? <a href="mailto:biscuit@biscuitthecampingbulldog.com">Tell us</a>.</p>';
+    /* Nearby RV areas, including ones across the state line (added 2026-12-04). */
+    if ($AREA !== '') {
+      $near = biscuit_nearby_areas($AREA);
+      if ($near) {
+        $nl = array();
+        foreach ($near as $n) $nl[] = '<a href="' . $n['url'] . '">' . $e2($n['label']) . '</a> (' . $n['miles'] . ' miles)';
+        $ns .= '<h2>Nearby RV areas</h2><p>' . implode(' &middot; ', $nl) . '</p>';
+      }
+    }
     /* Links to every RV area page in this state, so search engines can find them all. */
     if ($STATE_AREAS) {
       $ns .= '<h2>RV areas in ' . $e2($STATES[$STATE_KEY]) . '</h2><p>';
@@ -347,6 +403,7 @@ if (isset($PAGES[$path])) {
   if ($path === '/vets' || $STATE_KEY !== '') {
     /* "Right now" emergency box (added 2026-11-24), same words as the box visitors see. */
     $ns .= '<h2>Pet emergency right now?</h2><ol><li>Call the vet or ER on the way so they are ready when you arrive. Struggling to breathe, bleeding badly or having a seizure? Go now and call from the road.</li><li>Keep your pet calm and still. Don&rsquo;t give any medicine or home remedy, and don&rsquo;t make them throw up unless a vet or poison hotline tells you to.</li><li>Swallowed something? Bring the package, label or leftover pills with you.</li></ol><p>Pet poison hotlines, open 24/7 (both may charge a fee): ASPCA Animal Poison Control <a href="tel:+18884264435">(888) 426-4435</a> &middot; Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a></p>';
+    $ns .= '<h2>Pet lost at the campground?</h2><ol><li>Search close by first. Scared pets often hide nearby: under your rig, in the truck and around the next few sites.</li><li>Tell the campground office and camp hosts, ask neighbors to watch, and leave your door open with their bed or one of your shirts outside.</li><li>Call local animal control and the nearest shelters. Give them a photo and your cell number.</li><li>Call your pet&rsquo;s microchip company to report them lost and check your phone number on file.</li><li>Post a photo in the local lost-pet and community Facebook groups.</li></ol>';
     $ns .= '<h2>Vets and pet-friendly campgrounds by state</h2><p>';
     $links = array();
     foreach ($STATES as $k => $nm) $links[] = '<a href="/vets/' . trim(preg_replace('/[^a-z]+/', '-', strtolower($nm)), '-') . '">' . $e2($nm) . '</a>';
@@ -361,7 +418,7 @@ if (isset($PAGES[$path])) {
   /* Guides, reviews, shop and gift guide: put the page's own words in the crawler version (added 2026-11-09),
      so AI tools that don't run JavaScript read the whole page, not just the summary. Built fresh from index.html
      each time, so it always matches what visitors see. Parts that change by date or by visitor are left out. */
-  $FULL = array('/heat' => 'isHeat', '/cold' => 'isCold', '/spring' => 'isSpring', '/fall' => 'isFall', '/pet-weather-safety' => 'isWeather', '/leaving-pet-in-rv' => 'isPetAlone', '/pet-papers' => 'isPapers', '/crossing-the-border-with-pets' => 'isBorder', '/qr' => 'isQr',
+  $FULL = array('/heat' => 'isHeat', '/cold' => 'isCold', '/spring' => 'isSpring', '/fall' => 'isFall', '/pet-weather-safety' => 'isWeather', '/leaving-pet-in-rv' => 'isPetAlone', '/pet-papers' => 'isPapers', '/checklist' => 'isChecklist', '/crossing-the-border-with-pets' => 'isBorder', '/qr' => 'isQr',
     '/gift-guide' => 'isGiftGuide', '/shop' => 'isShop', '/giveaway' => 'isGiveaway', '/about' => 'isAbout', '/reviews' => 'isReviews',
     '/fxw-dog-fence-review' => 'isFxwReview', '/blu-tech-review' => 'isBluReview', '/necto-temperature-monitor-review' => 'isNectoReview',
     '/rvlock-keyless-entry-review' => 'isRvlockReview', '/victron-battery-monitor-review' => 'isVictronReview', '/blu-waterstop-review' => 'isWaterstopReview', '/eco-worthy-battery-review' => 'isEcoWorthyReview', '/govee-vs-blu-waterstop' => 'isGoveeSwap', '/prime-rv-tank-treatment-review' => 'isPrimervReview', '/prime-rv-gravity-sewer-hose-review' => 'isGravityReview', '/winter-rv-gear-for-dogs' => 'isWinterGear');
@@ -373,6 +430,12 @@ if (isset($PAGES[$path])) {
   foreach ($NAV as $u => $label) if ($u !== $path) $ns .= '<li><a href="' . $u . '">' . $e2($label) . '</a></li>';
   $ns .= '</ul><p>Contact: <a href="mailto:biscuit@biscuitthecampingbulldog.com">biscuit@biscuitthecampingbulldog.com</a></p></div></noscript>';
   $html = preg_replace_callback('#<body>#i', function ($m) use ($ns) { return '<body>' . $ns; }, $html, 1);
+}
+/* Speed (2026-12-04): on vet pages, start downloading the vet list right away, alongside the page's
+   own scripts, instead of waiting for them to finish first. Same address as index.html uses, so it is only fetched once. */
+if (($path === '/vets' || $STATE_KEY !== '') && $VET_SRC !== '') {
+  $hp = stripos($html, '</head>');
+  if ($hp !== false) $html = substr_replace($html, '<link rel="preload" href="/' . $VET_SRC . '" as="script">' . "\n", $hp, 0);
 }
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
 header('Content-Type: text/html; charset=utf-8');
