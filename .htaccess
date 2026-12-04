@@ -18,6 +18,8 @@
 RewriteRule ^$ /page.php [L]
 # Old gift guide address (10/31/26) sends visitors to the new one.
 RewriteRule ^christmas-gift-guide/?$ /gift-guide [R=301,L]
+# Pinterest pins point at /checklist (added 2026-12-04): send them to the free packing checklist PDF.
+RewriteRule ^checklist/?$ /biscuit-packing-checklist.pdf [R=301,L]
 # One page per state for the vet directory, e.g. /vets/tennessee (added 2026-10-26),
 # and one per RV area, e.g. /vets/florida/stuart-jupiter (added 2026-11-03).
 RewriteCond %{REQUEST_FILENAME} !-f
