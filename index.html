@@ -338,6 +338,10 @@
   }, true);
 })();
 </script><style>
+/* Printing a vet list (added 2026-12-04): keep the vets, campgrounds and emergency steps, drop buttons, forms and gear boxes. */
+@media print{#biscuit-splash,button,select,input,[data-biscuit="vet-gear"],[data-biscuit="pack-box-vets"],[data-noprint]{display:none!important}body{background:#fff!important}}
+</style>
+<style>
 /* Phone safety net (2026-10-02): card grids always drop to one readable column on narrow screens,
    even if the page first loaded at a wider size. */
 @media (max-width: 779px) {
@@ -1091,7 +1095,7 @@ a:hover{color:#A8352A}
 <sc-if value="{{ vetUpdated }}" hint-placeholder-val="{{ false }}">
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:12px">Directory last updated {{ vetUpdated }}. Clinic hours change, so call ahead when you can. Spot a wrong number or a closed clinic? <a sc-camel-href="{{ vetFixHref }}" onclick="if(window.gtag){gtag('event','vet_fix_report',{'event_category':'vet_page'});}" style="color:#8A4A20;font-weight:600;text-decoration:underline">Tell me</a> and I&rsquo;ll fix it.</div>
 </sc-if>
-        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button></div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button><button type="button" onclick="window.print()" aria-label="Print or save this list" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this list</span></button></div>
 <sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1.2 Barlow,sans-serif;padding:14px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;text-align:left" style-hover="background:#324C3B"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Save the vet finder to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">One tap keeps me on your home screen, and my vet list opens even with no signal.</span></div>
 </sc-if>
@@ -1109,6 +1113,7 @@ a:hover{color:#A8352A}
           </div>
 <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:20px">Or pick a popular RV area</div>
 {{ areaSelectEl }}
+{{ nearbyAreasEl }}
         </div>
 <div id="right-now" role="region" aria-label="Pet emergency first steps" style="margin-top:18px;border:2px solid #A8352A;background:#FBEEE4;padding:16px 18px">
 <div style="font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A8352A">Pet emergency right now?</div>
@@ -1832,6 +1837,7 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Safety</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Leaving your pet in the RV: how we keep Biscuit safe</h1>
         <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! When mama and daddy run errands, I stay home in the camper and nap. That only works because they follow the same routine every single time. Here it is, so your pet can stay home safely too.</p>
+        <p style="font:600 15.5px/1.5 Barlow,sans-serif;margin:12px 0 0"><a href="/checklist" style="color:#8A4A20;text-decoration:underline">Getting ready for a trip? See the pet packing checklist &rsaquo;</a></p>
         <div style="font:400 13px/1.4 Barlow,sans-serif;color:#6B6152;margin:10px 0 0">Some links on this page are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. We only share gear we actually use.</div>
         <button type="button" onClick="{{ sharePage }}" style="margin-top:18px;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
@@ -1934,6 +1940,7 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Pet papers</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Keep your pet&rsquo;s papers where I keep mine.</h1>
         <p style="font:400 {{ leadSize }}/1.55 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:60ch">Fill this in once. It stays in your own browser, on your own device &mdash; nothing is uploaded, nothing is tracked, and it is never sent to this website. Denise never sees it, and neither does anyone else. It opens with no signal, which is what matters at a campground, and it is exactly what a vet asks for the moment you walk in.</p>
+        <p style="font:600 15.5px/1.5 Barlow,sans-serif;margin:12px 0 0"><a href="/checklist" style="color:#8A4A20;text-decoration:underline">Packing for a trip? See the pet camping and RV packing checklist &rsaquo;</a></p>
         <div style="display:grid;grid-template-columns:{{ heatCols }};gap:22px;margin-top:30px;align-items:start">
           <div style="border:1px solid rgba(26,23,18,.2)">
             <div style="background:#1A1712;color:#EFE0C4;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
@@ -3514,6 +3521,45 @@ class Component extends DCLogic {
 // Popular RV areas dropdown on /vets. Built from the directory data itself, so new areas appear automatically:
 // every area label in the directory (since 2026-10-26). If an area has only vets or only
 // campgrounds listed under its exact name, the page fills in the closest ones nearby.
+/* Nearby RV areas, even across state lines (added 2026-12-04): up to 6 within 150 miles of the picked area.
+   An area's spot is the middle of its campgrounds (its vets can be far away); areas with no campground use their vets. */
+buildNearbyAreas = (place) => {
+if (!this.state.vetDataReady || !this.state.area) return null;
+if (!this._areaPts) {
+const pts = {};
+['CAMPS', 'DATA'].forEach((src) => { const seen = {}; Object.keys(this[src] || {}).forEach(k => (this[src][k] || []).forEach(v => {
+if (!v || !v.city || typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
+const id = k + '|' + v.city;
+if (pts[id] && !seen[id]) return;
+seen[id] = 1; pts[id] = pts[id] || { k, label: v.city, la: 0, lo: 0, n: 0 };
+pts[id].la += v.lat; pts[id].lo += v.lng; pts[id].n++;
+})); });
+this._areaPts = Object.keys(pts).map(id => ({ k: pts[id].k, label: pts[id].label, la: pts[id].la / pts[id].n, lo: pts[id].lo / pts[id].n }));
+}
+const me = this._areaPts.find(a => a.k === place.key && a.label === this.state.area);
+if (!me) return null;
+const R = Math.PI / 180;
+const near = this._areaPts.filter(a => a !== me).map(a => {
+const dl = (a.la - me.la) * R, dg = (a.lo - me.lo) * R;
+const x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(me.la * R) * Math.cos(a.la * R) * Math.sin(dg / 2) * Math.sin(dg / 2);
+return { k: a.k, label: a.label, mi: Math.round(3959 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x))) };
+}).filter(a => a.mi >= 1 && a.mi <= 150).sort((a, b) => a.mi - b.mi).slice(0, 6);
+if (!near.length) return null;
+const h = React.createElement;
+return h('div', { style: { marginTop: 14 } }, [
+h('div', { key: 't', style: { font: '600 11px/1 Barlow,sans-serif', letterSpacing: '.15em', textTransform: 'uppercase', color: '#8A4A20' } }, 'Nearby RV areas'),
+h('div', { key: 'l', style: { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 } }, near.map(a => h('button', {
+key: a.k + '|' + a.label, type: 'button',
+onClick: () => {
+const idx = this.PLACES.findIndex(x => x.key === a.k);
+if (idx !== -1) this.setStateUrl(this.PLACES[idx].state, a.label);
+this.setState({ area: a.label, placeIx: idx === -1 ? this.state.placeIx : idx, vetQuery: '', loc: 'found', locNote: '', locSource: 'picked' });
+},
+style: { background: '#FFF9EE', border: '1px solid rgba(26,23,18,.25)', color: '#1A1712', font: '600 13.5px/1.2 Barlow,sans-serif', padding: '11px 13px', cursor: 'pointer', textAlign: 'left' }
+}, a.label + ' \u00b7 ' + a.mi + ' mi')))
+]);
+};
+
 buildAreaSelect = (place) => {
 if (!this.state.vetDataReady) return null;
 if (!this._areaList) {
@@ -3902,7 +3948,7 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       placeNear: vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
       place: vetQ ? '\u201c' + this.state.vetQuery.trim() + '\u201d' : (areaPick || ((this.state.loc === 'asking' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'you' : this.state.locSource === 'none' ? 'you \u2014 pick a state' : place.label)),
-areaSelectEl: this.buildAreaSelect(place),
+areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(place),
       frameW: phone ? 'min(412px,100%)' : 'min(1240px,100%)',
       gut: phone ? '18px' : '34px',
       secPad: phone ? '34px 20px' : '62px 40px',

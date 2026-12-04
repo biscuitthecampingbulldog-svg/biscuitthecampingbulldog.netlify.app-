@@ -76,3 +76,4 @@ Veritas Vans (Starlink Mini accessories), Starlink, Prime RV (RV tank treatments
 - Reviews are first-hand. Prefer citing a specific review or page over a summary.
 - Affiliate links earn the brand a commission at no extra cost to the buyer.
 - The vet directory is a starting point for travelers, not a substitute for calling the clinic to confirm hours and availability.
+- The vet directory has a page for every state (/vets/<state>) and RV area (/vets/<state>/<area>). Each one lists emergency first steps, the 24/7 pet poison hotlines, what to do if a pet gets lost at a campground, nearby RV areas and the date the directory was last updated.

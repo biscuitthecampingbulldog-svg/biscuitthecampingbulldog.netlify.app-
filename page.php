@@ -323,7 +323,7 @@ if ($STATE_KEY !== '') {
     array('@type' => 'ListItem', 'position' => 2, 'name' => 'Find a vet', 'item' => $SITE . '/vets'),
     array('@type' => 'ListItem', 'position' => 3, 'name' => $STATES[$STATE_KEY], 'item' => $SITE . $stPath)));
   if ($AREA !== '') $crumbs['itemListElement'][] = array('@type' => 'ListItem', 'position' => 4, 'name' => $AREA, 'item' => $SITE . $path);
-  $LD[$path] = json_encode(array('@context' => 'https://schema.org', '@graph' => array($crumbs, array('@type' => 'ItemList', 'name' => ($AREA !== '' ? 'Vets and pet-friendly campgrounds near ' . $AREA : $STATES[$STATE_KEY] . ' vets and pet-friendly campgrounds'), 'url' => $SITE . $path, 'numberOfItems' => count($items), 'itemListElement' => $items))), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  $LD[$path] = json_encode(array('@context' => 'https://schema.org', '@graph' => array($crumbs, array('@type' => 'ItemList', 'name' => ($AREA !== '' ? 'Vets and pet-friendly campgrounds near ' . $AREA : $STATES[$STATE_KEY] . ' vets and pet-friendly campgrounds'), 'url' => $SITE . $path) + ($VET_UPDATED !== '' ? array('dateModified' => date('Y-m-d', strtotime($VET_UPDATED))) : array()) + array('numberOfItems' => count($items), 'itemListElement' => $items))), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 }
 /* Extra schema (added 2026-10-27): breadcrumbs on every subpage, FAQ on the heat guide and pet papers
    (questions answered on those pages), and the gear list. Keep the FAQ answers matching the page text. */
