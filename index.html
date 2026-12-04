@@ -231,6 +231,7 @@
     "/cold": "Pet Cold Weather Guide | Biscuit the Camping Bulldog",
     "/leaving-pet-in-rv": "Leaving Your Pet in the RV | Biscuit the Camping Bulldog",
     "/checklist": "Pet Camping & RV Packing Checklist | Biscuit the Camping Bulldog",
+    "/pet-first-aid-kit": "RV Pet First-Aid Kit Checklist | Biscuit the Camping Bulldog",
     "/spring": "Spring Pet Safety Guide | Biscuit the Camping Bulldog",
     "/fall": "Fall Pet Safety Guide | Biscuit the Camping Bulldog"
   };
@@ -1893,7 +1894,7 @@ a:hover{color:#A8352A}
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">If something goes wrong</h2>
         <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
-          <p style="margin:0 0 12px">Overheating looks like loud, raspy breathing, thick drool, bright red or purple gums, wobbling or not wanting to move. A pet that&rsquo;s too cold shivers, slows down and gets stiff and clumsy. Either way, get your pet to a comfortable temperature and call the nearest vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> has the warning signs in detail.</p>
+          <p style="margin:0 0 12px">Overheating looks like loud, raspy breathing, thick drool, bright red or purple gums, wobbling or not wanting to move. A pet that&rsquo;s too cold shivers, slows down and gets stiff and clumsy. Either way, get your pet to a comfortable temperature and call the nearest vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> has the warning signs in detail. And keep a pet first-aid kit in the camper (<a href="/pet-first-aid-kit" style="color:#8A4A20;font-weight:600">here&rsquo;s our checklist</a>).</p>
         </div>
         <button type="button" onClick="{{ goVets }}" style="margin-top:6px;background:#A8352A;border:none;color:#FFF3E2;font:600 15px/1 Barlow,sans-serif;padding:15px 20px;cursor:pointer" style-hover="background:#932C22">Find the nearest vet {{ placeNear }}</button>
 
@@ -1913,6 +1914,111 @@ a:hover{color:#A8352A}
           <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
           <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
         </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isFirstAid }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:{{ secPad }}">
+        <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Free checklist</div>
+        <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">RV pet first-aid kit checklist</h1>
+        <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! On the road, the nearest vet can be a long drive away, so mama and daddy say every camper with a pet needs a little first-aid kit. Here&rsquo;s what goes in it, what each thing is for, and who to call. Print it and check things off as you pack.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+          <button type="button" onclick="window.print()" aria-label="Print or save this checklist" style="background:#8A4A20;border:none;color:#FFF3E2;font:600 16px/1 Barlow,sans-serif;padding:16px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#733D1A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this checklist</span></button>
+          <button type="button" onClick="{{ sharePage }}" style="background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>{{ shareLabel }}</span>
+          </button>
+        </div>
+
+        <div style="background:#A8352A;color:#FFF3E2;padding:22px 24px;margin-top:28px;max-width:66ch">
+          <div style="font:600 14px/1.3 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase">First aid is not a vet visit</div>
+          <div style="font:400 18px/1.5 Barlow,sans-serif;margin-top:10px">A first-aid kit helps you keep your pet safe and steady on the way to the vet. It doesn&rsquo;t replace one. Call a vet any time your pet is hurt or sick, and never give your pet any medicine, especially human medicine, unless a vet tells you to.</div>
+        </div>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Papers and phone numbers</h2>
+        <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:8px">&#9744; Your regular vet&rsquo;s phone number, plus the emergency vets near each stop (<a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">find them here</a>)</li>
+<li style="margin-bottom:8px">&#9744; Pet poison hotline numbers (they&rsquo;re at the bottom of this page)</li>
+<li style="margin-bottom:8px">&#9744; A copy of your pet&rsquo;s medical and vaccine records, with a list of their current medicines</li>
+<li style="margin-bottom:8px">&#9744; A small supply of any medicine your pet takes every day</li>
+        </ul>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Bandages and wound care</h2>
+        <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:8px">&#9744; Gauze pads and a gauze roll</li>
+<li style="margin-bottom:8px">&#9744; Nonstick bandages</li>
+<li style="margin-bottom:8px">&#9744; Self-sticking bandage wrap (&ldquo;vet wrap&rdquo;)</li>
+<li style="margin-bottom:8px">&#9744; Adhesive tape</li>
+<li style="margin-bottom:8px">&#9744; Saline solution for rinsing wounds and eyes (contact-lens saline works)</li>
+<li style="margin-bottom:8px">&#9744; Cotton balls or swabs</li>
+<li style="margin-bottom:8px">&#9744; Disposable gloves</li>
+        </ul>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Tools</h2>
+        <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:8px">&#9744; Digital thermometer (not an old glass one)</li>
+<li style="margin-bottom:8px">&#9744; Blunt-tip scissors</li>
+<li style="margin-bottom:8px">&#9744; Tweezers, plus a tick remover</li>
+<li style="margin-bottom:8px">&#9744; A small flashlight with fresh batteries</li>
+<li style="margin-bottom:8px">&#9744; A syringe without a needle, or an eye dropper</li>
+<li style="margin-bottom:8px">&#9744; An instant ice pack</li>
+<li style="margin-bottom:8px">&#9744; A muzzle that fits your pet</li>
+        </ul>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Comfort and carrying</h2>
+        <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:8px">&#9744; Clean towels and a blanket</li>
+<li style="margin-bottom:8px">&#9744; A spare leash and collar</li>
+<li style="margin-bottom:8px">&#9744; A carrier or crate for cats and small dogs</li>
+<li style="margin-bottom:8px">&#9744; Bottled water and a collapsible bowl</li>
+        </ul>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Only if a vet or poison control tells you to</h2>
+        <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
+<li style="margin-bottom:8px">&#9744; Fresh 3% hydrogen peroxide. Some vets keep it in the kit to make a pet throw up after eating something bad, but only use it if a vet or a poison control expert tells you to. Never put it on a wound.</li>
+        </ul>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">When to use what</h2>
+        <div style="display:flex;flex-direction:column;gap:1px;background:rgba(26,23,18,.2);border:1px solid rgba(26,23,18,.2);margin-top:16px;max-width:66ch">
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Bleeding:</strong> press gently with gauze or a clean towel, then wrap it to hold it in place, and head to the vet.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Small scrapes:</strong> rinse with saline. Don&rsquo;t use hydrogen peroxide or rubbing alcohol on a wound. For anything deeper than a scratch, call a vet before you clean it.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Something in the eye:</strong> flush gently with saline and call a vet. Don&rsquo;t use human eye drops unless a vet says to.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Ate something bad:</strong> call a vet or a pet poison hotline right away. Don&rsquo;t make your pet throw up or give anything by mouth unless they tell you to.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>A hurt leg:</strong> don&rsquo;t try to straighten it. Keep your pet still and get to a vet. A towel slung under the belly helps you carry a big dog; wrap a cat or small dog in a towel and put them in a carrier.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Bumps and swelling:</strong> wrap the ice pack in a towel and hold it on for 10 to 15 minutes at a time.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Feels hot or cold:</strong> a normal temperature for dogs and cats is about 100 to 102.5&deg;F. Above 104&deg;F or below 99&deg;F, call a vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> and <a href="/cold" style="color:#8A4A20;font-weight:600">cold weather guide</a> have the warning signs.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>The muzzle:</strong> even the sweetest pet may bite when they hurt. A muzzle keeps everyone safe, but never muzzle a pet that&rsquo;s throwing up.</div>
+        </div>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">No human medicine without a vet</h2>
+        <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
+          <p style="margin:0 0 12px">It&rsquo;s tempting to reach for the camper&rsquo;s medicine cabinet. Please don&rsquo;t. The FDA says to call your vet before giving a pet any human pain reliever, because pets handle these medicines differently than people do. Acetaminophen (Tylenol) can kill a cat. Call your vet first, every time, even for something that seems harmless.</p>
+        </div>
+
+        <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Keep the kit ready</h2>
+        <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
+          <p style="margin:0 0 12px">Keep the kit somewhere everyone in the rig can grab it fast. Every six months, check for expired items, dead flashlight batteries and old records, and restock anything you used.</p>
+        </div>
+
+        <div style="background:#1A1712;color:#EFE0C4;padding:22px 24px;margin-top:40px;max-width:66ch">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C6A15B">Who to call</div>
+          <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:12px"><strong>The nearest vet.</strong> Look up the closest emergency vet to every campground on your route, and save the numbers while you still have signal.</div>
+          <a href="/vets" style="display:inline-block;margin-top:12px;background:#C4707C;color:#1A1712;font:600 16px/1 Barlow,sans-serif;padding:14px 18px;text-decoration:none">Find vets on your route &rsaquo;</a>
+          <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:18px"><strong>ASPCA Animal Poison Control:</strong> <a href="tel:+18884264435" style="color:#EFE0C4;font-weight:600">(888) 426-4435</a>, open 24/7.</div>
+          <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:8px"><strong>Pet Poison Helpline:</strong> <a href="tel:+18557647661" style="color:#EFE0C4;font-weight:600">(855) 764-7661</a>, open 24/7.</div>
+          <div style="font:400 14px/1.5 Barlow,sans-serif;margin-top:10px;color:#C9B99A">Both poison lines may charge a consultation fee.</div>
+        </div>
+
+        <div style="border-top:1px solid rgba(26,23,18,.2);margin-top:34px;padding-top:24px;display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
+          <span style="flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#1A1712;border:2px solid #C6A15B;display:block">
+            <img src="images/biscuit-about.jpg" alt="Biscuit, an English Bulldog service dog" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" />
+          </span>
+          <div style="flex:1;min-width:240px">
+            <div style="font:400 19px/1.5 Barlow,sans-serif;color:#1A1712;max-width:54ch;text-wrap:pretty">I hope you never need a single thing in this kit. But if you do, you&rsquo;ll be so glad it&rsquo;s right there in the camper. Pack it, then go have fun.</div>
+            <div style="font:400 20px/1 'Alfa Slab One',serif;color:#C4707C;margin-top:12px">Biscuit</div>
+          </div>
+        </div>
+        <div style="font:400 13px/1.5 Barlow,sans-serif;color:#6B6152;margin-top:24px;max-width:66ch">Sources: AVMA pet first-aid checklist, AAHA, ASPCA, Merck Veterinary Manual, the U.S. FDA and VCA Animal Hospitals. This page is general information, not veterinary advice.</div>
       </div>
     </sc-if>
 
@@ -3042,7 +3148,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'ECO-WORTHY': ['ecoWorthyReview', 'Read our ECO-WORTHY review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3977,7 +4083,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
-      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
+      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
@@ -4003,7 +4109,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
       showQR: () => { if (window.biscuitShowQR) window.biscuitShowQR(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
-      showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets', 'checklist'].indexOf(p) === -1,
+      showPageShare: ['heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets', 'checklist', 'firstAid'].indexOf(p) === -1,
       vetUpdated: (() => { try { const el = document.querySelector('script[src*="vet-data.js?v="]'); const m = el && /v=(20\d{2})(\d{2})(\d{2})/.exec(el.getAttribute('src')); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''; } catch (e) { return ''; } })(), /* "Directory last updated" line on vet pages, read from the vet-data.js version (added 2026-12-04) */
       vetFixHref: 'mailto:biscuit@biscuitthecampingbulldog.com?subject=' + encodeURIComponent('Vet finder fix: ' + ((typeof window !== 'undefined' && window.location && window.location.pathname) || '/vets')),
       isInstall: p === 'install',
