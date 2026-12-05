@@ -53,7 +53,7 @@ if ($path === '') $path = '/';
 /* One page per state for search engines (added 2026-10-26): /vets/tennessee, /vets/new-york ...
    Each gets its own title, description and address, plus a list of that state's vets and
    campgrounds (read straight from vet-data.js, so new areas show up by themselves). */
-$STATES = array('AL'=>'Alabama','AK'=>'Alaska','AZ'=>'Arizona','AR'=>'Arkansas','CA'=>'California','CO'=>'Colorado','CT'=>'Connecticut','DE'=>'Delaware','FL'=>'Florida','GA'=>'Georgia','HI'=>'Hawaii','ID'=>'Idaho','IL'=>'Illinois','IN'=>'Indiana','IA'=>'Iowa','KS'=>'Kansas','KY'=>'Kentucky','LA'=>'Louisiana','ME'=>'Maine','MD'=>'Maryland','MA'=>'Massachusetts','MI'=>'Michigan','MN'=>'Minnesota','MS'=>'Mississippi','MO'=>'Missouri','MT'=>'Montana','NE'=>'Nebraska','NV'=>'Nevada','NH'=>'New Hampshire','NJ'=>'New Jersey','NM'=>'New Mexico','NY'=>'New York','NC'=>'North Carolina','ND'=>'North Dakota','OH'=>'Ohio','OK'=>'Oklahoma','OR'=>'Oregon','PA'=>'Pennsylvania','RI'=>'Rhode Island','SC'=>'South Carolina','SD'=>'South Dakota','TN'=>'Tennessee','TX'=>'Texas','UT'=>'Utah','VT'=>'Vermont','VA'=>'Virginia','WA'=>'Washington','WV'=>'West Virginia','WI'=>'Wisconsin','WY'=>'Wyoming');
+$STATES = array('AL'=>'Alabama','AK'=>'Alaska','AZ'=>'Arizona','AR'=>'Arkansas','CA'=>'California','CO'=>'Colorado','CT'=>'Connecticut','DE'=>'Delaware','FL'=>'Florida','GA'=>'Georgia','HI'=>'Hawaii','ID'=>'Idaho','IL'=>'Illinois','IN'=>'Indiana','IA'=>'Iowa','KS'=>'Kansas','KY'=>'Kentucky','LA'=>'Louisiana','ME'=>'Maine','MD'=>'Maryland','MA'=>'Massachusetts','MI'=>'Michigan','MN'=>'Minnesota','MS'=>'Mississippi','MO'=>'Missouri','MT'=>'Montana','NE'=>'Nebraska','NV'=>'Nevada','NH'=>'New Hampshire','NJ'=>'New Jersey','NM'=>'New Mexico','NY'=>'New York','NC'=>'North Carolina','ND'=>'North Dakota','OH'=>'Ohio','OK'=>'Oklahoma','OR'=>'Oregon','PA'=>'Pennsylvania','RI'=>'Rhode Island','SC'=>'South Carolina','SD'=>'South Dakota','TN'=>'Tennessee','TX'=>'Texas','UT'=>'Utah','VT'=>'Vermont','VA'=>'Virginia','WA'=>'Washington','WV'=>'West Virginia','WI'=>'Wisconsin','WY'=>'Wyoming','BC'=>'British Columbia','YT'=>'Yukon','AB'=>'Alberta','SK'=>'Saskatchewan','MB'=>'Manitoba','ON'=>'Ontario','QC'=>'Quebec','NB'=>'New Brunswick','NS'=>'Nova Scotia','PE'=>'Prince Edward Island','NL'=>'Newfoundland and Labrador'); /* Canadian provinces added 2026-12-05 */
 $STATE_KEY = '';
 $AREA = ''; $AREA_SLUG = '';
 if (preg_match('#^/vets/([a-z-]+)(?:/([a-z0-9-]+))?$#', $path, $sm)) {
@@ -66,7 +66,7 @@ if (preg_match('#^/vets/([a-z-]+)(?:/([a-z0-9-]+))?$#', $path, $sm)) {
 /* One page per RV area (added 2026-11-03): /vets/florida/stuart-jupiter. The area part is the
    area's label without its ", ST" ending. index.html uses the same rule (areaSlug). */
 function biscuit_area_slug($label) {
-  return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(preg_replace('/,\s*[A-Z]{2}$/', '', $label))), '-');
+  return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strtr(preg_replace('/,\s*[A-Z]{2}$/', '', $label), array('à'=>'a','â'=>'a','ä'=>'a','ç'=>'c','é'=>'e','è'=>'e','ê'=>'e','ë'=>'e','î'=>'i','ï'=>'i','ô'=>'o','ö'=>'o','ù'=>'u','û'=>'u','ü'=>'u','ÿ'=>'y','À'=>'A','Â'=>'A','Ç'=>'C','É'=>'E','È'=>'E','Ê'=>'E','Î'=>'I','Ô'=>'O','Û'=>'U')))), '-'); /* French accents folded (2026-12-05) */
 }
 /* Every area label in one state, as slug => label (read from vet-data.js). */
 function biscuit_state_areas($key) {
@@ -126,7 +126,7 @@ if ($STATE_KEY !== '') {
     if (strlen($d) > 160) $d = str_replace(' for RV travelers:', ':', $d);
     $PAGES[$path] = array("Vets & Pet-Friendly Campgrounds near $AREA | Biscuit the Camping Bulldog", $d, 'biscuit-hero-smokies.jpg');
   } else {
-    $d = "$er emergency (24-hour) vets, " . (count($SV) - $er) . " regular vets and " . count($SC) . " pet-friendly campgrounds and state parks in $nm, checked by hand for RV travelers. Call or get directions in one tap.";
+    $d = "$er emergency (24-hour) vets, " . (count($SV) - $er) . " regular vets and " . count($SC) . " pet-friendly campgrounds and " . (in_array($STATE_KEY, array('BC','YT','AB','SK','MB','ON','QC','NB','NS','PE','NL')) ? 'provincial' : 'state') . " parks in $nm, checked by hand for RV travelers. Call or get directions in one tap.";
     /* Keep Google's summary at 160 characters or less so it isn't cut off (11/20/26). */
     if (strlen($d) > 160) $d = str_replace(' Call or get directions in one tap.', '', $d);
     if (strlen($d) > 160) $d = str_replace(' for RV travelers.', '.', $d);
@@ -405,7 +405,7 @@ if (isset($PAGES[$path])) {
     /* "Right now" emergency box (added 2026-11-24), same words as the box visitors see. */
     $ns .= '<h2>Pet emergency right now?</h2><ol><li>Call the vet or ER on the way so they are ready when you arrive. Struggling to breathe, bleeding badly or having a seizure? Go now and call from the road.</li><li>Keep your pet calm and still. Don&rsquo;t give any medicine or home remedy, and don&rsquo;t make them throw up unless a vet or poison hotline tells you to.</li><li>Swallowed something? Bring the package, label or leftover pills with you.</li></ol><p>Pet poison hotlines, open 24/7 (both may charge a fee): ASPCA Animal Poison Control <a href="tel:+18884264435">(888) 426-4435</a> &middot; Pet Poison Helpline <a href="tel:+18557647661">(855) 764-7661</a></p>';
     $ns .= '<h2>Pet lost at the campground?</h2><ol><li>Search close by first. Scared pets often hide nearby: under your rig, in the truck and around the next few sites.</li><li>Tell the campground office and camp hosts, ask neighbors to watch, and leave your door open with their bed or one of your shirts outside.</li><li>Call local animal control and the nearest shelters. Give them a photo and your cell number.</li><li>Call your pet&rsquo;s microchip company to report them lost and check your phone number on file.</li><li>Post a photo in the local lost-pet and community Facebook groups.</li></ol>';
-    $ns .= '<h2>Vets and pet-friendly campgrounds by state</h2><p>';
+    $ns .= '<h2>Vets and pet-friendly campgrounds by state and Canadian province</h2><p>';
     $links = array();
     foreach ($STATES as $k => $nm) $links[] = '<a href="/vets/' . trim(preg_replace('/[^a-z]+/', '-', strtolower($nm)), '-') . '">' . $e2($nm) . '</a>';
     $ns .= implode(' &middot; ', $links) . '</p>';

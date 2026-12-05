@@ -284,7 +284,7 @@
   var PARTNERS = { 'amazon.com': 'Amazon', 'chewy.sjv.io': 'Chewy', 'chewy.com': 'Chewy', 'happyhowl.com': 'Happy Howl', 'goblutech.com': 'Blu Tech', 'club.co': 'RVLock', 'cravot.com': 'CRAVOT', 'liquifiedrv.com': 'Prime RV', 'primerv.com': 'Prime RV', 'veritasvans.com': 'Veritas Vans', 'starlink.com': 'Starlink', 'awin1.com': 'Awin', 'xtremeheaters.com': 'Xtreme Heaters', 'getnecto.com': 'Necto' };
   var AWIN = { '59271': 'BLUETTI', '111454': 'Harvest Hosts' };
   function send(name, params) {
-    try { if (typeof window.gtag === 'function') { params.page_path = location.pathname; window.gtag('event', name, params); } } catch (e) {}
+    try { if (typeof window.gtag === 'function') { params.page_path = location.pathname; if (name.indexOf('vet_') === 0) { var vm = location.pathname.match(/^\/vets\/([a-z-]+)/); params.vet_region = vm ? vm[1] : ''; params.vet_area = String(window.BISCUIT_AREA_LABEL || '').slice(0, 100); } window.gtag('event', name, params); } } catch (e) {}
   }
   function partnerFor(u) {
     var h = u.hostname.replace(/^www\./, '');
@@ -1112,6 +1112,15 @@ a:hover{color:#A8352A}
             </sc-for>
             <span style="display:flex;align-items:center;font:400 13.5px/1.4 Barlow,sans-serif;color:#7A6E5B;padding:0 6px">All 50 states covered</span>
           </div>
+<sc-if value="{{ hasCaChips }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:20px">Or pick a Canadian province</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:13px">
+<sc-for list="{{ caChips }}" as="s" hint-placeholder-count="3">
+<a sc-camel-href="{{ s.href }}" onClick="{{ s.go }}" style="background:{{ s.bg }};border:1px solid {{ s.border }};color:{{ s.fg }};font:600 13.5px/1 Barlow,sans-serif;padding:12px 14px;cursor:pointer;white-space:nowrap;display:inline-block;text-decoration:none" style-hover="border-color:#8A4A20">{{ s.label }}</a>
+</sc-for>
+<span style="display:flex;align-items:center;font:400 13.5px/1.4 Barlow,sans-serif;color:#7A6E5B;padding:0 6px">Crossing the border?&nbsp;<a href="/crossing-the-border-with-pets" style="color:#8A4A20;font-weight:600;text-decoration:underline">Pet papers you need</a></span>
+</div>
+</sc-if>
 <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:20px">Or pick a popular RV area</div>
 {{ areaSelectEl }}
 {{ nearbyAreasEl }}
@@ -1209,7 +1218,7 @@ a:hover{color:#A8352A}
         <sc-if value="{{ hasStateParks }}" hint-placeholder-val="{{ true }}">
           <div style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Where to stay</div>
-            <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">State parks {{ placeNear }}</h2>
+            <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">{{ parksWord }} {{ placeNear }}</h2>
             <div style="font:400 16px/1.5 Barlow,sans-serif;color:#7A6E5B;margin-top:9px;max-width:62ch">Public campgrounds with real hookup details where we could confirm them. Always call to confirm before you book.</div>
             <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px;margin-top:22px">
               <sc-for list="{{ stateParks }}" as="v" hint-placeholder-count="1">
@@ -3154,7 +3163,7 @@ const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
 // One page per RV area too (added 2026-11-03): /vets/florida/stuart-jupiter. The area part is the
 // dropdown label without its ", ST" ending. page.php uses the same rule (biscuit_area_slug).
-const areaSlug = (label) => String(label || '').replace(/,\s*[A-Z]{2}$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const areaSlug = (label) => String(label || '').replace(/,\s*[A-Z]{2}$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const areaPath = (stateName, label) => '/vets/' + stateSlug(stateName) + (label ? '/' + areaSlug(label) : '');
 function stateFromPath(pathname) {
   const m = String(pathname || '').replace(/\/+$/, '').match(/^\/vets\/([a-z-]+)(?:\/[a-z0-9-]+)?$/);
@@ -3223,7 +3232,19 @@ class Component extends DCLogic {
     { label: 'Seattle, WA', key: 'WA', state: 'Washington' },
     { label: 'Morgantown, WV', key: 'WV', state: 'West Virginia' },
     { label: 'Wisconsin Dells, WI', key: 'WI', state: 'Wisconsin' },
-    { label: 'Cheyenne, WY', key: 'WY', state: 'Wyoming' }
+    { label: 'Cheyenne, WY', key: 'WY', state: 'Wyoming' },
+    // Canada (added 2026-12-05). country: 'CA' keeps these out of the US state chips.
+    { label: 'Vancouver / Lower Mainland, BC', key: 'BC', state: 'British Columbia', country: 'CA' },
+    { label: 'Whitehorse, YT', key: 'YT', state: 'Yukon', country: 'CA' },
+    { label: 'Calgary, AB', key: 'AB', state: 'Alberta', country: 'CA' },
+    { label: 'Regina, SK', key: 'SK', state: 'Saskatchewan', country: 'CA' },
+    { label: 'Winnipeg, MB', key: 'MB', state: 'Manitoba', country: 'CA' },
+    { label: 'Toronto / GTA, ON', key: 'ON', state: 'Ontario', country: 'CA' },
+    { label: 'Montreal, QC', key: 'QC', state: 'Quebec', country: 'CA' },
+    { label: 'Moncton, NB', key: 'NB', state: 'New Brunswick', country: 'CA' },
+    { label: 'Halifax / Dartmouth, NS', key: 'NS', state: 'Nova Scotia', country: 'CA' },
+    { label: 'Charlottetown, PE', key: 'PE', state: 'Prince Edward Island', country: 'CA' },
+    { label: "St. John's, NL", key: 'NL', state: 'Newfoundland and Labrador', country: 'CA' }
 
   ];
 
@@ -3242,7 +3263,7 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261204b'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261205a'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -3265,11 +3286,12 @@ class Component extends DCLogic {
   // backup, a best guess from the internet connection, and a clear note whenever the
   // state shown is a guess. Vet listings are hidden while we are still locating.
   STATE_BOXES = {
-    AL:[30.14,35.01,-88.47,-84.89],AK:[51.2,71.4,-179.2,-129.9],AZ:[31.33,37.0,-114.82,-109.04],AR:[33.0,36.5,-94.62,-89.64],CA:[32.53,42.01,-124.41,-114.13],CO:[36.99,41.0,-109.06,-102.04],CT:[40.98,42.05,-73.73,-71.79],DE:[38.45,39.84,-75.79,-75.05],FL:[24.4,31.0,-87.63,-80.03],GA:[30.36,35.0,-85.61,-80.84],HI:[18.9,22.24,-160.25,-154.8],ID:[41.99,49.0,-117.24,-111.04],IL:[36.97,42.51,-91.51,-87.5],IN:[37.77,41.76,-88.1,-84.78],IA:[40.38,43.5,-96.64,-90.14],KS:[36.99,40.0,-102.05,-94.59],KY:[36.5,39.15,-89.57,-81.96],LA:[28.93,33.02,-94.04,-88.82],ME:[42.98,47.46,-71.08,-66.95],MD:[37.91,39.72,-79.49,-75.05],MA:[41.24,42.89,-73.51,-69.93],MI:[41.7,48.31,-90.42,-82.41],MN:[43.5,49.38,-97.24,-89.49],MS:[30.17,35.0,-91.66,-88.1],MO:[35.99,40.61,-95.77,-89.1],MT:[44.36,49.0,-116.05,-104.04],NE:[40.0,43.0,-104.05,-95.31],NV:[35.0,42.0,-120.01,-114.04],NH:[42.7,45.31,-72.56,-70.6],NJ:[38.93,41.36,-75.56,-73.89],NM:[31.33,37.0,-109.05,-103.0],NY:[40.5,45.02,-79.76,-71.86],NC:[33.84,36.59,-84.32,-75.46],ND:[45.94,49.0,-104.05,-96.55],OH:[38.4,41.98,-84.82,-80.52],OK:[33.62,37.0,-103.0,-94.43],OR:[41.99,46.29,-124.57,-116.46],PA:[39.72,42.27,-80.52,-74.69],RI:[41.15,42.02,-71.86,-71.12],SC:[32.03,35.22,-83.35,-78.54],SD:[42.48,45.95,-104.06,-96.44],TN:[34.98,36.68,-90.31,-81.65],TX:[25.84,36.5,-106.65,-93.51],UT:[37.0,42.0,-114.05,-109.04],VT:[42.73,45.02,-73.44,-71.46],VA:[36.54,39.47,-83.68,-75.24],WA:[45.54,49.0,-124.76,-116.92],WV:[37.2,40.64,-82.64,-77.72],WI:[42.49,47.31,-92.89,-86.25],WY:[40.99,45.01,-111.06,-104.05]
+    AL:[30.14,35.01,-88.47,-84.89],AK:[51.2,71.4,-179.2,-129.9],AZ:[31.33,37.0,-114.82,-109.04],AR:[33.0,36.5,-94.62,-89.64],CA:[32.53,42.01,-124.41,-114.13],CO:[36.99,41.0,-109.06,-102.04],CT:[40.98,42.05,-73.73,-71.79],DE:[38.45,39.84,-75.79,-75.05],FL:[24.4,31.0,-87.63,-80.03],GA:[30.36,35.0,-85.61,-80.84],HI:[18.9,22.24,-160.25,-154.8],ID:[41.99,49.0,-117.24,-111.04],IL:[36.97,42.51,-91.51,-87.5],IN:[37.77,41.76,-88.1,-84.78],IA:[40.38,43.5,-96.64,-90.14],KS:[36.99,40.0,-102.05,-94.59],KY:[36.5,39.15,-89.57,-81.96],LA:[28.93,33.02,-94.04,-88.82],ME:[42.98,47.46,-71.08,-66.95],MD:[37.91,39.72,-79.49,-75.05],MA:[41.24,42.89,-73.51,-69.93],MI:[41.7,48.31,-90.42,-82.41],MN:[43.5,49.38,-97.24,-89.49],MS:[30.17,35.0,-91.66,-88.1],MO:[35.99,40.61,-95.77,-89.1],MT:[44.36,49.0,-116.05,-104.04],NE:[40.0,43.0,-104.05,-95.31],NV:[35.0,42.0,-120.01,-114.04],NH:[42.7,45.31,-72.56,-70.6],NJ:[38.93,41.36,-75.56,-73.89],NM:[31.33,37.0,-109.05,-103.0],NY:[40.5,45.02,-79.76,-71.86],NC:[33.84,36.59,-84.32,-75.46],ND:[45.94,49.0,-104.05,-96.55],OH:[38.4,41.98,-84.82,-80.52],OK:[33.62,37.0,-103.0,-94.43],OR:[41.99,46.29,-124.57,-116.46],PA:[39.72,42.27,-80.52,-74.69],RI:[41.15,42.02,-71.86,-71.12],SC:[32.03,35.22,-83.35,-78.54],SD:[42.48,45.95,-104.06,-96.44],TN:[34.98,36.68,-90.31,-81.65],TX:[25.84,36.5,-106.65,-93.51],UT:[37.0,42.0,-114.05,-109.04],VT:[42.73,45.02,-73.44,-71.46],VA:[36.54,39.47,-83.68,-75.24],WA:[45.54,49.0,-124.76,-116.92],WV:[37.2,40.64,-82.64,-77.72],WI:[42.49,47.31,-92.89,-86.25],WY:[40.99,45.01,-111.06,-104.05],
+    BC:[48.2,60.0,-139.1,-114.0],YT:[60.0,69.7,-141.0,-123.8],AB:[49.0,60.0,-120.0,-110.0],SK:[49.0,60.0,-110.0,-101.4],MB:[49.0,60.0,-102.1,-88.9],ON:[41.7,56.9,-95.2,-74.3],QC:[45.0,62.6,-79.8,-57.1],NB:[44.6,48.1,-69.1,-63.8],NS:[43.4,47.1,-66.4,-59.7],PE:[45.9,47.1,-64.5,-61.9],NL:[46.6,60.4,-67.8,-52.6]
   };
 
   stateIx = (name, code) => {
-    const c = (code || '').toUpperCase().replace(/^US-/, '');
+    const c = (code || '').toUpperCase().replace(/^(US|CA)-/, '');
     let idx = c ? this.PLACES.findIndex(p => p.key === c) : -1;
     if (idx === -1 && name) idx = this.PLACES.findIndex(p => p.state.toLowerCase() === String(name).toLowerCase());
     return idx;
@@ -3299,19 +3321,19 @@ class Component extends DCLogic {
     const la = lat.toFixed(4), lo = lon.toFixed(4);
     return this.fetchJSON('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + la + '&longitude=' + lo + '&localityLanguage=en')
       .then(d => {
-        if (d && d.countryCode && d.countryCode !== 'US') return { idx: -1, outside: true };
+        if (d && d.countryCode && d.countryCode !== 'US' && d.countryCode !== 'CA') return { idx: -1, outside: true };
         const idx = this.stateIx(d && d.principalSubdivision, d && d.principalSubdivisionCode);
         if (idx === -1) throw new Error('no match');
-        return { idx, zip: (d && d.postcode) || '' };
+        return { idx, zip: (d && d.countryCode === 'US' && d.postcode) || '' };
       })
       .catch(() => this.fetchJSON('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat=' + la + '&lon=' + lo)
         .then(d => {
           const a = (d && d.address) || {};
-          if (a.country_code && a.country_code !== 'us') return { idx: -1, outside: true };
+          if (a.country_code && a.country_code !== 'us' && a.country_code !== 'ca') return { idx: -1, outside: true };
           const iso = a['ISO3166-2-lvl4'] || '';
           const idx = this.stateIx(a.state, iso);
           if (idx === -1) throw new Error('no match');
-          return { idx, zip: (a.postcode || '').slice(0, 5) };
+          return { idx, zip: a.country_code === 'ca' ? '' : (a.postcode || '').slice(0, 5) };
         }))
       .catch(() => ({ idx: this.boxStateIx(lat, lon), zip: '', offline: true }));
   };
@@ -3320,7 +3342,7 @@ class Component extends DCLogic {
   guessFromConnection = (why, extra) => {
     this.fetchJSON('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en', 6000)
       .then(d => {
-        const idx = (d && d.countryCode === 'US') ? this.stateIx(d.principalSubdivision, d.principalSubdivisionCode) : -1;
+        const idx = (d && (d.countryCode === 'US' || d.countryCode === 'CA')) ? this.stateIx(d.principalSubdivision, d.principalSubdivisionCode) : -1;
         if (idx === -1) throw new Error('no guess');
         this.setState({ loc: 'found', placeIx: idx, locSource: 'approx', userZip: '', userPt: null, locNote: why + ' My best guess from your internet connection is ' + this.PLACES[idx].state + ', but that can be off (especially on Starlink or cell data). If it is wrong, tap your state below.' + (extra || '') });
       })
@@ -3369,7 +3391,7 @@ class Component extends DCLogic {
         this.coordsToState(latitude, longitude).then(r => {
           if (!live()) return;
           if (r.outside) {
-            this.setState({ loc: 'found', locSource: 'none', userZip: '', userPt: null, locNote: 'You look to be outside the United States. This directory covers the 50 US states, so tap a state below.' });
+            this.setState({ loc: 'found', locSource: 'none', userZip: '', userPt: null, locNote: 'You look to be outside the United States and Canada. This directory covers the 50 US states and Canada, so tap a state or province below.' });
             this.scrollToPicker();
           } else if (r.idx === -1) {
             this.setState({ loc: 'found', locSource: 'none', userZip: '', userPt: [latitude, longitude], locNote: 'Got your location, but could not match it to a state. Tap your state below.' + extra });
@@ -3675,7 +3697,7 @@ const id = k + '|' + v.city; cnt[id] = cnt[id] || { v: 0, c: 0 }; cnt[id][kind]+
 })));
 const byState = {};
 Object.keys(cnt).filter(id => cnt[id].v > 0 || cnt[id].c > 0).forEach(id => { const k = id.split('|')[0]; (byState[k] = byState[k] || []).push(id.slice(k.length + 1)); });
-this._areaList = this.PLACES.filter(p => byState[p.key]).map(p => ({ key: p.key, state: p.state, areas: byState[p.key].sort() }));
+this._areaList = this.PLACES.filter(p => byState[p.key]).map(p => ({ key: p.key, state: p.state, ca: p.country === 'CA', areas: byState[p.key].sort() }));
 }
 const h = React.createElement;
 const value = this.state.area ? place.key + '|' + this.state.area : '';
@@ -3692,7 +3714,7 @@ this.setState({ area: label, placeIx: idx === -1 ? this.state.placeIx : idx, vet
 },
 style: { display: 'block', width: '100%', maxWidth: 520, boxSizing: 'border-box', marginTop: 13, font: '400 16px/1.2 Barlow,sans-serif', color: '#1A1712', background: '#F5ECDC', border: '1px solid rgba(26,23,18,.28)', padding: '13px 12px', cursor: 'pointer' }
 }, [h('option', { key: '_', value: '' }, 'Choose an RV area (Moab, Sedona, Gatlinburg\u2026)')].concat(
-this._areaList.map(g => h('optgroup', { key: g.key, label: g.state }, g.areas.map(a => h('option', { key: a, value: g.key + '|' + a }, a))))
+this._areaList.map(g => h('optgroup', { key: g.key, label: g.state + (g.ca ? ' (Canada)' : '') }, g.areas.map(a => h('option', { key: a, value: g.key + '|' + a }, a))))
 ));
 };
 
@@ -3719,7 +3741,7 @@ const searchAll = (src) => vetQ ? [place.key].concat(Object.keys(src).filter(k =
 const LOC = {
       idle: { text: 'Turn on location and I\u2019ll show the vets in your state.', dot: '#7A6E5B', btn: 'Use my location', bg: '#1A1712', fg: '#EFE0C4', border: '#1A1712', sub: '' },
       asking: { text: this.state.emergOnly ? 'Finding your nearest 24-hour vet\u2026' : 'Sniffing out where you are\u2026', dot: '#B5761F', btn: 'Locating\u2026', bg: '#B5761F', fg: '#FFF6E6', border: '#B5761F', sub: '' },
-      found: { text: ((!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked') ? 'Got your location \u00b7 nearest 24-hour vets, closest first' : this.state.locSource === 'gps' ? 'Got you in ' + place.state + ' \u00b7 vets in your state' : this.state.locSource === 'approx' ? 'Best guess: ' + place.state + ' \u00b7 tap your state if wrong' : this.state.locSource === 'none' ? 'Tap your state below to see its vets' : 'Showing vets in ' + place.state), dot: '#3C5A46', btn: 'Update location', bg: 'transparent', fg: '#3C5A46', border: 'rgba(60,90,70,0.5)', sub: ((!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked') ? 'From your phone\u2019s location, in any state. Miles are straight-line, so check the drive time.' : this.state.locSource === 'gps' ? 'Showing your state, from your phone\u2019s location. Closest listed first.' : this.state.locSource === 'approx' ? 'This is a best guess, not your exact location.' : this.state.locSource === 'picked' ? 'Showing the state you picked.' : '') }
+      found: { text: ((!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked') ? 'Got your location \u00b7 nearest 24-hour vets, closest first' : this.state.locSource === 'gps' ? 'Got you in ' + place.state + ' \u00b7 vets in your ' + (place.country === 'CA' ? 'province' : 'state') : this.state.locSource === 'approx' ? 'Best guess: ' + place.state + ' \u00b7 tap your state if wrong' : this.state.locSource === 'none' ? 'Tap your state below to see its vets' : 'Showing vets in ' + place.state), dot: '#3C5A46', btn: 'Update location', bg: 'transparent', fg: '#3C5A46', border: 'rgba(60,90,70,0.5)', sub: ((!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked') ? 'From your phone\u2019s location, in any state. Miles are straight-line, so check the drive time.' : this.state.locSource === 'gps' ? 'Showing your state, from your phone\u2019s location. Closest listed first.' : this.state.locSource === 'approx' ? 'This is a best guess, not your exact location.' : this.state.locSource === 'picked' ? 'Showing the state you picked.' : '') }
     };
     const L = LOC[this.state.loc];
 
@@ -3730,8 +3752,8 @@ const LOC = {
       noPhone: !v.phone,
       hasNote: !!v.note,
       map: 'https://maps.google.com/?q=' + encodeURIComponent(v.name + ' ' + v.city),
-      tagBg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#A8352A' : v.tag === 'Campground' ? 'rgba(60,90,70,0.12)' : v.tag === 'State Park' ? 'rgba(138,74,32,0.14)' : 'rgba(26,23,18,0.08)',
-      tagFg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#FFF3E2' : v.tag === 'Campground' ? '#3C5A46' : v.tag === 'State Park' ? '#8A4A20' : '#4A4234',
+      tagBg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#A8352A' : v.tag === 'Campground' ? 'rgba(60,90,70,0.12)' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? 'rgba(138,74,32,0.14)' : 'rgba(26,23,18,0.08)',
+      tagFg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#FFF3E2' : v.tag === 'Campground' ? '#3C5A46' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? '#8A4A20' : '#4A4234',
       share: () => this.shareListing(v),
       shareLabel: this.state.sharedId === v.name + '|' + v.phone ? 'Copied!' : 'Share',
       reportLabel: 'Report a change',
@@ -3797,8 +3819,8 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
     const camps = hideList ? [] : byDistance(onePerPlace(searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
-    const petCamps = camps.filter(v => v.tag !== 'State Park');
-    const stateParks = camps.filter(v => v.tag === 'State Park');
+    const petCamps = camps.filter(v => v.tag !== 'State Park' && v.tag !== 'Provincial Park');
+    const stateParks = camps.filter(v => v.tag === 'State Park' || v.tag === 'Provincial Park');
     const hasCamps = camps.length > 0;
     const hasPetCamps = petCamps.length > 0;
     const hasStateParks = stateParks.length > 0;
@@ -3880,14 +3902,18 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
     const PENDING_PICKS = PICKS_ALL.filter(k => !k.href);
     const AMAZON_EXTRAS = PICKS_ALL.filter(k => k.href && k.amazonExtra);
 
-    const stateChips = this.PLACES.map((pl, i) => ({
+    const chipFor = (pl, i) => ({
       label: pl.state,
       href: '/vets/' + stateSlug(pl.state),
       go: (e) => { if (e && e.preventDefault) e.preventDefault(); this._autoJumpQ = ''; this.setStateUrl(pl.state); this.setState({ placeIx: i, loc: 'found', locNote: '', locSource: 'picked', vetQuery: '', area: '' }); },
       bg: (i === this.state.placeIx && this.state.locSource !== 'none') ? '#1A1712' : 'transparent',
       fg: (i === this.state.placeIx && this.state.locSource !== 'none') ? '#EFE0C4' : '#4A4234',
       border: (i === this.state.placeIx && this.state.locSource !== 'none') ? '#1A1712' : 'rgba(26,23,18,0.24)'
-    }));
+    });
+    const stateChips = this.PLACES.map(chipFor).filter((c, i) => !this.PLACES[i].country);
+    // Canadian provinces show once they have listings (added 2026-12-05).
+    const caChips = this.PLACES.map(chipFor).filter((c, i) => this.PLACES[i].country === 'CA' && (this.DATA[this.PLACES[i].key] || []).length > 0);
+    const hasCaChips = caChips.length > 0;
 
     const ADVENTURES = [
         { img: 'images/adv-service-dog-biscuit.jpg', alt: 'Biscuit standing on a big rock in her red service dog harness, looking at the camera', title: 'My Nose Knows: What This Service Dog Actually Does', body: 'People see the vest and think I\u2019m playing dress-up. I am not. \uD83D\uDC3E', story: true },
@@ -4051,6 +4077,7 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
       nm === 'BLUETTI' ? HOME_BLUETTI : (nm === 'FXW' ? Object.assign({}, GEAR_FROM['FXW'], { hasDisclosure: true, disclosure: GEAR_AMZ_NOTE }) : GEAR_FROM[nm]));
 
     return {
+      caChips, hasCaChips, parksWord: place.country === 'CA' ? 'Provincial parks' : 'State parks',
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       placeNear: vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
       place: vetQ ? '\u201c' + this.state.vetQuery.trim() + '\u201d' : (areaPick || ((this.state.loc === 'asking' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'you' : this.state.locSource === 'none' ? 'you \u2014 pick a state' : place.label)),
