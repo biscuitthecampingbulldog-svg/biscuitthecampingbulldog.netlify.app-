@@ -8,9 +8,9 @@ $SITE = 'https://biscuitthecampingbulldog.com';
 $NAME = 'Biscuit the Camping Bulldog';
 $IMG  = $SITE . '/images/';
 $PAGES = array(
-  '/' => array("Biscuit the Camping Bulldog \u{2014} vet-first travel for every pet", "Emergency and regular vets in all 50 states, pet-friendly campgrounds, a pet heat guide and honest RV gear reviews from Biscuit, a full-time RV service dog.", 'biscuit-hero-smokies.jpg'),
+  '/' => array("Biscuit the Camping Bulldog \u{2014} vet-first travel for every pet", "Emergency and regular vets in the US and Canada, pet-friendly campgrounds, a pet heat guide and honest RV gear reviews from Biscuit, a full-time RV service dog.", 'biscuit-hero-smokies.jpg'),
   '/gear' => array("Biscuit's Road-Tested Gear | Biscuit the Camping Bulldog", "The RV and pet gear Biscuit's family actually uses on the road, with discount codes from BLUETTI, Necto, RVLock, CRAVOT, Prime RV, Blu Tech and many more.", 'picks/pick-blu-tech.jpg'),
-  '/vets' => array('Find a Vet Near You | Biscuit the Camping Bulldog', "Find emergency 24-hour vets, regular vets and pet-friendly campgrounds in all 50 states and top RV destinations, checked by hand. Call or get directions fast.", 'biscuit-hero-smokies.jpg'),
+  '/vets' => array('Find a Vet Near You | Biscuit the Camping Bulldog', "Find emergency 24-hour vets, regular vets and pet-friendly campgrounds in all 50 states and Canada, checked by hand for RVers. Call or get directions fast.", 'biscuit-hero-smokies.jpg'),
   '/heat' => array('Pet Heat Safety Guide | Biscuit the Camping Bulldog', "How hot is too hot for your dog or cat? A temperature-by-temperature pet heat guide for RV travelers, plus how fast a parked car or camper heats up inside.", 'biscuit-about.jpg'),
   '/pet-papers' => array('Pet Travel Papers Checklist | Biscuit the Camping Bulldog', "Keep your pet's microchip, rabies and vet info on one offline card, plus a checklist for taking your dog into Canada and back to the U.S. Saved on your device.", 'biscuit-about-2.jpg'),
   '/reviews' => array('Gear Reviews | Biscuit the Camping Bulldog', "Honest, first-hand reviews of the RV and pet gear Biscuit uses every day, rated in pink paws: dog fence, water filter, temperature monitor and keyless lock.", 'review-fxw-fence-upright.jpg'),
@@ -126,7 +126,7 @@ if ($STATE_KEY !== '') {
     if (strlen($d) > 160) $d = str_replace(' for RV travelers:', ':', $d);
     $PAGES[$path] = array("Vets & Pet-Friendly Campgrounds near $AREA | Biscuit the Camping Bulldog", $d, 'biscuit-hero-smokies.jpg');
   } else {
-    $d = "$er emergency (24-hour) vets, " . (count($SV) - $er) . " regular vets and " . count($SC) . " pet-friendly campgrounds and " . (in_array($STATE_KEY, array('BC','YT','AB','SK','MB','ON','QC','NB','NS','PE','NL')) ? 'provincial' : 'state') . " parks in $nm, checked by hand for RV travelers. Call or get directions in one tap.";
+    $d = "$er emergency (24-hour) vets, " . (count($SV) - $er) . " regular vets and " . count($SC) . " pet-friendly campgrounds and " . (in_array($STATE_KEY, array('BC','YT','AB','SK','MB','ON','QC','NB','NS','PE','NL')) ? 'provincial' : 'state') . " parks in $nm, checked by hand for RVers. Call or get directions in one tap.";
     /* Keep Google's summary at 160 characters or less so it isn't cut off (11/20/26). */
     if (strlen($d) > 160) $d = str_replace(' Call or get directions in one tap.', '', $d);
     if (strlen($d) > 160) $d = str_replace(' for RV travelers.', '.', $d);
@@ -370,7 +370,7 @@ if (isset($LD[$path])) {
    Visitors never see it (it sits inside <noscript>); it gives crawlers the real page title, summary,
    links to every page and, on state pages, every vet and campground. */
 $e2 = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
-$NAV = array('/' => 'Home', '/vets' => 'Find a vet near you (all 50 states)', '/heat' => 'Pet heat safety guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety in an RV, season by season', '/leaving-pet-in-rv' => 'Leaving your pet in the RV safely', '/pet-papers' => 'Pet travel papers checklist', '/checklist' => 'Pet camping and RV packing checklist', '/pet-first-aid-kit' => 'RV pet first-aid kit checklist', '/crossing-the-border-with-pets' => 'Crossing the border with your pet (Canada, Mexico, back home)', '/gear' => "Biscuit's road-tested gear", '/shop' => 'Shop what we use', '/gift-guide' => "Biscuit's Christmas gift guide", '/reviews' => 'Gear reviews', '/winter-rv-gear-for-dogs' => 'Winter RV gear for dogs', '/stories' => "Biscuit's stories", '/giveaway' => 'Necto giveaway', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
+$NAV = array('/' => 'Home', '/vets' => 'Find a vet near you (all 50 states and Canada)', '/heat' => 'Pet heat safety guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety in an RV, season by season', '/leaving-pet-in-rv' => 'Leaving your pet in the RV safely', '/pet-papers' => 'Pet travel papers checklist', '/checklist' => 'Pet camping and RV packing checklist', '/pet-first-aid-kit' => 'RV pet first-aid kit checklist', '/crossing-the-border-with-pets' => 'Crossing the border with your pet (Canada, Mexico, back home)', '/gear' => "Biscuit's road-tested gear", '/shop' => 'Shop what we use', '/gift-guide' => "Biscuit's Christmas gift guide", '/reviews' => 'Gear reviews', '/winter-rv-gear-for-dogs' => 'Winter RV gear for dogs', '/stories' => "Biscuit's stories", '/giveaway' => 'Necto giveaway', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
 if (isset($PAGES[$path])) {
   $np = $PAGES[$path];
   $ns = '<noscript><div style="max-width:760px;margin:0 auto;padding:16px;font-family:sans-serif">';

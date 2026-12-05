@@ -1110,7 +1110,7 @@ a:hover{color:#A8352A}
             <sc-for list="{{ stateChips }}" as="s" hint-placeholder-count="8">
               <a sc-camel-href="{{ s.href }}" onClick="{{ s.go }}" style="background:{{ s.bg }};border:1px solid {{ s.border }};color:{{ s.fg }};font:600 13.5px/1 Barlow,sans-serif;padding:12px 14px;cursor:pointer;white-space:nowrap;display:inline-block;text-decoration:none" style-hover="border-color:#8A4A20">{{ s.label }}</a>
             </sc-for>
-            <span style="display:flex;align-items:center;font:400 13.5px/1.4 Barlow,sans-serif;color:#7A6E5B;padding:0 6px">All 50 states covered</span>
+            <span style="display:flex;align-items:center;font:400 13.5px/1.4 Barlow,sans-serif;color:#7A6E5B;padding:0 6px">All 50 states + Canada</span>
           </div>
 <sc-if value="{{ hasCaChips }}" hint-placeholder-val="{{ false }}">
 <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:20px">Or pick a Canadian province</div>
@@ -2228,7 +2228,7 @@ a:hover{color:#A8352A}
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">This page is a helper, not legal advice. Confirm with the border agency and these official pages before every trip:</p>
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Canada</a></li><li style="margin-top:6px"><a href="https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports/import-policies/products-and-products/pet-food" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Canada&rsquo;s pet food rules</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Mexico</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/dogs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: bringing a dog into the U.S. (screwworm)</a></li><li style="margin-top:6px"><a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">CDC: dogs coming from Canada or Mexico</a></li></ul>
 
-          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Need a vet on the road? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states, with 24-hour emergency vets near popular RV spots.</p>
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Need a vet on the road? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, with 24-hour emergency vets near popular RV spots.</p>
         </div>
       </div>
     </sc-if>
@@ -2899,7 +2899,7 @@ a:hover{color:#A8352A}
 
         <div style="border:1px solid rgba(26,23,18,.2);background:#FFF9EE;padding:22px;margin-top:30px">
           <div style="font:600 17px/1.3 Barlow,sans-serif;color:#1A1712">Heading somewhere new this winter?</div>
-          <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">Save the nearest emergency vet before you go. Our free vet finder covers all 50 states, with pet-friendly campgrounds too.</div>
+          <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">Save the nearest emergency vet before you go. Our free vet finder covers all 50 states and Canada, with pet-friendly campgrounds too.</div>
           <button type="button" onClick="{{ goVets }}" style="margin-top:16px;background:#A8352A;border:none;color:#FFF3E2;font:600 15px/1 Barlow,sans-serif;padding:15px 20px;cursor:pointer" style-hover="background:#932C22">Find a vet near you</button>
         </div>
 
@@ -3263,7 +3263,7 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261205d'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261205e'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
