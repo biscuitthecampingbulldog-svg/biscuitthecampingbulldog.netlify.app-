@@ -1139,6 +1139,19 @@ a:hover{color:#A8352A}
 </div>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#1A1712;margin-top:12px">Storm, heat, cold or smoke on the way? <a href="/pet-weather-safety" style="color:#8A4A20;font-weight:600;text-decoration:underline">{{ wsLinkLabel }} &rsaquo;</a></div>
 </div>
+<sc-if value="{{ isQcPlace }}" hint-placeholder-val="{{ false }}">
+<div id="quebec-french" role="region" aria-label="French phrases for calling a vet" style="margin-top:18px;border:2px solid #3C5A46;background:#EEF2EA;padding:16px 18px">
+<div style="font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3C5A46">Calling a vet in Quebec?</div>
+<p style="font:400 16px/1.5 Barlow,sans-serif;color:#1A1712;margin:8px 0 0">Many vets here speak English, but the first person who answers may speak French. Emergency signs say <strong>Urgence</strong>. These lines help:</p>
+<ul style="margin:10px 0 0;padding-left:20px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">
+<li style="margin-bottom:6px"><strong lang="fr">Bonjour, parlez-vous anglais?</strong><br>Hello, do you speak English?</li>
+<li style="margin-bottom:6px"><strong lang="fr">C&rsquo;est une urgence pour mon chien.</strong><br>This is an emergency for my dog.</li>
+<li style="margin-bottom:6px"><strong lang="fr">Mon chien est malade.</strong> / <strong lang="fr">Mon chien est bless&eacute;.</strong><br>My dog is sick. / My dog is hurt.</li>
+<li style="margin-bottom:6px"><strong lang="fr">Mon chien a mang&eacute; quelque chose.</strong><br>My dog ate something.</li>
+<li><strong lang="fr">Nous arrivons dans vingt minutes.</strong><br>We&rsquo;ll be there in 20 minutes.</li>
+</ul>
+</div>
+</sc-if>
 <sc-if value="{{ isCaPlace }}" hint-placeholder-val="{{ false }}">
 <div id="canada-crossing" role="region" aria-label="Crossing into Canada with your dog" style="margin-top:18px;border:2px solid #8A4A20;background:#F5ECDC;padding:16px 18px">
 <div style="font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A4A20">Crossing into Canada with your dog?</div>
@@ -1152,6 +1165,7 @@ a:hover{color:#A8352A}
                 <div style="flex:1;min-width:0">
                   <div style="font:600 20px/1.25 Barlow,sans-serif;color:#1A1712">{{ v.name }}</div>
                   <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:5px">{{ v.where }}</div>
+<sc-if value="{{ v.hasWhere }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ v.copyAddr }}" aria-label="Copy this address for your GPS" style="display:inline-block;margin-top:4px;background:transparent;border:none;padding:8px 0;font:600 14px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline;cursor:pointer">{{ v.copyLabel }}</button></sc-if>
                 </div>
                 <div style="flex:none;font:600 10.5px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ v.tagFg }};background:{{ v.tagBg }};padding:7px 9px">{{ v.tag }}</div>
               </div>
@@ -1195,6 +1209,7 @@ a:hover{color:#A8352A}
                     <div style="flex:1;min-width:0">
                       <div style="font:600 20px/1.25 Barlow,sans-serif;color:#1A1712">{{ v.name }}</div>
                       <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:5px">{{ v.where }}</div>
+<sc-if value="{{ v.hasWhere }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ v.copyAddr }}" aria-label="Copy this address for your GPS" style="display:inline-block;margin-top:4px;background:transparent;border:none;padding:8px 0;font:600 14px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline;cursor:pointer">{{ v.copyLabel }}</button></sc-if>
                     </div>
                     <div style="flex:none;font:600 10.5px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ v.tagFg }};background:{{ v.tagBg }};padding:7px 9px">{{ v.tag }}</div>
                   </div>
@@ -1234,6 +1249,7 @@ a:hover{color:#A8352A}
                     <div style="flex:1;min-width:0">
                       <div style="font:600 20px/1.25 Barlow,sans-serif;color:#1A1712">{{ v.name }}</div>
                       <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:5px">{{ v.where }}</div>
+<sc-if value="{{ v.hasWhere }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ v.copyAddr }}" aria-label="Copy this address for your GPS" style="display:inline-block;margin-top:4px;background:transparent;border:none;padding:8px 0;font:600 14px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline;cursor:pointer">{{ v.copyLabel }}</button></sc-if>
                     </div>
                     <div style="flex:none;font:600 10.5px/1 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:{{ v.tagFg }};background:{{ v.tagBg }};padding:7px 9px">{{ v.tag }}</div>
                   </div>
@@ -3130,6 +3146,15 @@ a:hover{color:#A8352A}
       </div>
       <div style="font:400 13px/1.5 Barlow,sans-serif;color:rgba(239,224,196,.4);margin-top:14px;text-align:center">&copy; 2026 Biscuit the Camping Bulldog. All rights reserved. Content may not be copied. &middot; <button type="button" onClick="{{ goTerms }}" style="background:transparent;border:none;padding:0;font:inherit;cursor:pointer;color:rgba(239,224,196,.6);text-decoration:underline">Terms of Use &amp; Copyright</button></div>
     </div>
+  <sc-if value="{{ erBarShow }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="height:100px;background:#1A1712"></div>
+    <sc-if value="{{ erBarCall }}" hint-placeholder-val="{{ false }}">
+      <a sc-camel-href="{{ erTel }}" aria-label="Call the nearest emergency vet" style="position:fixed;left:14px;right:88px;bottom:22px;z-index:8999;height:60px;box-sizing:border-box;background:#A8352A;color:#FFF3E2;border:3px solid #FFFFFF;box-shadow:0 3px 12px rgba(26,23,18,.35);display:flex;flex-direction:column;justify-content:center;padding:4px 14px;text-decoration:none;overflow:hidden"><span style="display:block;font:700 17px/1.15 Barlow,sans-serif">&#9742; Call nearest ER</span><span style="display:block;font:400 13px/1.25 Barlow,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ erLine }}</span></a>
+    </sc-if>
+    <sc-if value="{{ erBarFind }}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{ goEmergency }}" style="position:fixed;left:14px;right:88px;bottom:22px;z-index:8999;height:60px;box-sizing:border-box;background:#A8352A;color:#FFF3E2;border:3px solid #FFFFFF;box-shadow:0 3px 12px rgba(26,23,18,.35);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 14px;cursor:pointer;text-align:left"><span style="display:block;font:700 17px/1.15 Barlow,sans-serif">Find my nearest ER</span><span style="display:block;font:400 13px/1.25 Barlow,sans-serif">Uses your location</span></button>
+    </sc-if>
+  </sc-if>
   </div>
 
 </x-dc>
@@ -3465,6 +3490,16 @@ class Component extends DCLogic {
     }
   };
 
+  // "Copy address" on a listing, to paste into an RV GPS app (added 2026-12-05).
+  copyAddress = (v) => {
+    const text = String(v.where || '').replace(/\s*\u00b7\s*/g, ', ');
+    const id = v.name + '|' + v.phone;
+    const done = () => { this.setState({ copiedId: id }); setTimeout(() => { if (this.state.copiedId === id) this.setState({ copiedId: '' }); }, 2500); };
+    const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch (e) {} };
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'vet_copy_address', { clinic_name: v.name, page_path: location.pathname }); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback); else fallback();
+  };
+
   // Hero button: if we already found them, jump to their state; otherwise locate.
   detect = () => {
     if (this.state.loc === 'found' && this.state.locSource === 'gps') {
@@ -3691,7 +3726,7 @@ if (idx !== -1) this.setStateUrl(this.PLACES[idx].state, a.label);
 this.setState({ area: a.label, placeIx: idx === -1 ? this.state.placeIx : idx, vetQuery: '', loc: 'found', locNote: '', locSource: 'picked' });
 },
 style: { background: '#FFF9EE', border: '1px solid rgba(26,23,18,.25)', color: '#1A1712', font: '600 13.5px/1.2 Barlow,sans-serif', padding: '11px 13px', cursor: 'pointer', textAlign: 'left' }
-}, a.label + ' \u00b7 ' + a.mi + ' mi')))
+}, a.label + ' \u00b7 ' + a.mi + ' mi' + (['BC','YT','AB','SK','MB','ON','QC','NB','NS','PE','NL'].indexOf(a.k) !== -1 ? ' (' + Math.round(a.mi * 1.609) + ' km)' : ''))))
 ]);
 };
 
@@ -3752,12 +3787,20 @@ const LOC = {
     };
     const L = LOC[this.state.loc];
 
+    /* Canada pages show km beside miles (2026-12-05) */
+    const isCaP = place.country === 'CA';
+    const kmify = (t) => (isCaP && typeof t === 'string') ? t.replace(/\b(\d+) miles(?! \()/g, (m, n) => n + ' miles (' + Math.round(n * 1.609) + ' km)') : t;
     const card = (v, i, kind) => ({
       ...v,
       tel: v.phone ? ('tel:' + v.phone.replace(/[^0-9]/g, '')) : '',
       hasPhone: !!v.phone,
       noPhone: !v.phone,
       hasNote: !!v.note,
+      note: kmify(v.note),
+      facts: (v.facts || []).map(kmify),
+      hasWhere: !!v.where,
+      copyAddr: () => this.copyAddress(v),
+      copyLabel: this.state.copiedId === v.name + '|' + v.phone ? 'Copied!' : 'Copy address',
       map: 'https://maps.google.com/?q=' + encodeURIComponent(v.name + ' ' + (v.where && /\d/.test(v.where) ? v.where.replace(/\s*\u00b7\s*/g, ' ') : v.city)), /* street address when known (2026-12-05) */
       tagBg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#A8352A' : v.tag === 'Campground' ? 'rgba(60,90,70,0.12)' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? 'rgba(138,74,32,0.14)' : 'rgba(26,23,18,0.08)',
       tagFg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#FFF3E2' : v.tag === 'Campground' ? '#3C5A46' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? '#8A4A20' : '#4A4234',
@@ -3775,7 +3818,10 @@ const inArea = (list) => areaPick ? list.filter(v => v.city === areaPick) : list
 // Center of the picked area.
 let areaPt = null;
 if (areaPick) {
-  const pts = [].concat(this.DATA[place.key] || [], this.CAMPS[place.key] || []).filter(v => v.city === areaPick && typeof v.lat === 'number');
+  /* The area's center comes from its own campgrounds first, since vets are often borrowed from far away; listings whose note says "nearest" are skipped (2026-12-05). */
+  const inA = (src) => (this[src][place.key] || []).filter(v => v.city === areaPick && typeof v.lat === 'number');
+  const loc = (list) => list.filter(v => !/nearest/i.test(v.note || ''));
+  const pts = [loc(inA('CAMPS')), loc(inA('DATA')), inA('CAMPS').concat(inA('DATA'))].find(l => l.length) || [];
   // Use the ZIP that shows up most often under this area (usually the town itself), not an average that drifts toward outlying listings.
   if (pts.length) { const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); areaPt = [hit.lat, hit.lng]; }
 }
@@ -3808,7 +3854,7 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
       return 2 * R * Math.asin(Math.sqrt(h));
     };
     const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: milesTo(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
-    const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi away'); return { ...v, facts: [m].concat(v.facts || []) }; };
+    const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const kmS = place.country === 'CA' ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + ' from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away'); return { ...v, facts: [m].concat(v.facts || []) }; };
     // Emergency button with a real location: the nearest 24-hour vets in ANY state (a closer one may be over the state line).
     const nearMode = !!uPt && this.state.emergOnly && !vetQ && !areaPick && this.state.locSource !== 'picked';
     const isER = (v) => v.tag === 'Open 24/7' || v.tag === 'Emergency';
@@ -3822,6 +3868,10 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
     const noStateYet = !locatingNow && this.state.locSource === 'none' && !vetQ && !areaPick;
     const hideList = locatingNow || noStateYet;
     const vets = hideList ? [] : onePerPlace(vetsSorted).map((v, i) => card(withMiles(v), i, 'v'));
+    /* Sticky "Call nearest ER" bar on phones (2026-12-05): only when we know where the visitor is or which area they picked. */
+    const erCard = (uPt && !hideList) ? vets.find(v => (v.tag === 'Open 24/7' || v.tag === 'Emergency') && v.hasPhone) : null;
+    const erD = erCard ? milesTo(erCard) : null;
+    const erBar = { erBarShow: phone && p === 'vets', erBarCall: !!erCard, erBarFind: !erCard && !locatingNow, erTel: erCard ? erCard.tel : '', erLine: erCard ? erCard.name + (erD !== null && erD >= 2 ? ' \u00b7 about ' + Math.round(erD) + ' mi' + (place.country === 'CA' ? ' (' + Math.round(erD * 1.609) + ' km)' : '') : '') : '' };
     const vetDataLoading = !this.state.vetDataReady || hideList;
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
@@ -4084,7 +4134,7 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
       nm === 'BLUETTI' ? HOME_BLUETTI : (nm === 'FXW' ? Object.assign({}, GEAR_FROM['FXW'], { hasDisclosure: true, disclosure: GEAR_AMZ_NOTE }) : GEAR_FROM[nm]));
 
     return {
-      caChips, hasCaChips, isCaPlace: place.country === 'CA', parksWord: place.country === 'CA' ? 'Provincial parks' : 'State parks',
+      ...erBar, caChips, hasCaChips, isCaPlace: place.country === 'CA', isQcPlace: place.key === 'QC', parksWord: place.country === 'CA' ? 'Provincial parks' : 'State parks',
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       placeNear: vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
       place: vetQ ? '\u201c' + this.state.vetQuery.trim() + '\u201d' : (areaPick || ((this.state.loc === 'asking' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'you' : this.state.locSource === 'none' ? 'you \u2014 pick a state' : place.label)),
@@ -4338,5 +4388,7 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
 <script>
 /* Jump buttons (Shop and Gear sections): scroll to that section on the same page (added 2026-10-04; all # links since 2026-10-26 because of the <base> tag). */
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.scrollIntoView({block:"start"});}});
-</script></body>
+</script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}</style>
+<script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0;function chk(){t=0;var on=window.scrollY>window.innerHeight*1.5;b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
+</body>
 </html>
