@@ -1186,6 +1186,9 @@ a:hover{color:#A8352A}
               <sc-if value="{{ v.hasPhone }}" hint-placeholder-val="{{ true }}">
                 <div style="font:500 16px/1 Barlow,sans-serif;color:#1A1712;margin-top:14px">{{ v.phone }}</div>
               </sc-if>
+              <sc-if value="{{ v.hasAlt }}" hint-placeholder-val="{{ false }}">
+                <div style="font:400 15px/1.35 Barlow,sans-serif;color:#1A1712;margin-top:8px">{{ v.altLabel }}: <a sc-camel-href="{{ v.altTel }}" style="color:#A8352A;font-weight:600">{{ v.altPhone }}</a></div>
+              </sc-if>
               <sc-if value="{{ v.noPhone }}" hint-placeholder-val="{{ false }}">
                 <div style="font:400 14.5px/1.35 Barlow,sans-serif;color:#7A6E5B;margin-top:14px">No phone number listed yet</div>
               </sc-if>
@@ -3309,7 +3312,7 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261206a'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261206c'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -3685,6 +3688,9 @@ class Component extends DCLogic {
     return entry;
   };
 
+  /* Call links: every phone number dials as +1 and 10 digits (US and Canada), whatever way it is written (2026-12-06). */
+  telOf = (ph) => { let d = (ph || '').replace(/[^0-9]/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? 'tel:+1' + d : (d ? 'tel:' + d : ''); };
+
   syncVetSchema = (active, list) => {
     try {
       let tag = document.getElementById('vet-schema-ld');
@@ -3809,7 +3815,11 @@ const LOC = {
     const kmify = (t) => (isCaP && typeof t === 'string') ? t.replace(/\b(\d+) miles(?! \()/g, (m, n) => n + ' miles (' + Math.round(n * 1.609) + ' km)') : t;
     const card = (v, i, kind) => ({
       ...v,
-      tel: v.phone ? ('tel:' + v.phone.replace(/[^0-9]/g, '')) : '',
+      tel: this.telOf(v.phone),
+      hasAlt: !!(v.alt && v.alt.phone),
+      altLabel: v.alt ? v.alt.label : '',
+      altPhone: v.alt ? v.alt.phone : '',
+      altTel: v.alt ? this.telOf(v.alt.phone) : '',
       hasPhone: !!v.phone,
       noPhone: !v.phone,
       hasNote: !!v.note,
@@ -3905,9 +3915,22 @@ if (qPt) {
     // Emergency first (added 2026-10-27): the 3 closest 24-hour/emergency vets sit at the top,
     // then everything else closest first, so a nearby regular vet never pushes the ER down the list.
     const erFirst = (list) => { const top = list.filter(isER).slice(0, 3); return top.concat(list.filter(v => top.indexOf(v) < 0)); };
+    /* Nearest emergency vets from the whole directory (2026-12-06): an area page, a ZIP search or a
+       located state page always includes the closest emergency vet and the closest 24/7 vet we list
+       in the same country, even when they sit under another area or state. With "Emergency only" on,
+       the 3 closest. So the Call nearest ER bar and the top of the list are the real nearest ER. */
+    const countryOf = (k) => { if (!this._ctry) { this._ctry = {}; this.PLACES.forEach(x => { this._ctry[x.key] = x.country || 'US'; }); } return this._ctry[k] || 'US'; };
+    const wantC = /^\d{5}$/.test(vetQ) ? 'US' : (place.country || 'US');
+    const ph10 = (v) => (v.phone || '').replace(/[^0-9]/g, '').slice(-10);
+    let erExtra = [];
+    if (uPt && !nearMode && (!vetQ || qPt)) {
+      const pool = byDistance(onePerPlace(Object.keys(this.DATA).filter(k => countryOf(k) === wantC).flatMap(k => (this.DATA[k] || []).filter(v => isER(v) && v.phone && typeof v.lat === 'number')))).filter(v => milesTo(v) <= 500);
+      const want = this.state.emergOnly ? pool.slice(0, 3) : [pool[0], pool.find(v => v.tag === 'Open 24/7')].filter(Boolean);
+      erExtra = want.filter((v, i, a) => a.indexOf(v) === i && !vetsAll.some(w => ph10(w) === ph10(v)));
+    }
     const vetsSorted = nearMode
       ? byDistance(onePerPlace(Object.keys(this.DATA).flatMap(k => this.DATA[k].filter(isER)))).slice(0, 12)
-      : erFirst(byDistance(onePerPlace(vetsAll)));
+      : erFirst(byDistance(onePerPlace(vetsAll.concat(erExtra))));
     const locatingNow = this.state.loc === 'asking' && p === 'vets';
     const noStateYet = !locatingNow && this.state.locSource === 'none' && !vetQ && !areaPick;
     const hideList = locatingNow || noStateYet;
