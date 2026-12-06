@@ -3950,7 +3950,7 @@ if (isZip || isPostal) {
        in the same country, even when they sit under another area or state. With "Emergency only" on,
        the 3 closest. So the Call nearest ER bar and the top of the list are the real nearest ER. */
     const countryOf = (k) => { if (!this._ctry) { this._ctry = {}; this.PLACES.forEach(x => { this._ctry[x.key] = x.country || 'US'; }); } return this._ctry[k] || 'US'; };
-    const wantC = /^\d{5}$/.test(vetQ) ? 'US' : (place.country || 'US');
+    const wantC = isZip ? 'US' : isPostal ? 'CA' : (place.country || 'US');
     const ph10 = (v) => (v.phone || '').replace(/[^0-9]/g, '').slice(-10);
     let erExtra = [];
     if (uPt && !nearMode && (!vetQ || qPt)) {
