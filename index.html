@@ -1094,6 +1094,9 @@ a:hover{color:#A8352A}
           <div style="flex:none;font:600 11px/1 Barlow,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#3C5A46;border:1px solid rgba(60,90,70,.45);padding:9px 11px">Confirmed by hand</div>
         </div>
 <sc-if value="{{ vetUpdated }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ hasVetTotals }}" hint-placeholder-val="{{ false }}">
+<div style="font:600 15.5px/1.45 Barlow,sans-serif;color:#3C5A46;margin-top:12px">{{ vetTotals }}.</div>
+</sc-if>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:12px">Directory last updated {{ vetUpdated }}. Clinic hours change, so call ahead when you can. Spot a wrong number or a closed clinic? <a sc-camel-href="{{ vetFixHref }}" onclick="if(window.gtag){gtag('event','vet_fix_report',{'event_category':'vet_page'});}" style="color:#8A4A20;font-weight:600;text-decoration:underline">Tell me</a> and I&rsquo;ll fix it.</div>
 </sc-if>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button><button type="button" onclick="window.print()" aria-label="Print or save this list" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this list</span></button></div>
@@ -1102,7 +1105,7 @@ a:hover{color:#A8352A}
 </sc-if>
         <div style="border:1px solid rgba(26,23,18,.2);padding:16px 18px;margin-top:22px">
           <div style="display:flex;gap:9px;flex-wrap:wrap">
-            <input type="text" placeholder="Type a town or clinic name" value="{{ vetQuery }}" onChange="{{ onVetQuery }}" style="flex:1;min-width:190px;box-sizing:border-box;font:400 16px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.28);padding:15px 14px" style-focus="outline:2px solid #8A4A20;outline-offset:1px">
+            <input id="vet-search" type="text" inputmode="search" placeholder="Type a ZIP, town or clinic name" aria-label="Search by ZIP, town or clinic name" value="{{ vetQuery }}" onChange="{{ onVetQuery }}" style="flex:1;min-width:190px;box-sizing:border-box;font:400 16px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.28);padding:15px 14px" style-focus="outline:2px solid #8A4A20;outline-offset:1px">
             <button type="button" onClick="{{ toggleEmerg }}" style="flex:none;background:{{ emergBg }};border:1px solid {{ emergBorder }};color:{{ emergFg }};font:600 15px/1 Barlow,sans-serif;padding:15px 18px;cursor:pointer;white-space:nowrap" style-hover="border-color:#A8352A">{{ emergLabel }}</button>
           </div>
           <div id="state-picker" style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-top:18px">Or pick a state</div>
@@ -1158,6 +1161,9 @@ a:hover{color:#A8352A}
 <p style="font:400 16px/1.5 Barlow,sans-serif;color:#1A1712;margin:8px 0 0">Hi Pack, it&rsquo;s Biscuit! Canada asks for a rabies certificate signed by your vet for dogs over 3 months old, and border agents may ask to see it and your pet food. Coming back to the U.S. has its own rules too.</p>
 <a href="/crossing-the-border-with-pets" style="display:inline-block;margin-top:10px;color:#8A4A20;font:600 15.5px/1.3 Barlow,sans-serif;text-decoration:underline">Read my border papers guide &rsaquo;</a>
 </div>
+</sc-if>
+<sc-if value="{{ hasSearchNote }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top:22px;border:2px solid #A8352A;background:#FBEEE4;padding:14px 16px;font:600 16px/1.45 Barlow,sans-serif;color:#1A1712">{{ searchNote }}</div>
 </sc-if>
         <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px;margin-top:22px">
           <sc-for list="{{ vets }}" as="v" hint-placeholder-count="4">            <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
@@ -1281,7 +1287,7 @@ a:hover{color:#A8352A}
           <div style="border:1px dashed rgba(26,23,18,.3);padding:24px 22px;margin-top:22px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">{{ vetLoadingText }}</div>
         </sc-if>
         <sc-if value="{{ noVetMatches }}" hint-placeholder-val="{{ false }}">
-          <div style="border:1px dashed rgba(26,23,18,.3);padding:24px 22px;margin-top:22px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Nothing matches that here. Try a different spelling, clear the emergency filter, or pick another state below.</div>
+          <div style="border:1px dashed rgba(26,23,18,.3);padding:24px 22px;margin-top:22px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Nothing matches that here. Try your ZIP code (it shows the closest vets in any state), a different spelling, or pick a state below.</div>
         </sc-if>
 <div id="lost-pet" role="region" aria-label="Lost pet at the campground" style="margin-top:34px;border:2px solid #3C5A46;background:#F5ECDC;padding:18px 20px">
 <div style="font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3C5A46">Pet lost at the campground?</div>
@@ -3142,9 +3148,10 @@ a:hover{color:#A8352A}
       </div>
       <div style="font:400 13.5px/1.5 Barlow,sans-serif;color:rgba(239,224,196,.5);margin-top:28px;padding-top:20px;border-top:1px solid rgba(239,224,196,.18);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between">
         <div>Vet hours and services change. Call ahead when you can. In an emergency, go to the nearest open clinic.</div>
-        <div style="flex:none;color:rgba(239,224,196,.34);letter-spacing:.04em">v2026.10.03b</div>
+        <div style="flex:none;color:rgba(239,224,196,.34);letter-spacing:.04em">v2026.12.06</div>
       </div>
       <div style="font:400 13px/1.5 Barlow,sans-serif;color:rgba(239,224,196,.4);margin-top:14px;text-align:center">&copy; 2026 Biscuit the Camping Bulldog. All rights reserved. Content may not be copied. &middot; <button type="button" onClick="{{ goTerms }}" style="background:transparent;border:none;padding:0;font:inherit;cursor:pointer;color:rgba(239,224,196,.6);text-decoration:underline">Terms of Use &amp; Copyright</button></div>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height:150px"></div></sc-if>
     </div>
   <sc-if value="{{ erBarShow }}" hint-placeholder-val="{{ false }}">
     <div aria-hidden="true" style="height:100px;background:#1A1712"></div>
@@ -3289,13 +3296,20 @@ class Component extends DCLogic {
       const apply = () => {
         this.DATA = (window.BISCUIT_VET_DATA && window.BISCUIT_VET_DATA.DATA) || {};
         this.CAMPS = (window.BISCUIT_VET_DATA && window.BISCUIT_VET_DATA.CAMPS) || {};
+        /* Directory totals for the vet page (2026-12-06): each place counted once, by phone number or name. */
+        try {
+          const count = (src) => { const seen = {}; Object.keys(src).forEach(k => (src[k] || []).forEach(v => { const ph = (v.phone || '').replace(/[^0-9]/g, '').slice(-10); seen[ph.length === 10 ? 'p' + ph : 'n' + (v.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')] = 1; })); return Object.keys(seen).length; };
+          const areas = {}; [this.DATA, this.CAMPS].forEach(src => Object.keys(src).forEach(k => (src[k] || []).forEach(v => { if (v.city) areas[k + '|' + v.city] = 1; })));
+          const n = (x) => x.toLocaleString('en-US');
+          this.vetTotals = n(count(this.DATA)) + ' vets and ' + n(count(this.CAMPS)) + ' pet-friendly campgrounds and parks in ' + n(Object.keys(areas).length) + ' RV areas, across all 50 states and Canada';
+        } catch (e) { this.vetTotals = ''; }
         this.setState({ vetDataReady: true });
         resolve();
       };
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261205f'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261206a'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -3458,7 +3472,10 @@ class Component extends DCLogic {
     if (idx === -1) return false;
     this.setState({ page: 'vets', placeIx: idx, loc: 'found', locNote: '', locSource: 'picked', area: '', vetQuery: '' });
     // An RV area page (/vets/florida/stuart-jupiter): open that area once the vet list has loaded.
-    const aSlug = areaFromPath(path);
+    let aSlug = areaFromPath(path);
+    /* Merged duplicate RV areas (2026-12-06): an old area address opens the area that now holds its vets. */
+    const MOVED_AREAS = { 'alaska/denali': 'denali-park', 'arkansas/near-little-rock': 'little-rock', 'colorado/gunnison': 'gunnison-crested-butte', 'hawaii/honolulu': 'honolulu-oahu', 'hawaii/oahu': 'honolulu-oahu', 'idaho/sun-valley': 'sun-valley-ketchum', 'louisiana/lafayette': 'lafayette-cajun-country', 'montana/glacier-national-park-whitefish': 'kalispell-glacier-national-park-whitefish', 'montana/bozeman-big-sky-west-yellowstone': 'bozeman', 'south-dakota/custer': 'custer-southern-black-hills' };
+    if (aSlug && MOVED_AREAS[slug + '/' + aSlug]) { aSlug = MOVED_AREAS[slug + '/' + aSlug]; try { window.history.replaceState(window.history.state, '', '/vets/' + slug + '/' + aSlug + window.location.search); } catch (e) {} }
     if (aSlug) this.loadVetData().then(() => {
       const key = this.PLACES[idx].key;
       const all = [].concat(this.DATA[key] || [], this.CAMPS[key] || []);
@@ -3835,16 +3852,43 @@ const fillNear = (src, list, keep) => {
   return list.concat(out);
 };
 const erOK = (v) => !this.state.emergOnly || v.tag === 'Open 24/7' || v.tag === 'Emergency';
-const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK))
+/* ZIP and town searches (2026-12-06): a ZIP shows the closest listings in any state with miles,
+   and an emergency search never comes up empty: it falls back to the nearest emergency vets. */
+const Z3q = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
+const allOf = (src) => Object.keys(src).flatMap(k => src[k] || []);
+const hubOf = (list) => { const pts = list.filter(v => typeof v.lat === 'number'); if (!pts.length) return null; const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); return [hit.lat, hit.lng]; };
+const rankFrom = (src, pt, keep) => onePerPlace(allOf(src).filter(v => keep(v) && typeof v.lat === 'number').map(v => ({ v, d: milesBetween(pt, [v.lat, v.lng]) })).sort((a, b) => a.d - b.d).map(x => x.v));
+const nearList = (src, pt, keep, radius, min, cap) => { const r = rankFrom(src, pt, keep); const dOf = (v) => milesBetween(pt, [v.lat, v.lng]); const inR = r.filter(v => dOf(v) <= radius); if (inR.length >= min) return inR.slice(0, cap); const far = r.length ? Math.max(radius, dOf(r[0]) * 2.5, 150) : 0; return r.slice(0, min).filter((v, i) => i === 0 || dOf(v) <= far).slice(0, cap); };
+let qPt = null, qName = '', searchNote = '';
+if (/^\d{5}$/.test(vetQ)) {
+  qPt = hubOf(allOf(this.DATA).concat(allOf(this.CAMPS)).filter(v => v.zip === vetQ)) || Z3q[vetQ.slice(0, 3)] || null;
+  if (qPt) qName = 'ZIP ' + vetQ;
+}
+const ZIP_MILES = 60;
+let vetsAll;
+if (qPt) {
+  vetsAll = nearList(this.DATA, qPt, erOK, ZIP_MILES, 3, 25);
+  if (this.state.emergOnly && vetsAll.length && milesBetween(qPt, [vetsAll[0].lat, vetsAll[0].lng]) > ZIP_MILES) searchNote = 'No emergency vet is listed within ' + ZIP_MILES + ' miles of ZIP ' + vetQ + '. These are the closest ones I have, nearest first. Call before you drive.';
+} else {
+  vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK))
       .filter(v => !this.state.emergOnly || v.tag === 'Open 24/7' || v.tag === 'Emergency')
       .filter(v => {
         const q = this.state.vetQuery.trim().toLowerCase();
         return !q || matchQ(v, q);
       });
+  if (vetQ && this.state.emergOnly && !vetsAll.length) {
+    const hit = hubOf(allOf(this.DATA).concat(allOf(this.CAMPS)).filter(v => matchQ(v, vetQ)));
+    if (hit) {
+      qPt = hit; qName = this.state.vetQuery.trim();
+      vetsAll = nearList(this.DATA, hit, erOK, 0, 3, 3);
+      if (vetsAll.length) searchNote = 'No emergency vet is listed right in \u201c' + qName + '\u201d. These are the closest emergency vets I have, nearest first. Call before you drive.';
+    }
+  }
+}
     // Distance (added 2026-10-26): every listing has a map spot from its ZIP (lat/lng),
     // with the 3-digit ZIP area as a backup. Straight-line miles, rounded.
-    const uPt = areaPt || this.state.userPt;
-    const refName = areaPt ? areaPick.split(',')[0].split(' / ')[0] : '';
+    const uPt = qPt || areaPt || this.state.userPt;
+    const refName = qPt ? qName : areaPt ? areaPick.split(',')[0].split(' / ')[0] : '';
     const Z3 = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
     const ptOf = (v) => (typeof v.lat === 'number' && typeof v.lng === 'number') ? [v.lat, v.lng] : (Z3[(v.zip || '').slice(0, 3)] || null);
     const milesTo = (v) => {
@@ -3875,7 +3919,7 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
     const vetDataLoading = !this.state.vetDataReady || hideList;
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
-    const camps = hideList ? [] : byDistance(onePerPlace(searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
+    const camps = hideList ? [] : byDistance(onePerPlace((qPt && /^\d{5}$/.test(vetQ)) ? nearList(this.CAMPS, qPt, () => true, ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
     const petCamps = camps.filter(v => v.tag !== 'State Park' && v.tag !== 'Provincial Park');
     const stateParks = camps.filter(v => v.tag === 'State Park' || v.tag === 'Provincial Park');
     const hasCamps = camps.length > 0;
@@ -4136,7 +4180,9 @@ const vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK
     return {
       ...erBar, caChips, hasCaChips, isCaPlace: place.country === 'CA', isQcPlace: place.key === 'QC', parksWord: place.country === 'CA' ? 'Provincial parks' : 'State parks',
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
-      placeNear: vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
+      vetTotals: this.vetTotals || '', hasVetTotals: !!this.vetTotals && this.state.vetDataReady,
+      searchNote, hasSearchNote: !!searchNote && !hideList,
+      placeNear: /^\d{5}$/.test(vetQ) ? 'near ZIP ' + vetQ : vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
       place: vetQ ? '\u201c' + this.state.vetQuery.trim() + '\u201d' : (areaPick || ((this.state.loc === 'asking' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'you' : this.state.locSource === 'none' ? 'you \u2014 pick a state' : place.label)),
 areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(place),
       frameW: phone ? 'min(412px,100%)' : 'min(1240px,100%)',
@@ -4289,8 +4335,9 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
       cycleManual: () => {
         this.setState({ page: 'vets', menuOpen: false, loc: 'found' });
         setTimeout(() => {
-          const el = typeof document !== 'undefined' ? document.getElementById('state-picker') : null;
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          /* 2026-12-06: goes to the ZIP / town box first (the state pickers sit right under it) */
+          const el = typeof document !== 'undefined' ? (document.getElementById('vet-search') || document.getElementById('state-picker')) : null;
+          if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) { try { el.focus({ preventScroll: true }); } catch (e) {} } }
         }, 60);
       },
       locText: L.text, locDot: L.dot, locBtn: L.btn, locBtnBg: L.bg, locBtnFg: L.fg, locBtnBorder: L.border, locNote: this.state.locNote,
@@ -4388,7 +4435,7 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
 <script>
 /* Jump buttons (Shop and Gear sections): scroll to that section on the same page (added 2026-10-04; all # links since 2026-10-26 because of the <base> tag). */
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.scrollIntoView({block:"start"});}});
-</script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}</style>
-<script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0;function chk(){t=0;var on=window.scrollY>window.innerHeight*1.5;b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
+</script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}@media (max-width:779px){html{scroll-padding-bottom:100px}}</style>
+<script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0,ly=window.scrollY,up=false;function chk(){t=0;var y=window.scrollY;if(y<ly-8)up=true;else if(y>ly+8)up=false;ly=y;var on=y>window.innerHeight*1.5&&(up||window.innerWidth>=780);b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
 </body>
 </html>

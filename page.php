@@ -63,6 +63,13 @@ if (preg_match('#^/vets/([a-z-]+)(?:/([a-z0-9-]+))?$#', $path, $sm)) {
   if ($STATE_KEY === '') { $path = '/vets'; }
   elseif (!empty($sm[2])) { $AREA_SLUG = $sm[2]; }
 }
+/* Merged duplicate RV areas (2026-12-06): old area addresses go to the area that now holds all their vets. */
+$MOVED_AREAS = array('alaska/denali' => 'denali-park', 'arkansas/near-little-rock' => 'little-rock', 'colorado/gunnison' => 'gunnison-crested-butte', 'hawaii/honolulu' => 'honolulu-oahu', 'hawaii/oahu' => 'honolulu-oahu', 'idaho/sun-valley' => 'sun-valley-ketchum', 'louisiana/lafayette' => 'lafayette-cajun-country', 'montana/glacier-national-park-whitefish' => 'kalispell-glacier-national-park-whitefish', 'montana/bozeman-big-sky-west-yellowstone' => 'bozeman', 'south-dakota/custer' => 'custer-southern-black-hills');
+if ($STATE_KEY !== '' && $AREA_SLUG !== '' && isset($MOVED_AREAS[$sm[1] . '/' . $AREA_SLUG])) {
+  $qs = isset($_SERVER['QUERY_STRING']) && $_SERVER['QUERY_STRING'] !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
+  header('Location: /vets/' . $sm[1] . '/' . $MOVED_AREAS[$sm[1] . '/' . $AREA_SLUG] . $qs, true, 301);
+  exit;
+}
 /* One page per RV area (added 2026-11-03): /vets/florida/stuart-jupiter. The area part is the
    area's label without its ", ST" ending. index.html uses the same rule (areaSlug). */
 function biscuit_area_slug($label) {
