@@ -27,6 +27,8 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^vets/[a-z-]+(/[a-z0-9-]+)?/?$ /page.php [L]
 # List of every RV area page for Google, built fresh from vet-data.js (added 2026-11-03).
 RewriteRule ^sitemap-areas\.xml$ /sitemap-areas.php [L]
+# Necto giveaway drawing page (added 2026-12-06). Not linked anywhere and kept out of search.
+RewriteRule ^necto-drawing/?$ /necto-drawing.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(gear|vets|heat|about|pet-papers|install|reviews|fxw-dog-fence-review|blu-tech-review|necto-temperature-monitor-review|rvlock-keyless-entry-review|victron-battery-monitor-review|blu-waterstop-review|eco-worthy-battery-review|govee-vs-blu-waterstop|prime-rv-tank-treatment-review|prime-rv-gravity-sewer-hose-review|winter-rv-gear-for-dogs|terms|stories|my-nose-knows-service-dog|goodbye-old-camper|too-many-buttons-new-camper|shop|giveaway|gift-guide|cold|spring|fall|leaving-pet-in-rv|pet-weather-safety|crossing-the-border-with-pets|qr|checklist|pet-first-aid-kit)/?$ /page.php [L]
 </IfModule>
@@ -74,3 +76,10 @@ RewriteRule ^(gear|vets|heat|about|pet-papers|install|reviews|fxw-dog-fence-revi
 
 # Friendly "page not found" screen with links back to the vet finder (added 2026-12-04).
 ErrorDocument 404 /404.html
+
+# Keep the Necto giveaway drawing page and its entry list out of search (added 2026-12-06).
+<IfModule mod_headers.c>
+  <FilesMatch "^necto-drawing">
+    Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  </FilesMatch>
+</IfModule>
