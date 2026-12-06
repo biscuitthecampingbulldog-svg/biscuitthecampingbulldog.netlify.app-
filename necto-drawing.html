@@ -68,14 +68,14 @@
   <div class="fair" id="fair">Every Pack member gets one entry. The winner is picked at random by this phone&rsquo;s secure random number generator.</div>
   <div class="fair" id="updated"></div>
 </div>
-<script src="/necto-drawing-entries.js?v=20261206a"></script>
+<script src="/necto-drawing-entries.js?v=20261206b"></script>
 <script>
 (function () {
   var D = window.NECTO_DRAW || { names: [], updated: '', final: false };
   var names = D.names || [];
   var N = names.length;
   var TZ = 'America/New_York';
-  var DRAW_DAY = Date.parse('2026-12-15T00:00:00-05:00');
+  var DRAW_DAY = Date.parse('2026-12-14T18:00:00-06:00'); // entries close Dec 14, 6 PM CT
   var q = location.search;
   var practice = Date.now() < DRAW_DAY || /[?&]practice\b/.test(q);
   var KEY = 'necto-drawing-2026-' + N;
@@ -88,7 +88,7 @@
   tick(); setInterval(tick, 1000);
 
   $('count').textContent = N;
-  $('updated').textContent = 'Entry list updated ' + D.updated + (D.final ? ' (entries closed Dec 14, 2026)' : '') + '.';
+  $('updated').textContent = 'Entry list updated ' + D.updated + (D.final ? ' (entries closed Dec 14, 2026 at 6 PM CT)' : '') + '.';
 
   // Fair pick: a whole number from 0 to n-1, with no bias (rejection sampling).
   function fairIndex(n) {
@@ -135,7 +135,7 @@
   if (practice) $('practice').classList.remove('hide');
   if (N === 0) { $('warn').textContent = 'The entry list is missing. Ask Claude to update the drawing list.'; $('warn').classList.remove('hide'); $('draw').disabled = true; }
   else if (!practice && !D.final) {
-    $('warn').textContent = 'Hold on: the entry list hasn’t been updated since entries closed on Dec 14. Ask Claude to update the drawing list, then reload this page.';
+    $('warn').textContent = 'Hold on: the entry list hasn’t been updated since entries closed on Dec 14 at 6 PM CT. Ask Claude to update the drawing list, then reload this page.';
     $('warn').classList.remove('hide'); $('draw').disabled = true;
   }
   if (practice) $('draw').textContent = 'Practice draw 🐾';

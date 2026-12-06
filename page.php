@@ -25,7 +25,7 @@ $PAGES = array(
   '/prime-rv-tank-treatment-review' => array('Prime RV Tank Treatment Review | Biscuit the Camping Bulldog', 'Blue tablets left our RV gray tank smelling. Liquified (now Prime RV) tank treatment fixed it in two tankfuls. What we use, prices and 5 paws from Biscuit.', 'picks/pick-prime-rv-2.jpg'),
   '/prime-rv-gravity-sewer-hose-review' => array('Prime RV Gravity Sewer Hose Review | Biscuit the Camping Bulldog', "We heard about Prime RV's Gravity sewer hose at the RV show. It's a tough 24 mil hose that doesn't crush or crack, and we use all 20 feet. Specs and 5 paws.", 'reviews/prime-rv-gravity-hose-kit.jpg'),
   '/shop' => array('Shop What We Use | Biscuit the Camping Bulldog', "Over 85 things our full-time RV family actually bought and uses, from dog gear, solar and RV parts to plumbing, camp kitchen and campsite favorites on Amazon.", 'biscuit-hero-smokies.jpg'),
-  '/giveaway' => array('Necto Giveaway | Biscuit the Camping Bulldog', "Win a Necto pet temperature monitor (\$199 value)! Join Biscuit's Pack by Dec 14, 2026 to enter. Winner drawn Dec 15. US residents 18+, no purchase needed.", 'picks/pick-necto.jpg'),
+  '/giveaway' => array('Necto Giveaway | Biscuit the Camping Bulldog', "Win a Necto pet temperature monitor (\$199 value)! Join Biscuit's Pack by Dec 14, 6 PM CT to enter. Drawing video posts Dec 15, 1 PM ET. US residents 18+.", 'picks/pick-necto.jpg'),
   '/gift-guide' => array("Biscuit's Christmas Gift Guide | Biscuit the Camping Bulldog", "Biscuit's Christmas gift guide for campers and their dogs: stocking stuffers, great gifts and splurges, picked by a full-time RV bulldog and her family.", 'biscuit-hero-smokies.jpg'),
   '/cold' => array('Pet Cold Weather Guide | Biscuit the Camping Bulldog', "How cold is too cold for your dog? A temperature-by-temperature guide for RVers with pets, plus keeping the camper warm, paw care and antifreeze safety.", 'biscuit-hero-smokies.jpg'),
   '/spring' => array('Spring Pet Safety Guide | Biscuit the Camping Bulldog', "Spring pet safety for RV travelers: tick checks and removal, mud and puddles, pollen allergies, snakes and busy campgrounds, plus the gear Biscuit uses.", 'biscuit-hero-smokies.jpg'),
@@ -201,7 +201,7 @@ function biscuit_page_text($html, $flag) {
   $b = preg_replace('#^<sc-if[^>]*>#', '', $b);
   $now = time();
   $on = array(
-    'giveawayOn' => $now < strtotime('2026-12-15T00:00:00-05:00'),
+    'giveawayOn' => $now < strtotime('2026-12-14T18:00:00-06:00'),
     'hhSaleOn' => $now < strtotime('2027-01-13T00:00:00-05:00'),
     'hhSaleOff' => $now >= strtotime('2027-01-13T00:00:00-05:00'),
     'giftBoxOn' => $now < strtotime('2026-12-26T00:00:00-05:00'),
