@@ -3293,6 +3293,17 @@ class Component extends DCLogic {
   DATA = {};
   CAMPS = {};
   _vetDataPromise = null;
+  // Exact ZIP / postal-code spots, loaded once per file the first time they're needed (2026-12-06).
+  loadZipFile = (name) => {
+    if (typeof document === 'undefined') return;
+    window.__biscuitZipFiles = window.__biscuitZipFiles || {};
+    if (window.__biscuitZipFiles[name]) return;
+    window.__biscuitZipFiles[name] = 'loading';
+    const z = document.createElement('script'); z.src = 'zips/' + name + '.js?v=20261206'; z.async = true;
+    const done = (st) => { window.__biscuitZipFiles[name] = st; this.setState({ zipFiles: Object.assign({}, window.__biscuitZipFiles) }); };
+    z.onload = () => done('ok'); z.onerror = () => done('fail');
+    document.head.appendChild(z);
+  };
   loadVetData = () => {
     if (this._vetDataPromise) return this._vetDataPromise;
     this._vetDataPromise = new Promise((resolve) => {
@@ -3870,15 +3881,34 @@ const hubOf = (list) => { const pts = list.filter(v => typeof v.lat === 'number'
 const rankFrom = (src, pt, keep) => onePerPlace(allOf(src).filter(v => keep(v) && typeof v.lat === 'number').map(v => ({ v, d: milesBetween(pt, [v.lat, v.lng]) })).sort((a, b) => a.d - b.d).map(x => x.v));
 const nearList = (src, pt, keep, radius, min, cap) => { const r = rankFrom(src, pt, keep); const dOf = (v) => milesBetween(pt, [v.lat, v.lng]); const inR = r.filter(v => dOf(v) <= radius); if (inR.length >= min) return inR.slice(0, cap); const far = r.length ? Math.max(radius, dOf(r[0]) * 2.5, 150) : 0; return r.slice(0, min).filter((v, i) => i === 0 || dOf(v) <= far).slice(0, cap); };
 let qPt = null, qName = '', searchNote = '';
-if (/^\d{5}$/.test(vetQ)) {
-  qPt = hubOf(allOf(this.DATA).concat(allOf(this.CAMPS)).filter(v => v.zip === vetQ)) || Z3q[vetQ.slice(0, 3)] || null;
+/* Exact ZIP spots (2026-12-06): zips/us-<first digit>.js and zips/ca.js (Canadian postal areas) load
+   on demand the first time someone types a ZIP or postal code. Before they arrive, the rough
+   3-digit spot is used, so a search is never blank. */
+const isZip = /^\d{5}$/.test(vetQ);
+const isPostal = /^[a-z]\d[a-z](\s*\d[a-z]\d)?$/.test(vetQ);
+const postalQ = isPostal ? vetQ.toUpperCase().replace(/\s+/g, '') : '';
+if (/^\d/.test(vetQ)) this.loadZipFile('us-' + vetQ[0]);
+if (/^[a-z]\d/.test(vetQ)) this.loadZipFile('ca');
+if (isZip) {
+  const Z5 = (typeof window !== 'undefined' && window.BISCUIT_ZIP5) || {};
+  const zf = (this.state.zipFiles || {})['us-' + vetQ[0]];
+  qPt = Z5[vetQ] || hubOf(allOf(this.DATA).concat(allOf(this.CAMPS)).filter(v => v.zip === vetQ)) || (zf !== 'ok' ? Z3q[vetQ.slice(0, 3)] : null) || null;
   if (qPt) qName = 'ZIP ' + vetQ;
+  else searchNote = (zf === 'ok' || zf === 'fail') ? 'I couldn\u2019t find where ZIP ' + vetQ + ' is. Check the number, or try a nearby town name.' : 'Looking up that ZIP\u2026';
+} else if (isPostal) {
+  const FSA = (typeof window !== 'undefined' && window.BISCUIT_FSA) || {};
+  const fsa = postalQ.slice(0, 3);
+  qPt = FSA[fsa] || hubOf(allOf(this.DATA).concat(allOf(this.CAMPS)).filter(v => (v.zip || '').toUpperCase().replace(/\s+/g, '').slice(0, 3) === fsa)) || null;
+  if (qPt) qName = 'postal code ' + (postalQ.length > 3 ? postalQ.slice(0, 3) + ' ' + postalQ.slice(3) : postalQ);
+  else searchNote = (this.state.zipFiles || {}).ca === 'ok' || (this.state.zipFiles || {}).ca === 'fail' ? 'I couldn\u2019t find where postal code ' + postalQ + ' is. Try a nearby town name, or pick a province below.' : 'Looking up that postal code\u2026';
 }
 const ZIP_MILES = 60;
 let vetsAll;
-if (qPt) {
-  vetsAll = nearList(this.DATA, qPt, erOK, ZIP_MILES, 3, 25);
-  if (this.state.emergOnly && vetsAll.length && milesBetween(qPt, [vetsAll[0].lat, vetsAll[0].lng]) > ZIP_MILES) searchNote = 'No emergency vet is listed within ' + ZIP_MILES + ' miles of ZIP ' + vetQ + '. These are the closest ones I have, nearest first. Call before you drive.';
+if (isZip || isPostal) {
+  vetsAll = qPt ? nearList(this.DATA, qPt, erOK, ZIP_MILES, 3, 25) : [];
+  const d0 = vetsAll.length ? milesBetween(qPt, [vetsAll[0].lat, vetsAll[0].lng]) : 0;
+  if (d0 > 300) searchNote = 'The closest listing I have is about ' + Math.round(d0) + ' miles from ' + qName + '. This directory covers RV areas in the 50 states and Canada, so check with a local vet too.';
+  else if (this.state.emergOnly && d0 > ZIP_MILES) searchNote = 'No emergency vet is listed within ' + ZIP_MILES + ' miles of ' + qName + '. These are the closest ones I have, nearest first. Call before you drive.';
 } else {
   vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK))
       .filter(v => !this.state.emergOnly || v.tag === 'Open 24/7' || v.tag === 'Emergency')
@@ -3908,7 +3938,7 @@ if (qPt) {
       return 2 * R * Math.asin(Math.sqrt(h));
     };
     const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: milesTo(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
-    const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const kmS = place.country === 'CA' ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + ' from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away'); return { ...v, facts: [m].concat(v.facts || []) }; };
+    const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const kmS = (place.country === 'CA' || isPostal) ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + ' from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away'); return { ...v, facts: [m].concat(v.facts || []) }; };
     // Emergency button with a real location: the nearest 24-hour vets in ANY state (a closer one may be over the state line).
     const nearMode = !!uPt && this.state.emergOnly && !vetQ && !areaPick && this.state.locSource !== 'picked';
     const isER = (v) => v.tag === 'Open 24/7' || v.tag === 'Emergency';
@@ -3938,11 +3968,11 @@ if (qPt) {
     /* Sticky "Call nearest ER" bar on phones (2026-12-05): only when we know where the visitor is or which area they picked. */
     const erCard = (uPt && !hideList) ? vets.find(v => (v.tag === 'Open 24/7' || v.tag === 'Emergency') && v.hasPhone) : null;
     const erD = erCard ? milesTo(erCard) : null;
-    const erBar = { erBarShow: phone && p === 'vets', erBarCall: !!erCard, erBarFind: !erCard && !locatingNow, erTel: erCard ? erCard.tel : '', erLine: erCard ? erCard.name + (erD !== null && erD >= 2 ? ' \u00b7 about ' + Math.round(erD) + ' mi' + (place.country === 'CA' ? ' (' + Math.round(erD * 1.609) + ' km)' : '') : '') : '' };
+    const erBar = { erBarShow: phone && p === 'vets', erBarCall: !!erCard, erBarFind: !erCard && !locatingNow, erTel: erCard ? erCard.tel : '', erLine: erCard ? erCard.name + (erD !== null && erD >= 2 ? ' \u00b7 about ' + Math.round(erD) + ' mi' + ((place.country === 'CA' || isPostal) ? ' (' + Math.round(erD * 1.609) + ' km)' : '') : '') : '' };
     const vetDataLoading = !this.state.vetDataReady || hideList;
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
-    const camps = hideList ? [] : byDistance(onePerPlace((qPt && /^\d{5}$/.test(vetQ)) ? nearList(this.CAMPS, qPt, () => true, ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
+    const camps = hideList ? [] : byDistance(onePerPlace((qPt && (isZip || isPostal)) ? nearList(this.CAMPS, qPt, () => true, ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
     const petCamps = camps.filter(v => v.tag !== 'State Park' && v.tag !== 'Provincial Park');
     const stateParks = camps.filter(v => v.tag === 'State Park' || v.tag === 'Provincial Park');
     const hasCamps = camps.length > 0;
@@ -4205,7 +4235,7 @@ if (qPt) {
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       vetTotals: this.vetTotals || '', hasVetTotals: !!this.vetTotals && this.state.vetDataReady,
       searchNote, hasSearchNote: !!searchNote && !hideList,
-      placeNear: /^\d{5}$/.test(vetQ) ? 'near ZIP ' + vetQ : vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
+      placeNear: (isZip || isPostal) ? 'near ' + (qName || (isZip ? 'ZIP ' + vetQ : 'postal code ' + postalQ)) : vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
       place: vetQ ? '\u201c' + this.state.vetQuery.trim() + '\u201d' : (areaPick || ((this.state.loc === 'asking' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'you' : this.state.locSource === 'none' ? 'you \u2014 pick a state' : place.label)),
 areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(place),
       frameW: phone ? 'min(412px,100%)' : 'min(1240px,100%)',
