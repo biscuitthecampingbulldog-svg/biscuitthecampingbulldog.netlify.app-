@@ -3323,7 +3323,7 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261206d'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261206e'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -3864,10 +3864,15 @@ if (areaPick) {
   if (pts.length) { const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); areaPt = [hit.lat, hit.lng]; }
 }
 const milesBetween = (a, q) => { const R = 3958.8, t = Math.PI / 180, dLa = (q[0] - a[0]) * t, dLo = (q[1] - a[1]) * t; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(q[0] * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+/* Hawaiian islands (2026-12-06): you can't drive between islands, so a spot on one island lists
+   that island's vets and campgrounds first, and off-island ones only after them (never campgrounds). */
+const isleOf = (p) => { if (!p || typeof p[0] !== 'number') return ''; const la = p[0], lo = p[1]; if (la < 18.5 || la > 22.6 || lo < -160.6 || lo > -154.5) return ''; if (lo < -159) return 'Kauai'; if (lo < -157.5) return 'Oahu'; if (la > 21.04 && lo < -156.6) return 'Molokai'; if (la > 20.68 && la < 20.96 && lo < -156.78) return 'Lanai'; return la >= 20.45 ? 'Maui' : 'the Big Island'; };
+const sameIsle = (pt) => { const i = isleOf(pt); return (v) => !i || isleOf([v.lat, v.lng]) === i; };
+const dIsle = (a, q) => milesBetween(a, q) + (isleOf(a) && isleOf(a) !== isleOf(q) ? 1000 : 0);
 // An area with nothing of one kind under its exact name borrows the closest ones (any state, within 90 miles).
 const fillNear = (src, list, keep) => {
   if (!areaPick || !areaPt || list.some(keep)) return list;
-  const pool = Object.keys(src).flatMap(k => src[k] || []).filter(v => keep(v) && typeof v.lat === 'number').map(v => ({ v, d: milesBetween(areaPt, [v.lat, v.lng]) })).filter(x => x.d <= 90).sort((a, b) => a.d - b.d);
+  const pool = Object.keys(src).flatMap(k => src[k] || []).filter(v => keep(v) && typeof v.lat === 'number' && sameIsle(areaPt)(v)).map(v => ({ v, d: milesBetween(areaPt, [v.lat, v.lng]) })).filter(x => x.d <= 90).sort((a, b) => a.d - b.d);
   const seen = {}; const out = [];
   pool.forEach(x => { const k = (x.v.phone || x.v.name).replace(/[^0-9a-z]/gi, ''); if (!seen[k] && out.length < 5) { seen[k] = 1; out.push(x.v); } });
   return list.concat(out);
@@ -3878,8 +3883,8 @@ const erOK = (v) => !this.state.emergOnly || v.tag === 'Open 24/7' || v.tag === 
 const Z3q = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
 const allOf = (src) => Object.keys(src).flatMap(k => src[k] || []);
 const hubOf = (list) => { const pts = list.filter(v => typeof v.lat === 'number'); if (!pts.length) return null; const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); return [hit.lat, hit.lng]; };
-const rankFrom = (src, pt, keep) => onePerPlace(allOf(src).filter(v => keep(v) && typeof v.lat === 'number').map(v => ({ v, d: milesBetween(pt, [v.lat, v.lng]) })).sort((a, b) => a.d - b.d).map(x => x.v));
-const nearList = (src, pt, keep, radius, min, cap) => { const r = rankFrom(src, pt, keep); const dOf = (v) => milesBetween(pt, [v.lat, v.lng]); const inR = r.filter(v => dOf(v) <= radius); if (inR.length >= min) return inR.slice(0, cap); const far = r.length ? Math.max(radius, dOf(r[0]) * 2.5, 150) : 0; return r.slice(0, min).filter((v, i) => i === 0 || dOf(v) <= far).slice(0, cap); };
+const rankFrom = (src, pt, keep) => onePerPlace(allOf(src).filter(v => keep(v) && typeof v.lat === 'number').map(v => ({ v, d: dIsle(pt, [v.lat, v.lng]) })).sort((a, b) => a.d - b.d).map(x => x.v));
+const nearList = (src, pt, keep, radius, min, cap) => { const r = rankFrom(src, pt, keep); const dOf = (v) => dIsle(pt, [v.lat, v.lng]); const inR = r.filter(v => dOf(v) <= radius); if (inR.length >= min) return inR.slice(0, cap); const far = r.length ? Math.max(radius, dOf(r[0]) * 2.5, 150) : 0; return r.slice(0, min).filter((v, i) => i === 0 || dOf(v) <= far).slice(0, cap); };
 let qPt = null, qName = '', searchNote = '';
 /* Exact ZIP spots (2026-12-06): zips/us-<first digit>.js and zips/ca.js (Canadian postal areas) load
    on demand the first time someone types a ZIP or postal code. Before they arrive, the rough
@@ -3907,7 +3912,9 @@ let vetsAll;
 if (isZip || isPostal) {
   vetsAll = qPt ? nearList(this.DATA, qPt, erOK, ZIP_MILES, 3, 25) : [];
   const d0 = vetsAll.length ? milesBetween(qPt, [vetsAll[0].lat, vetsAll[0].lng]) : 0;
-  if (d0 > 300) searchNote = 'The closest listing I have is about ' + Math.round(d0) + ' miles from ' + qName + '. This directory covers RV areas in the 50 states and Canada, so check with a local vet too.';
+  const offIsle = vetsAll.length && isleOf(qPt) && isleOf([vetsAll[0].lat, vetsAll[0].lng]) !== isleOf(qPt);
+  if (offIsle) searchNote = this.state.emergOnly ? 'No emergency vet is listed on ' + isleOf(qPt) + '. The closest ones are on another island, a flight away, so call a local vet first: many give after-hours advice by phone.' : 'No vet is listed on ' + isleOf(qPt) + ', so these are the closest on other islands, a flight away. Call before you travel.';
+  else if (d0 > 300) searchNote = 'The closest listing I have is about ' + Math.round(d0) + ' miles from ' + qName + '. This directory covers RV areas in the 50 states and Canada, so check with a local vet too.';
   else if (this.state.emergOnly && d0 > ZIP_MILES) searchNote = 'No emergency vet is listed within ' + ZIP_MILES + ' miles of ' + qName + '. These are the closest ones I have, nearest first. Call before you drive.';
 } else {
   vetsAll = (searchAll(this.DATA) || fillNear(this.DATA, inArea(rows0), erOK))
@@ -3937,14 +3944,15 @@ if (isZip || isPostal) {
       const h = Math.sin(dLa / 2) ** 2 + Math.cos(uPt[0] * toR) * Math.cos(q[0] * toR) * Math.sin(dLo / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(h));
     };
-    const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: milesTo(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
+    const offPen = (v) => { const p = ptOf(v); return p && isleOf(uPt) && isleOf(p) !== isleOf(uPt) ? 1000 : 0; };
+    const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: milesTo(v) === null ? null : milesTo(v) + offPen(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
     const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const kmS = (place.country === 'CA' || isPostal) ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + ' from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away'); return { ...v, facts: [m].concat(v.facts || []) }; };
     // Emergency button with a real location: the nearest 24-hour vets in ANY state (a closer one may be over the state line).
     const nearMode = !!uPt && this.state.emergOnly && !vetQ && !areaPick && this.state.locSource !== 'picked';
     const isER = (v) => v.tag === 'Open 24/7' || v.tag === 'Emergency';
     // Emergency first (added 2026-10-27): the 3 closest 24-hour/emergency vets sit at the top,
     // then everything else closest first, so a nearby regular vet never pushes the ER down the list.
-    const erFirst = (list) => { const top = list.filter(isER).slice(0, 3); return top.concat(list.filter(v => top.indexOf(v) < 0)); };
+    const erFirst = (list) => { const top = list.filter(v => isER(v) && !(uPt && offPen(v))).slice(0, 3); return top.concat(list.filter(v => top.indexOf(v) < 0)); };
     /* Nearest emergency vets from the whole directory (2026-12-06): an area page, a ZIP search or a
        located state page always includes the closest emergency vet and the closest 24/7 vet we list
        in the same country, even when they sit under another area or state. With "Emergency only" on,
@@ -3961,6 +3969,7 @@ if (isZip || isPostal) {
     const vetsSorted = nearMode
       ? byDistance(onePerPlace(Object.keys(this.DATA).flatMap(k => this.DATA[k].filter(isER)))).slice(0, 12)
       : erFirst(byDistance(onePerPlace(vetsAll.concat(erExtra))));
+    if (!vetQ && areaPt && isleOf(areaPt) && this.state.emergOnly && !vetsSorted.some(v => isER(v) && !offPen(v))) searchNote = 'No emergency vet is listed on ' + isleOf(areaPt) + '. The closest ones are on another island, a flight away, so call a local vet first: many give after-hours advice by phone.';
     const locatingNow = this.state.loc === 'asking' && p === 'vets';
     const noStateYet = !locatingNow && this.state.locSource === 'none' && !vetQ && !areaPick;
     const hideList = locatingNow || noStateYet;
@@ -3972,7 +3981,7 @@ if (isZip || isPostal) {
     const vetDataLoading = !this.state.vetDataReady || hideList;
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
-    const camps = hideList ? [] : byDistance(onePerPlace((qPt && (isZip || isPostal)) ? nearList(this.CAMPS, qPt, () => true, ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
+    const camps = hideList ? [] : byDistance(onePerPlace((qPt && (isZip || isPostal)) ? nearList(this.CAMPS, qPt, sameIsle(qPt), ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
     const petCamps = camps.filter(v => v.tag !== 'State Park' && v.tag !== 'Provincial Park');
     const stateParks = camps.filter(v => v.tag === 'State Park' || v.tag === 'Provincial Park');
     const hasCamps = camps.length > 0;
