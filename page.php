@@ -448,6 +448,13 @@ if (($path === '/vets' || $STATE_KEY !== '') && $VET_SRC !== '') {
   $hp = stripos($html, '</head>');
   if ($hp !== false) $html = substr_replace($html, '<link rel="preload" href="/' . $VET_SRC . '" as="script">' . "\n", $hp, 0);
 }
+/* Home screen icon that opens the HOME page (2026-12-07, daddy's "Switch mine to home").
+   The normal icon (manifest.json, used by the "Save the vet finder" buttons) opens the vet finder for
+   visitors in an emergency. Opening biscuitthecampingbulldog.com/?app=home and saving it to the home screen
+   uses manifest-home.json instead, so that icon opens the home page. Nothing else changes. */
+if ($path === '/' && isset($_GET['app']) && $_GET['app'] === 'home') {
+  $html = str_replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest-home.json">', $html);
+}
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
