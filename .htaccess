@@ -15,6 +15,10 @@
   # One address for the whole site (added 2026-12-04): www.biscuitthecampingbulldog.com sends visitors to biscuitthecampingbulldog.com.
   RewriteCond %{HTTP_HOST} ^www\.biscuitthecampingbulldog\.com$ [NC]
   RewriteRule ^(.*)$ https://biscuitthecampingbulldog.com/$1 [R=301,L]
+  # Google once picked up a half-built vet finder link like /{{ v.map }} (fixed in the page 2026-11-19) and kept
+  # reporting it as "Not found". Any address with {{ or }} in it now goes to the vet finder (added 2026-12-07).
+  RewriteCond %{THE_REQUEST} (\{\{|\}\}|%7B%7B|%7D%7D) [NC]
+  RewriteRule ^ https://biscuitthecampingbulldog.com/vets? [R=301,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   # Each page address is served through page.php, which reads index.html and adds that page's own share preview
 # (title, description, picture) so links shared on Facebook, Instagram and texts look right.
