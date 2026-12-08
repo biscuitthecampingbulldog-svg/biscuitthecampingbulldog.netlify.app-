@@ -41,7 +41,7 @@ $PAGES = array(
   '/goodbye-old-camper' => array('Goodbye, Old Camper | Biscuit the Camping Bulldog', "Biscuit says goodbye to her old camper: recliner cuddles with daddy, a Christmas bear in Cades Cove, one last sniff of every corner, and a new chapter ahead.", 'adv-roadtrip.jpg'),
   '/my-nose-knows-service-dog' => array('My Nose Knows: What This Service Dog Actually Does | Biscuit the Camping Bulldog', "People see the vest and think I'm playing dress-up. I am not. What a diabetic alert service dog actually does on the road and at home, told by Biscuit herself.", 'adv-service-dog-biscuit.jpg'),
   '/about' => array('About Biscuit | Biscuit the Camping Bulldog', "Meet Biscuit, an English Bulldog service dog who lives full-time in an RV in the Great Smoky Mountains with her mama Denise and daddy Jeffrey. Big heart!", 'adv-roadtrip.jpg'),
-  '/install' => array("Get Biscuit's App | Biscuit the Camping Bulldog", "Add Biscuit's free vet finder to your phone's home screen. No app store and no account, and the vet list still works at campgrounds with no cell signal.", 'biscuit-hero-smokies.jpg'),
+  '/install' => array("Get Biscuit's App | Biscuit the Camping Bulldog", "Add Biscuit's free app to your phone's home screen. It opens to her home page with the 24-hour vet button on top, and the vet list works with no signal.", 'biscuit-hero-smokies.jpg'),
   '/qr' => array("Biscuit's QR Codes | Biscuit the Camping Bulldog", "Scan Biscuit the Camping Bulldog's QR codes to open her website, her Facebook page and The Pack, her Facebook group for RVers who travel with dogs and pets.", 'biscuit-hero-smokies.jpg'),
   '/terms' => array('Terms of Use | Biscuit the Camping Bulldog', "Terms of use and copyright for biscuitthecampingbulldog.com, the vet-first pet travel website from Biscuit, an English Bulldog service dog living in an RV.", 'biscuit-hero-smokies.jpg')
 );
@@ -447,13 +447,6 @@ if (isset($PAGES[$path])) {
 if (($path === '/vets' || $STATE_KEY !== '') && $VET_SRC !== '') {
   $hp = stripos($html, '</head>');
   if ($hp !== false) $html = substr_replace($html, '<link rel="preload" href="/' . $VET_SRC . '" as="script">' . "\n", $hp, 0);
-}
-/* Home screen icon that opens the HOME page (2026-12-07, daddy's "Switch mine to home").
-   The normal icon (manifest.json, used by the "Save the vet finder" buttons) opens the vet finder for
-   visitors in an emergency. Opening biscuitthecampingbulldog.com/?app=home and saving it to the home screen
-   uses manifest-home.json instead, so that icon opens the home page. Nothing else changes. */
-if ($path === '/' && isset($_GET['app']) && $_GET['app'] === 'home') {
-  $html = str_replace('<link rel="manifest" href="manifest.json">', '<link rel="manifest" href="manifest-home.json">', $html);
 }
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
 header('Content-Type: text/html; charset=utf-8');

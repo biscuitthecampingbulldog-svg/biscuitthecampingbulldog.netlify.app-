@@ -1,9 +1,9 @@
 {
   "name": "Biscuit the Camping Bulldog",
   "short_name": "Biscuit",
-  "description": "Vet-first travel help for RVers with pets — emergency vets, pet-friendly campgrounds, and a heat safety guide.",
+  "description": "Vet-first travel help for RVers with pets. Opens to Biscuit's home page, with the red Nearest 24-hour vet button right at the top.",
   "id": "/",
-  "start_url": "/vets",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#F5EBD8",
@@ -11,11 +11,30 @@
   "orientation": "portrait-primary",
   "shortcuts": [
     {
+      "name": "Find a vet",
+      "short_name": "Find a vet",
+      "description": "Open Biscuit's vet finder",
+      "url": "/vets",
+      "icons": [
+        {
+          "src": "images/icon-round-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Biscuit's QR codes",
       "short_name": "QR codes",
       "description": "Show Biscuit's website, Facebook and Pack group QR codes full screen",
       "url": "/qr",
-      "icons": [{ "src": "images/icon-round-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "images/icon-round-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ],
   "icons": [
