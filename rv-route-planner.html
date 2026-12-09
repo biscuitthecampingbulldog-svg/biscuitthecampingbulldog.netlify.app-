@@ -115,6 +115,7 @@
   <h1>Biscuit's Paw Trails</h1>
   <div class="kicker" style="margin:-2px 0 10px;color:#C6A15B">RV-safe route planner</div>
   <p>Woof! Low bridges and tight roads are no fun in a big rig. Tell me how big your camper is and where you're headed, and I'll find a route made for big vehicles, plus the vets and stops along the way.</p>
+  <div class="row" style="margin:4px 0 10px"><button type="button" class="btn ghost small" id="sharePage">Share Paw Trails with a friend</button></div>
 
   <div id="soon" class="soon hidden">Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
 
@@ -256,7 +257,7 @@
   };
   function showErr(msg) { var e = $('err'); e.textContent = msg; e.classList.toggle('hidden', !msg); if (msg) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
-  api({ a: 'status' }).then(function (j) { if (j && j.code === 'not_ready') $('soon').classList.remove('hidden'); });
+  api({ a: 'status' }).then(function (j) { if (j && j.code === 'not_ready') { $('soon').classList.remove('hidden'); ev('route_not_ready'); } });
 
   /* ---------- rig: saved on this phone only ---------- */
   var RIG_IDS = ['hft', 'hin', 'wft', 'win', 'len', 'wt'];
@@ -277,7 +278,7 @@
     navigator.geolocation.getCurrentPosition(function (p) {
       here = [p.coords.latitude, p.coords.longitude];
       $('from').value = 'My location'; fromChoice = { title: 'My location', label: '', lat: here[0], lng: here[1] };
-      $('here').textContent = '📍 Using my location';
+      $('here').textContent = '📍 Using my location'; ev('route_use_location');
     }, function () { $('here').textContent = '📍 Use my location'; showErr("I couldn't get your location. Type a town instead."); }, { timeout: 15000, maximumAge: 300000 });
   });
   $('from').addEventListener('input', function () { fromChoice = null; $('fromPick').classList.add('hidden'); if ($('from').value !== 'My location') $('here').textContent = '📍 Use my location'; });
@@ -354,16 +355,16 @@
   };
   function dirLink(lat, lng) { return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng; }
   function telLink(p) { var d = String(p || '').replace(/[^\d+]/g, ''); return d.length >= 10 ? 'tel:' + d : ''; }
-  function itemHtml(it) {
+  function itemHtml(it, key) {
     var tel = telLink(it.phone);
-    return '<div class="item"><b>' + esc(it.title) + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</b>' +
+    return '<div class="item" data-g="' + esc(key || '') + '"><b>' + esc(it.title) + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</b>' +
       '<div class="meta">' + esc(it.label || '') + (it.off != null ? (it.label ? ' · ' : '') + (it.off < 1 ? 'right by your route' : Math.round(it.off) + ' mi off your route') : '') + '</div>' +
       '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a></div></div>';
   }
   function groupHtml(key, items, emptyText, open) {
     var g = GROUPS[key] || { name: key, color: '#C6A15B' };
     return '<details class="grp"' + (open ? ' open' : '') + '><summary><span class="dot" style="background:' + g.color + '"></span>' + esc(g.name) + '<span class="n">' + items.length + '</span></summary>' +
-      (items.length ? items.map(itemHtml).join('') : '<div class="empty">' + esc(emptyText) + '</div>') + '</details>';
+      (items.length ? items.map(function (it) { return itemHtml(it, key); }).join('') : '<div class="empty">' + esc(emptyText) + '</div>') + '</details>';
   }
 
   var vetData = null;
@@ -474,12 +475,14 @@
       $('gmaps').href = gmapsLink(pts);
       safeMap(pts, []);
       $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length });
+      var picked = Array.prototype.map.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { return c.value; }).join(',');
+      ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length, picked: picked, place_kind: kind || 'any' });
       done();
       extras(pts, j.rid);
     }).catch(function (code) {
       done();
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
+      ev('route_error', { code: String(code || 'no_answer') });
       if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");
       else showErr(SAY[code] || SAY.no_answer);
       if (code === 'not_ready') $('soon').classList.remove('hidden');
@@ -541,9 +544,24 @@
   }
   $('share').addEventListener('click', function () {
     var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit’s Paw Trails (enter your own rig size to check it fits):' : "Biscuit's Paw Trails, the RV-safe route planner:";
-    ev('route_share');
+    ev('route_share'); ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'route', item_id: 'paw_trails' });
     if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
     try { navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Share this route'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+  });
+
+  $('sharePage').addEventListener('click', function () {
+    var url = location.origin + '/rv-route-planner?utm_source=share&utm_medium=social&utm_campaign=paw_trails';
+    var text = "Biscuit's Paw Trails: a free RV route planner that fits your rig's height, width, length and weight, with vets and stops along the way.";
+    ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'page', item_id: 'paw_trails' });
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url); $('sharePage').textContent = 'Link copied'; setTimeout(function () { $('sharePage').textContent = 'Share Paw Trails with a friend'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+  });
+  /* Which stops people tap (group only, never the place). */
+  $('lists').addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
+    var item = a.closest('.item'), g = item ? item.getAttribute('data-g') : '';
+    if (/^tel:/.test(a.getAttribute('href') || '')) ev('route_stop_call', { group: g });
+    else if (/google\.com\/maps/.test(a.href)) ev('route_stop_directions', { group: g });
   });
 
   /* A shared link fills in the trip; the visitor still enters their own rig size. */
