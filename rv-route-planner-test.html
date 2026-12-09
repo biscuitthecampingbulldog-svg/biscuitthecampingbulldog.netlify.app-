@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Biscuit's Paw Trails: RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
+<meta name="description" content="Free RV-safe route planner: enter your camper's height, width, length and weight to avoid low bridges and tight roads, with vets, weather alerts and stops on the way." />
+<link rel="canonical" href="https://biscuitthecampingbulldog.com/rv-route-planner" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Biscuit the Camping Bulldog" />
+<meta property="og:title" content="Biscuit&#39;s Paw Trails: RV-Safe Route Planner" />
+<meta property="og:description" content="Plan a route that fits your camper: low bridges and tight roads avoided, with vets, weather alerts, truck stops and favorite stops along the way." />
+<meta property="og:url" content="https://biscuitthecampingbulldog.com/rv-route-planner" />
+<meta property="og:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="theme-color" content="#1A1712" />
+<link rel="icon" href="/images/favicon-round-64.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Biscuit's Paw Trails","alternateName":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"Biscuit's Paw Trails","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
+]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6H2CSSG6B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* Same internal-device marker as the main site: ?biscuit_internal=on / off. */
+  try {
+    var bqi = new URLSearchParams(location.search).get('biscuit_internal');
+    if (bqi === 'on') localStorage.setItem('biscuit_internal', '1');
+    if (bqi === 'off') localStorage.removeItem('biscuit_internal');
+    if (localStorage.getItem('biscuit_internal') === '1') gtag('set', { traffic_type: 'internal' });
+  } catch (e) {}
+  gtag('config', 'G-T6H2CSSG6B');
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1A1712;color:#F1EDE1;font-family:Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:#E8C98A}
+  .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid rgba(239,224,196,.14)}
+  .top img{width:44px;height:44px;border-radius:50%}
+  .top a.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:#EFE0C4;font:400 16px/1.1 'Alfa Slab One',serif}
+  .top a.back{margin-left:auto;font:600 14px Barlow,sans-serif;color:#C6A15B;text-decoration:none}
+  main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  h1{font:400 30px/1.12 'Alfa Slab One',serif;color:#EFE0C4;margin:6px 0 8px}
+  h2{font:400 21px/1.2 'Alfa Slab One',serif;color:#EFE0C4;margin:0 0 10px}
+  .kicker{font:600 13px/1.3 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C}
+  p{font-size:17px;line-height:1.5;margin:0 0 12px}
+  .card{background:#2A251D;border:1px solid rgba(239,224,196,.16);border-radius:12px;padding:16px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label.f{display:block;font:600 14px/1.3 Barlow,sans-serif;color:#E5D7BC;margin-bottom:4px}
+  .hint{font-size:13px;color:#BFB39C;margin-top:3px}
+  input[type=text],input[type=number],input[type=search]{width:100%;font:600 17px Barlow,sans-serif;padding:11px 12px;border-radius:8px;border:1px solid rgba(239,224,196,.3);background:#1A1712;color:#F1EDE1}
+  input:focus{outline:2px solid #C6A15B;outline-offset:1px}
+  .two{display:flex;gap:8px}
+  .two > div{flex:1}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checks label{display:flex;align-items:center;gap:8px;background:#1A1712;border:1px solid rgba(239,224,196,.2);border-radius:8px;padding:10px;font:600 15px/1.25 Barlow,sans-serif;cursor:pointer}
+  .checks input{width:20px;height:20px;accent-color:#C41E5F;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1px solid #C6A15B;background:transparent;color:#EFE0C4;border-radius:999px;padding:7px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+  .chip.on{background:#C6A15B;color:#1A1712}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:13px 16px;font:700 17px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+  .btn.big{width:100%;background:#C41E5F;color:#fff;font-size:19px;padding:16px}
+  .btn.gold{background:#C6A15B;color:#1A1712}
+  .btn.ghost{background:transparent;border:1px solid #C6A15B;color:#EFE0C4}
+  .btn.small{padding:9px 12px;font-size:15px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .note{background:#3C5A46;color:#F1EDE1;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;margin-top:12px}
+  .warnbox{background:#A8352A;color:#fff;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .soon{background:#E8B84A;color:#1A1712;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .signs{background:#EFE3CE;color:#1A1712;border-radius:12px;padding:14px 16px;margin:16px 0;border-left:8px solid #A8352A}
+  .signs b{font:400 18px 'Alfa Slab One',serif;display:block;margin-bottom:4px}
+  .signs p{font-size:16px;margin:0}
+  #map{height:360px;border-radius:12px;margin-top:12px;background:#2A251D}
+  .sum{display:flex;gap:10px;margin-top:4px}
+  .sum div{flex:1;background:#1A1712;border-radius:10px;padding:10px;text-align:center}
+  .sum b{display:block;font:400 24px/1.1 'Alfa Slab One',serif;color:#EFE0C4}
+  .sum span{font:600 12px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#BFB39C}
+  .picked{font-size:15px;color:#E5D7BC;margin:6px 0 0}
+  select{width:100%;font:600 15px Barlow,sans-serif;padding:9px;border-radius:8px;background:#1A1712;color:#F1EDE1;border:1px solid rgba(239,224,196,.3);margin-top:4px}
+  details.grp{background:#1A1712;border:1px solid rgba(239,224,196,.16);border-radius:10px;margin-top:10px}
+  details.grp summary{padding:12px 14px;font:700 17px Barlow,sans-serif;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  details.grp summary::-webkit-details-marker{display:none}
+  details.grp summary .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  details.grp summary .n{margin-left:auto;font-size:14px;color:#BFB39C}
+  .item{padding:10px 14px;border-top:1px solid rgba(239,224,196,.1)}
+  .item b{display:block;font-size:16px}
+  .item .meta{font-size:14px;color:#BFB39C;margin-top:2px}
+  .item .row{margin-top:6px}
+  .tag{display:inline-block;font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#A8352A;color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .empty{padding:10px 14px;font-size:15px;color:#BFB39C;border-top:1px solid rgba(239,224,196,.1)}
+  .credits{font-size:13px;color:#BFB39C;line-height:1.5;margin-top:18px}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+  .heat{background:#E8B84A;color:#1A1712;border-radius:10px;padding:12px 14px;font:600 15px/1.45 Barlow,sans-serif;margin:12px 0}
+  .heat a{color:#1A1712}
+  .fc{background:#1A1712;border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.45;margin:12px 0;color:#E5D7BC}
+  .er{width:100%;background:#A8352A;color:#fff;font-size:19px;padding:15px;margin-top:12px}
+  .border{background:#EFE3CE;color:#1A1712;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;margin:12px 0;border-left:8px solid #C41E5F}
+  .border b{display:block;font:400 17px 'Alfa Slab One',serif;margin-bottom:4px}
+  .border ul{margin:6px 0 6px 18px;padding:0}
+  .border a{color:#1A1712}
+  ol.steps{margin:0;padding:6px 14px 10px 40px}
+  ol.steps li{padding:7px 0;border-top:1px solid rgba(239,224,196,.1);font-size:16px;line-height:1.35}
+  ol.steps li span{display:block;font-size:13px;color:#BFB39C}
+  .trip{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(239,224,196,.1)}
+  .trip b{flex:1;font-size:16px}
+  .printonly{display:none}
+  @media (max-width:420px){.checks{grid-template-columns:1fr}}
+  @media print{
+    html,body{background:#fff;color:#000}
+    .top,#f,#sharePage,#soon,#tripsCard,.noprint,.row,.er,#erOut,noscript,.credits{display:none!important}
+    main{max-width:none;padding:0}
+    h1,h2,.sum b,.kicker{color:#000}
+    .card,details.grp,.sum div{background:#fff;color:#000;border:1px solid #999}
+    .item .meta,.empty,.hint,ol.steps li span,.sum span{color:#333}
+    .warnbox,.heat,.fc,.note,.signs,.border{background:#fff;color:#000;border:1px solid #000}
+    .printonly{display:block}
+    #map{height:320px;page-break-inside:avoid}
+    details.grp summary .n{color:#000}
+    a{color:#000;text-decoration:none}
+    .item,ol.steps li{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/"><img src="/images/biscuit-logo-2026.webp" alt="Biscuit the Camping Bulldog logo" width="44" height="44" />Biscuit the Camping Bulldog</a>
+  <a class="back" href="/">‹ Home</a>
+</header>
+<main>
+  <div class="kicker">Free trip planner for RVers</div>
+  <h1>Biscuit's Paw Trails</h1>
+  <div class="kicker" style="margin:-2px 0 10px;color:#C6A15B">RV-safe route planner</div>
+  <p>Woof! Low bridges and tight roads are no fun in a big rig. Tell me how big your camper is and where you're headed, and I'll find a route made for big vehicles, plus the vets and stops along the way.</p>
+  <div class="row" style="margin:4px 0 10px"><button type="button" class="btn ghost small" id="sharePage">Share Paw Trails with a friend</button></div>
+
+  <div id="soon" class="soon hidden">Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
+
+  <div id="tripsCard" class="card hidden">
+    <h2>My saved trips</h2>
+    <div class="hint" style="margin:-4px 0 4px">Saved on this phone only.</div>
+    <div id="trips"></div>
+  </div>
+
+  <form id="f" class="card" autocomplete="off" novalidate>
+    <h2>1. Your rig</h2>
+    <div class="grid">
+      <div>
+        <label class="f" for="hft">Height</label>
+        <div class="two"><div><input id="hft" type="number" inputmode="numeric" min="6" max="14" placeholder="ft" aria-label="Height feet" /></div><div><input id="hin" type="number" inputmode="numeric" min="0" max="11" placeholder="in" aria-label="Height inches" /></div></div>
+        <div class="hint">Measure to the top of the A/C</div>
+      </div>
+      <div>
+        <label class="f" for="wft">Width</label>
+        <div class="two"><div><input id="wft" type="number" inputmode="numeric" min="5" max="9" value="8" aria-label="Width feet" /></div><div><input id="win" type="number" inputmode="numeric" min="0" max="11" value="6" aria-label="Width inches" /></div></div>
+        <div class="hint">Most RVs are 8 ft 6 in</div>
+      </div>
+      <div>
+        <label class="f" for="len">Total length (ft)</label>
+        <input id="len" type="number" inputmode="numeric" min="10" max="80" placeholder="ft" />
+        <div class="hint">Include the truck or toad you tow</div>
+      </div>
+      <div>
+        <label class="f" for="wt">Total weight (lbs)</label>
+        <input id="wt" type="number" inputmode="numeric" min="2000" max="80000" placeholder="lbs" />
+        <div class="hint">Loaded weight, all together</div>
+      </div>
+    </div>
+    <div class="checks" style="margin-top:10px">
+      <label><input type="checkbox" id="lpg" checked /> Propane on board (skip tunnels that ban it)</label>
+      <label><input type="checkbox" id="nofer" /> No ferries, please</label>
+      <label><input type="checkbox" id="notoll" /> No toll roads, please</label>
+    </div>
+    <div class="row"><button type="button" class="btn ghost small" id="saveRig">Save my rig</button><span id="rigMsg" class="hint" style="align-self:center"></span></div>
+
+    <h2 style="margin-top:22px">2. Your trip</h2>
+    <label class="f" for="from">Starting from</label>
+    <input id="from" type="search" placeholder="Town, address or campground" />
+    <div class="row" style="margin-top:6px"><button type="button" class="btn ghost small" id="here">📍 Use my location</button></div>
+    <div id="fromPick" class="picked hidden"></div>
+
+    <div id="viaWrap" class="hidden" style="margin-top:14px">
+      <label class="f" for="via">Stop on the way</label>
+      <input id="via" type="search" placeholder="Town, campground or friend's address" />
+      <div class="row" style="margin-top:6px"><button type="button" class="btn ghost small" id="viaOff">Remove this stop</button></div>
+      <div id="viaPick" class="picked hidden"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn ghost small" id="viaOn">+ Add a stop on the way</button></div>
+
+    <label class="f" for="to" style="margin-top:14px">Going to (town, campground or park name)</label>
+    <input id="to" type="search" placeholder="Like Cades Cove Campground or Yellowstone" />
+    <div class="chips" role="group" aria-label="What kind of place">
+      <button type="button" class="chip" data-k="Campground">Campground</button>
+      <button type="button" class="chip" data-k="State Park">State park</button>
+      <button type="button" class="chip" data-k="National Park">National park</button>
+    </div>
+    <div id="toPick" class="picked hidden"></div>
+
+    <label class="f" for="perday" style="margin-top:14px">Miles you like to drive in a day (optional)</label>
+    <input id="perday" type="number" inputmode="numeric" min="50" max="800" placeholder="Like 250" />
+    <div class="hint">I'll show campgrounds from my vet finder near the end of each day's drive.</div>
+
+    <h2 style="margin-top:22px">3. Show along my route</h2>
+    <div class="checks">
+      <label><input type="checkbox" name="show" value="vets" checked /> Vets and emergency vets</label>
+      <label><input type="checkbox" name="show" value="weather" checked /> Weather alerts</label>
+      <label><input type="checkbox" name="show" value="truck" /> Truck stops and rest areas</label>
+    </div>
+
+    <h2 style="margin-top:22px">Favorite stops and overnight stays</h2>
+    <div class="checks">
+      <label><input type="checkbox" name="store" value="bucees" /> Buc-ee's</label>
+      <label><input type="checkbox" name="store" value="cracker" /> Cracker Barrel</label>
+      <label><input type="checkbox" name="store" value="campingworld" /> Camping World</label>
+      <label><input type="checkbox" name="store" value="basspro" /> Bass Pro Shops</label>
+      <label><input type="checkbox" name="store" value="cabelas" /> Cabela's</label>
+      <label><input type="checkbox" name="store" value="loves" /> Love's RV stops</label>
+    </div>
+    <div class="note">Some of these stores let RVs stay overnight, but every store sets its own rules and local laws differ. Always call the store and ask the manager before you stay the night.</div>
+
+    <div id="err" class="warnbox hidden" role="alert"></div>
+    <button type="submit" class="btn big" id="go" style="margin-top:16px">Plan my RV-safe route</button>
+  </form>
+
+  <section id="out" class="card hidden" aria-live="polite">
+    <div id="printHead" class="printonly"></div>
+    <h2>Your route</h2>
+    <div class="sum"><div><b id="miles">–</b><span>Miles</span></div><div><b id="time">–</b><span>Drive time</span></div></div>
+    <div id="notices"></div>
+    <button type="button" class="btn er" id="erVet">🚑 Nearest emergency vet</button>
+    <div id="erOut"></div>
+    <div id="map" role="img" aria-label="Map of your route"></div>
+    <div class="row">
+      <a class="btn gold small" id="gmaps" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button type="button" class="btn ghost small" id="share">Share this route</button>
+      <button type="button" class="btn ghost small" id="saveTrip">Save this trip</button>
+      <button type="button" class="btn ghost small" id="printTrip">Print trip sheet</button>
+    </div>
+    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">This sends your safe route to the Google Maps app with up to 9 checkpoints along it. Google Maps shows each checkpoint as a stop, so just keep driving through them. Google Maps doesn't know how big your camper is, and it picks its own roads between checkpoints and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
+    <div id="dest"></div>
+    <div id="border"></div>
+    <div id="hills"></div>
+    <div id="breaks"></div>
+    <div id="nights"></div>
+    <div id="steps"></div>
+    <div id="lists"></div>
+  </section>
+
+  <div class="signs"><b>Always obey road signs</b><p>Posted signs, low-clearance warnings and road closures always win over any map, mine included. Measure your rig yourself, and if a road looks too tight, don't risk it. This is a trip planner, not live navigation, so please plan before you drive and never use it while driving.</p></div>
+
+  <noscript><div class="card"><p>The route planner needs JavaScript turned on. You can still use Biscuit's <a href="/vets">vet finder</a> for emergency and regular vets in all 50 states and Canada.</p></div></noscript>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <p>The route comes from openrouteservice, a free route planner for trucks and other big vehicles run by HeiGIT, a non-profit. It uses your height, width, length and weight to steer around low bridges, weight limits and roads too narrow for you. If no road fits your rig, I'll tell you instead of guessing.</p>
+    <p>Its road limits come from OpenStreetMap, a map made by volunteers, so not every low bridge is marked yet. Use this planner along with the posted signs and your own eyes, never as your only guide.</p>
+    <p>Steep hills come from openrouteservice too. It works out how steep each stretch is from map height data, so a grade can be a little off. Watch for steep grade signs, especially going downhill.</p>
+    <p>The turn-by-turn directions list comes from the same route, so you can follow it or print it. It doesn't follow you as you drive, so keep it handy and check it at stops.</p>
+    <p>Pet breaks are suggested about every 2½ hours of driving, at rest areas (and truck stops, if you ticked them) near those spots. The Nearest emergency vet button uses your phone's location if you allow it, and only on your phone.</p>
+    <p>The vets and overnight campgrounds come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts and the forecast where you're going come from the National Weather Service. Truck stops, rest areas and store stops come from OpenStreetMap through openrouteservice, so some may be missing. Always call ahead, because hours and services change.</p>
+  </div>
+
+  <p class="credits">Routes and place search © openrouteservice by HeiGIT | Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Route results are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Weather alerts and forecasts from the National Weather Service (weather.gov). Store names belong to their owners, and these stores have not endorsed this page. Results are given as-is with no promise they're complete or current.<br />Your privacy: I don't ask who you are. Your rig size and saved trips are only kept on your own phone, when you tap Save my rig or Save this trip. Places you search are kept on our server for up to a day to save time, then deleted.</p>
+</main>
+
+<script src="/lib/leaflet-1.9.4/leaflet.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var API = '/route-api.php';
+  var $ = function (id) { return document.getElementById(id); };
+  function ev(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function thin(pts, n) {
+    if (pts.length <= n) return pts.slice();
+    var out = [], step = (pts.length - 1) / (n - 1);
+    for (var i = 0; i < n; i++) out.push(pts[Math.round(i * step)]);
+    return out;
+  }
+  function miles(a, b) {
+    var R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLn = (b[1] - a[1]) * r;
+    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+  }
+  /* Where along the route (0..1) a spot sits, and how far off the route it is. */
+  function nearRoute(pt, samples) {
+    var best = Infinity, idx = 0;
+    for (var i = 0; i < samples.length; i++) { var d = miles(pt, samples[i]); if (d < best) { best = d; idx = i; } }
+    return { off: best, idx: idx, along: samples.length > 1 ? idx / (samples.length - 1) : 0 };
+  }
+
+  /* ---------- talking to the helper ---------- */
+  function api(params) {
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API + '?' + q, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, code: 'offline' }; });
+  }
+  var SAY = {
+    not_ready: 'Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon.',
+    busy: "Lots of RVers are planning trips right now, so I've hit my limit for today. Please try again tomorrow.",
+    offline: "I couldn't reach the map service. Check your signal and try again.",
+    key_problem: "The map service didn't answer the way it should. My people have been told; please try again later.",
+    no_answer: "The map service didn't answer. Please try again in a minute.",
+    bad_input: 'Something in the form needs a second look. Check the sizes and places and try again.',
+    no_route: "I couldn't find a route that fits your rig between those places. Try a nearby town, or check your sizes.",
+    too_far: 'That trip is too long to plan in one go. Try planning it in two or three legs.'
+  };
+  function showErr(msg) { var e = $('err'); e.textContent = msg; e.classList.toggle('hidden', !msg); if (msg) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  api({ a: 'status' }).then(function (j) { if (j && j.code === 'not_ready') { $('soon').classList.remove('hidden'); ev('route_not_ready'); } });
+
+  /* ---------- rig: saved on this phone only ---------- */
+  var RIG_IDS = ['hft', 'hin', 'wft', 'win', 'len', 'wt'];
+  try {
+    var saved = JSON.parse(localStorage.getItem('biscuit_rig') || 'null');
+    if (saved) { RIG_IDS.forEach(function (id) { if (saved[id] !== undefined && saved[id] !== '') $(id).value = saved[id]; }); ['lpg', 'nofer', 'notoll'].forEach(function (id) { if (typeof saved[id] === 'boolean') $(id).checked = saved[id]; }); if (saved.perday) $('perday').value = saved.perday; $('rigMsg').textContent = 'Your saved rig is filled in.'; }
+  } catch (e) {}
+  $('saveRig').addEventListener('click', function () {
+    var o = {}; RIG_IDS.forEach(function (id) { o[id] = $(id).value; }); ['lpg', 'nofer', 'notoll'].forEach(function (id) { o[id] = $(id).checked; }); o.perday = $('perday').value;
+    try { localStorage.setItem('biscuit_rig', JSON.stringify(o)); $('rigMsg').textContent = 'Saved on this phone.'; ev('route_rig_saved'); } catch (e) { $('rigMsg').textContent = "Couldn't save on this phone."; }
+  });
+
+  /* ---------- trip fields ---------- */
+  var here = null, fromChoice = null, toChoice = null, kind = '';
+  $('here').addEventListener('click', function () {
+    if (!navigator.geolocation) { showErr("This phone can't share its location. Type a town instead."); return; }
+    $('here').textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      here = [p.coords.latitude, p.coords.longitude];
+      $('from').value = 'My location'; fromChoice = { title: 'My location', label: '', lat: here[0], lng: here[1] };
+      $('here').textContent = '📍 Using my location'; ev('route_use_location');
+    }, function () { $('here').textContent = '📍 Use my location'; showErr("I couldn't get your location. Type a town instead."); }, { timeout: 15000, maximumAge: 300000 });
+  });
+  $('from').addEventListener('input', function () { fromChoice = null; $('fromPick').classList.add('hidden'); if ($('from').value !== 'My location') $('here').textContent = '📍 Use my location'; });
+  $('to').addEventListener('input', function () { toChoice = null; $('toPick').classList.add('hidden'); });
+  var viaChoice = null, viaOn = false;
+  function setVia(on) { viaOn = on; $('viaWrap').classList.toggle('hidden', !on); $('viaOn').parentNode.classList.toggle('hidden', on); if (!on) { $('via').value = ''; viaChoice = null; $('viaPick').classList.add('hidden'); } else { $('via').focus(); } }
+  $('viaOn').addEventListener('click', function () { setVia(true); });
+  $('viaOff').addEventListener('click', function () { setVia(false); });
+  $('via').addEventListener('input', function () { viaChoice = null; $('viaPick').classList.add('hidden'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+    c.addEventListener('click', function () {
+      var on = !c.classList.contains('on');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (x) { x.classList.remove('on'); });
+      if (on) c.classList.add('on'); kind = on ? c.getAttribute('data-k') : ''; toChoice = null; $('toPick').classList.add('hidden');
+    });
+  });
+
+  function find(text, near) {
+    return api({ a: 'find', q: text, at: near ? near[0].toFixed(4) + ',' + near[1].toFixed(4) : '' }).then(function (j) {
+      if (!j.ok) throw j.code || 'no_answer';
+      if (!j.items.length) throw 'not_found';
+      return j.items;
+    });
+  }
+  function pickBox(boxId, items, chosen, onPick) {
+    var box = $(boxId);
+    var html = 'Using: <b>' + esc(chosen.title) + '</b>' + (chosen.label && chosen.label !== chosen.title ? ' · ' + esc(chosen.label) : '');
+    if (items.length > 1) {
+      html += '<select aria-label="Not this one? Pick another"><option value="">Not this one? Pick another…</option>' +
+        items.map(function (it, i) { return '<option value="' + i + '">' + esc(it.title + (it.label && it.label !== it.title ? ' · ' + it.label : '')) + '</option>'; }).join('') + '</select>';
+    }
+    box.innerHTML = html; box.classList.remove('hidden');
+    var sel = box.querySelector('select');
+    if (sel) sel.addEventListener('change', function () { if (sel.value !== '') onPick(items[+sel.value]); });
+  }
+
+  function rig() {
+    var hft = parseFloat($('hft').value), hin = parseFloat($('hin').value || '0'), wft = parseFloat($('wft').value), win = parseFloat($('win').value || '0');
+    var r = { h: hft + hin / 12, w: wft + win / 12, l: parseFloat($('len').value), wt: parseFloat($('wt').value) };
+    if (!(r.h >= 6 && r.h <= 14.5)) return 'Please enter your height (between 6 and 14 feet).';
+    if (!(r.w >= 5 && r.w <= 9)) return 'Please enter your width (between 5 and 9 feet).';
+    if (!(r.l >= 10 && r.l <= 80)) return 'Please enter your total length (between 10 and 80 feet).';
+    if (!(r.wt >= 2000 && r.wt <= 80000)) return 'Please enter your total weight in pounds (between 2,000 and 80,000).';
+    return r;
+  }
+
+  /* ---------- map ---------- */
+  var map = null, layer = null;
+  function drawMap(pts, markers) {
+    if (!window.L) return;
+    if (!map) {
+      map = L.map('map', { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Route © openrouteservice by HeiGIT · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+    }
+    if (layer) layer.remove();
+    layer = L.layerGroup().addTo(map);
+    var line = L.polyline(pts, { color: '#C41E5F', weight: 6, opacity: .9 }).addTo(layer);
+    L.circleMarker(pts[0], { radius: 9, color: '#fff', weight: 3, fillColor: '#3C5A46', fillOpacity: 1 }).bindPopup('Start').addTo(layer);
+    L.circleMarker(pts[pts.length - 1], { radius: 9, color: '#fff', weight: 3, fillColor: '#C41E5F', fillOpacity: 1 }).bindPopup('Destination').addTo(layer);
+    (markers || []).forEach(function (m) {
+      L.circleMarker([m.lat, m.lng], { radius: 6, color: '#1A1712', weight: 1.5, fillColor: m.color, fillOpacity: .95 }).bindPopup('<b>' + esc(m.title) + '</b><br>' + esc(m.group)).addTo(layer);
+    });
+    map.fitBounds(line.getBounds(), { padding: [24, 24] });
+    setTimeout(function () { map.invalidateSize(); }, 60);
+  }
+
+  function safeMap(pts, markers) { try { drawMap(pts, markers); } catch (e) { if (window.console) console.error('map', e); } }
+
+  /* ---------- extras along the route ---------- */
+  var GROUPS = {
+    vets: { name: 'Vets and emergency vets', color: '#A8352A' },
+    truck: { name: 'Truck stops and rest areas', color: '#6E8BA8' },
+    bucees: { name: "Buc-ee's", color: '#C6A15B', re: /buc-?ee/i },
+    cracker: { name: 'Cracker Barrel', color: '#C6A15B', re: /cracker barrel/i },
+    campingworld: { name: 'Camping World', color: '#C6A15B', re: /camping world/i },
+    basspro: { name: 'Bass Pro Shops', color: '#C6A15B', re: /bass pro/i },
+    cabelas: { name: "Cabela's", color: '#C6A15B', re: /cabela/i },
+    loves: { name: "Love's RV stops", color: '#C6A15B', re: /love'?s/i }
+  };
+  function dirLink(lat, lng) { return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng; }
+  function phoneLine(p) { return p ? '<div class="meta printonly">Phone: ' + esc(p) + '</div>' : ''; }
+  function telLink(p) { var d = String(p || '').replace(/[^\d+]/g, ''); return d.length >= 10 ? 'tel:' + d : ''; }
+  function itemHtml(it, key) {
+    var tel = telLink(it.phone);
+    return '<div class="item" data-g="' + esc(key || '') + '"><b>' + esc(it.title) + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</b>' +
+      '<div class="meta">' + esc(it.label || '') + (it.off != null ? (it.label ? ' · ' : '') + (it.off < 1 ? 'right by your route' : Math.round(it.off) + ' mi off your route') : '') + '</div>' + phoneLine(it.phone) +
+      '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a></div></div>';
+  }
+  function groupHtml(key, items, emptyText, open) {
+    var g = GROUPS[key] || { name: key, color: '#C6A15B' };
+    return '<details class="grp"' + (open ? ' open' : '') + '><summary><span class="dot" style="background:' + g.color + '"></span>' + esc(g.name) + '<span class="n">' + items.length + '</span></summary>' +
+      (items.length ? items.map(function (it) { return itemHtml(it, key); }).join('') : '<div class="empty">' + esc(emptyText) + '</div>') + '</details>';
+  }
+
+  var vetData = null;
+  function loadVets() {
+    if (vetData) return Promise.resolve(vetData);
+    return new Promise(function (res) {
+      if (window.BISCUIT_VET_DATA) { vetData = window.BISCUIT_VET_DATA; return res(vetData); }
+      var s = document.createElement('script'); s.src = '/vet-data.js'; s.async = true;
+      s.onload = function () { vetData = window.BISCUIT_VET_DATA || { DATA: {} }; res(vetData); };
+      s.onerror = function () { vetData = { DATA: {} }; res(vetData); };
+      document.head.appendChild(s);
+    });
+  }
+  function vetsAlong(samples) {
+    return loadVets().then(function (vd) {
+      var out = [], seen = {};
+      Object.keys(vd.DATA || {}).forEach(function (st) {
+        (vd.DATA[st] || []).forEach(function (v) {
+          if (typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
+          var key = (v.name + '|' + v.phone).toLowerCase(); if (seen[key]) return;
+          var n = nearRoute([v.lat, v.lng], samples);
+          var em = /24|emergency/i.test(v.tag || '');
+          if (n.off <= (em ? 25 : 10)) { seen[key] = 1; out.push({ title: v.name, label: v.where, phone: v.phone, lat: v.lat, lng: v.lng, tag: em ? (v.tag === 'Open 24/7' ? 'Open 24/7' : 'Emergency') : '', off: n.off, along: n.along, em: em }); }
+        });
+      });
+      out.sort(function (a, b) { return a.along - b.along; });
+      var ems = out.filter(function (x) { return x.em; }), regs = out.filter(function (x) { return !x.em; });
+      return ems.slice(0, 15).concat(regs.slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
+    });
+  }
+  var alongCache = {};
+  function stopsAlong(key, rid, samples) {
+    var ck = rid + key;
+    if (!alongCache[ck]) alongCache[ck] = api({ a: 'along', t: key, rid: rid });
+    return alongCache[ck].then(function (j) {
+      if (!j.ok) return { key: key, items: [], fail: true };
+      var re = (GROUPS[key] || {}).re, seen = {};
+      var items = j.items.filter(function (it) { return !re || re.test(it.title); }).map(function (it) {
+        var n = nearRoute([it.lat, it.lng], samples); return { title: it.title, label: it.label, phone: it.phone, lat: it.lat, lng: it.lng, off: n.off, along: n.along, idx: n.idx };
+      }).filter(function (it) { var k = it.title + it.lat.toFixed(3); if (seen[k]) return false; seen[k] = 1; return true; });
+      items.sort(function (a, b) { return a.along - b.along; });
+      return { key: key, items: dedupeNear(items) };
+    });
+  }
+  /* drop a stop that sits within about 0.15 mi of one already listed (same place, two map names) */
+  function dedupeNear(items) {
+    var kept = [];
+    items.forEach(function (it) {
+      for (var q = kept.length - 1; q >= 0 && q >= kept.length - 6; q--) {
+        if (miles([kept[q].lat, kept[q].lng], [it.lat, it.lng]) < 0.15) { if (!kept[q].phone && it.phone) kept[q] = it; return; }
+      }
+      kept.push(it);
+    });
+    return kept;
+  }
+  function weatherAlong(samples) {
+    var pts = thin(samples, 8), seen = {}, list = [];
+    return Promise.all(pts.map(function (p) {
+      return fetch('https://api.weather.gov/alerts/active?point=' + p[0].toFixed(4) + ',' + p[1].toFixed(4), { headers: { Accept: 'application/geo+json' } })
+        .then(function (r) { return r.ok ? r.json() : { features: [] }; }).then(function (j) {
+          (j.features || []).forEach(function (f) { var pr = f.properties || {}; if (seen[pr.id]) return; seen[pr.id] = 1; list.push({ event: pr.event, area: pr.areaDesc, sev: pr.severity, ends: pr.ends || pr.expires, head: pr.headline }); });
+        }).catch(function () {});
+    })).then(function () { return list; });
+  }
+  function weatherHtml(list) {
+    var when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    var body = list.length ? list.map(function (w) {
+      return '<div class="item"><b>' + esc(w.event) + (/Extreme|Severe/.test(w.sev || '') ? '<span class="tag">' + esc(w.sev) + '</span>' : '') + '</b><div class="meta">' + esc((w.area || '').slice(0, 160)) + (w.ends ? ' · until ' + esc(new Date(w.ends).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</div></div>';
+    }).join('') : '<div class="empty">No weather alerts on your route right now (checked at ' + esc(when) + '). Weather alerts cover the U.S. only.</div>';
+    return '<details class="grp" open><summary><span class="dot" style="background:#4A7FB5"></span>Weather alerts<span class="n">' + list.length + '</span></summary>' + body + '</details>';
+  }
+
+  /* ---------- notices from the route ---------- */
+  var NOTICE = {
+    ors1: 'Part of this route has roads with access limits. Look closely at the roads before you go, and follow the posted signs.',
+    violatedVehicleRestriction: "Part of this route has a limit your rig may not fit, like a low bridge or a weight limit. Look closely at the roads before you go, and follow the posted signs.",
+    violatedBlockedRoad: 'Part of this route uses a road that may be closed. Check local road reports.',
+    violatedAvoidTunnel: 'This route may go through a tunnel. Check whether propane is allowed before you go.',
+    violatedAvoidFerry: 'This route uses a ferry.',
+    seasonalClosure: 'Part of this route may close for the season. Check before you go.',
+    tollsDataUnavailable: '',
+    violatedTransportMode: 'Part of this route may not be meant for big vehicles. Check the roads before you go.'
+  };
+  function noticesHtml(list) {
+    var msgs = {};
+    (list || []).forEach(function (n) { var m = NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
+    var keys = Object.keys(msgs);
+    return keys.map(function (m) { return '<div class="warnbox">' + esc(m) + '</div>'; }).join('');
+  }
+
+  /* ---------- steep hills (7% or more, a quarter mile or longer; 10%+ from a tenth of a mile) ---------- */
+  var extraMarkers = {};
+  function allMarkers() { return [].concat(extraMarkers.hills || [], extraMarkers.breaks || [], extraMarkers.nights || [], extraMarkers.stops || []); }
+  var GRADE = { 3: '7 to 10%', 4: '10 to 16%', 5: '16% or more' };
+  function hillTitle(h) { return (h.dir === 'down' ? 'Steep downhill' : 'Steep climb') + ', ' + GRADE[h.lvl] + ' grade'; }
+  function hillsHtml(hills, totalMi) {
+    if (hills === null || hills === undefined) return '<details class="grp"><summary><span class="dot" style="background:#E8853A"></span>Steep hills<span class="n">?</span></summary><div class="empty">I couldn\'t get hill info for this route. Watch for steep grade signs.</div></details>';
+    var downs = hills.filter(function (h) { return h.dir === 'down'; }).length;
+    var body = hills.length ? hills.map(function (h) {
+      return '<div class="item"><b>' + esc(hillTitle(h)) + (h.lvl >= 4 ? '<span class="tag">Very steep</span>' : '') + '</b><div class="meta">About ' + esc(h.mi) + ' mi long, starting around mile ' + esc(Math.min(h.at, Math.round(totalMi))) + ' of your trip</div>' +
+        '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + h.lat + ',' + h.lng + '">See where</a></div></div>';
+    }).join('') + '<div class="empty">' + (downs ? 'Long downhills are where brakes work hardest. ' : '') + 'Grades come from map height data, so they can be a little off. Always watch for steep grade signs.</div>'
+      : '<div class="empty">No stretches of 7% or steeper a quarter mile or longer on this route, as far as the map data shows. Still watch for steep grade signs.</div>';
+    return '<details class="grp"' + (hills.length ? ' open' : '') + '><summary><span class="dot" style="background:#E8853A"></span>Steep hills<span class="n">' + hills.length + '</span></summary>' + body + '</details>';
+  }
+
+  /* ---------- overnight helper: campgrounds near the end of each day's drive ---------- */
+  function overnights(pts, perDay, totalMi) {
+    return loadVets().then(function (vd) {
+      var camps = [], seen = {};
+      Object.keys(vd.CAMPS || {}).forEach(function (st) {
+        (vd.CAMPS[st] || []).forEach(function (c) {
+          if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+          var ph = String(c.phone || '').replace(/\D/g, ''), k = ph.length >= 10 ? ph : (c.name + '|' + c.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1; camps.push(c);
+        });
+      });
+      var cum = [0];
+      for (var i = 1; i < pts.length; i++) cum[i] = cum[i - 1] + miles(pts[i - 1], pts[i]);
+      var scale = cum[cum.length - 1] > 0 ? totalMi / cum[cum.length - 1] : 1, out = [];
+      for (var day = 1; day * perDay < totalMi - 25 && day <= 14; day++) {
+        var target = day * perDay / scale, idx = 0;
+        while (idx < cum.length - 1 && cum[idx] < target) idx++;
+        var spot = pts[idx];
+        var near = camps.map(function (c) { return { c: c, d: miles(spot, [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 40; })
+          .sort(function (a, b) { return a.d - b.d; }).slice(0, 3)
+          .map(function (x) { return { title: x.c.name, label: x.c.where, phone: x.c.phone, lat: x.c.lat, lng: x.c.lng, tag: x.c.tag === 'State Park' ? 'State park' : '', away: x.d }; });
+        out.push({ day: day, mile: Math.round(day * perDay), lat: spot[0], lng: spot[1], camps: near });
+      }
+      return out;
+    });
+  }
+  function nightsHtml(nights, perDay) {
+    if (!nights.length) return '';
+    var body = nights.map(function (n) {
+      var head = '<div class="item"><b>Day ' + n.day + ' ends around mile ' + n.mile + '</b>' +
+        '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + n.lat.toFixed(5) + ',' + n.lng.toFixed(5) + '">See where</a></div></div>';
+      var list = n.camps.length ? n.camps.map(function (c) {
+        var tel = telLink(c.phone);
+        return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot</div>' + phoneLine(c.phone) +
+          '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
+      }).join('') : '<div class="empty" style="padding-left:26px">None of my campgrounds are close to this spot. The stores above may let you stay; always ask the manager.</div>';
+      return head + list;
+    }).join('');
+    return '<details class="grp" open><summary><span class="dot" style="background:#3C5A46"></span>Overnight stops at ' + Math.round(perDay) + ' miles a day<span class="n">' + nights.length + '</span></summary>' + body +
+      '<div class="empty">Call ahead to check for a site that fits your rig and pets. Campgrounds come from my vet finder.</div></details>';
+  }
+
+  /* ---------- forecast and heat warning where you're going (U.S. only) ---------- */
+  function destForecast(to) {
+    var box = $('dest'), mine = to;
+    fetch('https://api.weather.gov/points/' + to.lat.toFixed(4) + ',' + to.lng.toFixed(4), { headers: { Accept: 'application/geo+json' } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { var u = j && j.properties && j.properties.forecast; if (!u || !/^https:\/\/api\.weather\.gov\//.test(u)) throw 0; return fetch(u, { headers: { Accept: 'application/geo+json' } }); })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        if (!last || last.to !== mine) return;
+        var days = ((j.properties && j.properties.periods) || []).filter(function (p) { return p.isDaytime && typeof p.temperature === 'number'; }).slice(0, 3);
+        if (!days.length) return;
+        var f = function (p) { return p.temperatureUnit === 'C' ? Math.round(p.temperature * 9 / 5 + 32) : p.temperature; };
+        var line = days.map(function (p) { return esc(p.name) + ' ' + f(p) + '°F'; }).join(' · ');
+        var hot = days.filter(function (p) { return f(p) >= 80; })[0];
+        var html = '<div class="fc"><b>Forecast highs at ' + esc(mine.title) + ':</b> ' + line + '</div>';
+        if (hot) html += '<div class="heat">Hot weather where you\'re going: up to ' + f(hot) + '°F ' + (/^(today|this afternoon)$/i.test(hot.name) ? 'today' : 'on ' + esc(hot.name)) + '. A parked car or RV without A/C heats up fast. Never leave your pets inside without cooling. See my <a href="/heat">heat safety tips</a>.</div>';
+        box.innerHTML = html;
+        if (hot) ev('route_heat_warning', { high: f(hot) });
+      }).catch(function () {});
+  }
+
+
+  /* ---------- turn-by-turn directions list ---------- */
+  function fmtDist(m) { var mi = m / 1609.344; if (mi >= 0.1) return (mi >= 10 ? Math.round(mi) : mi.toFixed(1)) + ' mi'; return Math.max(50, Math.round(m * 3.28084 / 50) * 50) + ' ft'; }
+  function stepsHtml(steps) {
+    if (!steps || !steps.length) return '';
+    var body = '<ol class="steps">' + steps.map(function (st, i) {
+      return '<li>' + esc(st.t) + (st.m > 0 && i < steps.length - 1 ? '<span>then go ' + fmtDist(st.m) + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+    return '<details class="grp"><summary><span class="dot" style="background:#EFE0C4"></span>Turn-by-turn directions<span class="n">' + steps.length + '</span></summary>' + body +
+      '<div class="empty">These follow your safe route. They don\'t move with you as you drive, so check them at stops. Posted signs always win.</div></details>';
+  }
+
+  /* ---------- border heads-up (U.S. and Canada) ---------- */
+  function crossesBorder(countries) {
+    if (countries && countries.length) return countries.length >= 2;
+    var ends = [last.from, last.via, last.to].filter(function (c) { return c && c.label; });
+    var ca = ends.filter(function (c) { return /canada/i.test(c.label); }).length;
+    return ca > 0 && ca < ends.length;
+  }
+  function borderHtml() {
+    return '<div class="border"><b>Crossing the border with your pets</b>This route crosses between the U.S. and Canada. Have these ready:<ul>' +
+      '<li><strong>Into Canada:</strong> a rabies certificate signed by a licensed vet for dogs over 3 months old, showing a shot given within the last 3 years. Pet food up to 20 kg (about 44 lb) per pet, made in the USA, in the original store packaging.</li>' +
+      '<li><strong>Back into the U.S.:</strong> your dog must be at least 6 months old and have a microchip a standard scanner can read. Fill in the free CDC Dog Import Form online before you reach the border, one per dog.</li></ul>' +
+      'Rules change, so check the official pages before each trip. My <a href="/crossing-the-border-with-pets">border crossing guide</a> has the full list and links.</div>';
+  }
+
+  /* ---------- pet breaks about every 2½ hours of driving ---------- */
+  function halfHours(h) { return h % 1 ? Math.floor(h) + '½' : String(h); }
+  function petBreaks(seconds, totalMi, samples, rid, useTruck) {
+    var hours = seconds / 3600;
+    if (!(hours >= 2.75)) return Promise.resolve({ short: true });
+    var targets = [];
+    for (var k = 1; k <= 12; k++) { if (hours - k * 2.5 >= 0.5) targets.push(k * 2.5); }
+    if (!targets.length) return Promise.resolve({ short: true });
+    var cum = [0];
+    for (var i = 1; i < samples.length; i++) cum[i] = cum[i - 1] + miles(samples[i - 1], samples[i]);
+    var scale = cum[cum.length - 1] > 0 ? totalMi / cum[cum.length - 1] : 1;
+    var mph = totalMi / hours;
+    var jobs = [stopsAlong('rest', rid, samples)];
+    if (useTruck) jobs.push(stopsAlong('truck', rid, samples));
+    return Promise.all(jobs).then(function (res) {
+      var pool = [];
+      res.forEach(function (r, n) { (r.items || []).forEach(function (it) { if (it.off <= 3) pool.push({ it: it, mi: cum[it.idx] * scale, rest: n === 0 }); }); });
+      var used = {};
+      var list = targets.map(function (h, n) {
+        var mi = h * mph, best = null;
+        pool.forEach(function (x) {
+          var d = x.mi - mi, key = x.it.title + x.it.lat;
+          if (used[key] || d < -60 || d > 25) return;
+          var score = Math.abs(d) + (x.rest ? 0 : 8);
+          if (!best || score < best.score) best = { x: x, score: score, key: key };
+        });
+        if (best) used[best.key] = 1;
+        var j = 0; while (j < cum.length - 1 && cum[j] * scale < mi) j++;
+        return { n: n + 1, h: h, mile: Math.round(best ? best.x.mi : mi), stop: best ? best.x.it : null, rest: best ? best.x.rest : false, lat: samples[j][0], lng: samples[j][1] };
+      });
+      return { list: list, fail: res.some(function (r) { return r.fail; }) };
+    });
+  }
+  function breaksHtml(b) {
+    var head = '<details class="grp"' + (b.short ? '' : ' open') + '><summary><span class="dot" style="background:#C4707C"></span>Pet breaks<span class="n">' + (b.short ? 0 : b.list.length) + '</span></summary>';
+    if (b.short) return head + '<div class="empty">This drive is under about 2½ hours. Give your pup a walk and some water when you get there.</div></details>';
+    var body = b.list.map(function (br) {
+      var s = br.stop, tel = s ? telLink(s.phone) : '';
+      return '<div class="item" data-g="petbreak"><b>Pet break ' + br.n + ': about ' + halfHours(br.h) + ' hours in, near mile ' + br.mile + '</b>' +
+        (s ? '<div class="meta">' + esc(s.title) + (s.label ? ' · ' + esc(s.label) : '') + '</div>' + phoneLine(s.phone) +
+          '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(s.lat, s.lng) + '">Directions</a></div>'
+          : '<div class="meta">I didn\'t find a rest area close to here. Watch for the next exit with a safe place to park.</div><div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + br.lat.toFixed(5) + ',' + br.lng.toFixed(5) + '">See where</a></div>') + '</div>';
+    }).join('');
+    return head + body + '<div class="empty">A walk, water and a potty break every 2 to 3 hours keeps pups happy. Some rest areas only serve one side of the highway, so check the signs.' + (b.fail ? ' Some stops couldn\'t load just now.' : '') + '</div></details>';
+  }
+
+  /* ---------- nearest emergency vet (from the vet finder) ---------- */
+  function getLoc(ms) {
+    return new Promise(function (res, rej) {
+      if (!navigator.geolocation) return rej();
+      navigator.geolocation.getCurrentPosition(function (p) { res([p.coords.latitude, p.coords.longitude]); }, function () { rej(); }, { timeout: ms, maximumAge: 120000 });
+    });
+  }
+  $('erVet').addEventListener('click', function () {
+    var box = $('erOut');
+    box.innerHTML = '<p class="hint"><span class="spin" style="border-top-color:#C6A15B"></span> Finding the nearest emergency vet…</p>';
+    ev('route_er_vet');
+    getLoc(10000).then(function (p) { return { at: p, mine: true }; }, function () { return { at: last && last.pts ? last.pts[0] : null, mine: false }; }).then(function (o) {
+      if (!o.at) { box.innerHTML = '<div class="empty">I couldn\'t get your location. Use the <a href="/vets">vet finder</a> to look up the closest emergency vet.</div>'; return; }
+      return loadVets().then(function (vd) {
+        var all = [], seen = {};
+        Object.keys(vd.DATA || {}).forEach(function (st) {
+          (vd.DATA[st] || []).forEach(function (v) {
+            if (typeof v.lat !== 'number' || !/24|emergency/i.test(v.tag || '')) return;
+            var k = (v.name + '|' + v.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1;
+            all.push({ title: v.name, label: v.where, phone: v.phone, lat: v.lat, lng: v.lng, tag: v.tag === 'Open 24/7' ? 'Open 24/7' : 'Emergency', d: miles(o.at, [v.lat, v.lng]) });
+          });
+        });
+        all.sort(function (a, b) { return a.d - b.d; });
+        var top = all.slice(0, 2);
+        if (!top.length) { box.innerHTML = '<div class="empty">I couldn\'t load my vet list. Use the <a href="/vets">vet finder</a>.</div>'; return; }
+        box.innerHTML = '<details class="grp" open><summary><span class="dot" style="background:#A8352A"></span>Closest emergency vets ' + (o.mine ? 'to you' : 'to the start of your trip') + '<span class="n">' + top.length + '</span></summary>' +
+          top.map(function (it) {
+            var tel = telLink(it.phone);
+            return '<div class="item" data-g="er"><b>' + esc(it.title) + '<span class="tag">' + esc(it.tag) + '</span></b><div class="meta">' + esc(it.label || '') + ' · about ' + Math.round(it.d) + ' mi away in a straight line</div>' +
+              '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a></div></div>';
+          }).join('') +
+          '<div class="empty">' + (o.mine ? '' : 'I couldn\'t get your location, so these are closest to where your trip starts. ') + 'Call before you go so they can get ready. More in my <a href="/vets">vet finder</a>.</div></details>';
+      });
+    });
+  });
+  $('erOut').addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
+    if (/^tel:/.test(a.getAttribute('href') || '')) ev('route_stop_call', { group: 'er' }); else if (/google\.com\/maps/.test(a.href)) ev('route_stop_directions', { group: 'er' });
+  });
+
+  /* ---------- printable trip sheet ---------- */
+  function ftIn(f) { var ft = Math.floor(f), inch = Math.round((f - ft) * 12); if (inch === 12) { ft++; inch = 0; } return ft + ' ft' + (inch ? ' ' + inch + ' in' : ''); }
+  function printHead() {
+    if (!last) return;
+    var r = last.rig;
+    $('printHead').innerHTML = '<h1>Biscuit\'s Paw Trails trip sheet</h1><p><b>From</b> ' + esc(last.from.label || last.from.title) + (last.via ? '<br><b>Stop</b> ' + esc(last.via.label || last.via.title) : '') + '<br><b>To</b> ' + esc(last.to.label || last.to.title) +
+      '<br><b>Rig</b> ' + ftIn(r.h) + ' tall, ' + ftIn(r.w) + ' wide, ' + Math.round(r.l) + ' ft long, ' + Math.round(r.wt).toLocaleString() + ' lb<br>Printed ' + esc(new Date().toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' })) + ' from biscuitthecampingbulldog.com/rv-route-planner</p>';
+  }
+  var openBefore = null;
+  window.addEventListener('beforeprint', function () {
+    printHead();
+    openBefore = Array.prototype.map.call(document.querySelectorAll('#out details'), function (d) { var o = d.open; d.open = true; return [d, o]; });
+    if (map) map.invalidateSize();
+  });
+  window.addEventListener('afterprint', function () { (openBefore || []).forEach(function (x) { x[0].open = x[1]; }); openBefore = null; });
+  $('printTrip').addEventListener('click', function () { ev('route_print'); try { window.print(); } catch (e) {} });
+
+  /* ---------- saved trips (on this phone only) ---------- */
+  var TRIPS = 'biscuit_trips';
+  function getTrips() { try { var t = JSON.parse(localStorage.getItem(TRIPS) || '[]'); return Array.isArray(t) ? t.filter(function (x) { return x && x.from && x.to; }) : []; } catch (e) { return []; } }
+  function putTrips(t) { try { localStorage.setItem(TRIPS, JSON.stringify(t.slice(0, 20))); return true; } catch (e) { return false; } }
+  function placeOf(c, isStart) {
+    if (!c) return null;
+    var title = c.title === 'My location' ? (isStart ? 'Where I started' : 'Saved spot') : c.title;
+    return { title: String(title).slice(0, 120), label: String(c.label || '').slice(0, 200), lat: +(+c.lat).toFixed(5), lng: +(+c.lng).toFixed(5) };
+  }
+  function sameSpot(a, b) { return (!a && !b) || (a && b && Math.abs(a.lat - b.lat) < 0.0005 && Math.abs(a.lng - b.lng) < 0.0005); }
+  function renderTrips() {
+    var t = getTrips();
+    $('tripsCard').classList.toggle('hidden', !t.length);
+    $('trips').innerHTML = t.map(function (x, i) {
+      return '<div class="trip"><b>' + esc(x.from.title) + ' to ' + esc(x.to.title) + (x.via ? '<span class="hint" style="display:block">with a stop at ' + esc(x.via.title) + '</span>' : '') + '</b>' +
+        '<button type="button" class="btn gold small" data-open="' + i + '">Plan it</button><button type="button" class="btn ghost small" data-del="' + i + '">Remove</button></div>';
+    }).join('');
+  }
+  $('trips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    var t = getTrips();
+    if (b.hasAttribute('data-del')) { t.splice(+b.getAttribute('data-del'), 1); putTrips(t); renderTrips(); ev('route_trip_removed'); return; }
+    var x = t[+b.getAttribute('data-open')]; if (!x) return;
+    here = null;
+    fromChoice = x.from; $('from').value = x.from.title; $('here').textContent = '📍 Use my location';
+    toChoice = x.to; $('to').value = x.to.title;
+    if (x.via) { setVia(true); $('via').value = x.via.title; viaChoice = x.via; } else setVia(false);
+    ['fromPick', 'viaPick', 'toPick'].forEach(function (id) { $(id).classList.add('hidden'); });
+    if (typeof x.notoll === 'boolean') $('notoll').checked = x.notoll;
+    if (typeof x.nofer === 'boolean') $('nofer').checked = x.nofer;
+    $('perday').value = x.perday || '';
+    ev('route_trip_opened');
+    var r = rig();
+    if (typeof r === 'string') { showErr(r + ' Then tap Plan my RV-safe route.'); $('f').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    plan();
+  });
+  $('saveTrip').addEventListener('click', function () {
+    if (!last) return;
+    var item = { from: placeOf(last.from, true), to: placeOf(last.to), via: placeOf(last.via), notoll: $('notoll').checked, nofer: $('nofer').checked, perday: $('perday').value.trim(), saved: Date.now() };
+    var t = getTrips().filter(function (x) { return !(sameSpot(x.from, item.from) && sameSpot(x.to, item.to) && sameSpot(x.via, item.via)); });
+    t.unshift(item);
+    var ok = putTrips(t);
+    $('saveTrip').textContent = ok ? 'Trip saved' : "Couldn't save";
+    setTimeout(function () { $('saveTrip').textContent = 'Save this trip'; }, 2500);
+    if (ok) { renderTrips(); ev('route_trip_saved', { count: Math.min(t.length, 20) }); }
+  });
+  renderTrips();
+
+  /* ---------- plan ---------- */
+  var last = null;
+  function fmtTime(sec) { var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? h + ' h ' + m + ' m' : m + ' min'; }
+
+  function plan() {
+    showErr('');
+    var r = rig(); if (typeof r === 'string') { showErr(r); return; }
+    var fromText = $('from').value.trim(), toText = $('to').value.trim();
+    if (!fromText) { showErr('Please tell me where you are starting from, or tap Use my location.'); return; }
+    if (!toText) { showErr('Please tell me where you are going.'); return; }
+    var go = $('go'); go.disabled = true; go.innerHTML = '<span class="spin"></span> Planning your route…';
+    var done = function () { go.disabled = false; go.textContent = 'Plan my RV-safe route'; };
+
+    var viaText = viaOn ? $('via').value.trim() : '';
+    var perDay = parseFloat($('perday').value);
+    if ($('perday').value.trim() && !(perDay >= 50 && perDay <= 800)) { showErr('Please enter miles a day between 50 and 800, or leave it empty.'); return; }
+    var toQuery = toText + (kind && toText.toLowerCase().indexOf(kind.toLowerCase()) < 0 ? ' ' + kind : '');
+    var pFrom = fromChoice ? Promise.resolve(null) : find(fromText, here);
+    pFrom.then(function (items) {
+      if (items) { fromChoice = items[0]; pickBox('fromPick', items, fromChoice, function (it) { fromChoice = it; plan(); }); }
+      if (!viaText || viaChoice) return null;
+      return find(viaText, [fromChoice.lat, fromChoice.lng]);
+    }).then(function (items) {
+      if (items) { viaChoice = items[0]; pickBox('viaPick', items, viaChoice, function (it) { viaChoice = it; plan(); }); }
+      if (toChoice) return null;
+      return find(toQuery, [fromChoice.lat, fromChoice.lng]);
+    }).then(function (items) {
+      if (items) { toChoice = items[0]; pickBox('toPick', items, toChoice, function (it) { toChoice = it; plan(); }); }
+      var useVia = viaText && viaChoice ? viaChoice : null;
+      return api({ a: 'route', o: fromChoice.lat + ',' + fromChoice.lng, v: useVia ? useVia.lat + ',' + useVia.lng : '', d: toChoice.lat + ',' + toChoice.lng, h: r.h.toFixed(2), w: r.w.toFixed(2), l: r.l, wt: r.wt, lpg: $('lpg').checked ? 1 : 0, nf: $('nofer').checked ? 1 : 0, nt: $('notoll').checked ? 1 : 0 });
+    }).then(function (j) {
+      if (!j.ok) throw j.code || 'no_answer';
+      var pts = j.pts || [];
+      if (pts.length < 2) throw 'no_route';
+      last = { pts: pts, rid: j.rid, from: fromChoice, to: toChoice, via: viaText && viaChoice ? viaChoice : null, rig: r };
+      var totalMi = j.meters / 1609.344;
+      $('out').classList.remove('hidden');
+      $('miles').textContent = Math.round(j.meters / 1609.344).toLocaleString();
+      $('time').textContent = fmtTime(j.seconds);
+      $('notices').innerHTML = noticesHtml(j.notices);
+      $('hills').innerHTML = hillsHtml(j.hills, totalMi);
+      $('steps').innerHTML = stepsHtml(j.steps);
+      $('border').innerHTML = crossesBorder(j.countries) ? borderHtml() : '';
+      if ($('border').innerHTML) ev('route_border', { countries: (j.countries || []).length });
+      $('erOut').innerHTML = '';
+      $('breaks').innerHTML = '';
+      printHead();
+      $('dest').innerHTML = '';
+      destForecast(toChoice);
+      $('nights').innerHTML = '';
+      $('gmaps').href = gmapsLink(pts);
+      safeMap(pts, []);
+      $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var picked = Array.prototype.map.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { return c.value; }).join(',');
+      ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length, picked: picked, place_kind: kind || 'any', stop: last.via ? 1 : 0, no_tolls: $('notoll').checked ? 1 : 0, per_day: perDay >= 50 ? Math.round(perDay) : 0, steep: (j.hills || []).length });
+      done();
+      extras(pts, j.rid, j.hills, perDay >= 50 && totalMi > perDay ? perDay : 0, totalMi, j.seconds);
+    }).catch(function (code) {
+      done();
+      if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
+      ev('route_error', { code: String(code || 'no_answer') });
+      if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");
+      else showErr(SAY[code] || SAY.no_answer);
+      if (code === 'not_ready') $('soon').classList.remove('hidden');
+    });
+  }
+
+  function extras(pts, rid, hills, perDay, totalMi, seconds) {
+    var wanted = {}; Array.prototype.forEach.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { wanted[c.value] = true; });
+    var samples = thin(pts, 400), lists = $('lists');
+    lists.innerHTML = Object.keys(wanted).length ? '<p class="hint" style="margin-top:14px"><span class="spin" style="border-top-color:#C6A15B"></span> Looking for stops along your route…</p>' : '';
+    var jobs = [];
+    if (wanted.weather) jobs.push(weatherAlong(samples).then(function (l) { return { weather: l }; }));
+    if (wanted.vets) jobs.push(vetsAlong(samples).then(function (l) { return { vets: l }; }));
+    if (wanted.truck) { jobs.push(stopsAlong('truck', rid, samples)); jobs.push(stopsAlong('rest', rid, samples)); }
+    ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(stopsAlong(k, rid, samples)); });
+    var myRid = rid;
+    extraMarkers.breaks = [];
+    petBreaks(seconds, totalMi, samples, rid, !!wanted.truck).then(function (b) {
+      if (!last || last.rid !== myRid) return;
+      $('breaks').innerHTML = breaksHtml(b);
+      if (b.list) {
+        extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C' }; }); safeMap(pts, allMarkers());
+        last.breakStops = b.list.filter(function (x) { return x.stop; }).map(function (x) { return x.stop; });
+        $('gmaps').href = gmapsLink(pts);
+      }
+    });
+    var nightJob = perDay ? overnights(pts, perDay, totalMi) : Promise.resolve(null);
+    nightJob.then(function (nights) {
+      if (!nights) return;
+      $('nights').innerHTML = nightsHtml(nights, perDay);
+      var mk = [];
+      nights.forEach(function (n) { n.camps.forEach(function (c) { mk.push({ lat: c.lat, lng: c.lng, title: c.title, group: 'Day ' + n.day + ' overnight', color: '#3C5A46' }); }); });
+      extraMarkers.nights = mk; safeMap(pts, allMarkers());
+    });
+    extraMarkers.hills = (hills || []).map(function (h) { return { lat: h.lat, lng: h.lng, title: hillTitle(h), group: 'About mile ' + h.at, color: '#E8853A' }; });
+    if (extraMarkers.hills.length) safeMap(pts, allMarkers());
+    Promise.all(jobs).then(function (res) {
+      var by = {}, weather = null, truck = [], failed = false;
+      res.forEach(function (x) {
+        if (x.weather) weather = x.weather; else if (x.vets) by.vets = x.vets;
+        else if (x.key === 'truck' || x.key === 'rest') { truck = truck.concat(x.items); if (x.fail) failed = true; }
+        else if (x.key) { by[x.key] = x.items; if (x.fail) failed = true; }
+      });
+      if (wanted.truck) by.truck = dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })).slice(0, 40);
+      var html = '', markers = [];
+      if (weather) html += weatherHtml(weather);
+      var order = ['vets', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
+      order.forEach(function (k) {
+        if (!wanted[k]) return;
+        var items = by[k];
+        if (!items) { html += groupHtml(k, [], "I couldn't load these right now. Please try again later.", false); return; }
+        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : 'None found near this route.', k === 'vets');
+        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color }); });
+      });
+      if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
+      if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
+      if (wanted.vets) html += '<p class="hint" style="margin-top:8px">Need a vet somewhere else? Use the <a href="/vets">vet finder</a>.</p>';
+      lists.innerHTML = html;
+      extraMarkers.stops = markers;
+      safeMap(pts, allMarkers());
+    });
+  }
+
+  /* Google Maps gets up to 9 checkpoints (the most its app takes). Some are spread evenly over the
+     whole trip, the rest go where our safe route bends away from a straight line the most, so Google
+     has to follow our roads there. A stop on the way is always one of them. Between checkpoints, and
+     if the driver misses a turn, Google picks its own roads. */
+  function keyPoints(pts, n, forced) {
+    var last = pts.length - 1, keep = {}, cum = [0];
+    for (var i = 1; i < pts.length; i++) cum[i] = cum[i - 1] + miles(pts[i - 1], pts[i]);
+    keep[0] = 1; keep[last] = 1;
+    (forced || []).forEach(function (k) { if (k > 0 && k < last) keep[k] = 1; });
+    var count = function () { return Object.keys(keep).length; };
+    var even = Math.max(0, Math.ceil((n - (forced || []).length) / 2));
+    for (var e = 1; e <= even; e++) {
+      var target = cum[last] * e / (even + 1), j = 0;
+      while (j < last && cum[j] < target) j++;
+      if (j > 0 && j < last) keep[j] = 1;
+    }
+    function off(p, a, b) {
+      var k = Math.cos(a[0] * Math.PI / 180), ax = a[1] * k, ay = a[0], bx = b[1] * k - ax, by = b[0] - ay, px = p[1] * k - ax, py = p[0] - ay;
+      var L = bx * bx + by * by, t = L ? Math.max(0, Math.min(1, (px * bx + py * by) / L)) : 0;
+      return Math.sqrt(Math.pow(px - t * bx, 2) + Math.pow(py - t * by, 2));
+    }
+    while (count() < n + 2) {
+      var ks = Object.keys(keep).map(Number).sort(function (x, y) { return x - y; }), best = -1, bestI = -1;
+      for (var s = 0; s < ks.length - 1; s++) {
+        for (var i2 = ks[s] + 1; i2 < ks[s + 1]; i2++) { var d = off(pts[i2], pts[ks[s]], pts[ks[s + 1]]); if (d > best) { best = d; bestI = i2; } }
+      }
+      if (bestI < 0 || best < 0.0005) break;
+      keep[bestI] = 1;
+    }
+    return Object.keys(keep).map(Number).sort(function (x, y) { return x - y; }).slice(1, -1).slice(0, n);
+  }
+  /* Start and end go to Google by name (like "Gatlinburg, TN, USA") so its screen reads well;
+     a spot with no full name, like My location, goes as a map spot. */
+  function placeText(c, p) {
+    if (c && c.title !== 'My location' && /,/.test(c.label || '')) return c.label;
+    return p[0].toFixed(5) + ',' + p[1].toFixed(5);
+  }
+  function gmapsLink(pts) {
+    var forced = [];
+    if (last && last.via) {
+      var bi = 0, bd = Infinity;
+      for (var i = 0; i < pts.length; i++) { var d = miles(pts[i], [last.via.lat, last.via.lng]); if (d < bd) { bd = d; bi = i; } }
+      forced.push(bi);
+    }
+    /* Pet break stops go in as the real stop (the truck stop or rest area itself), so Google takes the
+       driver right into the lot. Only stops within about a mile of our road, and not within 10 miles of
+       the start or the end (map data there can be a city address, not a highway stop). At most 6. */
+    var real = {}, cum = [0];
+    for (var c = 1; c < pts.length; c++) cum[c] = cum[c - 1] + miles(pts[c - 1], pts[c]);
+    var total = cum[cum.length - 1], picks = [];
+    ((last && last.breakStops) || []).forEach(function (s) {
+      var bi = 0, bd = Infinity;
+      for (var q = 0; q < pts.length; q++) { var dq = miles(pts[q], [s.lat, s.lng]); if (dq < bd) { bd = dq; bi = q; } }
+      if (bd <= 1 && cum[bi] > 10 && total - cum[bi] > 10 && !real[bi]) { real[bi] = s; picks.push(bi); }
+    });
+    if (picks.length > 6) picks = [0, 1, 2, 3, 4, 5].map(function (k) { return picks[Math.round(k * (picks.length - 1) / 5)]; });
+    forced = forced.concat(picks);
+    var wp = keyPoints(pts, 9, forced).map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
+    var avoid = [];
+    if ($('notoll').checked) avoid.push('tolls');
+    if ($('nofer').checked) avoid.push('ferries');
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(placeText(last && last.from, pts[0])) + '&destination=' + encodeURIComponent(placeText(last && last.to, pts[pts.length - 1])) +
+      (wp.length ? '&waypoints=' + encodeURIComponent(wp.join('|')) : '') + (avoid.length ? '&avoid=' + encodeURIComponent(avoid.join(',')) : '') + '&travelmode=driving';
+  }
+  $('gmaps').addEventListener('click', function () { ev('route_google_maps'); });
+
+  /* ---------- share ---------- */
+  function shareUrl() {
+    var u = new URL(location.origin + '/rv-route-planner');
+    if (last) {
+      u.searchParams.set('fn', last.from.title); u.searchParams.set('fl', last.from.lat.toFixed(5) + ',' + last.from.lng.toFixed(5));
+      u.searchParams.set('tn', last.to.title); u.searchParams.set('tl', last.to.lat.toFixed(5) + ',' + last.to.lng.toFixed(5));
+      if (last.via) { u.searchParams.set('vn', last.via.title); u.searchParams.set('vl', last.via.lat.toFixed(5) + ',' + last.via.lng.toFixed(5)); }
+    }
+    u.searchParams.set('utm_source', 'share'); u.searchParams.set('utm_medium', 'social'); u.searchParams.set('utm_campaign', 'route_planner');
+    return u.toString();
+  }
+  $('share').addEventListener('click', function () {
+    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit’s Paw Trails (enter your own rig size to check it fits):' : "Biscuit's Paw Trails, the RV-safe route planner:";
+    ev('route_share'); ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'route', item_id: 'paw_trails' });
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Share this route'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+  });
+
+  $('sharePage').addEventListener('click', function () {
+    var url = location.origin + '/rv-route-planner?utm_source=share&utm_medium=social&utm_campaign=paw_trails';
+    var text = "Biscuit's Paw Trails: a free RV route planner that fits your rig's height, width, length and weight, with vets and stops along the way.";
+    ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'page', item_id: 'paw_trails' });
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url); $('sharePage').textContent = 'Link copied'; setTimeout(function () { $('sharePage').textContent = 'Share Paw Trails with a friend'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+  });
+  /* Which stops people tap (group only, never the place). */
+  $('lists').addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
+    var item = a.closest('.item'), g = item ? item.getAttribute('data-g') : '';
+    if (/^tel:/.test(a.getAttribute('href') || '')) ev('route_stop_call', { group: g });
+    else if (/google\.com\/maps/.test(a.href)) ev('route_stop_directions', { group: g });
+  });
+
+  /* A shared link fills in the trip; the visitor still enters their own rig size. */
+  (function () {
+    var q = new URLSearchParams(location.search), ll = /^(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)$/;
+    var fn = q.get('fn'), fl = q.get('fl'), tn = q.get('tn'), tl = q.get('tl'), m1 = ll.exec(fl || ''), m2 = ll.exec(tl || '');
+    if (fn && m1) { $('from').value = fn.slice(0, 120); fromChoice = { title: fn.slice(0, 120), label: '', lat: +m1[1], lng: +m1[2] }; }
+    if (tn && m2) { $('to').value = tn.slice(0, 120); toChoice = { title: tn.slice(0, 120), label: '', lat: +m2[1], lng: +m2[2] }; }
+    var vn = q.get('vn'), m3 = ll.exec(q.get('vl') || '');
+    if (vn && m3) { setVia(true); $('via').value = vn.slice(0, 120); viaChoice = { title: vn.slice(0, 120), label: '', lat: +m3[1], lng: +m3[2] }; }
+  })();
+
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); plan(); });
+})();
+</script>
+</body>
+</html>
