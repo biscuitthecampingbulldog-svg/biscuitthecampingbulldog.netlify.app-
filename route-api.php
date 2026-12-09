@@ -111,25 +111,60 @@ function steep_stretches($f) {
   $c = $f['geometry']['coordinates']; $n = count($c);
   $cum = array(0.0);
   for ($i = 1; $i < $n; $i++) $cum[$i] = $cum[$i - 1] + miles_between(array($c[$i - 1][1], $c[$i - 1][0]), array($c[$i][1], $c[$i][0]));
-  $out = array(); $cur = null;
+  // Steep runs (7%+), then join runs going the same way with only a short gap between them.
+  $runs = array();
   foreach ($f['properties']['extras']['steepness']['values'] as $seg) {
     if (!is_array($seg) || count($seg) < 3) continue;
     $a = (int)$seg[0]; $b = min((int)$seg[1], $n - 1); $val = (int)$seg[2];
     if ($a < 0 || $a >= $n || $b < $a) continue;
     $dir = $val >= 3 ? 'up' : ($val <= -3 ? 'down' : '');
-    if ($dir !== '' && $cur && $cur['dir'] === $dir && $a <= $cur['b']) { $cur['b'] = $b; $cur['lvl'] = max($cur['lvl'], abs($val)); continue; }
-    if ($cur) { $out[] = $cur; $cur = null; }
-    if ($dir !== '') $cur = array('a' => $a, 'b' => $b, 'dir' => $dir, 'lvl' => abs($val));
+    if ($dir === '') continue;
+    $runs[] = array('a' => $a, 'b' => $b, 'dir' => $dir, 'lvl' => abs($val));
   }
-  if ($cur) $out[] = $cur;
+  $out = array();
+  foreach ($runs as $r) {
+    $k = count($out) - 1;
+    if ($k >= 0 && $out[$k]['dir'] === $r['dir'] && $cum[$r['a']] - $cum[$out[$k]['b']] <= 0.2) {
+      $out[$k]['b'] = max($out[$k]['b'], $r['b']); $out[$k]['lvl'] = max($out[$k]['lvl'], $r['lvl']); continue;
+    }
+    $out[] = $r;
+  }
   $total = $n ? $cum[$n - 1] : 0; $res = array();
   foreach ($out as $s) {
     $len = $cum[$s['b']] - $cum[$s['a']];
-    if ($len < 0.5) continue;
-    $res[] = array('dir' => $s['dir'], 'lvl' => $s['lvl'], 'mi' => round($len, 1), 'at' => round($cum[$s['a']]),
+    // Keep a quarter mile or more, or any very steep bit (10%+) of a tenth of a mile.
+    if ($len < 0.25 && !($s['lvl'] >= 4 && $len >= 0.1)) continue;
+    $res[] = array('dir' => $s['dir'], 'lvl' => $s['lvl'], 'mi' => max(0.1, round($len, 1)), 'at' => round($cum[$s['a']]),
       'lat' => round($c[$s['a']][1], 5), 'lng' => round($c[$s['a']][0], 5), 'along' => $total > 0 ? round($cum[$s['a']] / $total, 4) : 0);
     if (count($res) >= 40) break;
   }
+  return $res;
+}
+
+// Turn-by-turn steps: what to do, how far to the next step, and where.
+function route_steps($f) {
+  $c = $f['geometry']['coordinates']; $n = count($c); $res = array();
+  $segs = (isset($f['properties']['segments']) && is_array($f['properties']['segments'])) ? $f['properties']['segments'] : array();
+  foreach ($segs as $si => $sg) {
+    foreach ((isset($sg['steps']) && is_array($sg['steps'])) ? $sg['steps'] : array() as $st) {
+      $t = isset($st['instruction']) ? trim(strip_tags((string)$st['instruction'])) : '';
+      if ($t === '') continue;
+      $w = isset($st['way_points'][0]) ? min(max(0, (int)$st['way_points'][0]), $n - 1) : 0;
+      $type = isset($st['type']) ? (int)$st['type'] : -1;
+      if ($type === 10 && $si < count($segs) - 1) $t = 'You reach your stop';
+      $res[] = array('t' => (function_exists('mb_substr') ? mb_substr($t, 0, 160) : substr($t, 0, 160)), 'm' => isset($st['distance']) ? (int)round($st['distance']) : 0,
+        'lat' => round($c[$w][1], 5), 'lng' => round($c[$w][0], 5));
+      if (count($res) >= 400) return $res;
+    }
+  }
+  return $res;
+}
+
+// Country codes the route passes through, in order (from the routing service's country info).
+function route_countries($f) {
+  $res = array();
+  if (!isset($f['properties']['extras']['countryinfo']['values']) || !is_array($f['properties']['extras']['countryinfo']['values'])) return $res;
+  foreach ($f['properties']['extras']['countryinfo']['values'] as $v) if (is_array($v) && isset($v[2]) && !in_array((int)$v[2], $res, true)) $res[] = (int)$v[2];
   return $res;
 }
 
@@ -172,7 +207,7 @@ if ($a === 'route') {
   $coords = array(array($o[1], $o[0])); if ($v) $coords[] = array($v[1], $v[0]); $coords[] = array($d[1], $d[0]);
   $body = array(
     'coordinates' => $coords,
-    'instructions' => false, 'units' => 'm', 'radiuses' => array_fill(0, count($coords), 5000), 'extra_info' => array('steepness'),
+    'instructions' => true, 'language' => 'en', 'units' => 'm', 'radiuses' => array_fill(0, count($coords), 5000), 'extra_info' => array('steepness', 'countryinfo'),
     'options' => array('vehicle_type' => 'hgv', 'profile_params' => array('restrictions' => array(
       'height' => round($h * 0.3048, 2), 'width' => round($w * 0.3048, 2), 'length' => round($l * 0.3048, 2),
       'weight' => round($wt * 0.00045359237, 2), 'hazmat' => (isset($_GET['lpg']) && $_GET['lpg'] === '1'))))
@@ -181,11 +216,12 @@ if ($a === 'route') {
   if (isset($_GET['nf']) && $_GET['nf'] === '1') $avoid[] = 'ferries';
   if (isset($_GET['nt']) && $_GET['nt'] === '1') $avoid[] = 'tollways';
   if ($avoid) $body['options']['avoid_features'] = $avoid;
-  $rid = substr(sha1(json_encode($body) . 'v2'), 0, 24);
+  $rid = substr(sha1(json_encode($body) . 'v3'), 0, 24);
   $routeFile = $data . '/r-' . $rid . '.json';
   if (is_file($routeFile) && filemtime($routeFile) > time() - 86400 && ($raw = @file_get_contents($routeFile)) !== false) {
     $saved = json_decode($raw, true);
-    if (is_array($saved)) out(array('ok' => true, 'rid' => $rid, 'pts' => $saved['show'], 'meters' => $saved['meters'], 'seconds' => $saved['seconds'], 'notices' => $saved['notices'], 'hills' => isset($saved['hills']) ? $saved['hills'] : null));
+    if (is_array($saved)) out(array('ok' => true, 'rid' => $rid, 'pts' => $saved['show'], 'meters' => $saved['meters'], 'seconds' => $saved['seconds'], 'notices' => $saved['notices'], 'hills' => isset($saved['hills']) ? $saved['hills'] : null,
+      'steps' => isset($saved['steps']) ? $saved['steps'] : array(), 'countries' => isset($saved['countries']) ? $saved['countries'] : array()));
   }
   if (!take($data, 'route', 1)) out(array('ok' => false, 'code' => 'busy'));
   list($st, $j) = ors($key, '/openrouteservice/v2/directions/driving-hgv/geojson', $body);
@@ -197,10 +233,7 @@ if ($a === 'route') {
   if ($st !== 200 || !isset($j['features'][0]['geometry']['coordinates'])) out(array('ok' => false, 'code' => fail_for($st)));
   $f = $j['features'][0];
   $hills = steep_stretches($f);
-  // Miles of the route at each steepness level (-5..5), for checking the hill data.
-  $hsum = array();
-  if (isset($f['properties']['extras']['steepness']['summary']) && is_array($f['properties']['extras']['steepness']['summary']))
-    foreach ($f['properties']['extras']['steepness']['summary'] as $sm) if (isset($sm['value'], $sm['distance'])) $hsum[(string)(int)$sm['value']] = round($sm['distance'] / 1609.344, 1);
+  $steps = route_steps($f); $countries = route_countries($f);
   $pts = array(); $lastPt = null;
   foreach ($f['geometry']['coordinates'] as $c) {
     $p = array(round($c[1], 5), round($c[0], 5));
@@ -215,8 +248,8 @@ if ($a === 'route') {
   $notes = array();
   if (!empty($f['properties']['warnings'])) foreach ($f['properties']['warnings'] as $wn) $notes[] = array('code' => 'ors' . (isset($wn['code']) ? $wn['code'] : ''), 'title' => isset($wn['message']) ? $wn['message'] : '');
   $meters = isset($sum['distance']) ? $sum['distance'] : 0; $seconds = isset($sum['duration']) ? $sum['duration'] : 0;
-  @file_put_contents($routeFile, json_encode(array('pts' => $pts, 'show' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'hsum' => $hsum)));
-  out(array('ok' => true, 'rid' => $rid, 'pts' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'hsum' => $hsum));
+  @file_put_contents($routeFile, json_encode(array('pts' => $pts, 'show' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'steps' => $steps, 'countries' => $countries)));
+  out(array('ok' => true, 'rid' => $rid, 'pts' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'steps' => $steps, 'countries' => $countries));
 }
 
 if ($a === 'along') {
