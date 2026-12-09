@@ -181,7 +181,7 @@ if ($a === 'route') {
   if (isset($_GET['nf']) && $_GET['nf'] === '1') $avoid[] = 'ferries';
   if (isset($_GET['nt']) && $_GET['nt'] === '1') $avoid[] = 'tollways';
   if ($avoid) $body['options']['avoid_features'] = $avoid;
-  $rid = substr(sha1(json_encode($body)), 0, 24);
+  $rid = substr(sha1(json_encode($body) . 'v2'), 0, 24);
   $routeFile = $data . '/r-' . $rid . '.json';
   if (is_file($routeFile) && filemtime($routeFile) > time() - 86400 && ($raw = @file_get_contents($routeFile)) !== false) {
     $saved = json_decode($raw, true);
@@ -197,6 +197,10 @@ if ($a === 'route') {
   if ($st !== 200 || !isset($j['features'][0]['geometry']['coordinates'])) out(array('ok' => false, 'code' => fail_for($st)));
   $f = $j['features'][0];
   $hills = steep_stretches($f);
+  // Miles of the route at each steepness level (-5..5), for checking the hill data.
+  $hsum = array();
+  if (isset($f['properties']['extras']['steepness']['summary']) && is_array($f['properties']['extras']['steepness']['summary']))
+    foreach ($f['properties']['extras']['steepness']['summary'] as $sm) if (isset($sm['value'], $sm['distance'])) $hsum[(string)(int)$sm['value']] = round($sm['distance'] / 1609.344, 1);
   $pts = array(); $lastPt = null;
   foreach ($f['geometry']['coordinates'] as $c) {
     $p = array(round($c[1], 5), round($c[0], 5));
@@ -211,8 +215,8 @@ if ($a === 'route') {
   $notes = array();
   if (!empty($f['properties']['warnings'])) foreach ($f['properties']['warnings'] as $wn) $notes[] = array('code' => 'ors' . (isset($wn['code']) ? $wn['code'] : ''), 'title' => isset($wn['message']) ? $wn['message'] : '');
   $meters = isset($sum['distance']) ? $sum['distance'] : 0; $seconds = isset($sum['duration']) ? $sum['duration'] : 0;
-  @file_put_contents($routeFile, json_encode(array('pts' => $pts, 'show' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills)));
-  out(array('ok' => true, 'rid' => $rid, 'pts' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills));
+  @file_put_contents($routeFile, json_encode(array('pts' => $pts, 'show' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'hsum' => $hsum)));
+  out(array('ok' => true, 'rid' => $rid, 'pts' => $show, 'meters' => $meters, 'seconds' => $seconds, 'notices' => $notes, 'hills' => $hills, 'hsum' => $hsum));
 }
 
 if ($a === 'along') {
