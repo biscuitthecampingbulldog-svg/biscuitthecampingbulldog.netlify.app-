@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Biscuit's Trip Tails: RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
+<title>Biscuit's Paw Trails: RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
 <meta name="description" content="Free RV-safe route planner: enter your camper's height, width, length and weight to avoid low bridges and tight roads, with vets, weather alerts and stops on the way." />
 <link rel="canonical" href="https://biscuitthecampingbulldog.com/rv-route-planner" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Biscuit the Camping Bulldog" />
-<meta property="og:title" content="Biscuit&#39;s Trip Tails: RV-Safe Route Planner" />
+<meta property="og:title" content="Biscuit&#39;s Paw Trails: RV-Safe Route Planner" />
 <meta property="og:description" content="Plan a route that fits your camper: low bridges and tight roads avoided, with vets, weather alerts, truck stops and favorite stops along the way." />
 <meta property="og:url" content="https://biscuitthecampingbulldog.com/rv-route-planner" />
 <meta property="og:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Biscuit's Trip Tails","alternateName":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"Biscuit's Trip Tails","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
+{"@type":"WebApplication","name":"Biscuit's Paw Trails","alternateName":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"Biscuit's Paw Trails","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
 ]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6H2CSSG6B"></script>
@@ -140,12 +140,12 @@
 </header>
 <main>
   <div class="kicker">Free trip planner for RVers</div>
-  <h1>Biscuit's Trip Tails</h1>
+  <h1>Biscuit's Paw Trails</h1>
   <div class="kicker" style="margin:-2px 0 10px;color:#C6A15B">RV-safe route planner</div>
   <p>Woof! Low bridges and tight roads are no fun in a big rig. Tell me how big your camper is and where you're headed, and I'll find a route made for big vehicles, plus the vets and stops along the way.</p>
-  <div class="row" style="margin:4px 0 10px"><button type="button" class="btn ghost small" id="sharePage">Share Trip Tails with a friend</button></div>
+  <div class="row" style="margin:4px 0 10px"><button type="button" class="btn ghost small" id="sharePage">Share Paw Trails with a friend</button></div>
 
-  <div id="soon" class="soon hidden">Biscuit’s Trip Tails is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
+  <div id="soon" class="soon hidden">Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
 
   <div id="tripsCard" class="card hidden">
     <h2>My saved trips</h2>
@@ -307,7 +307,7 @@
     return fetch(API + '?' + q, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, code: 'offline' }; });
   }
   var SAY = {
-    not_ready: 'Biscuit’s Trip Tails is almost ready. My people are finishing the last setup step, so please check back soon.',
+    not_ready: 'Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon.',
     busy: "Lots of RVers are planning trips right now, so I've hit my limit for today. Please try again tomorrow.",
     offline: "I couldn't reach the map service. Check your signal and try again.",
     key_problem: "The map service didn't answer the way it should. My people have been told; please try again later.",
@@ -717,7 +717,7 @@
   function printHead() {
     if (!last) return;
     var r = last.rig;
-    $('printHead').innerHTML = '<h1>Biscuit\'s Trip Tails trip sheet</h1><p><b>From</b> ' + esc(last.from.label || last.from.title) + (last.via ? '<br><b>Stop</b> ' + esc(last.via.label || last.via.title) : '') + '<br><b>To</b> ' + esc(last.to.label || last.to.title) +
+    $('printHead').innerHTML = '<h1>Biscuit\'s Paw Trails trip sheet</h1><p><b>From</b> ' + esc(last.from.label || last.from.title) + (last.via ? '<br><b>Stop</b> ' + esc(last.via.label || last.via.title) : '') + '<br><b>To</b> ' + esc(last.to.label || last.to.title) +
       '<br><b>Rig</b> ' + ftIn(r.h) + ' tall, ' + ftIn(r.w) + ' wide, ' + Math.round(r.l) + ' ft long, ' + Math.round(r.wt).toLocaleString() + ' lb<br>Printed ' + esc(new Date().toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' })) + ' from biscuitthecampingbulldog.com/rv-route-planner</p>';
   }
   var openBefore = null;
@@ -962,18 +962,18 @@
     return u.toString();
   }
   $('share').addEventListener('click', function () {
-    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit’s Trip Tails (enter your own rig size to check it fits):' : "Biscuit's Trip Tails, the RV-safe route planner:";
+    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit’s Paw Trails (enter your own rig size to check it fits):' : "Biscuit's Paw Trails, the RV-safe route planner:";
     ev('route_share'); ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'route', item_id: 'paw_trails' });
-    if (navigator.share) { navigator.share({ title: "Biscuit's Trip Tails", text: text, url: url }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
     try { navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Share this route'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
   });
 
   $('sharePage').addEventListener('click', function () {
     var url = location.origin + '/rv-route-planner?utm_source=share&utm_medium=social&utm_campaign=paw_trails';
-    var text = "Biscuit's Trip Tails: a free RV route planner that fits your rig's height, width, length and weight, with vets and stops along the way.";
+    var text = "Biscuit's Paw Trails: a free RV route planner that fits your rig's height, width, length and weight, with vets and stops along the way.";
     ev('share', { method: navigator.share ? 'phone_share' : 'copy_link', content_type: 'page', item_id: 'paw_trails' });
-    if (navigator.share) { navigator.share({ title: "Biscuit's Trip Tails", text: text, url: url }).catch(function () {}); return; }
-    try { navigator.clipboard.writeText(text + ' ' + url); $('sharePage').textContent = 'Link copied'; setTimeout(function () { $('sharePage').textContent = 'Share Trip Tails with a friend'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url); $('sharePage').textContent = 'Link copied'; setTimeout(function () { $('sharePage').textContent = 'Share Paw Trails with a friend'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
   });
   /* Which stops people tap (group only, never the place). */
   $('lists').addEventListener('click', function (e) {
