@@ -473,8 +473,19 @@
         var n = nearRoute([it.lat, it.lng], samples); return { title: it.title, label: it.label, phone: it.phone, lat: it.lat, lng: it.lng, off: n.off, along: n.along, idx: n.idx };
       }).filter(function (it) { var k = it.title + it.lat.toFixed(3); if (seen[k]) return false; seen[k] = 1; return true; });
       items.sort(function (a, b) { return a.along - b.along; });
-      return { key: key, items: items };
+      return { key: key, items: dedupeNear(items) };
     });
+  }
+  /* drop a stop that sits within about 0.15 mi of one already listed (same place, two map names) */
+  function dedupeNear(items) {
+    var kept = [];
+    items.forEach(function (it) {
+      for (var q = kept.length - 1; q >= 0 && q >= kept.length - 6; q--) {
+        if (miles([kept[q].lat, kept[q].lng], [it.lat, it.lng]) < 0.15) { if (!kept[q].phone && it.phone) kept[q] = it; return; }
+      }
+      kept.push(it);
+    });
+    return kept;
   }
   function weatherAlong(samples) {
     var pts = thin(samples, 8), seen = {}, list = [];
@@ -637,7 +648,7 @@
         var mi = h * mph, best = null;
         pool.forEach(function (x) {
           var d = x.mi - mi, key = x.it.title + x.it.lat;
-          if (used[key] || d < -40 || d > 20) return;
+          if (used[key] || d < -60 || d > 25) return;
           var score = Math.abs(d) + (x.rest ? 0 : 8);
           if (!best || score < best.score) best = { x: x, score: score, key: key };
         });
@@ -866,7 +877,7 @@
         else if (x.key === 'truck' || x.key === 'rest') { truck = truck.concat(x.items); if (x.fail) failed = true; }
         else if (x.key) { by[x.key] = x.items; if (x.fail) failed = true; }
       });
-      if (wanted.truck) by.truck = truck.sort(function (a, b) { return a.along - b.along; }).slice(0, 40);
+      if (wanted.truck) by.truck = dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })).slice(0, 40);
       var html = '', markers = [];
       if (weather) html += weatherHtml(weather);
       var order = ['vets', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
