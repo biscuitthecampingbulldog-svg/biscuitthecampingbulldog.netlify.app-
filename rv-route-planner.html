@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
+<title>Biscuit's Paw Trails: RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
 <meta name="description" content="Free RV-safe route planner: enter your camper's height, width, length and weight to avoid low bridges and tight roads, with vets, weather alerts and stops on the way." />
 <link rel="canonical" href="https://biscuitthecampingbulldog.com/rv-route-planner" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Biscuit the Camping Bulldog" />
-<meta property="og:title" content="RV-Safe Route Planner | Biscuit the Camping Bulldog" />
+<meta property="og:title" content="Biscuit&#39;s Paw Trails: RV-Safe Route Planner" />
 <meta property="og:description" content="Plan a route that fits your camper: low bridges and tight roads avoided, with vets, weather alerts, truck stops and favorite stops along the way." />
 <meta property="og:url" content="https://biscuitthecampingbulldog.com/rv-route-planner" />
 <meta property="og:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"RV Route Planner","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
+{"@type":"WebApplication","name":"Biscuit's Paw Trails","alternateName":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"Biscuit's Paw Trails","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
 ]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6H2CSSG6B"></script>
@@ -112,10 +112,11 @@
 </header>
 <main>
   <div class="kicker">Free trip planner for RVers</div>
-  <h1>Biscuit's RV-Safe Route Planner</h1>
+  <h1>Biscuit's Paw Trails</h1>
+  <div class="kicker" style="margin:-2px 0 10px;color:#C6A15B">RV-safe route planner</div>
   <p>Woof! Low bridges and tight roads are no fun in a big rig. Tell me how big your camper is and where you're headed, and I'll find a route made for big vehicles, plus the vets and stops along the way.</p>
 
-  <div id="soon" class="soon hidden">The route planner is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
+  <div id="soon" class="soon hidden">Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
 
   <form id="f" class="card" autocomplete="off" novalidate>
     <h2>1. Your rig</h2>
@@ -268,7 +269,7 @@
     return fetch(API + '?' + q, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, code: 'offline' }; });
   }
   var SAY = {
-    not_ready: 'The route planner is almost ready. My people are finishing the last setup step, so please check back soon.',
+    not_ready: 'Biscuit’s Paw Trails is almost ready. My people are finishing the last setup step, so please check back soon.',
     busy: "Lots of RVers are planning trips right now, so I've hit my limit for today. Please try again tomorrow.",
     offline: "I couldn't reach the map service. Check your signal and try again.",
     key_problem: "The map service didn't answer the way it should. My people have been told; please try again later.",
@@ -562,9 +563,9 @@
     return u.toString();
   }
   $('share').addEventListener('click', function () {
-    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit the Camping Bulldog (enter your own rig size to check it fits):' : "Biscuit's RV-safe route planner:";
+    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit’s Paw Trails (enter your own rig size to check it fits):' : "Biscuit's Paw Trails, the RV-safe route planner:";
     ev('route_share');
-    if (navigator.share) { navigator.share({ title: "Biscuit's RV-Safe Route Planner", text: text, url: url }).catch(function () {}); return; }
+    if (navigator.share) { navigator.share({ title: "Biscuit's Paw Trails", text: text, url: url }).catch(function () {}); return; }
     try { navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Share this route'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
   });
 
