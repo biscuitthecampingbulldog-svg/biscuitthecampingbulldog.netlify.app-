@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RV-Safe Route Planner | Biscuit the Camping Bulldog</title>
+<meta name="description" content="Free RV-safe route planner: enter your camper's height, width, length and weight to avoid low bridges and tight roads, with vets, weather alerts and stops on the way." />
+<link rel="canonical" href="https://biscuitthecampingbulldog.com/rv-route-planner" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Biscuit the Camping Bulldog" />
+<meta property="og:title" content="RV-Safe Route Planner | Biscuit the Camping Bulldog" />
+<meta property="og:description" content="Plan a route that fits your camper: low bridges and tight roads avoided, with vets, weather alerts, truck stops and favorite stops along the way." />
+<meta property="og:url" content="https://biscuitthecampingbulldog.com/rv-route-planner" />
+<meta property="og:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="theme-color" content="#1A1712" />
+<link rel="icon" href="/images/favicon-round-64.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/lib/leaflet-1.9.4/leaflet.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Biscuit's RV-Safe Route Planner","url":"https://biscuitthecampingbulldog.com/rv-route-planner","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Plan a route that fits your RV's height, width, length and weight, and see vets, weather alerts, truck stops, rest areas and favorite stops along the way.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"RV Route Planner","item":"https://biscuitthecampingbulldog.com/rv-route-planner"}]}
+]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6H2CSSG6B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* Same internal-device marker as the main site: ?biscuit_internal=on / off. */
+  try {
+    var bqi = new URLSearchParams(location.search).get('biscuit_internal');
+    if (bqi === 'on') localStorage.setItem('biscuit_internal', '1');
+    if (bqi === 'off') localStorage.removeItem('biscuit_internal');
+    if (localStorage.getItem('biscuit_internal') === '1') gtag('set', { traffic_type: 'internal' });
+  } catch (e) {}
+  gtag('config', 'G-T6H2CSSG6B');
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1A1712;color:#F1EDE1;font-family:Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:#E8C98A}
+  .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid rgba(239,224,196,.14)}
+  .top img{width:44px;height:44px;border-radius:50%}
+  .top a.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:#EFE0C4;font:400 16px/1.1 'Alfa Slab One',serif}
+  .top a.back{margin-left:auto;font:600 14px Barlow,sans-serif;color:#C6A15B;text-decoration:none}
+  main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  h1{font:400 30px/1.12 'Alfa Slab One',serif;color:#EFE0C4;margin:6px 0 8px}
+  h2{font:400 21px/1.2 'Alfa Slab One',serif;color:#EFE0C4;margin:0 0 10px}
+  .kicker{font:600 13px/1.3 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C}
+  p{font-size:17px;line-height:1.5;margin:0 0 12px}
+  .card{background:#2A251D;border:1px solid rgba(239,224,196,.16);border-radius:12px;padding:16px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label.f{display:block;font:600 14px/1.3 Barlow,sans-serif;color:#E5D7BC;margin-bottom:4px}
+  .hint{font-size:13px;color:#BFB39C;margin-top:3px}
+  input[type=text],input[type=number],input[type=search]{width:100%;font:600 17px Barlow,sans-serif;padding:11px 12px;border-radius:8px;border:1px solid rgba(239,224,196,.3);background:#1A1712;color:#F1EDE1}
+  input:focus{outline:2px solid #C6A15B;outline-offset:1px}
+  .two{display:flex;gap:8px}
+  .two > div{flex:1}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checks label{display:flex;align-items:center;gap:8px;background:#1A1712;border:1px solid rgba(239,224,196,.2);border-radius:8px;padding:10px;font:600 15px/1.25 Barlow,sans-serif;cursor:pointer}
+  .checks input{width:20px;height:20px;accent-color:#C41E5F;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{border:1px solid #C6A15B;background:transparent;color:#EFE0C4;border-radius:999px;padding:7px 12px;font:600 14px Barlow,sans-serif;cursor:pointer}
+  .chip.on{background:#C6A15B;color:#1A1712}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:13px 16px;font:700 17px Barlow,sans-serif;cursor:pointer;text-decoration:none}
+  .btn.big{width:100%;background:#C41E5F;color:#fff;font-size:19px;padding:16px}
+  .btn.gold{background:#C6A15B;color:#1A1712}
+  .btn.ghost{background:transparent;border:1px solid #C6A15B;color:#EFE0C4}
+  .btn.small{padding:9px 12px;font-size:15px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .note{background:#3C5A46;color:#F1EDE1;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.45;margin-top:12px}
+  .warnbox{background:#A8352A;color:#fff;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .soon{background:#E8B84A;color:#1A1712;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .signs{background:#EFE3CE;color:#1A1712;border-radius:12px;padding:14px 16px;margin:16px 0;border-left:8px solid #A8352A}
+  .signs b{font:400 18px 'Alfa Slab One',serif;display:block;margin-bottom:4px}
+  .signs p{font-size:16px;margin:0}
+  #map{height:360px;border-radius:12px;margin-top:12px;background:#2A251D}
+  .sum{display:flex;gap:10px;margin-top:4px}
+  .sum div{flex:1;background:#1A1712;border-radius:10px;padding:10px;text-align:center}
+  .sum b{display:block;font:400 24px/1.1 'Alfa Slab One',serif;color:#EFE0C4}
+  .sum span{font:600 12px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#BFB39C}
+  .picked{font-size:15px;color:#E5D7BC;margin:6px 0 0}
+  select{width:100%;font:600 15px Barlow,sans-serif;padding:9px;border-radius:8px;background:#1A1712;color:#F1EDE1;border:1px solid rgba(239,224,196,.3);margin-top:4px}
+  details.grp{background:#1A1712;border:1px solid rgba(239,224,196,.16);border-radius:10px;margin-top:10px}
+  details.grp summary{padding:12px 14px;font:700 17px Barlow,sans-serif;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  details.grp summary::-webkit-details-marker{display:none}
+  details.grp summary .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  details.grp summary .n{margin-left:auto;font-size:14px;color:#BFB39C}
+  .item{padding:10px 14px;border-top:1px solid rgba(239,224,196,.1)}
+  .item b{display:block;font-size:16px}
+  .item .meta{font-size:14px;color:#BFB39C;margin-top:2px}
+  .item .row{margin-top:6px}
+  .tag{display:inline-block;font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#A8352A;color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+  .empty{padding:10px 14px;font-size:15px;color:#BFB39C;border-top:1px solid rgba(239,224,196,.1)}
+  .credits{font-size:13px;color:#BFB39C;line-height:1.5;margin-top:18px}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+  @media (max-width:420px){.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/"><img src="/images/biscuit-logo-2026.webp" alt="Biscuit the Camping Bulldog logo" width="44" height="44" />Biscuit the Camping Bulldog</a>
+  <a class="back" href="/">‹ Home</a>
+</header>
+<main>
+  <div class="kicker">Free trip planner for RVers</div>
+  <h1>Biscuit's RV-Safe Route Planner</h1>
+  <p>Woof! Low bridges and tight roads are no fun in a big rig. Tell me how big your camper is and where you're headed, and I'll find a route made for big vehicles, plus the vets and stops along the way.</p>
+
+  <div id="soon" class="soon hidden">The route planner is almost ready. My people are finishing the last setup step, so please check back soon. You can still use the <a href="/vets" style="color:#1A1712">vet finder</a> in the meantime.</div>
+
+  <form id="f" class="card" autocomplete="off" novalidate>
+    <h2>1. Your rig</h2>
+    <div class="grid">
+      <div>
+        <label class="f" for="hft">Height</label>
+        <div class="two"><div><input id="hft" type="number" inputmode="numeric" min="6" max="14" placeholder="ft" aria-label="Height feet" /></div><div><input id="hin" type="number" inputmode="numeric" min="0" max="11" placeholder="in" aria-label="Height inches" /></div></div>
+        <div class="hint">Measure to the top of the A/C</div>
+      </div>
+      <div>
+        <label class="f" for="wft">Width</label>
+        <div class="two"><div><input id="wft" type="number" inputmode="numeric" min="5" max="9" value="8" aria-label="Width feet" /></div><div><input id="win" type="number" inputmode="numeric" min="0" max="11" value="6" aria-label="Width inches" /></div></div>
+        <div class="hint">Most RVs are 8 ft 6 in</div>
+      </div>
+      <div>
+        <label class="f" for="len">Total length (ft)</label>
+        <input id="len" type="number" inputmode="numeric" min="10" max="80" placeholder="ft" />
+        <div class="hint">Include the truck or toad you tow</div>
+      </div>
+      <div>
+        <label class="f" for="wt">Total weight (lbs)</label>
+        <input id="wt" type="number" inputmode="numeric" min="2000" max="80000" placeholder="lbs" />
+        <div class="hint">Loaded weight, all together</div>
+      </div>
+    </div>
+    <div class="checks" style="margin-top:10px">
+      <label><input type="checkbox" id="tow" /> I'm towing a trailer or a car</label>
+      <label><input type="checkbox" id="lpg" checked /> Propane on board (skip tunnels that ban it)</label>
+      <label><input type="checkbox" id="nofer" /> No ferries, please</label>
+    </div>
+    <div class="row"><button type="button" class="btn ghost small" id="saveRig">Save my rig</button><span id="rigMsg" class="hint" style="align-self:center"></span></div>
+
+    <h2 style="margin-top:22px">2. Your trip</h2>
+    <label class="f" for="from">Starting from</label>
+    <input id="from" type="search" placeholder="Town, address or campground" />
+    <div class="row" style="margin-top:6px"><button type="button" class="btn ghost small" id="here">📍 Use my location</button></div>
+    <div id="fromPick" class="picked hidden"></div>
+
+    <label class="f" for="to" style="margin-top:14px">Going to (town, campground or park name)</label>
+    <input id="to" type="search" placeholder="Like Cades Cove Campground or Yellowstone" />
+    <div class="chips" role="group" aria-label="What kind of place">
+      <button type="button" class="chip" data-k="Campground">Campground</button>
+      <button type="button" class="chip" data-k="State Park">State park</button>
+      <button type="button" class="chip" data-k="National Park">National park</button>
+    </div>
+    <div id="toPick" class="picked hidden"></div>
+
+    <h2 style="margin-top:22px">3. Show along my route</h2>
+    <div class="checks">
+      <label><input type="checkbox" name="show" value="vets" checked /> Vets and emergency vets</label>
+      <label><input type="checkbox" name="show" value="weather" checked /> Weather alerts</label>
+      <label><input type="checkbox" name="show" value="truck" /> Truck stops and rest areas</label>
+    </div>
+
+    <h2 style="margin-top:22px">Favorite stops and overnight stays</h2>
+    <div class="checks">
+      <label><input type="checkbox" name="store" value="bucees" /> Buc-ee's</label>
+      <label><input type="checkbox" name="store" value="cracker" /> Cracker Barrel</label>
+      <label><input type="checkbox" name="store" value="campingworld" /> Camping World</label>
+      <label><input type="checkbox" name="store" value="basspro" /> Bass Pro Shops</label>
+      <label><input type="checkbox" name="store" value="cabelas" /> Cabela's</label>
+      <label><input type="checkbox" name="store" value="loves" /> Love's RV stops</label>
+    </div>
+    <div class="note">Some of these stores let RVs stay overnight, but every store sets its own rules and local laws differ. Always call the store and ask the manager before you stay the night.</div>
+
+    <div id="err" class="warnbox hidden" role="alert"></div>
+    <button type="submit" class="btn big" id="go" style="margin-top:16px">Plan my RV-safe route</button>
+  </form>
+
+  <section id="out" class="card hidden" aria-live="polite">
+    <h2>Your route</h2>
+    <div class="sum"><div><b id="miles">–</b><span>Miles</span></div><div><b id="time">–</b><span>Drive time</span></div></div>
+    <div id="notices"></div>
+    <div id="map" role="img" aria-label="Map of your route"></div>
+    <div class="row">
+      <a class="btn gold small" id="gmaps" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button type="button" class="btn ghost small" id="share">Share this route</button>
+    </div>
+    <div class="hint" style="margin-top:6px">Google Maps doesn't know how big your camper is. If it tries to send you a different way, stick with the roads on this map.</div>
+    <div id="lists"></div>
+  </section>
+
+  <div class="signs"><b>Always obey road signs</b><p>Posted signs, low-clearance warnings and road closures always win over any map, mine included. Measure your rig yourself, and if a road looks too tight, don't risk it. This is a trip planner, not turn-by-turn navigation, so please plan before you drive and never use it while driving.</p></div>
+
+  <noscript><div class="card"><p>The route planner needs JavaScript turned on. You can still use Biscuit's <a href="/vets">vet finder</a> for emergency and regular vets in all 50 states and Canada.</p></div></noscript>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <p>The route comes from HERE, a mapping company that plans routes for trucks and other big vehicles. It uses your height, width, length and weight to steer around low bridges, weight-limited bridges and roads too narrow for you. When a limit can't be avoided, I'll warn you in red.</p>
+    <p>The vets come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts come from the National Weather Service. Truck stops, rest areas and store stops come from HERE. Always call ahead, because hours and services change.</p>
+  </div>
+
+  <p class="credits">Route and place search © HERE. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Weather alerts from the National Weather Service (weather.gov). Store names belong to their owners, and these stores have not endorsed this page. Results are given as-is with no promise they're complete or current.<br />Your privacy: I don't ask who you are. Your rig size is only saved on your own phone if you tap Save my rig. Places you search are kept on our server for up to a day to save time, then deleted.</p>
+</main>
+
+<script src="/lib/leaflet-1.9.4/leaflet.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var API = '/route-api.php';
+  var $ = function (id) { return document.getElementById(id); };
+  function ev(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- HERE flexible polyline (decode and encode) ---------- */
+  var TABLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  var DEC = {}; for (var t = 0; t < TABLE.length; t++) DEC[TABLE[t]] = t;
+  function decodeFlex(str) {
+    var vals = [], res = 0, mul = 1, i, v;
+    for (i = 0; i < str.length; i++) {
+      v = DEC[str[i]]; if (v === undefined) return [];
+      res += (v & 31) * mul;
+      if (v & 32) { mul *= 32; } else { vals.push(res); res = 0; mul = 1; }
+    }
+    if (vals.length < 2) return [];
+    var header = vals[1], prec = header % 16, third = Math.floor(header / 16) % 8, f = Math.pow(10, prec);
+    var sg = function (u) { return (u % 2) ? -(u + 1) / 2 : u / 2; };
+    var pts = [], la = 0, ln = 0, k = 2;
+    while (k + 1 < vals.length) { la += sg(vals[k]); ln += sg(vals[k + 1]); k += 2; if (third) k++; pts.push([la / f, ln / f]); }
+    return pts;
+  }
+  function encU(v) { var s = ''; while (v > 31) { s += TABLE[(v % 32) + 32]; v = Math.floor(v / 32); } return s + TABLE[v]; }
+  function encS(v) { return encU(v < 0 ? -2 * v - 1 : 2 * v); }
+  function encodeFlex(pts) {
+    var s = encU(1) + encU(5), pl = 0, pg = 0;
+    pts.forEach(function (p) { var a = Math.round(p[0] * 1e5), b = Math.round(p[1] * 1e5); s += encS(a - pl) + encS(b - pg); pl = a; pg = b; });
+    return s;
+  }
+  function thin(pts, n) {
+    if (pts.length <= n) return pts.slice();
+    var out = [], step = (pts.length - 1) / (n - 1);
+    for (var i = 0; i < n; i++) out.push(pts[Math.round(i * step)]);
+    return out;
+  }
+  function miles(a, b) {
+    var R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLn = (b[1] - a[1]) * r;
+    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+  }
+  /* Where along the route (0..1) a spot sits, and how far off the route it is. */
+  function nearRoute(pt, samples) {
+    var best = Infinity, idx = 0;
+    for (var i = 0; i < samples.length; i++) { var d = miles(pt, samples[i]); if (d < best) { best = d; idx = i; } }
+    return { off: best, along: samples.length > 1 ? idx / (samples.length - 1) : 0 };
+  }
+
+  /* ---------- talking to the helper ---------- */
+  function api(params) {
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API + '?' + q, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, code: 'offline' }; });
+  }
+  var SAY = {
+    not_ready: 'The route planner is almost ready. My people are finishing the last setup step, so please check back soon.',
+    busy: "Lots of RVers are planning trips right now, so I've hit my limit for today. Please try again tomorrow.",
+    offline: "I couldn't reach the map service. Check your signal and try again.",
+    key_problem: "The map service didn't answer the way it should. My people have been told; please try again later.",
+    no_answer: "The map service didn't answer. Please try again in a minute.",
+    bad_input: 'Something in the form needs a second look. Check the sizes and places and try again.',
+    no_route: "I couldn't find a route that fits your rig between those places. Try a nearby town, or check your sizes."
+  };
+  function showErr(msg) { var e = $('err'); e.textContent = msg; e.classList.toggle('hidden', !msg); if (msg) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  api({ a: 'status' }).then(function (j) { if (j && j.code === 'not_ready') $('soon').classList.remove('hidden'); });
+
+  /* ---------- rig: saved on this phone only ---------- */
+  var RIG_IDS = ['hft', 'hin', 'wft', 'win', 'len', 'wt'];
+  try {
+    var saved = JSON.parse(localStorage.getItem('biscuit_rig') || 'null');
+    if (saved) { RIG_IDS.forEach(function (id) { if (saved[id] !== undefined && saved[id] !== '') $(id).value = saved[id]; }); ['tow', 'lpg', 'nofer'].forEach(function (id) { if (typeof saved[id] === 'boolean') $(id).checked = saved[id]; }); $('rigMsg').textContent = 'Your saved rig is filled in.'; }
+  } catch (e) {}
+  $('saveRig').addEventListener('click', function () {
+    var o = {}; RIG_IDS.forEach(function (id) { o[id] = $(id).value; }); ['tow', 'lpg', 'nofer'].forEach(function (id) { o[id] = $(id).checked; });
+    try { localStorage.setItem('biscuit_rig', JSON.stringify(o)); $('rigMsg').textContent = 'Saved on this phone.'; ev('route_rig_saved'); } catch (e) { $('rigMsg').textContent = "Couldn't save on this phone."; }
+  });
+
+  /* ---------- trip fields ---------- */
+  var here = null, fromChoice = null, toChoice = null, kind = '';
+  $('here').addEventListener('click', function () {
+    if (!navigator.geolocation) { showErr("This phone can't share its location. Type a town instead."); return; }
+    $('here').textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      here = [p.coords.latitude, p.coords.longitude];
+      $('from').value = 'My location'; fromChoice = { title: 'My location', label: '', lat: here[0], lng: here[1] };
+      $('here').textContent = '📍 Using my location';
+    }, function () { $('here').textContent = '📍 Use my location'; showErr("I couldn't get your location. Type a town instead."); }, { timeout: 15000, maximumAge: 300000 });
+  });
+  $('from').addEventListener('input', function () { fromChoice = null; $('fromPick').classList.add('hidden'); if ($('from').value !== 'My location') $('here').textContent = '📍 Use my location'; });
+  $('to').addEventListener('input', function () { toChoice = null; $('toPick').classList.add('hidden'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+    c.addEventListener('click', function () {
+      var on = !c.classList.contains('on');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (x) { x.classList.remove('on'); });
+      if (on) c.classList.add('on'); kind = on ? c.getAttribute('data-k') : ''; toChoice = null; $('toPick').classList.add('hidden');
+    });
+  });
+
+  function find(text, near) {
+    return api({ a: 'find', q: text, at: near ? near[0].toFixed(4) + ',' + near[1].toFixed(4) : '' }).then(function (j) {
+      if (!j.ok) throw j.code || 'no_answer';
+      if (!j.items.length) throw 'not_found';
+      return j.items;
+    });
+  }
+  function pickBox(boxId, items, chosen, onPick) {
+    var box = $(boxId);
+    var html = 'Using: <b>' + esc(chosen.title) + '</b>' + (chosen.label && chosen.label !== chosen.title ? ' · ' + esc(chosen.label) : '');
+    if (items.length > 1) {
+      html += '<select aria-label="Not this one? Pick another"><option value="">Not this one? Pick another…</option>' +
+        items.map(function (it, i) { return '<option value="' + i + '">' + esc(it.title + (it.label && it.label !== it.title ? ' · ' + it.label : '')) + '</option>'; }).join('') + '</select>';
+    }
+    box.innerHTML = html; box.classList.remove('hidden');
+    var sel = box.querySelector('select');
+    if (sel) sel.addEventListener('change', function () { if (sel.value !== '') onPick(items[+sel.value]); });
+  }
+
+  function rig() {
+    var hft = parseFloat($('hft').value), hin = parseFloat($('hin').value || '0'), wft = parseFloat($('wft').value), win = parseFloat($('win').value || '0');
+    var r = { h: hft + hin / 12, w: wft + win / 12, l: parseFloat($('len').value), wt: parseFloat($('wt').value) };
+    if (!(r.h >= 6 && r.h <= 14.5)) return 'Please enter your height (between 6 and 14 feet).';
+    if (!(r.w >= 5 && r.w <= 9)) return 'Please enter your width (between 5 and 9 feet).';
+    if (!(r.l >= 10 && r.l <= 80)) return 'Please enter your total length (between 10 and 80 feet).';
+    if (!(r.wt >= 2000 && r.wt <= 80000)) return 'Please enter your total weight in pounds (between 2,000 and 80,000).';
+    return r;
+  }
+
+  /* ---------- map ---------- */
+  var map = null, layer = null;
+  function drawMap(pts, markers) {
+    if (!window.L) return;
+    if (!map) {
+      map = L.map('map', { scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Route © HERE · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+    }
+    if (layer) layer.remove();
+    layer = L.layerGroup().addTo(map);
+    var line = L.polyline(pts, { color: '#C41E5F', weight: 6, opacity: .9 }).addTo(layer);
+    L.circleMarker(pts[0], { radius: 9, color: '#fff', weight: 3, fillColor: '#3C5A46', fillOpacity: 1 }).bindPopup('Start').addTo(layer);
+    L.circleMarker(pts[pts.length - 1], { radius: 9, color: '#fff', weight: 3, fillColor: '#C41E5F', fillOpacity: 1 }).bindPopup('Destination').addTo(layer);
+    (markers || []).forEach(function (m) {
+      L.circleMarker([m.lat, m.lng], { radius: 6, color: '#1A1712', weight: 1.5, fillColor: m.color, fillOpacity: .95 }).bindPopup('<b>' + esc(m.title) + '</b><br>' + esc(m.group)).addTo(layer);
+    });
+    map.fitBounds(line.getBounds(), { padding: [24, 24] });
+    setTimeout(function () { map.invalidateSize(); }, 60);
+  }
+
+  function safeMap(pts, markers) { try { drawMap(pts, markers); } catch (e) { if (window.console) console.error('map', e); } }
+
+  /* ---------- extras along the route ---------- */
+  var GROUPS = {
+    vets: { name: 'Vets and emergency vets', color: '#A8352A' },
+    truck: { name: 'Truck stops and rest areas', color: '#6E8BA8' },
+    bucees: { name: "Buc-ee's", color: '#C6A15B', re: /buc-?ee/i },
+    cracker: { name: 'Cracker Barrel', color: '#C6A15B', re: /cracker barrel/i },
+    campingworld: { name: 'Camping World', color: '#C6A15B', re: /camping world/i },
+    basspro: { name: 'Bass Pro Shops', color: '#C6A15B', re: /bass pro/i },
+    cabelas: { name: "Cabela's", color: '#C6A15B', re: /cabela/i },
+    loves: { name: "Love's RV stops", color: '#C6A15B', re: /love'?s/i }
+  };
+  function dirLink(lat, lng) { return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng; }
+  function telLink(p) { var d = String(p || '').replace(/[^\d+]/g, ''); return d.length >= 10 ? 'tel:' + d : ''; }
+  function itemHtml(it) {
+    var tel = telLink(it.phone);
+    return '<div class="item"><b>' + esc(it.title) + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</b>' +
+      '<div class="meta">' + esc(it.label || '') + (it.off != null ? (it.label ? ' · ' : '') + (it.off < 1 ? 'right by your route' : Math.round(it.off) + ' mi off your route') : '') + '</div>' +
+      '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a></div></div>';
+  }
+  function groupHtml(key, items, emptyText, open) {
+    var g = GROUPS[key] || { name: key, color: '#C6A15B' };
+    return '<details class="grp"' + (open ? ' open' : '') + '><summary><span class="dot" style="background:' + g.color + '"></span>' + esc(g.name) + '<span class="n">' + items.length + '</span></summary>' +
+      (items.length ? items.map(itemHtml).join('') : '<div class="empty">' + esc(emptyText) + '</div>') + '</details>';
+  }
+
+  var vetData = null;
+  function loadVets() {
+    if (vetData) return Promise.resolve(vetData);
+    return new Promise(function (res) {
+      if (window.BISCUIT_VET_DATA) { vetData = window.BISCUIT_VET_DATA; return res(vetData); }
+      var s = document.createElement('script'); s.src = '/vet-data.js'; s.async = true;
+      s.onload = function () { vetData = window.BISCUIT_VET_DATA || { DATA: {} }; res(vetData); };
+      s.onerror = function () { vetData = { DATA: {} }; res(vetData); };
+      document.head.appendChild(s);
+    });
+  }
+  function vetsAlong(samples) {
+    return loadVets().then(function (vd) {
+      var out = [], seen = {};
+      Object.keys(vd.DATA || {}).forEach(function (st) {
+        (vd.DATA[st] || []).forEach(function (v) {
+          if (typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
+          var key = (v.name + '|' + v.phone).toLowerCase(); if (seen[key]) return;
+          var n = nearRoute([v.lat, v.lng], samples);
+          var em = /24|emergency/i.test(v.tag || '');
+          if (n.off <= (em ? 25 : 10)) { seen[key] = 1; out.push({ title: v.name, label: v.where, phone: v.phone, lat: v.lat, lng: v.lng, tag: em ? (v.tag === 'Open 24/7' ? 'Open 24/7' : 'Emergency') : '', off: n.off, along: n.along, em: em }); }
+        });
+      });
+      out.sort(function (a, b) { return a.along - b.along; });
+      var ems = out.filter(function (x) { return x.em; }), regs = out.filter(function (x) { return !x.em; });
+      return ems.slice(0, 15).concat(regs.slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
+    });
+  }
+  function hereAlong(key, enc, mid, samples) {
+    return api({ a: 'along', t: key, r: enc, at: mid[0].toFixed(4) + ',' + mid[1].toFixed(4) }).then(function (j) {
+      if (!j.ok) return { key: key, items: [], fail: true };
+      var re = (GROUPS[key] || {}).re, seen = {};
+      var items = j.items.filter(function (it) { return !re || re.test(it.title); }).map(function (it) {
+        var n = nearRoute([it.lat, it.lng], samples); it.off = n.off; it.along = n.along; return it;
+      }).filter(function (it) { var k = it.title + it.lat.toFixed(3); if (seen[k]) return false; seen[k] = 1; return true; });
+      items.sort(function (a, b) { return a.along - b.along; });
+      return { key: key, items: items };
+    });
+  }
+  function weatherAlong(samples) {
+    var pts = thin(samples, 8), seen = {}, list = [];
+    return Promise.all(pts.map(function (p) {
+      return fetch('https://api.weather.gov/alerts/active?point=' + p[0].toFixed(4) + ',' + p[1].toFixed(4), { headers: { Accept: 'application/geo+json' } })
+        .then(function (r) { return r.ok ? r.json() : { features: [] }; }).then(function (j) {
+          (j.features || []).forEach(function (f) { var pr = f.properties || {}; if (seen[pr.id]) return; seen[pr.id] = 1; list.push({ event: pr.event, area: pr.areaDesc, sev: pr.severity, ends: pr.ends || pr.expires, head: pr.headline }); });
+        }).catch(function () {});
+    })).then(function () { return list; });
+  }
+  function weatherHtml(list) {
+    var when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    var body = list.length ? list.map(function (w) {
+      return '<div class="item"><b>' + esc(w.event) + (/Extreme|Severe/.test(w.sev || '') ? '<span class="tag">' + esc(w.sev) + '</span>' : '') + '</b><div class="meta">' + esc((w.area || '').slice(0, 160)) + (w.ends ? ' · until ' + esc(new Date(w.ends).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })) : '') + '</div></div>';
+    }).join('') : '<div class="empty">No weather alerts on your route right now (checked at ' + esc(when) + '). Weather alerts cover the U.S. only.</div>';
+    return '<details class="grp" open><summary><span class="dot" style="background:#4A7FB5"></span>Weather alerts<span class="n">' + list.length + '</span></summary>' + body + '</details>';
+  }
+
+  /* ---------- notices from the route ---------- */
+  var NOTICE = {
+    violatedVehicleRestriction: "Part of this route has a limit your rig may not fit, like a low bridge or a weight limit. Look closely at the roads before you go, and follow the posted signs.",
+    violatedBlockedRoad: 'Part of this route uses a road that may be closed. Check local road reports.',
+    violatedAvoidTunnel: 'This route may go through a tunnel. Check whether propane is allowed before you go.',
+    violatedAvoidFerry: 'This route uses a ferry.',
+    seasonalClosure: 'Part of this route may close for the season. Check before you go.',
+    tollsDataUnavailable: '',
+    violatedTransportMode: 'Part of this route may not be meant for big vehicles. Check the roads before you go.'
+  };
+  function noticesHtml(list) {
+    var msgs = {};
+    (list || []).forEach(function (n) { var m = NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
+    var keys = Object.keys(msgs);
+    return keys.map(function (m) { return '<div class="warnbox">' + esc(m) + '</div>'; }).join('');
+  }
+
+  /* ---------- plan ---------- */
+  var last = null;
+  function fmtTime(sec) { var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? h + ' h ' + m + ' m' : m + ' min'; }
+
+  function plan() {
+    showErr('');
+    var r = rig(); if (typeof r === 'string') { showErr(r); return; }
+    var fromText = $('from').value.trim(), toText = $('to').value.trim();
+    if (!fromText) { showErr('Please tell me where you are starting from, or tap Use my location.'); return; }
+    if (!toText) { showErr('Please tell me where you are going.'); return; }
+    var go = $('go'); go.disabled = true; go.innerHTML = '<span class="spin"></span> Planning your route…';
+    var done = function () { go.disabled = false; go.textContent = 'Plan my RV-safe route'; };
+
+    var toQuery = toText + (kind && toText.toLowerCase().indexOf(kind.toLowerCase()) < 0 ? ' ' + kind : '');
+    var pFrom = fromChoice ? Promise.resolve(null) : find(fromText, here);
+    pFrom.then(function (items) {
+      if (items) { fromChoice = items[0]; pickBox('fromPick', items, fromChoice, function (it) { fromChoice = it; plan(); }); }
+      if (toChoice) return null;
+      return find(toQuery, [fromChoice.lat, fromChoice.lng]);
+    }).then(function (items) {
+      if (items) { toChoice = items[0]; pickBox('toPick', items, toChoice, function (it) { toChoice = it; plan(); }); }
+      return api({ a: 'route', o: fromChoice.lat + ',' + fromChoice.lng, d: toChoice.lat + ',' + toChoice.lng, h: r.h.toFixed(2), w: r.w.toFixed(2), l: r.l, wt: r.wt, tr: $('tow').checked ? 1 : 0, lpg: $('lpg').checked ? 1 : 0, nf: $('nofer').checked ? 1 : 0 });
+    }).then(function (j) {
+      if (!j.ok) throw j.code || 'no_answer';
+      var pts = []; j.polylines.forEach(function (pl) { pts = pts.concat(decodeFlex(pl)); });
+      if (pts.length < 2) throw 'no_route';
+      last = { pts: pts, from: fromChoice, to: toChoice, rig: r };
+      $('out').classList.remove('hidden');
+      $('miles').textContent = Math.round(j.meters / 1609.344).toLocaleString();
+      $('time').textContent = fmtTime(j.seconds);
+      $('notices').innerHTML = noticesHtml(j.notices);
+      $('gmaps').href = gmapsLink(pts);
+      safeMap(pts, []);
+      $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length });
+      done();
+      extras(pts);
+    }).catch(function (code) {
+      done();
+      if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
+      if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");
+      else showErr(SAY[code] || SAY.no_answer);
+      if (code === 'not_ready') $('soon').classList.remove('hidden');
+    });
+  }
+
+  function extras(pts) {
+    var wanted = {}; Array.prototype.forEach.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { wanted[c.value] = true; });
+    var samples = thin(pts, 400), lists = $('lists');
+    lists.innerHTML = Object.keys(wanted).length ? '<p class="hint" style="margin-top:14px"><span class="spin" style="border-top-color:#C6A15B"></span> Looking for stops along your route…</p>' : '';
+    var enc = encodeFlex(thin(pts, 300)), mid = pts[Math.floor(pts.length / 2)];
+    var jobs = [];
+    if (wanted.weather) jobs.push(weatherAlong(samples).then(function (l) { return { weather: l }; }));
+    if (wanted.vets) jobs.push(vetsAlong(samples).then(function (l) { return { vets: l }; }));
+    if (wanted.truck) { jobs.push(hereAlong('truck', enc, mid, samples)); jobs.push(hereAlong('rest', enc, mid, samples)); }
+    ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(hereAlong(k, enc, mid, samples)); });
+    Promise.all(jobs).then(function (res) {
+      var by = {}, weather = null, truck = [], failed = false;
+      res.forEach(function (x) {
+        if (x.weather) weather = x.weather; else if (x.vets) by.vets = x.vets;
+        else if (x.key === 'truck' || x.key === 'rest') { truck = truck.concat(x.items); if (x.fail) failed = true; }
+        else if (x.key) { by[x.key] = x.items; if (x.fail) failed = true; }
+      });
+      if (wanted.truck) by.truck = truck.sort(function (a, b) { return a.along - b.along; }).slice(0, 40);
+      var html = '', markers = [];
+      if (weather) html += weatherHtml(weather);
+      var order = ['vets', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
+      order.forEach(function (k) {
+        if (!wanted[k]) return;
+        var items = by[k];
+        if (!items) { html += groupHtml(k, [], "I couldn't load these right now. Please try again later.", false); return; }
+        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : 'None found near this route.', k === 'vets');
+        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color }); });
+      });
+      if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
+      if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
+      if (wanted.vets) html += '<p class="hint" style="margin-top:8px">Need a vet somewhere else? Use the <a href="/vets">vet finder</a>.</p>';
+      lists.innerHTML = html;
+      safeMap(pts, markers);
+    });
+  }
+
+  function gmapsLink(pts) {
+    var wp = [];
+    for (var i = 1; i <= 8; i++) { var p = pts[Math.round(i * (pts.length - 1) / 9)]; wp.push(p[0].toFixed(5) + ',' + p[1].toFixed(5)); }
+    var a = pts[0], b = pts[pts.length - 1];
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + a[0].toFixed(5) + ',' + a[1].toFixed(5) + '&destination=' + b[0].toFixed(5) + ',' + b[1].toFixed(5) + '&waypoints=' + encodeURIComponent(wp.join('|')) + '&travelmode=driving';
+  }
+  $('gmaps').addEventListener('click', function () { ev('route_google_maps'); });
+
+  /* ---------- share ---------- */
+  function shareUrl() {
+    var u = new URL(location.origin + '/rv-route-planner');
+    if (last) {
+      u.searchParams.set('fn', last.from.title); u.searchParams.set('fl', last.from.lat.toFixed(5) + ',' + last.from.lng.toFixed(5));
+      u.searchParams.set('tn', last.to.title); u.searchParams.set('tl', last.to.lat.toFixed(5) + ',' + last.to.lng.toFixed(5));
+    }
+    u.searchParams.set('utm_source', 'share'); u.searchParams.set('utm_medium', 'social'); u.searchParams.set('utm_campaign', 'route_planner');
+    return u.toString();
+  }
+  $('share').addEventListener('click', function () {
+    var url = shareUrl(), text = last ? 'RV-safe route to ' + last.to.title + ', planned with Biscuit the Camping Bulldog (enter your own rig size to check it fits):' : "Biscuit's RV-safe route planner:";
+    ev('route_share');
+    if (navigator.share) { navigator.share({ title: "Biscuit's RV-Safe Route Planner", text: text, url: url }).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(text + ' ' + url); $('share').textContent = 'Link copied'; setTimeout(function () { $('share').textContent = 'Share this route'; }, 2500); } catch (e) { prompt('Copy this link:', url); }
+  });
+
+  /* A shared link fills in the trip; the visitor still enters their own rig size. */
+  (function () {
+    var q = new URLSearchParams(location.search), ll = /^(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)$/;
+    var fn = q.get('fn'), fl = q.get('fl'), tn = q.get('tn'), tl = q.get('tl'), m1 = ll.exec(fl || ''), m2 = ll.exec(tl || '');
+    if (fn && m1) { $('from').value = fn.slice(0, 120); fromChoice = { title: fn.slice(0, 120), label: '', lat: +m1[1], lng: +m1[2] }; }
+    if (tn && m2) { $('to').value = tn.slice(0, 120); toChoice = { title: tn.slice(0, 120), label: '', lat: +m2[1], lng: +m2[2] }; }
+  })();
+
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); plan(); });
+})();
+</script>
+</body>
+</html>

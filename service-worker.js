@@ -1,7 +1,7 @@
 // Biscuit the Camping Bulldog -- offline support.
 // Bump CACHE_VERSION any time the site's core files change materially,
 // so visitors' phones pick up the new version instead of a stale cache.
-const CACHE_VERSION = 'biscuit-v37';
+const CACHE_VERSION = 'biscuit-v38';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -57,6 +57,8 @@ self.addEventListener('fetch', (event) => {
   // Only manage our own files -- let cross-origin requests (fonts, analytics,
   // the React library) pass straight through to the network/browser cache.
   if (url.origin !== self.location.origin) return;
+  // The route planner's helper always answers fresh (added 2026-12-09).
+  if (url.pathname === '/route-api.php') return;
 
   // Pages, scripts and data: always try the network first so visitors see
   // the newest version; fall back to the saved copy only when offline.
