@@ -211,7 +211,7 @@
       <a class="btn gold small" id="gmaps" target="_blank" rel="noopener">Open in Google Maps</a>
       <button type="button" class="btn ghost small" id="share">Share this route</button>
     </div>
-    <div class="hint" style="margin-top:6px">Google Maps doesn't know how big your camper is. If it tries to send you a different way, stick with the roads on this map.</div>
+    <div class="hint" style="margin-top:6px">This sends your safe route to the Google Maps app with up to 9 checkpoints at its main turns. Google Maps doesn't know how big your camper is, and it picks its own roads between checkpoints and if you miss a turn. If it tries to send you a different way, stick with the roads on this map.</div>
     <div id="dest"></div>
     <div id="hills"></div>
     <div id="nights"></div>
@@ -651,11 +651,35 @@
     });
   }
 
+  /* Google Maps gets up to 9 checkpoints (the most its app allows) picked where our safe route
+     bends the most, so Google follows our roads at the turns that matter. Between checkpoints,
+     and if the driver misses a turn, Google picks its own roads. */
+  function keyPoints(pts, n) {
+    var keep = [0, pts.length - 1];
+    function off(p, a, b) {
+      var k = Math.cos(a[0] * Math.PI / 180), ax = a[1] * k, ay = a[0], bx = b[1] * k - ax, by = b[0] - ay, px = p[1] * k - ax, py = p[0] - ay;
+      var L = bx * bx + by * by, t = L ? Math.max(0, Math.min(1, (px * bx + py * by) / L)) : 0;
+      return Math.sqrt(Math.pow(px - t * bx, 2) + Math.pow(py - t * by, 2));
+    }
+    while (keep.length < n + 2) {
+      keep.sort(function (x, y) { return x - y; });
+      var best = -1, bestI = -1;
+      for (var s = 0; s < keep.length - 1; s++) {
+        for (var i = keep[s] + 1; i < keep[s + 1]; i++) { var d = off(pts[i], pts[keep[s]], pts[keep[s + 1]]); if (d > best) { best = d; bestI = i; } }
+      }
+      if (bestI < 0) break;
+      keep.push(bestI);
+    }
+    keep.sort(function (x, y) { return x - y; });
+    return keep.slice(1, -1).map(function (i) { return pts[i]; });
+  }
   function gmapsLink(pts) {
-    var wp = [];
-    for (var i = 1; i <= 8; i++) { var p = pts[Math.round(i * (pts.length - 1) / 9)]; wp.push(p[0].toFixed(5) + ',' + p[1].toFixed(5)); }
-    var a = pts[0], b = pts[pts.length - 1];
-    return 'https://www.google.com/maps/dir/?api=1&origin=' + a[0].toFixed(5) + ',' + a[1].toFixed(5) + '&destination=' + b[0].toFixed(5) + ',' + b[1].toFixed(5) + '&waypoints=' + encodeURIComponent(wp.join('|')) + '&travelmode=driving';
+    var wp = keyPoints(pts, 9).map(function (p) { return p[0].toFixed(5) + ',' + p[1].toFixed(5); });
+    var a = pts[0], b = pts[pts.length - 1], avoid = [];
+    if ($('notoll').checked) avoid.push('tolls');
+    if ($('nofer').checked) avoid.push('ferries');
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + a[0].toFixed(5) + ',' + a[1].toFixed(5) + '&destination=' + b[0].toFixed(5) + ',' + b[1].toFixed(5) +
+      (wp.length ? '&waypoints=' + encodeURIComponent(wp.join('|')) : '') + (avoid.length ? '&avoid=' + encodeURIComponent(avoid.join(',')) : '') + '&travelmode=driving';
   }
   $('gmaps').addEventListener('click', function () { ev('route_google_maps'); });
 
