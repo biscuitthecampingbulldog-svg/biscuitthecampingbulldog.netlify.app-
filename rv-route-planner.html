@@ -143,7 +143,6 @@
       </div>
     </div>
     <div class="checks" style="margin-top:10px">
-      <label><input type="checkbox" id="tow" /> I'm towing a trailer or a car</label>
       <label><input type="checkbox" id="lpg" checked /> Propane on board (skip tunnels that ban it)</label>
       <label><input type="checkbox" id="nofer" /> No ferries, please</label>
     </div>
@@ -205,11 +204,12 @@
 
   <div class="card">
     <h2>How it works</h2>
-    <p>The route comes from HERE, a mapping company that plans routes for trucks and other big vehicles. It uses your height, width, length and weight to steer around low bridges, weight-limited bridges and roads too narrow for you. When a limit can't be avoided, I'll warn you in red.</p>
-    <p>The vets come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts come from the National Weather Service. Truck stops, rest areas and store stops come from HERE. Always call ahead, because hours and services change.</p>
+    <p>The route comes from openrouteservice, a free route planner for trucks and other big vehicles run by HeiGIT, a non-profit. It uses your height, width, length and weight to steer around low bridges, weight limits and roads too narrow for you. If no road fits your rig, I'll tell you instead of guessing.</p>
+    <p>Its road limits come from OpenStreetMap, a map made by volunteers, so not every low bridge is marked yet. Use this planner along with the posted signs and your own eyes, never as your only guide.</p>
+    <p>The vets come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts come from the National Weather Service. Truck stops, rest areas and store stops come from OpenStreetMap through openrouteservice, so some may be missing. Always call ahead, because hours and services change.</p>
   </div>
 
-  <p class="credits">Route and place search © HERE. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Weather alerts from the National Weather Service (weather.gov). Store names belong to their owners, and these stores have not endorsed this page. Results are given as-is with no promise they're complete or current.<br />Your privacy: I don't ask who you are. Your rig size is only saved on your own phone if you tap Save my rig. Places you search are kept on our server for up to a day to save time, then deleted.</p>
+  <p class="credits">Routes and place search © openrouteservice by HeiGIT | Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Route results are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Weather alerts from the National Weather Service (weather.gov). Store names belong to their owners, and these stores have not endorsed this page. Results are given as-is with no promise they're complete or current.<br />Your privacy: I don't ask who you are. Your rig size is only saved on your own phone if you tap Save my rig. Places you search are kept on our server for up to a day to save time, then deleted.</p>
 </main>
 
 <script src="/lib/leaflet-1.9.4/leaflet.js" defer></script>
@@ -221,30 +221,6 @@
   function ev(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  /* ---------- HERE flexible polyline (decode and encode) ---------- */
-  var TABLE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  var DEC = {}; for (var t = 0; t < TABLE.length; t++) DEC[TABLE[t]] = t;
-  function decodeFlex(str) {
-    var vals = [], res = 0, mul = 1, i, v;
-    for (i = 0; i < str.length; i++) {
-      v = DEC[str[i]]; if (v === undefined) return [];
-      res += (v & 31) * mul;
-      if (v & 32) { mul *= 32; } else { vals.push(res); res = 0; mul = 1; }
-    }
-    if (vals.length < 2) return [];
-    var header = vals[1], prec = header % 16, third = Math.floor(header / 16) % 8, f = Math.pow(10, prec);
-    var sg = function (u) { return (u % 2) ? -(u + 1) / 2 : u / 2; };
-    var pts = [], la = 0, ln = 0, k = 2;
-    while (k + 1 < vals.length) { la += sg(vals[k]); ln += sg(vals[k + 1]); k += 2; if (third) k++; pts.push([la / f, ln / f]); }
-    return pts;
-  }
-  function encU(v) { var s = ''; while (v > 31) { s += TABLE[(v % 32) + 32]; v = Math.floor(v / 32); } return s + TABLE[v]; }
-  function encS(v) { return encU(v < 0 ? -2 * v - 1 : 2 * v); }
-  function encodeFlex(pts) {
-    var s = encU(1) + encU(5), pl = 0, pg = 0;
-    pts.forEach(function (p) { var a = Math.round(p[0] * 1e5), b = Math.round(p[1] * 1e5); s += encS(a - pl) + encS(b - pg); pl = a; pg = b; });
-    return s;
-  }
   function thin(pts, n) {
     if (pts.length <= n) return pts.slice();
     var out = [], step = (pts.length - 1) / (n - 1);
@@ -275,7 +251,8 @@
     key_problem: "The map service didn't answer the way it should. My people have been told; please try again later.",
     no_answer: "The map service didn't answer. Please try again in a minute.",
     bad_input: 'Something in the form needs a second look. Check the sizes and places and try again.',
-    no_route: "I couldn't find a route that fits your rig between those places. Try a nearby town, or check your sizes."
+    no_route: "I couldn't find a route that fits your rig between those places. Try a nearby town, or check your sizes.",
+    too_far: 'That trip is too long to plan in one go. Try planning it in two or three legs.'
   };
   function showErr(msg) { var e = $('err'); e.textContent = msg; e.classList.toggle('hidden', !msg); if (msg) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
@@ -285,10 +262,10 @@
   var RIG_IDS = ['hft', 'hin', 'wft', 'win', 'len', 'wt'];
   try {
     var saved = JSON.parse(localStorage.getItem('biscuit_rig') || 'null');
-    if (saved) { RIG_IDS.forEach(function (id) { if (saved[id] !== undefined && saved[id] !== '') $(id).value = saved[id]; }); ['tow', 'lpg', 'nofer'].forEach(function (id) { if (typeof saved[id] === 'boolean') $(id).checked = saved[id]; }); $('rigMsg').textContent = 'Your saved rig is filled in.'; }
+    if (saved) { RIG_IDS.forEach(function (id) { if (saved[id] !== undefined && saved[id] !== '') $(id).value = saved[id]; }); ['lpg', 'nofer'].forEach(function (id) { if (typeof saved[id] === 'boolean') $(id).checked = saved[id]; }); $('rigMsg').textContent = 'Your saved rig is filled in.'; }
   } catch (e) {}
   $('saveRig').addEventListener('click', function () {
-    var o = {}; RIG_IDS.forEach(function (id) { o[id] = $(id).value; }); ['tow', 'lpg', 'nofer'].forEach(function (id) { o[id] = $(id).checked; });
+    var o = {}; RIG_IDS.forEach(function (id) { o[id] = $(id).value; }); ['lpg', 'nofer'].forEach(function (id) { o[id] = $(id).checked; });
     try { localStorage.setItem('biscuit_rig', JSON.stringify(o)); $('rigMsg').textContent = 'Saved on this phone.'; ev('route_rig_saved'); } catch (e) { $('rigMsg').textContent = "Couldn't save on this phone."; }
   });
 
@@ -348,7 +325,7 @@
     if (!window.L) return;
     if (!map) {
       map = L.map('map', { scrollWheelZoom: false });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Route © HERE · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: 'Route © openrouteservice by HeiGIT · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
     }
     if (layer) layer.remove();
     layer = L.layerGroup().addTo(map);
@@ -417,8 +394,8 @@
       return ems.slice(0, 15).concat(regs.slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
     });
   }
-  function hereAlong(key, enc, mid, samples) {
-    return api({ a: 'along', t: key, r: enc, at: mid[0].toFixed(4) + ',' + mid[1].toFixed(4) }).then(function (j) {
+  function stopsAlong(key, rid, samples) {
+    return api({ a: 'along', t: key, rid: rid }).then(function (j) {
       if (!j.ok) return { key: key, items: [], fail: true };
       var re = (GROUPS[key] || {}).re, seen = {};
       var items = j.items.filter(function (it) { return !re || re.test(it.title); }).map(function (it) {
@@ -447,6 +424,7 @@
 
   /* ---------- notices from the route ---------- */
   var NOTICE = {
+    ors1: 'Part of this route has roads with access limits. Look closely at the roads before you go, and follow the posted signs.',
     violatedVehicleRestriction: "Part of this route has a limit your rig may not fit, like a low bridge or a weight limit. Look closely at the roads before you go, and follow the posted signs.",
     violatedBlockedRoad: 'Part of this route uses a road that may be closed. Check local road reports.',
     violatedAvoidTunnel: 'This route may go through a tunnel. Check whether propane is allowed before you go.',
@@ -483,12 +461,12 @@
       return find(toQuery, [fromChoice.lat, fromChoice.lng]);
     }).then(function (items) {
       if (items) { toChoice = items[0]; pickBox('toPick', items, toChoice, function (it) { toChoice = it; plan(); }); }
-      return api({ a: 'route', o: fromChoice.lat + ',' + fromChoice.lng, d: toChoice.lat + ',' + toChoice.lng, h: r.h.toFixed(2), w: r.w.toFixed(2), l: r.l, wt: r.wt, tr: $('tow').checked ? 1 : 0, lpg: $('lpg').checked ? 1 : 0, nf: $('nofer').checked ? 1 : 0 });
+      return api({ a: 'route', o: fromChoice.lat + ',' + fromChoice.lng, d: toChoice.lat + ',' + toChoice.lng, h: r.h.toFixed(2), w: r.w.toFixed(2), l: r.l, wt: r.wt, lpg: $('lpg').checked ? 1 : 0, nf: $('nofer').checked ? 1 : 0 });
     }).then(function (j) {
       if (!j.ok) throw j.code || 'no_answer';
-      var pts = []; j.polylines.forEach(function (pl) { pts = pts.concat(decodeFlex(pl)); });
+      var pts = j.pts || [];
       if (pts.length < 2) throw 'no_route';
-      last = { pts: pts, from: fromChoice, to: toChoice, rig: r };
+      last = { pts: pts, rid: j.rid, from: fromChoice, to: toChoice, rig: r };
       $('out').classList.remove('hidden');
       $('miles').textContent = Math.round(j.meters / 1609.344).toLocaleString();
       $('time').textContent = fmtTime(j.seconds);
@@ -498,7 +476,7 @@
       $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
       ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length });
       done();
-      extras(pts);
+      extras(pts, j.rid);
     }).catch(function (code) {
       done();
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
@@ -508,16 +486,15 @@
     });
   }
 
-  function extras(pts) {
+  function extras(pts, rid) {
     var wanted = {}; Array.prototype.forEach.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { wanted[c.value] = true; });
     var samples = thin(pts, 400), lists = $('lists');
     lists.innerHTML = Object.keys(wanted).length ? '<p class="hint" style="margin-top:14px"><span class="spin" style="border-top-color:#C6A15B"></span> Looking for stops along your route…</p>' : '';
-    var enc = encodeFlex(thin(pts, 300)), mid = pts[Math.floor(pts.length / 2)];
     var jobs = [];
     if (wanted.weather) jobs.push(weatherAlong(samples).then(function (l) { return { weather: l }; }));
     if (wanted.vets) jobs.push(vetsAlong(samples).then(function (l) { return { vets: l }; }));
-    if (wanted.truck) { jobs.push(hereAlong('truck', enc, mid, samples)); jobs.push(hereAlong('rest', enc, mid, samples)); }
-    ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(hereAlong(k, enc, mid, samples)); });
+    if (wanted.truck) { jobs.push(stopsAlong('truck', rid, samples)); jobs.push(stopsAlong('rest', rid, samples)); }
+    ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(stopsAlong(k, rid, samples)); });
     Promise.all(jobs).then(function (res) {
       var by = {}, weather = null, truck = [], failed = false;
       res.forEach(function (x) {
