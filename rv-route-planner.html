@@ -247,7 +247,7 @@
       <button type="button" class="btn ghost small" id="saveTrip">Save this trip</button>
       <button type="button" class="btn ghost small" id="printTrip">Print trip sheet</button>
     </div>
-    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">This sends your safe route to the Google Maps app with up to 9 checkpoints along it. Google Maps shows each checkpoint as a stop, so just keep driving through them. Google Maps doesn't know how big your camper is, and it picks its own roads between checkpoints and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
+    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">This sends your safe route to the Google Maps app with up to 9 checkpoints along it, including your pet break stops. Google Maps shows each checkpoint as a stop, so just keep driving through them. Google Maps doesn't know how big your camper is, and it picks its own roads between checkpoints and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
     <div id="dest"></div>
     <div id="border"></div>
     <div id="hills"></div>
@@ -654,7 +654,7 @@
         });
         if (best) used[best.key] = 1;
         var j = 0; while (j < cum.length - 1 && cum[j] * scale < mi) j++;
-        return { n: n + 1, h: h, mile: Math.round(best ? best.x.mi : mi), stop: best ? best.x.it : null, lat: samples[j][0], lng: samples[j][1] };
+        return { n: n + 1, h: h, mile: Math.round(best ? best.x.mi : mi), stop: best ? best.x.it : null, rest: best ? best.x.rest : false, lat: samples[j][0], lng: samples[j][1] };
       });
       return { list: list, fail: res.some(function (r) { return r.fail; }) };
     });
@@ -858,7 +858,11 @@
     petBreaks(seconds, totalMi, samples, rid, !!wanted.truck).then(function (b) {
       if (!last || last.rid !== myRid) return;
       $('breaks').innerHTML = breaksHtml(b);
-      if (b.list) { extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C' }; }); safeMap(pts, allMarkers()); }
+      if (b.list) {
+        extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C' }; }); safeMap(pts, allMarkers());
+        last.breakStops = b.list.filter(function (x) { return x.stop; }).map(function (x) { return x.stop; });
+        $('gmaps').href = gmapsLink(pts);
+      }
     });
     var nightJob = perDay ? overnights(pts, perDay, totalMi) : Promise.resolve(null);
     nightJob.then(function (nights) {
@@ -926,7 +930,7 @@
       if (bestI < 0 || best < 0.0005) break;
       keep[bestI] = 1;
     }
-    return Object.keys(keep).map(Number).sort(function (x, y) { return x - y; }).slice(1, -1).map(function (k) { return pts[k]; });
+    return Object.keys(keep).map(Number).sort(function (x, y) { return x - y; }).slice(1, -1).slice(0, n);
   }
   /* Start and end go to Google by name (like "Gatlinburg, TN, USA") so its screen reads well;
      a spot with no full name, like My location, goes as a map spot. */
@@ -941,7 +945,20 @@
       for (var i = 0; i < pts.length; i++) { var d = miles(pts[i], [last.via.lat, last.via.lng]); if (d < bd) { bd = d; bi = i; } }
       forced.push(bi);
     }
-    var wp = keyPoints(pts, 9, forced).map(function (p) { return p[0].toFixed(5) + ',' + p[1].toFixed(5); });
+    /* Pet break stops go in as the real stop (the truck stop or rest area itself), so Google takes the
+       driver right into the lot. Only stops within about a mile of our road, and not within 10 miles of
+       the start or the end (map data there can be a city address, not a highway stop). At most 6. */
+    var real = {}, cum = [0];
+    for (var c = 1; c < pts.length; c++) cum[c] = cum[c - 1] + miles(pts[c - 1], pts[c]);
+    var total = cum[cum.length - 1], picks = [];
+    ((last && last.breakStops) || []).forEach(function (s) {
+      var bi = 0, bd = Infinity;
+      for (var q = 0; q < pts.length; q++) { var dq = miles(pts[q], [s.lat, s.lng]); if (dq < bd) { bd = dq; bi = q; } }
+      if (bd <= 1 && cum[bi] > 10 && total - cum[bi] > 10 && !real[bi]) { real[bi] = s; picks.push(bi); }
+    });
+    if (picks.length > 6) picks = [0, 1, 2, 3, 4, 5].map(function (k) { return picks[Math.round(k * (picks.length - 1) / 5)]; });
+    forced = forced.concat(picks);
+    var wp = keyPoints(pts, 9, forced).map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
     var avoid = [];
     if ($('notoll').checked) avoid.push('tolls');
     if ($('nofer').checked) avoid.push('ferries');
