@@ -222,13 +222,13 @@
   }
 
   /* ---------- results ---------- */
-  function telLink(p) {
-    var first = String(p || '').split(/[\/;]|\bor\b|,/)[0];
+  function telLink(p, i) {
+    var first = String(p || '').split(/[\/;]|\bor\b|,/)[i || 0] || '';
     var d = first.replace(/\s*(x|ext\.?)\s*\d+.*$/i, '').replace(/[^\d]/g, '');
     if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
     return d.length === 10 ? 'tel:+1' + d : '';
   }
-  function showPhone(p) { var d = telLink(p).slice(6); return d ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : ''; }
+  function showPhone(p, i) { var d = telLink(p, i).slice(6); return d ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : ''; }
   function fixLink(t) {
     var subj = "Pit Crew listing fix: " + t.name + (t.state ? ' (' + t.state + ')' : '');
     var body = "Hi Biscuit,\n\nPlease update this Pit Crew listing:\n" + t.name + (t.town ? ', ' + t.town : '') + (t.state ? ', ' + t.state : '') +
@@ -236,7 +236,8 @@
     return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
   }
   function itemHtml(t) {
-    var tel = telLink(t.phone), mob = t.group === 'mobile';
+    var tel = telLink(t.phone), tel2 = telLink(t.phone, 1), mob = t.group === 'mobile';
+    if (tel2 === tel) tel2 = '';
     var where = [t.town, t.state].filter(Boolean).join(', ');
     var dist = t.mi != null ? (t.mi < 1 ? 'less than 1 mile away' : 'about ' + Math.round(t.mi) + ' mi away') : '';
     var meta = (mob ? (where ? 'Based in ' + where : 'Home town not listed') : where) + (dist ? ' · ' + dist : '');
@@ -246,8 +247,9 @@
     return '<div class="item"><b>' + esc(t.name) + (t.emergency === 'yes' ? '<span class="tag">Emergency</span>' : '') + '</b>' +
       '<div class="meta">' + esc(meta) + '</div>' +
       (extra.length ? '<div class="meta">' + esc(extra.join(' · ')) + '</div>' : '') +
-      (tel ? '<div class="ph">' + esc(showPhone(t.phone)) + '</div>' : '<div class="meta">No phone listed. Try their website.</div>') +
+      (tel ? '<div class="ph">' + esc(showPhone(t.phone)) + (tel2 ? ' or ' + esc(showPhone(t.phone, 1)) : '') + '</div>' : '<div class="meta">No phone listed. Try their website.</div>') +
       '<div class="row">' + (tel ? '<a class="btn gold small" data-ev="call" href="' + tel + '">Call</a>' : '') +
+      (tel && tel2 ? '<a class="btn gold small" data-ev="call" href="' + tel2 + '">Call 2nd number</a>' : '') +
       (t.website ? '<a class="btn ghost small" data-ev="web" target="_blank" rel="noopener nofollow" href="' + esc(t.website) + '">Website</a>' : '') +
       (!mob && t.lat != null ? '<a class="btn ghost small" data-ev="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + t.lat + ',' + t.lng + '">Directions</a>' : '') + '</div>' +
       '<a class="fix" data-ev="fix" href="' + esc(fixLink(t)) + '">Is this your business? Fix this listing</a></div>';
