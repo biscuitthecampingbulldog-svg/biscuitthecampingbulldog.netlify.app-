@@ -177,7 +177,7 @@ function places($j) {
     $res[] = array('title' => isset($p['name']) ? $p['name'] : (isset($p['label']) ? $p['label'] : ''), 'label' => isset($p['label']) ? $p['label'] : '',
       'lat' => (float)$f['geometry']['coordinates'][1], 'lng' => (float)$f['geometry']['coordinates'][0], 'phone' => isset($p['addendum']['osm']['phone']) ? $p['addendum']['osm']['phone'] : '',
       'layer' => isset($p['layer']) ? $p['layer'] : '', 'st' => isset($p['region_a']) ? strtoupper($p['region_a']) : '', 'cc' => isset($p['country_a']) ? strtoupper($p['country_a']) : '',
-      'conf' => isset($p['confidence']) ? (float)$p['confidence'] : 0);
+      'conf' => isset($p['confidence']) ? (float)$p['confidence'] : 0, 'county' => isset($p['county']) ? $p['county'] : '');
   }
   return $res;
 }
@@ -424,9 +424,14 @@ if ($a === 'find') {
     $same = $adds; $rest = $others;
     $sure = count($adds) === 1 && $adds[0]['conf'] >= 0.8 || count($adds) > 1 && $adds[0]['conf'] >= 0.9 && $adds[1]['conf'] < 0.8;
   }
-  // One town per state is enough in a pick list.
-  if (!$sure && count($same) > 1) { $byst = array(); $one = array(); foreach ($same as $it) { if (isset($byst[$it['st']])) continue; $byst[$it['st']] = 1; $one[] = $it; } $same = $one; $rest = array(); }
+  // Towns with that name far apart in the same state (Texas has three Pine Springs) are not sure either.
+  if ($sure) { foreach ($same as $it) { if ($isTown($it) && $isTown($same[0]) && (abs($it['lat'] - $same[0]['lat']) > 0.3 || abs($it['lng'] - $same[0]['lng']) > 0.3)) { $sure = false; break; } } }
+  // In a pick list, one entry per place (things a few miles apart count as one).
+  if (!$sure && count($same) > 1) { $one = array(); foreach ($same as $it) { $dup = false; foreach ($one as $o) { if ($o['st'] === $it['st'] && abs($o['lat'] - $it['lat']) < 0.3 && abs($o['lng'] - $it['lng']) < 0.3) { $dup = true; break; } } if (!$dup) $one[] = $it; } $same = $one; $rest = array(); }
   $keep = array_slice(array_merge($same, $rest), 0, 8);
+  // Same name twice in a list: add the county so they can tell them apart.
+  $cnt = array(); foreach ($keep as $it) { $cnt[$it['label']] = isset($cnt[$it['label']]) ? $cnt[$it['label']] + 1 : 1; }
+  foreach ($keep as $i => $it) { if ($cnt[$it['label']] > 1 && !empty($it['county']) && stripos($it['label'], $it['county']) === false) $keep[$i]['label'] = $it['title'] . ', ' . $it['county'] . ', ' . $it['st']; }
   if (!$keep) out(array('ok' => true, 'sure' => false, 'items' => array()));
   $enc = json_encode(array('ok' => true, 'sure' => $sure, 'items' => $keep), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
   @file_put_contents($cacheFile, $enc);
