@@ -1,4 +1,4 @@
-/* Biscuit's Pit Crew (RV Tech Finder) data, version 2. STAGING ONLY - not on the live site yet.
+/* Biscuit's Pit Crew (RV Tech Finder) data, version 2.
    Listings researched by Campfire (Muse), Dec 2026 (V2: service areas and certifications cleaned by Campfire);
    Joel (Broken Tree RV) hand-verified by Jeffrey.
    Fields follow Campfire's plan, section 4, plus hidden lat/lng. Unknown stays empty (null); never guessed.

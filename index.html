@@ -603,6 +603,18 @@ a:hover{color:#A8352A}
           </div>
         </div>
 
+        <!-- RV tech finder (added 2026-12-10) -->
+        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
+            <div style="max-width:560px">
+              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: Biscuit’s Pit Crew</div>
+              <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Find an RV tech near you</h2>
+              <div style="font:400 17px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:12px">Something broke on the camper? Type a town or ZIP and I'll show mobile RV techs who come to you and repair shops close by, with emergency service marked. Free to use.</div>
+            </div>
+            <a href="/rv-tech-finder" style="flex:none;background:#C41E5F;color:#FFFFFF;font:600 15px/1 Barlow,sans-serif;padding:16px 22px;text-decoration:none">Find a tech</a>
+          </div>
+        </div>
+
         <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
           <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
             <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
@@ -1121,6 +1133,7 @@ a:hover{color:#A8352A}
 </sc-if>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:12px">Directory last updated {{ vetUpdated }}. Clinic hours change, so call ahead when you can. Spot a wrong number or a closed clinic? <a sc-camel-href="{{ vetFixHref }}" onclick="if(window.gtag){gtag('event','vet_fix_report',{'event_category':'vet_page'});}" style="color:#8A4A20;font-weight:600;text-decoration:underline">Tell me</a> and I&rsquo;ll fix it.</div>
 </sc-if>
+<div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:10px">Camper broke down too? Find a mobile RV tech or repair shop in <a href="/rv-tech-finder" style="color:#8A4A20;font-weight:600">Biscuit’s Pit Crew</a>.</div>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button><button type="button" onclick="window.print()" aria-label="Print or save this list" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this list</span></button></div>
 <sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><button type="button" onClick="{{ saveApp }}" style="margin:0;width:100%;box-sizing:border-box;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1.2 Barlow,sans-serif;padding:16px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center" style-hover="background:#324C3B"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>Add my free app to your phone</button><span style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234">No app store needed. It opens right to my home page with the red 24-hour vet button on top, and my vet list works even with no signal.</span></div>
@@ -4047,9 +4060,9 @@ if (isZip || isPostal) {
     }
 
     const nav = [
-      ['home', 'Home'], ['vets', 'Vets'], ['routes', 'Paw Trails'], ['gear', 'Gear'], ['shop', 'Shop'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['heat', 'Heat Guide'], ['cold', 'Cold Guide'], ['spring', 'Spring Guide'], ['fall', 'Fall Guide'], ['petAlone', 'Pet in RV'], ['about', 'About']
+      ['home', 'Home'], ['vets', 'Vets'], ['routes', 'Paw Trails'], ['techs', 'RV Techs'], ['gear', 'Gear'], ['shop', 'Shop'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['heat', 'Heat Guide'], ['cold', 'Cold Guide'], ['spring', 'Spring Guide'], ['fall', 'Fall Guide'], ['petAlone', 'Pet in RV'], ['about', 'About']
     ].map(([key, label]) => ({
-      label, go: key === 'routes' ? () => { location.href = '/rv-route-planner'; } : this.go(key),
+      label, go: key === 'routes' ? () => { location.href = '/rv-route-planner'; } : key === 'techs' ? () => { location.href = '/rv-tech-finder'; } : this.go(key),
       fg: p === key ? '#FFFFFF' : '#EFE0C4',
       line: p === key ? '#C6A15B' : 'transparent'
     }));
