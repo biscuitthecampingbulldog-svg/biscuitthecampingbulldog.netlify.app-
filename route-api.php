@@ -276,6 +276,34 @@ function plain_words($t) {
   return trim(preg_replace('#\s+#', ' ', $t));
 }
 
+// US street addresses: the U.S. Census Bureau's free address finder (no key, no account). The map search
+// often knows only the street, so "105 County Rd 90, Tishomingo, MS" would land in the middle of town.
+function census_find($q) {
+  $url = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?' . http_build_query(array('address' => $q, 'benchmark' => 'Public_AR_Current', 'format' => 'json'));
+  $resp = false;
+  if (function_exists('curl_init')) {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => 'BiscuitPawTrails/1.0'));
+    $resp = curl_exec($ch); if ((int)curl_getinfo($ch, CURLINFO_HTTP_CODE) !== 200) $resp = false; curl_close($ch);
+  } else {
+    $resp = @file_get_contents($url, false, stream_context_create(array('http' => array('timeout' => 12, 'header' => 'User-Agent: BiscuitPawTrails/1.0'))));
+  }
+  $j = $resp ? json_decode($resp, true) : null;
+  $res = array();
+  if (!isset($j['result']['addressMatches']) || !is_array($j['result']['addressMatches'])) return $res;
+  foreach (array_slice($j['result']['addressMatches'], 0, 6) as $m) {
+    if (!isset($m['coordinates']['x'], $m['coordinates']['y'], $m['matchedAddress'])) continue;
+    $parts = array_map('trim', explode(',', $m['matchedAddress']));
+    $street = ucwords(strtolower($parts[0]));
+    $town = isset($parts[1]) ? ucwords(strtolower($parts[1])) : '';
+    $st = isset($parts[2]) ? strtoupper($parts[2]) : '';
+    $zip = isset($parts[3]) ? $parts[3] : '';
+    $res[] = array('title' => $street, 'label' => trim($street . ', ' . $town . ', ' . $st . ' ' . $zip, ' ,'), 'lat' => (float)$m['coordinates']['y'], 'lng' => (float)$m['coordinates']['x'],
+      'phone' => '', 'layer' => 'address', 'st' => $st, 'cc' => 'USA', 'conf' => 1);
+  }
+  return $res;
+}
+
 // A national park the person typed, by plain name or "... National Park", with or without its state.
 // Returns the park's entrance towns, or null. A state they typed must be the park's own state.
 $NEEDS_NP = array('jasper', 'banff', 'olympic', 'sequoia');   // also town names; only with "national park"
@@ -336,14 +364,21 @@ if ($a === 'find') {
   $p = array('text' => $text, 'size' => 20) + $NA;
   $at = $latlng('at'); if ($at) { $p['focus.point.lat'] = $at[0]; $p['focus.point.lon'] = $at[1]; }
   $path = '/pelias/v1/search?' . http_build_query($p);
-  $cacheFile = $data . '/f2-' . sha1($path) . '.json';
+  $cacheFile = $data . '/f3-' . sha1($path) . '.json';
   if (is_file($cacheFile) && filemtime($cacheFile) > time() - 86400 && ($raw = @file_get_contents($cacheFile)) !== false) { echo $raw; exit; }
   if (!take($data, 'geo', 1)) out(array('ok' => false, 'code' => 'busy'));
+  $CAN = array('AB','BC','MB','NB','NL','NS','ON','PE','QC','SK','YT');
+  if ($addr && !in_array($st, $CAN, true)) {
+    $cz = census_find($st !== '' ? $base . ', ' . $st . $zip : $q);
+    if ($st !== '') { $f = array(); foreach ($cz as $it) if ($it['st'] === $st) $f[] = $it; $cz = $f; }
+    if ($cz) { $enc = json_encode(array('ok' => true, 'sure' => count($cz) === 1, 'items' => $cz), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); @file_put_contents($cacheFile, $enc); echo $enc; exit; }
+  }
   list($status, $j) = ors($key, $path);
   if ($status !== 200 || !is_array($j)) out(array('ok' => false, 'code' => fail_for($status)));
   $all = places($j);
   $want = plain_words($base);
   $isTown = function ($it) { return in_array($it['layer'], array('locality', 'localadmin', 'borough', 'neighbourhood'), true); };
+  $GLOBALS['__isTownLayer'] = $isTown;
   $named = function ($it) use ($want) { return $it['layer'] !== 'county' && $it['layer'] !== 'street' && plain_words($it['title']) === $want; };
   $fit = function ($list) use ($st) { $k = array(); foreach ($list as $it) { if ($it['cc'] !== 'USA' && $it['cc'] !== 'CAN') continue; if ($st !== '' && $it['st'] !== $st) continue; $k[] = $it; } return $k; };
   $keep = $fit($all);
@@ -356,6 +391,16 @@ if ($a === 'find') {
   }
   // Streets only when nothing else fits, or the person typed a street address.
   if (!preg_match('#\d#', $q)) { $ns = array(); foreach ($keep as $it) if ($it['layer'] !== 'street') $ns[] = $it; if ($ns) $keep = $ns; }
+  // Keep places whose name holds every word they typed (not "Boat World, MN" for "Camping World Nashville").
+  if (!$addr) {
+    $stop = array('state', 'park', 'parks', 'national', 'campground', 'campgrounds', 'camp', 'rv', 'resort', 'the', 'of', 'and', 'at', 'near', 'in', 'a', 'usa', 'us');
+    $words = array_values(array_diff(explode(' ', plain_words($base)), $stop, array('')));
+    if ($words) {
+      $wk = array();
+      foreach ($keep as $it) { $hay = ' ' . plain_words($it['title'] . ' ' . $it['label']) . ' '; $all = true; foreach ($words as $w) { if (strpos($hay, ' ' . $w . ' ') === false) { $all = false; break; } } if ($all) $wk[] = $it; }
+      $keep = $wk;
+    }
+  }
   // Places whose name is what they typed come first, towns before other places; drop repeats.
   $same = array(); $rest = array(); $seen = array();
   foreach ($keep as $it) {
@@ -364,8 +409,13 @@ if ($a === 'find') {
   }
   usort($same, function ($x, $y) use ($isTown) { return ($isTown($y) ? 1 : 0) - ($isTown($x) ? 1 : 0); });
   // Sure only when every place by that name is in one state (or the state they typed). Otherwise the page asks which one.
+  // When some of them are real towns, a same-named neighborhood or shop elsewhere doesn't count ("Gatlinburg" is also a street area in Texas).
+  $towns = array_values(array_filter($same, $isTown)); $realTowns = array_values(array_filter($towns, function ($x) { return $x['layer'] !== 'neighbourhood'; }));
+  if ($realTowns) { $same = array_merge($realTowns, array_values(array_filter($same, function ($x) use ($realTowns) { return !$GLOBALS['__isTownLayer']($x) && $x['st'] === $realTowns[0]['st']; }))); }
   $states = array(); foreach ($same as $it) $states[$it['st']] = 1;
   $sure = count($same) > 0 && count($states) === 1;
+  // One thing left that holds every word they typed, like one Buc-ee's in Sevierville: use it.
+  if (!$sure && !$addr && !$same && count($keep) === 1) $sure = true;
   // A street address: sure when the search found that exact house number with good confidence.
   if ($addr) {
     $hn = preg_match('#^\s*(\d+[A-Za-z]?)#', $base, $hm) ? strtolower($hm[1]) : '';

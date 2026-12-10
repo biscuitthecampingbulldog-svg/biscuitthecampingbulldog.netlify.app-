@@ -896,7 +896,7 @@
       if (code === 'ask') { ev('place_ask', {}); var ab = document.querySelector('.askbtn'); if (ab && ab.parentNode.scrollIntoView) ab.parentNode.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
       ev('route_error', { code: String(code || 'no_answer') });
-      if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");
+      if (code === 'not_found') showErr("I couldn't find that place. Try the nearest town and state, like \"Custer, SD\", or a street address.");
       else showErr(SAY[code] || SAY.no_answer);
       if (code === 'not_ready') $('soon').classList.remove('hidden');
     });
