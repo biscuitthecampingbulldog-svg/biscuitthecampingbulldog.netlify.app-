@@ -216,6 +216,7 @@
       <label><input type="checkbox" name="show" value="vets" checked /> Vets and emergency vets</label>
       <label><input type="checkbox" name="show" value="weather" checked /> Weather alerts</label>
       <label><input type="checkbox" name="show" value="truck" /> Truck stops and rest areas</label>
+      <label><input type="checkbox" name="show" value="rvtech" /> RV techs</label>
     </div>
 
     <h2 style="margin-top:22px">Favorite stops and overnight stays</h2>
@@ -413,6 +414,7 @@
   var GROUPS = {
     vets: { name: 'Vets and emergency vets', color: '#A8352A' },
     truck: { name: 'Truck stops and rest areas', color: '#6E8BA8' },
+    rvtech: { name: "RV techs (Biscuit's Pit Crew)", color: '#3C5A46' },
     bucees: { name: "Buc-ee's", color: '#C6A15B', re: /buc-?ee/i },
     cracker: { name: 'Cracker Barrel', color: '#C6A15B', re: /cracker barrel/i },
     campingworld: { name: 'Camping World', color: '#C6A15B', re: /camping world/i },
@@ -427,7 +429,7 @@
     var tel = telLink(it.phone);
     return '<div class="item" data-g="' + esc(key || '') + '"><b>' + esc(it.title) + (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</b>' +
       '<div class="meta">' + esc(it.label || '') + (it.off != null ? (it.label ? ' · ' : '') + (it.off < 1 ? 'right by your route' : Math.round(it.off) + ' mi off your route') : '') + '</div>' + phoneLine(it.phone) +
-      '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a></div></div>';
+      '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + (it.noDir ? '' : '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(it.lat, it.lng) + '">Directions</a>') + '</div></div>';
   }
   function groupHtml(key, items, emptyText, open) {
     var g = GROUPS[key] || { name: key, color: '#C6A15B' };
@@ -461,6 +463,33 @@
       out.sort(function (a, b) { return a.along - b.along; });
       var ems = out.filter(function (x) { return x.em; }), regs = out.filter(function (x) { return !x.em; });
       return ems.slice(0, 15).concat(regs.slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
+    });
+  }
+  /* RV techs along the route (Biscuit's Pit Crew data, added 2026-12-10). Mobile techs come to you, so they get
+     no Directions link and can be farther off the route; shops must sit close to it. */
+  var techData = null;
+  function loadTechs() {
+    if (techData) return Promise.resolve(techData);
+    return new Promise(function (res) {
+      var s = document.createElement('script'); s.src = '/rv-tech-data.js?v=20261210'; s.async = true;
+      s.onload = function () { techData = (window.BISCUIT_RV_TECH_DATA && window.BISCUIT_RV_TECH_DATA.TECHS) || []; res(techData); };
+      s.onerror = function () { techData = null; res(null); };
+      document.head.appendChild(s);
+    });
+  }
+  function techsAlong(samples) {
+    return loadTechs().then(function (list) {
+      if (!list) return null;
+      var out = [];
+      list.forEach(function (t) {
+        if (typeof t.lat !== 'number' || typeof t.lng !== 'number') return;
+        var mob = t.group === 'mobile', n = nearRoute([t.lat, t.lng], samples);
+        if (n.off > (mob ? 30 : 5)) return;
+        var where = [t.town, t.state].filter(Boolean).join(', ');
+        out.push({ title: t.name, label: (mob ? 'Mobile tech, comes to you' + (where ? ', based in ' + where : '') : 'RV repair shop' + (where ? ', ' + where : '')), phone: t.phone ? String(t.phone).split(/[\/;,]| or /)[0] : '', lat: t.lat, lng: t.lng, tag: t.emergency === 'yes' ? 'Emergency' : '', off: n.off, along: n.along, noDir: mob, mob: mob });
+      });
+      out.sort(function (a, b) { return a.along - b.along; });
+      return out.filter(function (x) { return x.mob; }).slice(0, 15).concat(out.filter(function (x) { return !x.mob; }).slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
     });
   }
   var alongCache = {};
@@ -852,6 +881,7 @@
     var jobs = [];
     if (wanted.weather) jobs.push(weatherAlong(samples).then(function (l) { return { weather: l }; }));
     if (wanted.vets) jobs.push(vetsAlong(samples).then(function (l) { return { vets: l }; }));
+    if (wanted.rvtech) jobs.push(techsAlong(samples).then(function (l) { return { rvtech: l || [], fail: !l }; }));
     if (wanted.truck) { jobs.push(stopsAlong('truck', rid, samples)); jobs.push(stopsAlong('rest', rid, samples)); }
     ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(stopsAlong(k, rid, samples)); });
     var myRid = rid;
@@ -879,23 +909,25 @@
       var by = {}, weather = null, truck = [], failed = false;
       res.forEach(function (x) {
         if (x.weather) weather = x.weather; else if (x.vets) by.vets = x.vets;
+        else if (x.rvtech) { by.rvtech = x.rvtech; if (x.fail) failed = true; }
         else if (x.key === 'truck' || x.key === 'rest') { truck = truck.concat(x.items); if (x.fail) failed = true; }
         else if (x.key) { by[x.key] = x.items; if (x.fail) failed = true; }
       });
       if (wanted.truck) by.truck = dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })).slice(0, 40);
       var html = '', markers = [];
       if (weather) html += weatherHtml(weather);
-      var order = ['vets', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
+      var order = ['vets', 'rvtech', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
       order.forEach(function (k) {
         if (!wanted[k]) return;
         var items = by[k];
         if (!items) { html += groupHtml(k, [], "I couldn't load these right now. Please try again later.", false); return; }
-        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : 'None found near this route.', k === 'vets');
+        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : k === 'rvtech' ? 'No RV techs from my Pit Crew list sit close to this route.' : 'None found near this route.', k === 'vets');
         items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color }); });
       });
       if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
       if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
       if (wanted.vets) html += '<p class="hint" style="margin-top:8px">Need a vet somewhere else? Use the <a href="/vets">vet finder</a>.</p>';
+      if (wanted.rvtech) html += '<p class="hint" style="margin-top:8px">Mobile RV techs drive to you, so call and ask if they cover your spot. More in <a href="/rv-tech-finder">Biscuit\'s Pit Crew</a>.</p>';
       lists.innerHTML = html;
       extraMarkers.stops = markers;
       safeMap(pts, allMarkers());

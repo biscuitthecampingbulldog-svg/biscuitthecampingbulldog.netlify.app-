@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Biscuit's Pit Crew — RV Tech Finder | Biscuit the Camping Bulldog</title>
+<meta name="description" content="Free RV tech finder: mobile RV techs who come to you and RV repair shops near you, with emergency service marked. Search by town or ZIP and call fast." />
+<link rel="canonical" href="https://biscuitthecampingbulldog.com/rv-tech-finder" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Biscuit the Camping Bulldog" />
+<meta property="og:title" content="Biscuit&#39;s Pit Crew — RV Tech Finder" />
+<meta property="og:description" content="RV broke down? Find mobile RV techs who come to you, emergency RV repair and RV repair shops near you. Free, from Biscuit the Camping Bulldog." />
+<meta property="og:url" content="https://biscuitthecampingbulldog.com/rv-tech-finder" />
+<meta property="og:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://biscuitthecampingbulldog.com/images/biscuit-hero-smokies.jpg" />
+<meta name="theme-color" content="#1A1712" />
+<link rel="icon" href="/images/favicon-round-64.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Biscuit's Pit Crew","alternateName":"Biscuit's RV Tech Finder","url":"https://biscuitthecampingbulldog.com/rv-tech-finder","applicationCategory":"TravelApplication","operatingSystem":"Any web browser","isAccessibleForFree":true,"description":"Find mobile RV techs who come to you and RV repair shops near you, with emergency service marked. Search by town or ZIP code.","publisher":{"@type":"Organization","name":"Biscuit the Camping Bulldog","url":"https://biscuitthecampingbulldog.com/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biscuitthecampingbulldog.com/"},{"@type":"ListItem","position":2,"name":"Biscuit's Pit Crew","item":"https://biscuitthecampingbulldog.com/rv-tech-finder"}]}
+]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T6H2CSSG6B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* Same internal-device marker as the main site: ?biscuit_internal=on / off. */
+  try {
+    var bqi = new URLSearchParams(location.search).get('biscuit_internal');
+    if (bqi === 'on') localStorage.setItem('biscuit_internal', '1');
+    if (bqi === 'off') localStorage.removeItem('biscuit_internal');
+    if (localStorage.getItem('biscuit_internal') === '1') gtag('set', { traffic_type: 'internal' });
+  } catch (e) {}
+  gtag('config', 'G-T6H2CSSG6B');
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#1A1712;color:#F1EDE1;font-family:Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:#E8C98A}
+  .top{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid rgba(239,224,196,.14)}
+  .top img{width:44px;height:44px;border-radius:50%}
+  .top a.home{display:flex;align-items:center;gap:10px;text-decoration:none;color:#EFE0C4;font:400 16px/1.1 'Alfa Slab One',serif}
+  .top a.back{margin-left:auto;font:600 14px Barlow,sans-serif;color:#C6A15B;text-decoration:none}
+  main{max-width:720px;margin:0 auto;padding:16px 16px 40px}
+  h1{font:400 32px/1.1 'Alfa Slab One',serif;color:#EFE0C4;margin:6px 0 2px}
+  .sub{font:700 17px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;margin:0 0 12px}
+  h2{font:400 21px/1.2 'Alfa Slab One',serif;color:#EFE0C4;margin:0 0 10px}
+  .kicker{font:600 13px/1.3 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C}
+  p{font-size:17px;line-height:1.5;margin:0 0 12px}
+  .card{background:#2A251D;border:1px solid rgba(239,224,196,.16);border-radius:12px;padding:16px;margin:16px 0}
+  label.f{display:block;font:600 15px/1.3 Barlow,sans-serif;color:#E5D7BC;margin-bottom:6px}
+  .hint{font-size:13px;color:#BFB39C;margin-top:4px}
+  input[type=search]{width:100%;font:600 18px Barlow,sans-serif;padding:13px 12px;border-radius:8px;border:1px solid rgba(239,224,196,.3);background:#1A1712;color:#F1EDE1}
+  input:focus{outline:2px solid #C6A15B;outline-offset:1px}
+  .tog{display:flex;align-items:center;gap:10px;background:#1A1712;border:1px solid rgba(239,224,196,.2);border-radius:8px;padding:12px;margin-top:12px;font:600 16px/1.25 Barlow,sans-serif;cursor:pointer}
+  .tog input{width:22px;height:22px;accent-color:#C41E5F;flex:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:13px 16px;font:700 17px Barlow,sans-serif;cursor:pointer;text-decoration:none;min-height:46px}
+  .btn.big{width:100%;background:#C41E5F;color:#fff;font-size:19px;padding:16px;margin-top:14px}
+  .btn.gold{background:#C6A15B;color:#1A1712}
+  .btn.ghost{background:transparent;border:1px solid #C6A15B;color:#EFE0C4}
+  .btn.small{padding:10px 14px;font-size:16px}
+  .btn.link{background:none;color:#C6A15B;padding:8px 0;min-height:0;font-size:15px;text-decoration:underline}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .note{background:#3C5A46;color:#F1EDE1;border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.45;margin-top:12px}
+  .warnbox{background:#A8352A;color:#fff;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .widen{background:#E8B84A;color:#1A1712;border-radius:10px;padding:12px 14px;font:600 16px/1.45 Barlow,sans-serif;margin:12px 0}
+  .signs{background:#EFE3CE;color:#1A1712;border-radius:12px;padding:14px 16px;margin:16px 0;border-left:8px solid #A8352A}
+  .signs b{font:400 18px 'Alfa Slab One',serif;display:block;margin-bottom:4px}
+  .signs p{font-size:16px;margin:0}
+  details.grp{background:#1A1712;border:1px solid rgba(239,224,196,.16);border-radius:10px;margin-top:12px}
+  details.grp summary{padding:13px 14px;font:700 18px Barlow,sans-serif;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  details.grp summary::-webkit-details-marker{display:none}
+  details.grp summary .dot{width:12px;height:12px;border-radius:50%;flex:none}
+  details.grp summary .n{margin-left:auto;font-size:14px;color:#BFB39C}
+  .gsub{padding:0 14px 10px;font-size:14px;color:#BFB39C;margin-top:-6px}
+  .item{padding:12px 14px;border-top:1px solid rgba(239,224,196,.1)}
+  .item b{display:block;font-size:17px}
+  .item .meta{font-size:15px;color:#BFB39C;margin-top:3px}
+  .item .ph{font-size:16px;color:#F1EDE1;margin-top:3px}
+  .item .row{margin-top:8px}
+  .tag{display:inline-block;font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#A8352A;color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+  .tag.mob{background:#3C5A46}
+  .fix{font-size:14px;margin-top:6px;display:inline-block}
+  .empty{padding:12px 14px;font-size:15px;color:#BFB39C;border-top:1px solid rgba(239,224,196,.1)}
+  .pick{margin-top:10px}
+  .credits{font-size:13px;color:#BFB39C;line-height:1.5;margin-top:18px}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .hidden{display:none!important}
+  ul.plain{margin:6px 0 0 18px;padding:0;font-size:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/"><img src="/images/biscuit-logo-2026.webp" alt="Biscuit the Camping Bulldog logo" width="44" height="44" />Biscuit the Camping Bulldog</a>
+  <a class="back" href="/">‹ Home</a>
+</header>
+<main>
+  <div class="kicker">Help for a sick camper, fast</div>
+  <h1>Biscuit's Pit Crew</h1>
+  <div class="sub">RV Tech Finder</div>
+  <p>Woof! When our camper breaks down, my daddy wants help fast, so I keep a list of RV techs. Type your town or ZIP code and I'll show the mobile RV techs who come to you first, then the RV repair shops near you.</p>
+
+  <form id="f" class="card" autocomplete="off">
+    <label class="f" for="q">Where are you? Town and state, or ZIP code</label>
+    <input id="q" type="search" enterkeyhint="search" placeholder="Like Gatlinburg, TN or 37738" />
+    <label class="tog"><input type="checkbox" id="emOnly" /> Emergency service only</label>
+    <button type="submit" class="btn big" id="go">Find RV techs</button>
+    <div class="row"><button type="button" class="btn ghost small" id="here">Use my location</button></div>
+    <div id="err" class="warnbox hidden" role="alert"></div>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <div class="signs"><b>Safe first</b><p>If you're broken down on the road, get your people and pets well off the road first. On a highway, call 911 or the highway patrol if you're in danger. Then call a tech.</p></div>
+
+  <div class="card">
+    <h2>Need more choices?</h2>
+    <p>These free directories list more RV techs:</p>
+    <ul class="plain">
+      <li><a href="https://rvti.org/find-certified-technician" target="_blank" rel="noopener">RV Technical Institute</a>: businesses with certified RV techs</li>
+      <li><a href="https://rvhelp.com" target="_blank" rel="noopener">RV Help</a>: mobile RV techs and inspectors</li>
+    </ul>
+    <p style="margin-top:12px">Pet sick too? Use my <a href="/vets">vet finder</a>. Planning the drive? Try <a href="/rv-route-planner">Biscuit's Paw Trails</a>.</p>
+  </div>
+
+  <div class="card">
+    <h2>How my list works</h2>
+    <p><b>Mobile RV techs</b> drive to your campsite or driveway. I show how far their home town is from you. Call and ask if they cover your spot.</p>
+    <p><b>RV repair shops</b> are places you drive or tow your camper to. Many are busy, so call before you go.</p>
+    <p>The <b>Emergency</b> badge means the tech's own website says they take emergency calls. Call to check they can come now.</p>
+    <p>I list techs to help you find them, but I haven't hired them all, so I can't promise their work. Ask about the trip fee before they come.</p>
+    <p><b>Are you an RV tech?</b> Getting listed is free. <a id="joinLink" href="#">Email me your business name, phone and service area</a>.</p>
+  </div>
+
+  <p class="credits">RV repair shop listings from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Mobile tech listings were checked on each tech's own website in December 2026. Town and ZIP spots: zipcodes (BSD license).</p>
+</main>
+
+<script src="/rv-tech-data.js?v=20261210" defer></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MAIL = 'biscuit@biscuitthecampingbulldog.com';
+  var STEPS = [50, 100, 200, 400];
+  var SHOW = 12;
+  function ev(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function miles(a, b) {
+    var R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLn = (b[1] - a[1]) * r;
+    var x = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+  }
+  var ST = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico'};
+  var NAME2ST = {}; Object.keys(ST).forEach(function (k) { NAME2ST[ST[k].toLowerCase()] = k; });
+  /* First 3 digits of a ZIP -> state (from the zipcodes package). */
+  var Z3 = {}; 'NY:100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,005|PA:150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196|DE:197,198,199|DC:200,202,203,204,205,569|VA:201,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246|MD:206,207,208,209,210,211,212,214,215,216,217,218,219|WV:247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268|NC:270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289|SC:290,291,292,293,294,295,296,297,298,299|GA:300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,398,399|FL:320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,341,342,344,346,347,349|AL:350,351,352,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369|TN:370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385|MS:386,387,388,389,390,391,392,393,394,395,396,397|KY:400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,420,421,422,423,424,425,426,427|OH:430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459|IN:460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479|MI:480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499|IA:500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,520,521,522,523,524,525,526,527,528|WI:530,531,532,534,535,537,538,539,540,541,542,543,544,545,546,547,548,549|MN:550,551,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567|SD:570,571,572,573,574,575,576,577|ND:580,581,582,583,584,585,586,587,588|MT:590,591,592,593,594,595,596,597,598,599|IL:600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,622,623,624,625,626,627,628,629|MO:630,631,633,634,635,636,637,638,639,640,641,644,645,646,647,648,649,650,651,652,653,654,655,656,657,658|KS:660,661,662,664,665,666,667,668,669,670,671,672,673,674,675,676,677,678,679|NE:680,681,683,684,685,686,687,688,689,690,691,692,693|LA:700,701,703,704,705,706,707,708,710,711,712,713,714|AR:716,717,718,719,720,721,722,723,724,725,726,727,728,729|OK:730,731,734,735,736,737,738,739,740,741,743,744,745,746,747,748,749|TX:733,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,770,772,773,774,775,776,777,778,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,796,797,798,799,885|CO:800,801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816|WY:820,821,822,823,824,825,826,827,828,829,830,831|ID:832,833,834,835,836,837,838|UT:840,841,842,843,844,845,846,847|AZ:850,851,852,853,855,856,857,859,860,863,864,865|NM:870,871,873,874,875,876,877,878,879,880,881,882,883,884|NV:889,890,891,893,894,895,897,898|CA:900,901,902,903,904,905,906,907,908,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,930,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948,949,950,951,952,953,954,955,956,957,958,959,960,961|HI:967,968|OR:970,971,972,973,974,975,976,977,978,979|WA:980,981,982,983,984,985,986,988,989,990,991,992,993,994|AK:995,996,997,998,999|PR:007,006,009|NJ:070,076,078,079,088,074,072,073,071,089,075,082,077,085,087,080,084,083,081,086|MA:024,021,022,017,019,018,055,014,015,023,026,020,025,016,012,010,013,027,011|ME:044,040,046,049,045,042,047,043,039,048,041|NH:036,038,030,032,034,037,035,033,031|VT:058,054,052,050,056,059,051,057,053|CT:062,064,060,063,067,068,066,061,065,069|RI:028,029'.split('|').forEach(function (part) { var p = part.split(':'); p[1].split(',').forEach(function (z) { Z3[z] = p[0]; }); });
+
+  /* ---------- data ---------- */
+  var TECHS = null;
+  function techs() {
+    if (TECHS) return Promise.resolve(TECHS);
+    return new Promise(function (res) {
+      (function wait(n) {
+        if (window.BISCUIT_RV_TECH_DATA) { TECHS = window.BISCUIT_RV_TECH_DATA.TECHS || []; return res(TECHS); }
+        if (n > 150) { TECHS = []; return res(TECHS); }
+        setTimeout(function () { wait(n + 1); }, 100);
+      })(0);
+    });
+  }
+  function loadScript(src, ready) {
+    return new Promise(function (res) {
+      if (ready()) return res(true);
+      var s = document.createElement('script'); s.src = src; s.async = true;
+      s.onload = function () { res(!!ready()); }; s.onerror = function () { res(false); };
+      document.head.appendChild(s);
+    });
+  }
+  function zipSpot(zip) {
+    var file = 'us-' + zip.charAt(0);
+    return loadScript('/zips/' + file + '.js?v=20261206', function () { return window.BISCUIT_ZIP5 && window.BISCUIT_ZIP5[zip]; })
+      .then(function () { var p = window.BISCUIT_ZIP5 && window.BISCUIT_ZIP5[zip]; return p ? { at: p, label: 'ZIP ' + zip, st: Z3[zip.slice(0, 3)] || '' } : null; });
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\./g, '').replace(/^st\s+/, 'saint ').replace(/^ft\s+/, 'fort ').replace(/^mt\s+/, 'mount ').replace(/[^a-z0-9 ']/g, ' ').replace(/\s+/g, ' ').trim(); }
+  var TOWNS = null;
+  function towns() {
+    if (TOWNS) return Promise.resolve(TOWNS);
+    return loadScript('/rv-tech-towns.js?v=20261210', function () { return window.BISCUIT_TOWNS; }).then(function () {
+      TOWNS = {};
+      var src = window.BISCUIT_TOWNS || {};
+      Object.keys(src).forEach(function (st) {
+        src[st].split(';').forEach(function (row) { var p = row.split(','); var k = norm(p[0]); (TOWNS[k] = TOWNS[k] || []).push({ st: st, at: [+p[1], +p[2]], name: p[0] }); });
+      });
+      return TOWNS;
+    });
+  }
+  function title(s) { return s.replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+  /* "Gatlinburg, TN" / "gatlinburg tennessee" / "Gatlinburg" -> spot, or a list to pick from */
+  function townSpot(text) {
+    var raw = text.trim(), st = '', town = raw;
+    var m = raw.match(/^(.*?)[,\s]+([A-Za-z]{2})$/);
+    if (m && ST[m[2].toUpperCase()]) { town = m[1]; st = m[2].toUpperCase(); }
+    else {
+      var low = raw.toLowerCase().replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+      Object.keys(NAME2ST).forEach(function (n) { if (!st && low.length > n.length && low.slice(-n.length - 1) === ' ' + n) { st = NAME2ST[n]; town = low.slice(0, -n.length - 1); } });
+    }
+    return towns().then(function (T) {
+      var hits = T[norm(town)] || [];
+      if (st) hits = hits.filter(function (h) { return h.st === st; });
+      if (!hits.length) return null;
+      if (hits.length > 1) return { many: hits };
+      var h = hits[0];
+      return { at: h.at, label: title(h.name) + ', ' + h.st, st: h.st };
+    });
+  }
+
+  /* ---------- results ---------- */
+  function telLink(p) {
+    var first = String(p || '').split(/[\/;]|\bor\b|,/)[0];
+    var d = first.replace(/\s*(x|ext\.?)\s*\d+.*$/i, '').replace(/[^\d]/g, '');
+    if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+    return d.length === 10 ? 'tel:+1' + d : '';
+  }
+  function showPhone(p) { var d = telLink(p).slice(6); return d ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : ''; }
+  function fixLink(t) {
+    var subj = "Pit Crew listing fix: " + t.name + (t.state ? ' (' + t.state + ')' : '');
+    var body = "Hi Biscuit,\n\nPlease update this Pit Crew listing:\n" + t.name + (t.town ? ', ' + t.town : '') + (t.state ? ', ' + t.state : '') +
+      "\n\nIs this your business? (yes / no):\nCorrect phone:\nService area (home town and how many miles):\nDo you take emergency calls? (yes / no):\nWebsite:\nAnything else to fix:\n\nThanks!";
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+  function itemHtml(t) {
+    var tel = telLink(t.phone), mob = t.group === 'mobile';
+    var where = [t.town, t.state].filter(Boolean).join(', ');
+    var dist = t.mi != null ? (t.mi < 1 ? 'less than 1 mile away' : 'about ' + Math.round(t.mi) + ' mi away') : '';
+    var meta = (mob ? (where ? 'Based in ' + where : 'Home town not listed') : where) + (dist ? ' · ' + dist : '');
+    var extra = [];
+    if (t.serviceArea) extra.push('Serves: ' + t.serviceArea);
+    if (t.certifications) extra.push(t.certifications);
+    return '<div class="item"><b>' + esc(t.name) + (t.emergency === 'yes' ? '<span class="tag">Emergency</span>' : '') + '</b>' +
+      '<div class="meta">' + esc(meta) + '</div>' +
+      (extra.length ? '<div class="meta">' + esc(extra.join(' · ')) + '</div>' : '') +
+      (tel ? '<div class="ph">' + esc(showPhone(t.phone)) + '</div>' : '<div class="meta">No phone listed. Try their website.</div>') +
+      '<div class="row">' + (tel ? '<a class="btn gold small" data-ev="call" href="' + tel + '">Call</a>' : '') +
+      (t.website ? '<a class="btn ghost small" data-ev="web" target="_blank" rel="noopener nofollow" href="' + esc(t.website) + '">Website</a>' : '') +
+      (!mob && t.lat != null ? '<a class="btn ghost small" data-ev="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + t.lat + ',' + t.lng + '">Directions</a>' : '') + '</div>' +
+      '<a class="fix" data-ev="fix" href="' + esc(fixLink(t)) + '">Is this your business? Fix this listing</a></div>';
+  }
+  var gid = 0;
+  function groupHtml(name, sub, color, list, emptyText) {
+    var id = 'g' + (++gid);
+    var first = list.slice(0, SHOW).map(itemHtml).join(''), rest = list.slice(SHOW).map(itemHtml).join('');
+    return '<details class="grp" open><summary><span class="dot" style="background:' + color + '"></span>' + esc(name) + '<span class="n">' + list.length + '</span></summary>' +
+      (sub ? '<div class="gsub">' + esc(sub) + '</div>' : '') +
+      (list.length ? first + (rest ? '<div id="' + id + '" class="hidden">' + rest + '</div><div class="item"><button type="button" class="btn ghost small" data-more="' + id + '">Show ' + (list.length - SHOW) + ' more</button></div>' : '') : '<div class="empty">' + esc(emptyText) + '</div>') + '</details>';
+  }
+  function byDist(a, b) { return a.mi - b.mi; }
+
+  var lastPlace = null;
+  function search(place, em, how) {
+    lastPlace = place;
+    return techs().then(function (all) {
+      var spotted = all.filter(function (t) { return typeof t.lat === 'number' && typeof t.lng === 'number'; }).map(function (t) { var c = Object.assign({}, t); c.mi = miles(place.at, [t.lat, t.lng]); return c; });
+      var notes = [], pool = spotted, radius = STEPS[0], found = [];
+      if (em) {
+        var emAll = spotted.filter(function (t) { return t.emergency === 'yes'; });
+        var emNear = emAll.filter(function (t) { return t.mi <= STEPS[1]; });
+        if (emNear.length) { pool = emAll; }
+        else {
+          notes.push("No techs near here list emergency service yet, so here are the closest techs. Call them and ask, many will still come out.");
+          em = false;
+        }
+      }
+      for (var i = 0; i < STEPS.length; i++) { radius = STEPS[i]; found = pool.filter(function (t) { return t.mi <= radius; }); if (found.length) break; }
+      if (!found.length) { found = pool.slice().sort(byDist).slice(0, 10); radius = 0; notes.push("I don't have any RV techs within " + STEPS[STEPS.length - 1] + " miles yet, so here are the closest ones I know. The directories below may have someone nearer."); }
+      else if (radius > STEPS[0]) notes.push("I didn't find " + (em ? 'emergency ' : '') + "techs within " + STEPS[0] + " miles, so I looked out to " + radius + " miles.");
+      var allBtn = em ? '<div class="row"><button type="button" class="btn ghost small" data-all="1">Show all techs near here</button></div>' : '';
+      var mob = found.filter(function (t) { return t.group === 'mobile'; }).sort(byDist);
+      var shop = found.filter(function (t) { return t.group !== 'mobile'; }).sort(byDist);
+      var unmapped = !place.st ? [] : all.filter(function (t) { return t.state === place.st && t.group === 'mobile' && typeof t.lat !== 'number' && (!em || t.emergency === 'yes'); });
+      var html = '<div class="card"><h2>RV techs near ' + esc(place.label) + '</h2>' +
+        '<p class="hint" style="margin:0">' + (radius ? 'Within ' + radius + ' miles' : 'Closest I know') + (em ? ', emergency service only' : '') + '. Closest first.</p>' +
+        notes.map(function (n) { return '<div class="widen">' + esc(n) + '</div>'; }).join('') +
+        groupHtml('Mobile RV techs', 'They come to you', '#3C5A46', mob, 'No mobile techs in this distance. Try the shops below or the directories further down.') +
+        (unmapped.length ? groupHtml('More mobile techs in ' + (ST[place.st] || place.st), "They didn't list a home town, so call and ask where they go", '#6E8BA8', unmapped, '') : '') +
+        (em && !shop.length ? '' : groupHtml('RV repair shops', 'You go to them. Call first', '#C6A15B', shop, 'No shops in this distance. Try the mobile techs above or the directories further down.')) +
+        allBtn + '</div>';
+      $('out').innerHTML = html;
+      ev('tech_search', { how: how, emergency: em ? 1 : 0, radius: radius, mobile: mob.length, shops: shop.length });
+      setTimeout(function () { $('out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+    });
+  }
+
+  function showErr(t) { $('err').textContent = t; $('err').classList.remove('hidden'); }
+  function busy(on) { $('go').innerHTML = on ? '<span class="spin"></span> Looking…' : 'Find RV techs'; $('go').disabled = on; }
+  function run(text) {
+    $('err').classList.add('hidden');
+    var q = (text || '').trim(), em = $('emOnly').checked;
+    if (!q) { showErr('Type a town and state, like Gatlinburg, TN, or a 5-digit ZIP code.'); return; }
+    busy(true);
+    var zip = q.match(/^\d{5}$/);
+    var job = zip ? zipSpot(q) : townSpot(q);
+    job.then(function (place) {
+      busy(false);
+      if (!place) { showErr(zip ? "I couldn't find that ZIP code. Check the numbers, or type your town and state." : "I couldn't find that town. Add the state, like Gatlinburg, TN, or type a ZIP code."); ev('tech_search_miss', { how: zip ? 'zip' : 'town' }); return; }
+      if (place.many) {
+        $('out').innerHTML = '<div class="card"><h2>Which one?</h2><div class="row">' + place.many.slice(0, 12).map(function (h) { return '<button type="button" class="btn ghost small" data-town="' + esc(title(h.name) + ', ' + h.st) + '">' + esc(title(h.name) + ', ' + h.st) + '</button>'; }).join('') + '</div></div>';
+        return;
+      }
+      return search(place, em, zip ? 'zip' : 'town');
+    }).catch(function () { busy(false); showErr("Something went wrong. Please try again, or use the directories below."); });
+  }
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); run($('q').value); });
+  $('here').addEventListener('click', function () {
+    $('err').classList.add('hidden');
+    if (!navigator.geolocation) { showErr("Your phone didn't share a location. Type your town or ZIP code instead."); return; }
+    busy(true);
+    navigator.geolocation.getCurrentPosition(function (p) { busy(false); search({ at: [p.coords.latitude, p.coords.longitude], label: 'you', st: '' }, $('emOnly').checked, 'location'); },
+      function () { busy(false); showErr("I couldn't get your location. Type your town or ZIP code instead."); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-more],[data-town],[data-ev],[data-all]');
+    if (!b) return;
+    if (b.getAttribute('data-all')) { $('emOnly').checked = false; if (lastPlace) search(lastPlace, false, 'all'); return; }
+    if (b.getAttribute('data-more')) { $(b.getAttribute('data-more')).classList.remove('hidden'); b.parentNode.remove(); }
+    else if (b.getAttribute('data-town')) { $('q').value = b.getAttribute('data-town'); run($('q').value); }
+    else ev('tech_' + b.getAttribute('data-ev'));
+  });
+  $('joinLink').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Pit Crew: please list my RV tech business') +
+    '&body=' + encodeURIComponent("Hi Biscuit,\n\nPlease add my business to Biscuit's Pit Crew.\n\nBusiness name:\nPhone:\nMobile tech or shop:\nHome town and state:\nService area (how many miles):\nDo you take emergency calls? (yes / no):\nWebsite:\n\nThanks!");
+  var qs = new URLSearchParams(location.search).get('q'); if (qs) { $('q').value = qs; run(qs); }
+})();
+</script>
+</body>
+</html>
