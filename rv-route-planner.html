@@ -389,7 +389,7 @@
   }
 
   /* ---------- map ---------- */
-  var map = null, layer = null;
+  var map = null, layer = null, cpDots = [];
   function drawMap(pts, markers) {
     if (!window.L) return;
     if (!map) {
@@ -399,10 +399,19 @@
     if (layer) layer.remove();
     layer = L.layerGroup().addTo(map);
     var line = L.polyline(pts, { color: '#C41E5F', weight: 6, opacity: .9 }).addTo(layer);
+    /* Route checkpoints (the ones sent to Google Maps to hold the RV-safe roads): tiny dots only. */
+    cpDots.forEach(function (c) { L.circleMarker(c, { radius: 2.5, color: '#fff', weight: 1, fillColor: '#1A1712', fillOpacity: 1, interactive: false }).addTo(layer); });
     L.circleMarker(pts[0], { radius: 9, color: '#fff', weight: 3, fillColor: '#3C5A46', fillOpacity: 1 }).bindPopup('Start').addTo(layer);
     L.circleMarker(pts[pts.length - 1], { radius: 9, color: '#fff', weight: 3, fillColor: '#C41E5F', fillOpacity: 1 }).bindPopup('Destination').addTo(layer);
     (markers || []).forEach(function (m) {
-      L.circleMarker([m.lat, m.lng], { radius: 6, color: '#1A1712', weight: 1.5, fillColor: m.color, fillOpacity: .95 }).bindPopup('<b>' + esc(m.title) + '</b><br>' + esc(m.group)).addTo(layer);
+      var pop = '<b>' + esc(m.title) + '</b><br>' + esc(m.group);
+      if (m.big) {
+        /* Stops that matter (vets, pet breaks, overnights): big, easy-to-spot markers on top. */
+        L.marker([m.lat, m.lng], { zIndexOffset: 1000, title: m.title, icon: L.divIcon({ className: 'bigpin', iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -11],
+          html: '<span style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:' + m.color + ';border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5);font-size:12px;line-height:1">' + m.big + '</span>' }) }).bindPopup(pop).addTo(layer);
+      } else {
+        L.circleMarker([m.lat, m.lng], { radius: 6, color: '#1A1712', weight: 1.5, fillColor: m.color, fillOpacity: .95 }).bindPopup(pop).addTo(layer);
+      }
     });
     map.fitBounds(line.getBounds(), { padding: [24, 24] });
     setTimeout(function () { map.invalidateSize(); }, 60);
@@ -890,9 +899,10 @@
       if (!last || last.rid !== myRid) return;
       $('breaks').innerHTML = breaksHtml(b);
       if (b.list) {
-        extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C' }; }); safeMap(pts, allMarkers());
+        extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C', big: '🐾' }; });
         last.breakStops = b.list.filter(function (x) { return x.stop; }).map(function (x) { return x.stop; });
         $('gmaps').href = gmapsLink(pts);
+        safeMap(pts, allMarkers());
       }
     });
     var nightJob = perDay ? overnights(pts, perDay, totalMi) : Promise.resolve(null);
@@ -900,7 +910,7 @@
       if (!nights) return;
       $('nights').innerHTML = nightsHtml(nights, perDay);
       var mk = [];
-      nights.forEach(function (n) { n.camps.forEach(function (c) { mk.push({ lat: c.lat, lng: c.lng, title: c.title, group: 'Day ' + n.day + ' overnight', color: '#3C5A46' }); }); });
+      nights.forEach(function (n) { n.camps.forEach(function (c) { mk.push({ lat: c.lat, lng: c.lng, title: c.title, group: 'Day ' + n.day + ' overnight', color: '#3C5A46', big: '🏕️' }); }); });
       extraMarkers.nights = mk; safeMap(pts, allMarkers());
     });
     extraMarkers.hills = (hills || []).map(function (h) { return { lat: h.lat, lng: h.lng, title: hillTitle(h), group: 'About mile ' + h.at, color: '#E8853A' }; });
@@ -922,7 +932,7 @@
         var items = by[k];
         if (!items) { html += groupHtml(k, [], "I couldn't load these right now. Please try again later.", false); return; }
         html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : k === 'rvtech' ? 'No RV techs from my Pit Crew list sit close to this route.' : 'None found near this route.', k === 'vets');
-        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color }); });
+        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color, big: k === 'vets' ? '🩺' : '' }); });
       });
       if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
       if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
@@ -991,7 +1001,9 @@
     });
     if (picks.length > 6) picks = [0, 1, 2, 3, 4, 5].map(function (k) { return picks[Math.round(k * (picks.length - 1) / 5)]; });
     forced = forced.concat(picks);
-    var wp = keyPoints(pts, 9, forced).map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
+    var kp = keyPoints(pts, 9, forced);
+    cpDots = kp.filter(function (k) { return picks.indexOf(k) < 0; }).map(function (k) { return pts[k]; });
+    var wp = kp.map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
     var avoid = [];
     if ($('notoll').checked) avoid.push('tolls');
     if ($('nofer').checked) avoid.push('ferries');
