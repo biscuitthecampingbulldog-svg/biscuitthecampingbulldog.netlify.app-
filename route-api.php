@@ -204,9 +204,9 @@ $PARKS = array(
     array('Northeast Entrance', 'Cooke City, MT', 45.021594, -109.900059), array('East Entrance road', 'Cody, WY', 44.525266, -109.0398),
     array('South Entrance road', 'Moran, WY', 43.84161, -110.50771))),
   array(array('grand canyon', 'grand canyon south rim', 'south rim'), 'Grand Canyon National Park', array(
-    array('South Rim', 'Tusayan, AZ', 35.961595, -112.140612), array('North Rim road (open mid-May to mid-October)', 'Jacob Lake, AZ', 36.71332, -112.21629))),
+    array('South Rim', 'Tusayan, AZ', 35.961595, -112.140612), array('North Rim road', 'Jacob Lake, AZ', 36.71332, -112.21629))),
   array(array('grand canyon north rim', 'north rim'), 'Grand Canyon National Park', array(
-    array('North Rim road (open mid-May to mid-October)', 'Jacob Lake, AZ', 36.71332, -112.21629))),
+    array('North Rim road', 'Jacob Lake, AZ', 36.71332, -112.21629))),
   array(array('glacier'), 'Glacier National Park', array(
     array('West Entrance', 'West Glacier, MT', 48.494931, -113.990874), array('St. Mary Entrance', 'St. Mary, MT', 48.74387, -113.42955))),
   array(array('great smoky mountains', 'smoky mountains', 'smokies', 'great smokies', 'smoky mountain', 'great smoky mountain'), 'Great Smoky Mountains National Park', array(
@@ -263,7 +263,7 @@ $PARKS = array(
   array(array('wrangell st elias', 'wrangell'), 'Wrangell-St. Elias National Park', array(array('Town nearby', 'Glennallen, AK', 62.137028, -145.795769))),
   array(array('yosemite'), 'Yosemite National Park', array(
     array('Arch Rock Entrance (Highway 140)', 'El Portal, CA', 37.672229, -119.805803), array('South Entrance (Highway 41)', 'Oakhurst, CA', 37.34446, -119.652378),
-    array('Big Oak Flat Entrance (Highway 120 west)', 'Groveland, CA', 37.832906, -120.239389), array('Tioga Pass (Highway 120 east, summer only)', 'Lee Vining, CA', 37.956233, -119.120077))),
+    array('Big Oak Flat Entrance (Highway 120 west)', 'Groveland, CA', 37.832906, -120.239389), array('Tioga Pass (Highway 120 east)', 'Lee Vining, CA', 37.956233, -119.120077))),
   array(array('mount rushmore', 'mt rushmore'), 'Mount Rushmore National Memorial', array(array('Town nearby', 'Keystone, SD', 43.893774, -103.419512))),
   array(array('banff'), 'Banff National Park (Canada)', array(array('Main town', 'Banff, AB', 51.17539, -115.569257))),
   array(array('jasper'), 'Jasper National Park (Canada)', array(array('Main town', 'Jasper, AB', 52.87946, -118.08041)))
