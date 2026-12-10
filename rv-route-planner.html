@@ -86,6 +86,8 @@
   .sum b{display:block;font:400 24px/1.1 'Alfa Slab One',serif;color:#EFE0C4}
   .sum span{font:600 12px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#BFB39C}
   .picked{font-size:15px;color:#E5D7BC;margin:6px 0 0}
+  .askbtn{display:block;width:100%;text-align:left;margin:8px 0 0;padding:11px 12px;background:#2A241C;color:#F5EBDD;border:1px solid #C6A15B;border-radius:10px;font-size:16px;line-height:1.3;cursor:pointer}
+  .askbtn small{display:block;color:#CDBFA6;font-size:14px;margin-top:2px}
   select{width:100%;font:600 15px Barlow,sans-serif;padding:9px;border-radius:8px;background:#1A1712;color:#F1EDE1;border:1px solid rgba(239,224,196,.3);margin-top:4px}
   details.grp{background:#1A1712;border:1px solid rgba(239,224,196,.16);border-radius:10px;margin-top:10px}
   details.grp summary{padding:12px 14px;font:700 17px Barlow,sans-serif;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
@@ -362,9 +364,25 @@
   function find(text, near) {
     return api({ a: 'find', q: text, at: near ? near[0].toFixed(4) + ',' + near[1].toFixed(4) : '' }).then(function (j) {
       if (!j.ok) throw j.code || 'no_answer';
-      if (!j.items.length) throw 'not_found';
-      return j.items;
+      if (!j.items || !j.items.length) throw 'not_found';
+      return j;
     });
+  }
+  // When the search isn't sure, ask which place they meant instead of guessing.
+  function askBox(boxId, items, onPick) {
+    var box = $(boxId);
+    box.innerHTML = '<b>Which one did you mean?</b>' + items.map(function (it, i) {
+      return '<button type="button" class="askbtn" data-i="' + i + '">' + esc(it.title) + (it.label && it.label !== it.title ? '<small>' + esc(it.label) + '</small>' : '') + '</button>';
+    }).join('') + '<p class="hint" style="margin:8px 0 0">Not here? Add the town and state, like "Moab, UT", or type the street address.</p>';
+    box.classList.remove('hidden');
+    Array.prototype.forEach.call(box.querySelectorAll('.askbtn'), function (b) {
+      b.addEventListener('click', function () { var it = items[+b.getAttribute('data-i')]; ev('place_pick', { box: boxId }); pickBox(boxId, items, it, onPick); onPick(it); });
+    });
+  }
+  function gotPlace(boxId, j, onPick) {
+    if (!j.sure) { askBox(boxId, j.items, onPick); throw 'ask'; }
+    pickBox(boxId, j.items, j.items[0], onPick);
+    return j.items[0];
   }
   function pickBox(boxId, items, chosen, onPick) {
     var box = $(boxId);
@@ -835,15 +853,15 @@
     var toQuery = toText + (kind && toText.toLowerCase().indexOf(kind.toLowerCase()) < 0 ? ' ' + kind : '');
     var pFrom = fromChoice ? Promise.resolve(null) : find(fromText, here);
     pFrom.then(function (items) {
-      if (items) { fromChoice = items[0]; pickBox('fromPick', items, fromChoice, function (it) { fromChoice = it; plan(); }); }
+      if (items) fromChoice = gotPlace('fromPick', items, function (it) { fromChoice = it; plan(); });
       if (!viaText || viaChoice) return null;
       return find(viaText, [fromChoice.lat, fromChoice.lng]);
     }).then(function (items) {
-      if (items) { viaChoice = items[0]; pickBox('viaPick', items, viaChoice, function (it) { viaChoice = it; plan(); }); }
+      if (items) viaChoice = gotPlace('viaPick', items, function (it) { viaChoice = it; plan(); });
       if (toChoice) return null;
       return find(toQuery, [fromChoice.lat, fromChoice.lng]);
     }).then(function (items) {
-      if (items) { toChoice = items[0]; pickBox('toPick', items, toChoice, function (it) { toChoice = it; plan(); }); }
+      if (items) toChoice = gotPlace('toPick', items, function (it) { toChoice = it; plan(); });
       var useVia = viaText && viaChoice ? viaChoice : null;
       return api({ a: 'route', o: fromChoice.lat + ',' + fromChoice.lng, v: useVia ? useVia.lat + ',' + useVia.lng : '', d: toChoice.lat + ',' + toChoice.lng, h: r.h.toFixed(2), w: r.w.toFixed(2), l: r.l, wt: r.wt, lpg: $('lpg').checked ? 1 : 0, nf: $('nofer').checked ? 1 : 0, nt: $('notoll').checked ? 1 : 0 });
     }).then(function (j) {
@@ -875,6 +893,7 @@
       extras(pts, j.rid, j.hills, perDay >= 50 && totalMi > perDay ? perDay : 0, totalMi, j.seconds);
     }).catch(function (code) {
       done();
+      if (code === 'ask') { ev('place_ask', {}); var ab = document.querySelector('.askbtn'); if (ab && ab.parentNode.scrollIntoView) ab.parentNode.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
       ev('route_error', { code: String(code || 'no_answer') });
       if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");

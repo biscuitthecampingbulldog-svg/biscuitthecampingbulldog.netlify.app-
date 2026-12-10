@@ -175,7 +175,9 @@ function places($j) {
     if (!isset($f['geometry']['coordinates'][1])) continue;
     $p = isset($f['properties']) ? $f['properties'] : array();
     $res[] = array('title' => isset($p['name']) ? $p['name'] : (isset($p['label']) ? $p['label'] : ''), 'label' => isset($p['label']) ? $p['label'] : '',
-      'lat' => (float)$f['geometry']['coordinates'][1], 'lng' => (float)$f['geometry']['coordinates'][0], 'phone' => isset($p['addendum']['osm']['phone']) ? $p['addendum']['osm']['phone'] : '');
+      'lat' => (float)$f['geometry']['coordinates'][1], 'lng' => (float)$f['geometry']['coordinates'][0], 'phone' => isset($p['addendum']['osm']['phone']) ? $p['addendum']['osm']['phone'] : '',
+      'layer' => isset($p['layer']) ? $p['layer'] : '', 'st' => isset($p['region_a']) ? strtoupper($p['region_a']) : '', 'cc' => isset($p['country_a']) ? strtoupper($p['country_a']) : '',
+      'conf' => isset($p['confidence']) ? (float)$p['confidence'] : 0);
   }
   return $res;
 }
@@ -183,18 +185,200 @@ function places($j) {
 // North America box, so a town name doesn't land in another country.
 $NA = array('boundary.rect.min_lat' => 14, 'boundary.rect.max_lat' => 72, 'boundary.rect.min_lon' => -170, 'boundary.rect.max_lon' => -50);
 
+// US states and Canadian provinces. The map search reads "SC" as a district of Belize and "OR" as a word,
+// so a state code is sent as its full name and the answers are kept to that state.
+$STATES = array('AL' => 'Alabama', 'AK' => 'Alaska', 'AZ' => 'Arizona', 'AR' => 'Arkansas', 'CA' => 'California', 'CO' => 'Colorado', 'CT' => 'Connecticut', 'DE' => 'Delaware',
+  'DC' => 'District of Columbia', 'FL' => 'Florida', 'GA' => 'Georgia', 'HI' => 'Hawaii', 'ID' => 'Idaho', 'IL' => 'Illinois', 'IN' => 'Indiana', 'IA' => 'Iowa', 'KS' => 'Kansas',
+  'KY' => 'Kentucky', 'LA' => 'Louisiana', 'ME' => 'Maine', 'MD' => 'Maryland', 'MA' => 'Massachusetts', 'MI' => 'Michigan', 'MN' => 'Minnesota', 'MS' => 'Mississippi',
+  'MO' => 'Missouri', 'MT' => 'Montana', 'NE' => 'Nebraska', 'NV' => 'Nevada', 'NH' => 'New Hampshire', 'NJ' => 'New Jersey', 'NM' => 'New Mexico', 'NY' => 'New York',
+  'NC' => 'North Carolina', 'ND' => 'North Dakota', 'OH' => 'Ohio', 'OK' => 'Oklahoma', 'OR' => 'Oregon', 'PA' => 'Pennsylvania', 'RI' => 'Rhode Island', 'SC' => 'South Carolina',
+  'SD' => 'South Dakota', 'TN' => 'Tennessee', 'TX' => 'Texas', 'UT' => 'Utah', 'VT' => 'Vermont', 'VA' => 'Virginia', 'WA' => 'Washington', 'WV' => 'West Virginia',
+  'WI' => 'Wisconsin', 'WY' => 'Wyoming', 'AB' => 'Alberta', 'BC' => 'British Columbia', 'MB' => 'Manitoba', 'NB' => 'New Brunswick', 'NL' => 'Newfoundland and Labrador',
+  'NS' => 'Nova Scotia', 'ON' => 'Ontario', 'PE' => 'Prince Edward Island', 'QC' => 'Quebec', 'SK' => 'Saskatchewan', 'YT' => 'Yukon');
+
+// National parks. The map search doesn't know them (it found a city park in California for "Yellowstone"),
+// so each park lists the towns at its main entrances. Each town's spot was checked on Dec 10, 2026.
+$PARKS = array(
+  array(array('yellowstone'), 'Yellowstone National Park', array(
+    array('West Entrance', 'West Yellowstone, MT', 44.662933, -111.107706), array('North Entrance', 'Gardiner, MT', 45.053111, -110.74212),
+    array('Northeast Entrance', 'Cooke City, MT', 45.021594, -109.900059), array('East Entrance road', 'Cody, WY', 44.525266, -109.0398),
+    array('South Entrance road', 'Moran, WY', 43.84161, -110.50771))),
+  array(array('grand canyon', 'grand canyon south rim', 'south rim'), 'Grand Canyon National Park', array(
+    array('South Rim', 'Tusayan, AZ', 35.961595, -112.140612), array('North Rim road (open mid-May to mid-October)', 'Jacob Lake, AZ', 36.71332, -112.21629))),
+  array(array('grand canyon north rim', 'north rim'), 'Grand Canyon National Park', array(
+    array('North Rim road (open mid-May to mid-October)', 'Jacob Lake, AZ', 36.71332, -112.21629))),
+  array(array('glacier'), 'Glacier National Park', array(
+    array('West Entrance', 'West Glacier, MT', 48.494931, -113.990874), array('St. Mary Entrance', 'St. Mary, MT', 48.74387, -113.42955))),
+  array(array('great smoky mountains', 'smoky mountains', 'smokies', 'great smokies', 'smoky mountain', 'great smoky mountain'), 'Great Smoky Mountains National Park', array(
+    array('Tennessee side', 'Gatlinburg, TN', 35.721528, -83.499431), array('North Carolina side', 'Cherokee, NC', 35.47694, -83.32028),
+    array('Cades Cove side', 'Townsend, TN', 35.672186, -83.756306))),
+  array(array('zion'), 'Zion National Park', array(array('South Entrance', 'Springdale, UT', 37.183991, -113.00222))),
+  array(array('bryce canyon', 'bryce'), 'Bryce Canyon National Park', array(array('Main entrance', 'Bryce Canyon City, UT', 37.62832, -112.16769))),
+  array(array('arches'), 'Arches National Park', array(array('Main entrance', 'Moab, UT', 38.572082, -109.551105))),
+  array(array('canyonlands'), 'Canyonlands National Park', array(array('Island in the Sky road', 'Moab, UT', 38.572082, -109.551105))),
+  array(array('capitol reef'), 'Capitol Reef National Park', array(array('Main entrance', 'Torrey, UT', 38.302052, -111.420647))),
+  array(array('acadia'), 'Acadia National Park', array(array('Main entrance', 'Bar Harbor, ME', 44.381497, -68.208865))),
+  array(array('badlands'), 'Badlands National Park', array(array('Ben Reifel Visitor Center side', 'Interior, SD', 43.756705, -101.898181), array('Pinnacles Entrance side', 'Wall, SD', 43.784585, -101.609694))),
+  array(array('big bend'), 'Big Bend National Park', array(array('West side', 'Terlingua, TX', 29.300344, -103.574494))),
+  array(array('biscayne'), 'Biscayne National Park', array(array('Main entrance', 'Homestead, FL', 25.460881, -80.443032))),
+  array(array('everglades'), 'Everglades National Park', array(array('Main entrance', 'Homestead, FL', 25.460881, -80.443032), array('Gulf Coast side', 'Everglades City, FL', 25.8601, -81.38036))),
+  array(array('dry tortugas'), 'Dry Tortugas National Park', array(array('Boat or seaplane from', 'Key West, FL', 24.560722, -81.769733))),
+  array(array('black canyon of the gunnison', 'black canyon'), 'Black Canyon of the Gunnison National Park', array(array('South Rim road', 'Montrose, CO', 38.474573, -107.866048))),
+  array(array('carlsbad caverns', 'carlsbad cavern'), 'Carlsbad Caverns National Park', array(array('Main entrance', 'Whites City, NM', 32.176082, -104.372477))),
+  array(array('congaree'), 'Congaree National Park', array(array('Main entrance', 'Hopkins, SC', 33.897065, -80.860774))),
+  array(array('crater lake'), 'Crater Lake National Park', array(array('West side', 'Prospect, OR', 42.747372, -122.486405))),
+  array(array('cuyahoga valley', 'cuyahoga'), 'Cuyahoga Valley National Park', array(array('Main area', 'Peninsula, OH', 41.238175, -81.552472))),
+  array(array('death valley'), 'Death Valley National Park', array(array('Visitor center area', 'Furnace Creek, CA', 36.425461, -116.875441))),
+  array(array('denali'), 'Denali National Park', array(array('Main entrance area', 'Healy, AK', 63.906855, -149.0042))),
+  array(array('gateway arch'), 'Gateway Arch National Park', array(array('Downtown', 'St. Louis, MO', 38.633024, -90.244086))),
+  array(array('grand teton', 'tetons', 'grand tetons', 'teton'), 'Grand Teton National Park', array(array('South side', 'Moose, WY', 43.65577, -110.71826), array('Town nearby', 'Jackson, WY', 43.47675, -110.764021), array('North side', 'Moran, WY', 43.84161, -110.50771))),
+  array(array('great basin'), 'Great Basin National Park', array(array('Main entrance', 'Baker, NV', 39.016164, -114.123464))),
+  array(array('great sand dunes'), 'Great Sand Dunes National Park', array(array('Main entrance road', 'Mosca, CO', 37.64833, -105.87391))),
+  array(array('guadalupe mountains'), 'Guadalupe Mountains National Park', array(array('Park area on US-62/180', 'Pine Springs, TX', 31.917, -104.867))),
+  array(array('hawaii volcanoes'), 'Hawaii Volcanoes National Park', array(array('Main entrance', 'Volcano, HI', 19.481692, -155.250716))),
+  array(array('hot springs national park'), 'Hot Springs National Park', array(array('Downtown', 'Hot Springs, AR', 34.496352, -93.04782))),
+  array(array('indiana dunes'), 'Indiana Dunes National Park', array(array('Visitor center area', 'Chesterton, IN', 41.61059, -87.0642))),
+  array(array('isle royale'), 'Isle Royale National Park', array(array('Ferry from', 'Houghton, MI', 47.116119, -88.563263))),
+  array(array('joshua tree'), 'Joshua Tree National Park', array(array('North Entrance', 'Twentynine Palms, CA', 34.152585, -116.036405))),
+  array(array('kenai fjords'), 'Kenai Fjords National Park', array(array('Main area', 'Seward, AK', 60.112415, -149.414462))),
+  array(array('sequoia', 'sequoia and kings canyon'), 'Sequoia National Park', array(array('Main entrance', 'Three Rivers, CA', 36.43503, -118.892057))),
+  array(array('kings canyon'), 'Kings Canyon National Park', array(array('Road from the west', 'Dunlap, CA', 36.73828, -119.12095))),
+  array(array('lassen volcanic', 'lassen'), 'Lassen Volcanic National Park', array(array('Town nearby', 'Chester, CA', 40.299887, -121.233458))),
+  array(array('mammoth cave'), 'Mammoth Cave National Park', array(array('Town nearby', 'Cave City, KY', 37.140227, -85.964843))),
+  array(array('mesa verde'), 'Mesa Verde National Park', array(array('Town nearby', 'Cortez, CO', 37.350343, -108.581788))),
+  array(array('mount rainier', 'mt rainier', 'rainier'), 'Mount Rainier National Park', array(array('Nisqually Entrance', 'Ashford, WA', 46.751901, -122.020478))),
+  array(array('new river gorge'), 'New River Gorge National Park', array(array('Main area', 'Fayetteville, WV', 38.054225, -81.101566))),
+  array(array('north cascades'), 'North Cascades National Park', array(array('West side', 'Marblemount, WA', 48.534423, -121.436344))),
+  array(array('olympic'), 'Olympic National Park', array(array('Main visitor center town', 'Port Angeles, WA', 48.118648, -123.431689))),
+  array(array('petrified forest'), 'Petrified Forest National Park', array(array('Town nearby', 'Holbrook, AZ', 34.903, -110.168087))),
+  array(array('pinnacles'), 'Pinnacles National Park', array(array('West side', 'Soledad, CA', 36.432846, -121.324785))),
+  array(array('redwood', 'redwoods'), 'Redwood National Park', array(array('North end', 'Crescent City, CA', 41.750265, -124.199322))),
+  array(array('rocky mountain', 'rocky mountains national park'), 'Rocky Mountain National Park', array(array('East side', 'Estes Park, CO', 40.378722, -105.52014), array('West side', 'Grand Lake, CO', 40.252195, -105.829659))),
+  array(array('saguaro'), 'Saguaro National Park', array(array('City nearby', 'Tucson, AZ', 32.19709, -110.828987))),
+  array(array('shenandoah'), 'Shenandoah National Park', array(array('North Entrance', 'Front Royal, VA', 38.922574, -78.190846), array('Middle (Thornton Gap) side', 'Luray, VA', 38.666943, -78.457408))),
+  array(array('theodore roosevelt'), 'Theodore Roosevelt National Park', array(array('South Unit', 'Medora, ND', 46.912889, -103.525034))),
+  array(array('voyageurs'), 'Voyageurs National Park', array(array('Town nearby', 'International Falls, MN', 48.586088, -93.403169))),
+  array(array('white sands'), 'White Sands National Park', array(array('Town nearby', 'Alamogordo, NM', 32.872326, -105.962671))),
+  array(array('wind cave'), 'Wind Cave National Park', array(array('Town nearby', 'Hot Springs, SD', 43.432424, -103.478929))),
+  array(array('wrangell st elias', 'wrangell'), 'Wrangell-St. Elias National Park', array(array('Town nearby', 'Glennallen, AK', 62.137028, -145.795769))),
+  array(array('yosemite'), 'Yosemite National Park', array(
+    array('Arch Rock Entrance (Highway 140)', 'El Portal, CA', 37.672229, -119.805803), array('South Entrance (Highway 41)', 'Oakhurst, CA', 37.34446, -119.652378),
+    array('Big Oak Flat Entrance (Highway 120 west)', 'Groveland, CA', 37.832906, -120.239389), array('Tioga Pass (Highway 120 east, summer only)', 'Lee Vining, CA', 37.956233, -119.120077))),
+  array(array('mount rushmore', 'mt rushmore'), 'Mount Rushmore National Memorial', array(array('Town nearby', 'Keystone, SD', 43.893774, -103.419512))),
+  array(array('banff'), 'Banff National Park (Canada)', array(array('Main town', 'Banff, AB', 51.17539, -115.569257))),
+  array(array('jasper'), 'Jasper National Park (Canada)', array(array('Main town', 'Jasper, AB', 52.87946, -118.08041)))
+);
+
+// Plain words of a place name, for comparing: lower case, no punctuation, "saint" for "st".
+function plain_words($t) {
+  $t = strtolower(preg_replace('#[^\p{L}\p{N}]+#u', ' ', (string)$t));
+  $t = preg_replace('#\bst\b#', 'saint', $t); $t = preg_replace('#\bmt\b#', 'mount', $t); $t = preg_replace('#\bft\b#', 'fort', $t);
+  return trim(preg_replace('#\s+#', ' ', $t));
+}
+
+// A national park the person typed, by plain name or "... National Park", with or without its state.
+// Returns the park's entrance towns, or null. A state they typed must be the park's own state.
+$NEEDS_NP = array('jasper', 'banff', 'olympic', 'sequoia');   // also town names; only with "national park"
+function park_match($q, $PARKS, $STATES, $NEEDS_NP) {
+  $t0 = ' ' . strtolower(preg_replace('#[^\p{L}\p{N}]+#u', ' ', $q)) . ' ';
+  $t0 = preg_replace('#\bmt\b#', 'mount', $t0);
+  $said_np = (bool)preg_match('#\s(national|natl|np)\s#', $t0);
+  $st = '';
+  foreach ($STATES as $ab => $nm) {
+    $re = '#\s(' . strtolower($ab) . '|' . preg_quote(strtolower($nm), '#') . ')\s*$#';
+    if (preg_match($re, $t0) && trim(preg_replace($re, ' ', $t0)) !== '') { $st = $ab; $t0 = preg_replace($re, ' ', $t0); break; }
+  }
+  $t0 = trim(preg_replace('#\s+#', ' ', preg_replace('#^\s*the\s#', ' ', $t0)));
+  $t = ' ' . $t0 . ' ';
+  for ($i = 0; $i < 3; $i++) $t = preg_replace('#\s(national\s+parks?|national\s+memorial|natl\s+park|national|np|park|parks)\s#', ' ', $t);
+  $t = trim(preg_replace('#\s+#', ' ', $t));
+  foreach ($PARKS as $pk) {
+    $states = array(); foreach ($pk[2] as $e) $states[substr($e[1], -2)] = 1;
+    if ($st !== '' && !isset($states[$st])) continue;
+    foreach ($pk[0] as $k) {
+      $k = preg_replace('#\bmt\b#', 'mount', $k);
+      if (in_array($k, $NEEDS_NP, true) && !$said_np) continue;
+      if ($t0 === $k || ($t !== '' && ($t === $k || $t === 'great ' . $k))) {
+        $res = array();
+        foreach ($pk[2] as $e) $res[] = array('title' => $pk[1], 'label' => $e[0] . ' · ' . $e[1], 'lat' => $e[2], 'lng' => $e[3], 'phone' => '', 'layer' => 'park', 'st' => substr($e[1], -2), 'cc' => '');
+        return $res;
+      }
+    }
+  }
+  return null;
+}
+
+// The state at the end of what they typed: "Prospect, OR", "Hopkins SC", "Cherokee, North Carolina", "Moab utah".
+function split_state($q, $STATES) {
+  // A ZIP code at the end is left on the text but doesn't hide the state before it.
+  $zip = '';
+  if (preg_match('#^(.+?)[\s,]+(\d{5}(-\d{4})?|[A-Za-z]\d[A-Za-z] ?\d[A-Za-z]\d)$#', $q, $m)) { $q = trim($m[1], ' ,'); $zip = ' ' . $m[2]; }
+  list($b, $st) = split_state_only($q, $STATES);
+  return array($b, $st, $zip);
+}
+function split_state_only($q, $STATES) {
+  if (preg_match('#^(.+?)\s*,\s*([A-Za-z]{2})\.?$#', $q, $m) && isset($STATES[strtoupper($m[2])])) return array(trim($m[1]), strtoupper($m[2]));
+  if (preg_match('#^(.+?)\s+([A-Z]{2})$#', $q, $m) && isset($STATES[$m[2]])) return array(trim($m[1]), $m[2]);
+  foreach ($STATES as $ab => $nm) {
+    if (preg_match('#^(.+?)[\s,]+' . preg_quote($nm, '#') . '$#i', $q, $m)) return array(trim($m[1], " ,"), $ab);
+  }
+  return array($q, '');
+}
+
 if ($a === 'find') {
   $q = isset($_GET['q']) ? preg_replace('#\s+#', ' ', trim((string)$_GET['q'])) : '';
   if ($q === '' || strlen($q) > 120) out(array('ok' => false, 'code' => 'bad_input'));
-  $p = array('text' => $q, 'size' => 6) + $NA;
+  $pk = park_match($q, $PARKS, $STATES, $NEEDS_NP);
+  if ($pk) out(array('ok' => true, 'sure' => count($pk) === 1, 'items' => $pk));
+  list($base, $st, $zip) = split_state($q, $STATES);
+  $text = $st !== '' ? $base . ', ' . $STATES[$st] . $zip : $q;
+  $addr = (bool)preg_match('#^\s*\d+[A-Za-z]?\s+\S#', $base);   // starts with a house number
+  $p = array('text' => $text, 'size' => 20) + $NA;
   $at = $latlng('at'); if ($at) { $p['focus.point.lat'] = $at[0]; $p['focus.point.lon'] = $at[1]; }
   $path = '/pelias/v1/search?' . http_build_query($p);
-  $cacheFile = $data . '/f-' . sha1($path) . '.json';
+  $cacheFile = $data . '/f2-' . sha1($path) . '.json';
   if (is_file($cacheFile) && filemtime($cacheFile) > time() - 86400 && ($raw = @file_get_contents($cacheFile)) !== false) { echo $raw; exit; }
   if (!take($data, 'geo', 1)) out(array('ok' => false, 'code' => 'busy'));
-  list($st, $j) = ors($key, $path);
-  if ($st !== 200 || !is_array($j)) out(array('ok' => false, 'code' => fail_for($st)));
-  $enc = json_encode(array('ok' => true, 'items' => places($j)), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+  list($status, $j) = ors($key, $path);
+  if ($status !== 200 || !is_array($j)) out(array('ok' => false, 'code' => fail_for($status)));
+  $all = places($j);
+  $want = plain_words($base);
+  $isTown = function ($it) { return in_array($it['layer'], array('locality', 'localadmin', 'borough', 'neighbourhood'), true); };
+  $named = function ($it) use ($want) { return $it['layer'] !== 'county' && $it['layer'] !== 'street' && plain_words($it['title']) === $want; };
+  $fit = function ($list) use ($st) { $k = array(); foreach ($list as $it) { if ($it['cc'] !== 'USA' && $it['cc'] !== 'CAN') continue; if ($st !== '' && $it['st'] !== $st) continue; $k[] = $it; } return $k; };
+  $keep = $fit($all);
+  // A town in the state they typed that the plain search missed (it gave "Cherokee County" for "Cherokee, North Carolina").
+  $hasNamed = false; foreach ($keep as $it) if ($named($it)) { $hasNamed = true; break; }
+  if ($st !== '' && !$addr && !$hasNamed && take($data, 'geo', 1)) {
+    $sp = array('locality' => $base, 'region' => $STATES[$st], 'country' => in_array($st, array('AB','BC','MB','NB','NL','NS','ON','PE','QC','SK','YT'), true) ? 'CAN' : 'USA', 'size' => 10);
+    list($s2, $j2) = ors($key, '/pelias/v1/search/structured?' . http_build_query($sp));
+    if ($s2 === 200 && is_array($j2)) $keep = array_merge($fit(places($j2)), $keep);
+  }
+  // Streets only when nothing else fits, or the person typed a street address.
+  if (!preg_match('#\d#', $q)) { $ns = array(); foreach ($keep as $it) if ($it['layer'] !== 'street') $ns[] = $it; if ($ns) $keep = $ns; }
+  // Places whose name is what they typed come first, towns before other places; drop repeats.
+  $same = array(); $rest = array(); $seen = array();
+  foreach ($keep as $it) {
+    $sig = plain_words($it['label']) . '|' . round($it['lat'], 2) . ',' . round($it['lng'], 2); if (isset($seen[$sig])) continue; $seen[$sig] = 1;
+    if ($named($it)) $same[] = $it; else $rest[] = $it;
+  }
+  usort($same, function ($x, $y) use ($isTown) { return ($isTown($y) ? 1 : 0) - ($isTown($x) ? 1 : 0); });
+  // Sure only when every place by that name is in one state (or the state they typed). Otherwise the page asks which one.
+  $states = array(); foreach ($same as $it) $states[$it['st']] = 1;
+  $sure = count($same) > 0 && count($states) === 1;
+  // A street address: sure when the search found that exact house number with good confidence.
+  if ($addr) {
+    $hn = preg_match('#^\s*(\d+[A-Za-z]?)#', $base, $hm) ? strtolower($hm[1]) : '';
+    $adds = array(); $others = array();
+    foreach ($keep as $it) { if ($it['layer'] === 'address' && strpos(strtolower($it['title']), $hn . ' ') === 0) $adds[] = $it; else $others[] = $it; }
+    $same = $adds; $rest = $others;
+    $sure = count($adds) === 1 && $adds[0]['conf'] >= 0.8 || count($adds) > 1 && $adds[0]['conf'] >= 0.9 && $adds[1]['conf'] < 0.8;
+  }
+  // One town per state is enough in a pick list.
+  if (!$sure && count($same) > 1) { $byst = array(); $one = array(); foreach ($same as $it) { if (isset($byst[$it['st']])) continue; $byst[$it['st']] = 1; $one[] = $it; } $same = $one; $rest = array(); }
+  $keep = array_slice(array_merge($same, $rest), 0, 8);
+  if (!$keep) out(array('ok' => true, 'sure' => false, 'items' => array()));
+  $enc = json_encode(array('ok' => true, 'sure' => $sure, 'items' => $keep), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
   @file_put_contents($cacheFile, $enc);
   echo $enc; exit;
 }
