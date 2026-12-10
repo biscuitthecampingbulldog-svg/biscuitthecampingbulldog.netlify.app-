@@ -997,7 +997,8 @@
   /* Start and end go to Google by name (like "Gatlinburg, TN, USA") so its screen reads well;
      a spot with no full name, like My location, goes as a map spot. */
   function placeText(c, p) {
-    if (c && c.title !== 'My location' && /,/.test(c.label || '')) return c.label;
+    /* Park entrances go by their map spot, so Google can't mistake the entrance name for another place. */
+    if (c && c.title !== 'My location' && c.layer !== 'park' && /,/.test(c.label || '')) return c.label;
     return p[0].toFixed(5) + ',' + p[1].toFixed(5);
   }
   function gmapsLink(pts) {
