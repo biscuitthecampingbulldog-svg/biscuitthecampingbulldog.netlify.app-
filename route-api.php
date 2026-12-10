@@ -283,7 +283,7 @@ function census_find($q) {
   $resp = false;
   if (function_exists('curl_init')) {
     $ch = curl_init($url);
-    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => 'BiscuitPawTrails/1.0'));
+    curl_setopt_array($ch, array(CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 9, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => 'BiscuitPawTrails/1.0'));
     $resp = curl_exec($ch); if ((int)curl_getinfo($ch, CURLINFO_HTTP_CODE) !== 200) $resp = false; curl_close($ch);
   } else {
     $resp = @file_get_contents($url, false, stream_context_create(array('http' => array('timeout' => 12, 'header' => 'User-Agent: BiscuitPawTrails/1.0'))));
@@ -302,6 +302,13 @@ function census_find($q) {
       'phone' => '', 'layer' => 'address', 'st' => $st, 'cc' => 'USA', 'conf' => 1);
   }
   return $res;
+}
+
+// Apartment, lot, site or unit numbers: the address finders know the building or the park, not the unit.
+function strip_unit($t) {
+  $t = preg_replace('~[\s,]+(?:apt\.?|apartment|unit|lot|site|space|spc|ste\.?|suite|trlr|trailer|bldg|building|rm|room|no\.)\s*#?\s*(?:[A-Za-z]?\d+[A-Za-z]?|[A-Za-z])\b~i', '', $t);
+  $t = preg_replace('~[\s,]+#\s*[A-Za-z0-9-]+\b~', '', $t);
+  return trim(preg_replace('~\s+~', ' ', preg_replace('~\s*,\s*~', ', ', $t)), ' ,');
 }
 
 // A national park the person typed, by plain name or "... National Park", with or without its state.
@@ -359,19 +366,29 @@ if ($a === 'find') {
   $pk = park_match($q, $PARKS, $STATES, $NEEDS_NP);
   if ($pk) out(array('ok' => true, 'sure' => count($pk) === 1, 'items' => $pk));
   list($base, $st, $zip) = split_state($q, $STATES);
-  $text = $st !== '' ? $base . ', ' . $STATES[$st] . $zip : $q;
   $addr = (bool)preg_match('#^\s*\d+[A-Za-z]?\s+\S#', $base);   // starts with a house number
+  $text = $st !== '' ? ($addr ? strip_unit($base) : $base) . ', ' . $STATES[$st] . $zip : ($addr ? strip_unit($q) : $q);
   $p = array('text' => $text, 'size' => 20) + $NA;
   $at = $latlng('at'); if ($at) { $p['focus.point.lat'] = $at[0]; $p['focus.point.lon'] = $at[1]; }
   $path = '/pelias/v1/search?' . http_build_query($p);
-  $cacheFile = $data . '/f3-' . sha1($path) . '.json';
+  $cacheFile = $data . '/f4-' . sha1($path) . '.json';
   if (is_file($cacheFile) && filemtime($cacheFile) > time() - 86400 && ($raw = @file_get_contents($cacheFile)) !== false) { echo $raw; exit; }
   if (!take($data, 'geo', 1)) out(array('ok' => false, 'code' => 'busy'));
   $CAN = array('AB','BC','MB','NB','NL','NS','ON','PE','QC','SK','YT');
   if ($addr && !in_array($st, $CAN, true)) {
-    $cz = census_find($st !== '' ? $base . ', ' . $st . $zip : $q);
-    if ($st !== '') { $f = array(); foreach ($cz as $it) if ($it['st'] === $st) $f[] = $it; $cz = $f; }
-    if ($cz) { $enc = json_encode(array('ok' => true, 'sure' => count($cz) === 1, 'items' => $cz), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); @file_put_contents($cacheFile, $enc); echo $enc; exit; }
+    // Try it as typed, then without the unit or lot number, then street + ZIP (a town name the post office
+    // doesn't use, like "Gatlinburg" for a Pigeon Forge address), then street + town without the ZIP.
+    $clean = strip_unit($base);
+    $parts = array_map('trim', explode(',', $clean)); $street = $parts[0]; $town = count($parts) > 1 ? $parts[1] : '';
+    $tries = array($st !== '' ? $base . ', ' . $st . $zip : $q, $st !== '' ? $clean . ', ' . $st . $zip : strip_unit($q));
+    if ($st !== '' && $zip !== '' && $town !== '') { $tries[] = $street . ', ' . $st . $zip; $tries[] = $street . ', ' . $town . ', ' . $st; }
+    $tried = array();
+    foreach ($tries as $tq) {
+      if (isset($tried[$tq]) || count($tried) >= 4) continue; $tried[$tq] = 1;
+      $cz = census_find($tq);
+      if ($st !== '') { $f = array(); foreach ($cz as $it) if ($it['st'] === $st) $f[] = $it; $cz = $f; }
+      if ($cz) { $enc = json_encode(array('ok' => true, 'sure' => count($cz) === 1, 'items' => $cz), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); @file_put_contents($cacheFile, $enc); echo $enc; exit; }
+    }
   }
   list($status, $j) = ors($key, $path);
   if ($status !== 200 || !is_array($j)) out(array('ok' => false, 'code' => fail_for($status)));
@@ -421,8 +438,21 @@ if ($a === 'find') {
     $hn = preg_match('#^\s*(\d+[A-Za-z]?)#', $base, $hm) ? strtolower($hm[1]) : '';
     $adds = array(); $others = array();
     foreach ($keep as $it) { if ($it['layer'] === 'address' && strpos(strtolower($it['title']), $hn . ' ') === 0) $adds[] = $it; else $others[] = $it; }
-    $same = $adds; $rest = $others;
+    $same = $adds; $rest = array();
     $sure = count($adds) === 1 && $adds[0]['conf'] >= 0.8 || count($adds) > 1 && $adds[0]['conf'] >= 0.9 && $adds[1]['conf'] < 0.8;
+    // No such house found: never offer the town or the road instead, because that drops people in the middle of town.
+    // Only a place whose name holds every word they typed ("3 Rivers Campground") can stand in.
+    if (!$adds) {
+      $words = array_values(array_diff(explode(' ', plain_words($base)), array('')));
+      foreach ($others as $it) {
+        if (in_array($it['layer'], array('street', 'locality', 'localadmin', 'county', 'region', 'neighbourhood', 'borough', 'postalcode', 'address'), true)) continue;
+        $hay = ' ' . plain_words($it['title'] . ' ' . $it['label']) . ' '; $all = true;
+        foreach ($words as $w) { if (strpos($hay, ' ' . $w . ' ') === false) { $all = false; break; } }
+        if ($all) $same[] = $it;
+      }
+      if (!$same) out(array('ok' => true, 'sure' => false, 'items' => array(), 'addr' => true));
+      $sure = count($same) === 1;
+    }
   }
   // Towns with that name far apart in the same state (Texas has three Pine Springs) are not sure either.
   if ($sure) { foreach ($same as $it) { if ($isTown($it) && $isTown($same[0]) && (abs($it['lat'] - $same[0]['lat']) > 0.3 || abs($it['lng'] - $same[0]['lng']) > 0.3)) { $sure = false; break; } } }

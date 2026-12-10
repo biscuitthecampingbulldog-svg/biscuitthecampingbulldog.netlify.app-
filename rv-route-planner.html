@@ -200,7 +200,7 @@
     </div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn ghost small" id="viaOn">+ Add a stop on the way</button></div>
 
-    <label class="f" for="to" style="margin-top:14px">Going to (town, campground or park name)</label>
+    <label class="f" for="to" style="margin-top:14px">Going to (town, street address, campground or park)</label>
     <input id="to" type="search" placeholder="Like Cades Cove Campground or Yellowstone" />
     <div class="chips" role="group" aria-label="What kind of place">
       <button type="button" class="chip" data-k="Campground">Campground</button>
@@ -361,13 +361,14 @@
     });
   });
 
-  function find(text, near) {
+  function find(text, near, which) {
     return api({ a: 'find', q: text, at: near ? near[0].toFixed(4) + ',' + near[1].toFixed(4) : '' }).then(function (j) {
       if (!j.ok) throw j.code || 'no_answer';
-      if (!j.items || !j.items.length) throw 'not_found';
+      if (!j.items || !j.items.length) { if (j.addr) { addrMiss = which || 'to'; throw 'addr_not_found'; } throw 'not_found'; }
       return j;
     });
   }
+  var addrMiss = '';
   // When the search isn't sure, ask which place they meant instead of guessing.
   function askBox(boxId, items, onPick) {
     var box = $(boxId);
@@ -850,16 +851,16 @@
     var viaText = viaOn ? $('via').value.trim() : '';
     var perDay = parseFloat($('perday').value);
     if ($('perday').value.trim() && !(perDay >= 50 && perDay <= 800)) { showErr('Please enter miles a day between 50 and 800, or leave it empty.'); return; }
-    var toQuery = toText + (kind && toText.toLowerCase().indexOf(kind.toLowerCase()) < 0 ? ' ' + kind : '');
-    var pFrom = fromChoice ? Promise.resolve(null) : find(fromText, here);
+    var toQuery = toText + (kind && !/^\s*\d+[A-Za-z]?\s/.test(toText) && toText.toLowerCase().indexOf(kind.toLowerCase()) < 0 ? ' ' + kind : '');
+    var pFrom = fromChoice ? Promise.resolve(null) : find(fromText, here, 'from');
     pFrom.then(function (items) {
       if (items) fromChoice = gotPlace('fromPick', items, function (it) { fromChoice = it; plan(); });
       if (!viaText || viaChoice) return null;
-      return find(viaText, [fromChoice.lat, fromChoice.lng]);
+      return find(viaText, [fromChoice.lat, fromChoice.lng], 'via');
     }).then(function (items) {
       if (items) viaChoice = gotPlace('viaPick', items, function (it) { viaChoice = it; plan(); });
       if (toChoice) return null;
-      return find(toQuery, [fromChoice.lat, fromChoice.lng]);
+      return find(toQuery, [fromChoice.lat, fromChoice.lng], 'to');
     }).then(function (items) {
       if (items) toChoice = gotPlace('toPick', items, function (it) { toChoice = it; plan(); });
       var useVia = viaText && viaChoice ? viaChoice : null;
@@ -873,7 +874,7 @@
       $('out').classList.remove('hidden');
       $('miles').textContent = Math.round(j.meters / 1609.344).toLocaleString();
       $('time').textContent = fmtTime(j.seconds);
-      $('notices').innerHTML = noticesHtml(j.notices);
+      $('notices').innerHTML = gapHtml(pts, fromChoice, toChoice) + noticesHtml(j.notices);
       $('hills').innerHTML = hillsHtml(j.hills, totalMi);
       $('steps').innerHTML = stepsHtml(j.steps);
       $('border').innerHTML = crossesBorder(j.countries) ? borderHtml() : '';
@@ -896,10 +897,26 @@
       if (code === 'ask') { ev('place_ask', {}); var ab = document.querySelector('.askbtn'); if (ab && ab.parentNode.scrollIntoView) ab.parentNode.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
       ev('route_error', { code: String(code || 'no_answer') });
-      if (code === 'not_found') showErr("I couldn't find that place. Try the nearest town and state, like \"Custer, SD\", or a street address.");
+      if (code === 'addr_not_found' || code === 'not_found') $('out').classList.add('hidden');
+      if (code === 'addr_not_found') { var box = { from: 'starting point', via: 'stop on the way', to: 'destination' }[addrMiss] || 'destination';
+        showErr("I couldn't find that exact street address for your " + box + ", so I didn't guess. Check the house number and street, and add the town, state and ZIP, like \"123 Main St, Cosby, TN 37722\". Some newer or rural addresses aren't on the map yet. If yours isn't, type the nearest crossroads or town instead."); }
+      else if (code === 'not_found') showErr("I couldn't find that place. Try the nearest town and state, like \"Custer, SD\", or a street address.");
       else showErr(SAY[code] || SAY.no_answer);
       if (code === 'not_ready') $('soon').classList.remove('hidden');
     });
+  }
+
+  /* The big-rig route starts and ends on the closest road it can use for this rig. When that's more than
+     a short walk from the address, say so, so nobody is surprised by the last stretch. */
+  function gapHtml(pts, from, to) {
+    var out = '';
+    [[from, pts[0], 'starts'], [to, pts[pts.length - 1], 'ends']].forEach(function (g) {
+      var c = g[0]; if (!c || c.title === 'My location' || c.layer === 'park' || c.layer === 'locality' || c.layer === 'localadmin') return;
+      var d = miles(g[1], [c.lat, c.lng]); if (!(d >= 0.3)) return;
+      out += '<div class="warnbox">Your RV-safe route ' + g[2] + ' ' + (d < 1 ? 'less than a mile' : 'about ' + Math.round(d) + ' mile' + (Math.round(d) === 1 ? '' : 's')) + ' from ' + esc(c.title) +
+        ', at the closest road it found that fits your rig. Check that last stretch yourself before you drive it.</div>';
+    });
+    return out;
   }
 
   function extras(pts, rid, hills, perDay, totalMi, seconds) {
