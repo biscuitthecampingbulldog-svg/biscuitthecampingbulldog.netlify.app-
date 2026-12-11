@@ -454,9 +454,14 @@ if (($path === '/vets' || $STATE_KEY !== '') && $VET_SRC !== '') {
 }
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
 /* Lighter pages (2026-12-11): leave the site-wide layouts and app code out of each page and load them
-   once from site-app.php, which phones keep and reuse for every page. TEST STAGE: only with ?lite=1 for now. */
+   once from site-app.php, which phones keep and reuse for every page. ?full=1 shows the old full page.
+   The offline helper's own background saves (not a page being opened) get the full page, so the copy kept
+   for no-signal use never depends on a second file. */
 require_once __DIR__ . '/site-app.php';
-if (isset($_GET['lite']) && strpos($html, '<script defer src="./support.js"></script>') !== false) {
+header('Vary: Sec-Fetch-Dest');
+$fetch_dest = isset($_SERVER['HTTP_SEC_FETCH_DEST']) ? $_SERVER['HTTP_SEC_FETCH_DEST'] : '';
+$use_lite = !isset($_GET['full']) && ($fetch_dest === '' || $fetch_dest === 'document' || isset($_GET['lite']));
+if ($use_lite && strpos($html, '<script defer src="./support.js"></script>') !== false) {
   $parts = biscuit_app_parts($html);
   $ver = biscuit_app_version();
   if ($parts && $ver !== '' && biscuit_app_js($parts[1], $parts[2]) !== null) {
