@@ -449,7 +449,7 @@ function pt_do_along($t, $rid) {
     }
     $routeFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (!is_file($routeFile)) return pt_err('no_answer');
-    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along2-' . $t . '.json';
+    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along3-' . $t . '.json';
     if (is_file($alongFile) && (time() - filemtime($alongFile)) < PT_ROUTE_TTL) {
         $cached = json_decode(file_get_contents($alongFile), true);
         if (isset($cached['items'])) return ['ok' => true, 'items' => $cached['items']];
@@ -504,11 +504,11 @@ function pt_do_along($t, $rid) {
         foreach (PT_ALONG_QUERIES[$t] as $q) {
             foreach (pt_photon_candidates(pt_photon_near($q, $s[0], $s[1])) as $c) $consider($c);
         }
-        // Photon not answering this server: stop asking it, use the backup
-        if ($GLOBALS['pt_photon_ok'] === 0 && $GLOBALS['pt_photon_fail'] >= 2) break;
+        // Photon mostly not answering this server: stop asking it, use the backup
+        if ($GLOBALS['pt_photon_fail'] >= 2 && $GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) break;
     }
     $usedBackup = false;
-    if ($GLOBALS['pt_photon_ok'] === 0) {
+    if ($GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) {
         // Backup: OpenStreetMap's Nominatim, one boxed search per stretch of road
         $usedBackup = true;
         $total = $cum[count($cum) - 1];
@@ -533,10 +533,9 @@ function pt_do_along($t, $rid) {
     $rows = array_values($found);
     usort($rows, function ($a, $b) { return $a['idx'] <=> $b['idx']; });
     $items = array_map(function ($r) { return $r['item']; }, array_slice($rows, 0, 60));
-    $lookupsFailed = $GLOBALS['pt_photon_ok'] === 0
-        && (!$usedBackup || ($GLOBALS['pt_nom_ok'] ?? 0) === 0);
-    // never keep an empty answer that came from map services not answering
-    if (!($lookupsFailed && !$items)) {
+    $lookupsFailed = $usedBackup ? (($GLOBALS['pt_nom_fail'] ?? 0) > 0) : ($GLOBALS['pt_photon_fail'] > 0);
+    // never keep an answer that may be missing stops because a map service didn't answer
+    if (!$lookupsFailed) {
         @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
     }
     $out = ['ok' => true, 'items' => $items];
