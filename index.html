@@ -638,6 +638,18 @@ a:hover{color:#A8352A}
           </div>
         </div>
 
+        <!-- RV-safe route planner (added 2026-12-09) -->
+        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
+            <div style="max-width:560px">
+              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: Biscuit’s Paw Trails</div>
+              <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">A route that fits your rig</h2>
+              <div style="font:400 17px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:12px">Enter your camper's height, width, length and weight, and I'll plan a way around low bridges and tight roads, with vets, weather alerts, truck stops and favorite stops along the way. Free to use.</div>
+            </div>
+            <a href="/rv-route-planner" style="flex:none;background:#C41E5F;color:#FFFFFF;font:600 15px/1 Barlow,sans-serif;padding:16px 22px;text-decoration:none">Open Paw Trails</a>
+          </div>
+        </div>
+
         <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
           <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
             <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
@@ -4082,9 +4094,9 @@ if (isZip || isPostal) {
     }
 
     const nav = [
-      ['home', 'Home'], ['vets', 'Vets'], ['gear', 'Gear'], ['shop', 'Shop'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['heat', 'Heat Guide'], ['cold', 'Cold Guide'], ['spring', 'Spring Guide'], ['fall', 'Fall Guide'], ['petAlone', 'Pet in RV'], ['about', 'About']
+      ['home', 'Home'], ['vets', 'Vets'], ['routes', 'Paw Trails'], ['gear', 'Gear'], ['shop', 'Shop'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['heat', 'Heat Guide'], ['cold', 'Cold Guide'], ['spring', 'Spring Guide'], ['fall', 'Fall Guide'], ['petAlone', 'Pet in RV'], ['about', 'About']
     ].map(([key, label]) => ({
-      label, go: this.go(key),
+      label, go: key === 'routes' ? () => { location.href = '/rv-route-planner'; } : this.go(key),
       fg: p === key ? '#FFFFFF' : '#EFE0C4',
       line: p === key ? '#C6A15B' : 'transparent'
     }));
