@@ -253,7 +253,7 @@
       <button type="button" class="btn ghost small" id="printTrip">Print trip sheet</button>
     </div>
     <div class="noprint" id="gmapsNote" style="margin-top:10px;padding:10px 12px;border-left:4px solid #C4707C;background:rgba(196,112,124,.16);color:#F3EAD3;border-radius:8px;font-weight:600;line-height:1.4">🐾 Biscuit adds placeholders to keep you on RV-safe roads. Google Maps calls them stops, so just drive on past them. Your pet break stops are real places to pull in.</div>
-    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">The Google Maps button sends your route with up to 9 of these. Google Maps doesn't know how big your camper is, and it picks its own roads between them and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
+    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">The Google Maps button sends your route with up to 5 of these. Google Maps doesn't know how big your camper is, and it picks its own roads between them and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
     <div id="dest"></div>
     <div id="border"></div>
     <div id="hills"></div>
@@ -987,10 +987,14 @@
     });
   }
 
-  /* Google Maps gets up to 9 checkpoints (the most its app takes). Some are spread evenly over the
-     whole trip, the rest go where our safe route bends away from a straight line the most, so Google
-     has to follow our roads there. A stop on the way is always one of them. Between checkpoints, and
-     if the driver misses a turn, Google picks its own roads. */
+  /* Google Maps gets up to 5 checkpoints. The count was 9 until Dec 11, 2026, when a real 839-mile
+     trip reached the phone app as a short local route: 9 stops + start + finish sit at the app's
+     destination limit and the app dropped them. (Google's via: pass-through points were tested the
+     same night and rejected — Maps treats them as place searches.) 5 keeps the hand-off well under
+     the limit; the deviation-ranked picks are the points that matter most. Some are spread evenly
+     over the whole trip, the rest go where our safe route bends away from a straight line the most,
+     so Google has to follow our roads there. A stop on the way is always one of them. Between
+     checkpoints, and if the driver misses a turn, Google picks its own roads. */
   function keyPoints(pts, n, forced) {
     var last = pts.length - 1, keep = {}, cum = [0];
     for (var i = 1; i < pts.length; i++) cum[i] = cum[i - 1] + miles(pts[i - 1], pts[i]);
@@ -1044,7 +1048,7 @@
     });
     if (picks.length > 6) picks = [0, 1, 2, 3, 4, 5].map(function (k) { return picks[Math.round(k * (picks.length - 1) / 5)]; });
     forced = forced.concat(picks);
-    var kp = keyPoints(pts, 9, forced);
+    var kp = keyPoints(pts, 5, forced);
     cpDots = kp.filter(function (k) { return picks.indexOf(k) < 0; }).map(function (k) { return pts[k]; });
     var wp = kp.map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
     var avoid = [];
