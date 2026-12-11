@@ -143,8 +143,11 @@ function pt_ors_request($coords, $rig, $key) {
         'instructions' => true,
         'language' => 'en',
         'elevation' => true,
+        // Only names openrouteservice accepts (an unknown name makes it refuse the whole route).
         'extra_info' => ['steepness', 'countryinfo', 'waytype',
-                         'road_access_restrictions', 'tollways', 'road_environment'],
+                         'roadaccessrestrictions', 'tollways'],
+        // Look up to 5 km for a road from each point, as the old verified planner did.
+        'radiuses' => array_fill(0, count($orsCoords), 5000),
         'options' => $options,
     ];
     $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson');
@@ -162,8 +165,9 @@ function pt_ors_request($coords, $rig, $key) {
     $resp = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
-    if ($resp === false) return [null, 'no_answer'];
+    if ($resp === false) { $GLOBALS['pt_ors_diag'] = 'no reply'; return [null, 'no_answer']; }
     $data = json_decode($resp, true);
+    $GLOBALS['pt_ors_diag'] = 'http ' . $code . (isset($data['error']['code']) ? ', error ' . (int)$data['error']['code'] : '');
     if ($code === 403) return [null, 'key_problem'];
     if ($code === 429) return [null, 'busy'];
     if ($code < 200 || $code >= 300 || !isset($data['features'][0])) {
@@ -343,7 +347,11 @@ function pt_do_route($g) {
     if ($key === null) return pt_err('not_ready');
     $coords = $v !== null ? [$o, $v, $d] : [$o, $d];
     [$feature, $err] = pt_ors_request($coords, $rig, $key);
-    if ($err !== null) return pt_err($err);
+    if ($err !== null) {
+        $e = pt_err($err);
+        if (!empty($GLOBALS['pt_ors_diag'])) $e['detail'] = $GLOBALS['pt_ors_diag'];
+        return $e;
+    }
 
     $parsed = pt_parse_ors($feature, $rig);
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
