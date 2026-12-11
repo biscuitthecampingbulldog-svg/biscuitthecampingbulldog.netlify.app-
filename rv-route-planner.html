@@ -1038,9 +1038,10 @@
      broke the 3-waypoint mobile-browser cap. So no single link is trusted with more than THREE
      waypoints, the one count documented to survive everywhere a link can land (desktop, phone
      browser, Android/iOS app):
-       - The main "Open in Google Maps" button sends origin + destination + the 3 checkpoints that
-         matter most (keyPoints ranks them: a stop on the way first, then where our safe route bends
-         away from a straight line the most, spread over the whole trip).
+       - The main "Open in Google Maps" button sends origin + destination + up to 3 checkpoints
+         chosen from the same ranked set the legs carry: a stop on the way (via) always keeps its
+         place, and the remaining slots go to the checkpoints nearest evenly spaced targets over
+         the whole trip, so no long stretch rides unanchored (v2.1 — see mainKeyPoints).
        - Under it, leg buttons carry the FULL checkpoint set (up to 9, ranked the same way) split
          into chained legs of at most 3 waypoints each. Each leg ends where the next begins, so
          opening the next leg at the end of one continues the same safe roads at full density —
@@ -1078,9 +1079,36 @@
     return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&destination=' + encodeURIComponent(destination) +
       (wp.length ? '&waypoints=' + encodeURIComponent(wp.join('|')) : '') + (avoid.length ? '&avoid=' + encodeURIComponent(avoid.join(',')) : '') + '&travelmode=driving';
   }
-  /* The main button: never more than 3 waypoints (see the note at handoffData). */
+  /* The main button: never more than 3 waypoints (see the note at handoffData).
+     v2.1 (Dec 11, 2026): which 3 changed. keyPoints(pts, 3, forced) truncates the ranked
+     set in route order, so on a long trip the main button carried the FIRST 3 checkpoints
+     and nothing past them — a live Gatlinburg to Dallas plan picked pet breaks at miles
+     141/256/384 and left the last ~500 miles unanchored, and a via stop late in the trip
+     could fall off the button entirely. Now the via stop (when there is one) always keeps
+     its place, and the remaining slot(s) go to the checkpoints — from the same ranked set
+     the legs carry — nearest to evenly spaced targets over the whole trip: 1/2 with one
+     slot free, 1/3 + 2/3 with two, 1/4 + 1/2 + 3/4 with three. Route order is restored
+     before the link is built. */
+  function mainKeyPoints(pts, hd) {
+    var cand = keyPoints(pts, 9, hd.forced), sel = [];
+    var viaIdx = (last && last.via && hd.forced.length) ? hd.forced[0] : -1;
+    if (viaIdx >= 0 && cand.indexOf(viaIdx) >= 0) sel.push(viaIdx);
+    var free = 3 - sel.length;
+    if (free > 0 && cand.length) {
+      for (var t = 1; t <= free; t++) {
+        var target = hd.total * t / (free + 1), best = -1, bd = Infinity;
+        cand.forEach(function (k) {
+          if (sel.indexOf(k) >= 0) return;
+          var d = Math.abs(hd.cum[k] - target);
+          if (d < bd) { bd = d; best = k; }
+        });
+        if (best >= 0) sel.push(best);
+      }
+    }
+    return sel.sort(function (a, b) { return a - b; });
+  }
   function gmapsLink(pts, hd) {
-    var kp = keyPoints(pts, 3, hd.forced);
+    var kp = mainKeyPoints(pts, hd);
     return dirUrl(placeText(last && last.from, pts[0]), placeText(last && last.to, pts[pts.length - 1]),
       kp.map(function (k) { return wpText(hd, pts, k); }), hd.avoid);
   }
@@ -1111,7 +1139,7 @@
     var res = gmapsLegs(pts, hd), legs = res.legs, box = $('legs');
     /* The map dots show the checkpoints Google actually gets: the leg set when legs are offered,
        otherwise the main button's own 3. */
-    var dotKp = legs.length ? res.kp : keyPoints(pts, 3, hd.forced);
+    var dotKp = legs.length ? res.kp : mainKeyPoints(pts, hd);
     cpDots = dotKp.filter(function (k) { return hd.picks.indexOf(k) < 0; }).map(function (k) { return pts[k]; });
     if (!legs.length) { box.innerHTML = ''; return; }
     box.innerHTML = '<div class="hint" style="margin-bottom:6px">Driving with the Google Maps app? These legs carry the same RV-safe roads in shorter hops — Google only lets one link hold a few checkpoints. Open a leg, and when you reach its end, open the next one.</div>' +
