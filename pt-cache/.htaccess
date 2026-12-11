@@ -1,0 +1,8 @@
+# Paw Trails search and route cache. Only route-api.php reads these files; nobody can open them from the web.
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
