@@ -147,7 +147,7 @@ function pt_ors_request($coords, $rig, $key) {
                          'road_access_restrictions', 'tollways', 'road_environment'],
         'options' => $options,
     ];
-    $ch = curl_init('https://api.openrouteservice.org/v2/directions/driving-hgv/geojson');
+    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson');
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST => true,
