@@ -934,5 +934,40 @@ function pt_search($query, $near = null) {
                 'ambiguous' => false, 'level' => null, 'warn' => PT_TOWN_WARN,
                 'sources' => ['photon']];
     }
-    return pt_place_search($query);
+    return pt_park_guard($info, pt_place_search($query));
+}
+
+/**
+ * Added Dec 11 (Claude): a bare park name ("Yellowstone", "Zion",
+ * "Everglades") must never land silently on a small town that shares
+ * the name. If a "<name> National Park" exists and the pick is far from
+ * it, ask "which one?" with the park listed first.
+ */
+function pt_park_guard($info, $res) {
+    if ($info['is_park'] || $info['is_camp'] || $info['state'] || $info['core'] === '') return $res;
+    $want = $info['core'] . ' national park';
+    $park = null;
+    foreach (pt_photon_candidates(pt_photon($want, 8)) as $c) {
+        if (str_starts_with(pt_norm($c['name']), $want) && $c['state'] !== '') { $park = $c; break; }
+    }
+    if (!$park) return $res;
+    $parkItem = pt_to_item($park, 100, 'place');
+    $near = function ($it) use ($park) {
+        return pt_hav_mi($park['lat'], $park['lng'], $it['lat'], $it['lng']) <= 75;
+    };
+    if (!empty($res['pick'])) {
+        if ($near($res['pick'])) return $res;
+        $items = [$parkItem, $res['pick']];
+    } else {
+        $items = $res['items'] ?? [];
+        foreach ($items as $it) if ($near($it)) return $res;
+        array_unshift($items, $parkItem);
+        $items = array_slice($items, 0, 6);
+    }
+    $res['pick'] = null;
+    $res['items'] = $items;
+    $res['ambiguous'] = true;
+    $res['level'] = 'place';
+    $res['warn'] = null;
+    return $res;
 }
