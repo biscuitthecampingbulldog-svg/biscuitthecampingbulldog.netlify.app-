@@ -120,7 +120,7 @@ function pt_do_find($q) {
 
 /* ------------------------------------------------------------- routing */
 
-function pt_ors_request($coords, $rig, $key) {
+function pt_ors_request($coords, $rig, $key, $radius = 5000) {
     // $coords: list of [lat, lng]; ORS wants [lng, lat].
     $orsCoords = array_map(function ($p) { return [$p[1], $p[0]]; }, $coords);
     $restrictions = [
@@ -147,7 +147,7 @@ function pt_ors_request($coords, $rig, $key) {
         'extra_info' => ['steepness', 'countryinfo', 'waytype',
                          'roadaccessrestrictions', 'tollways'],
         // Look up to 5 km for a road from each point, as the old verified planner did.
-        'radiuses' => array_fill(0, count($orsCoords), 5000),
+        'radiuses' => array_fill(0, count($orsCoords), $radius),
         'options' => $options,
     ];
     $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson');
@@ -347,6 +347,12 @@ function pt_do_route($g) {
     if ($key === null) return pt_err('not_ready');
     $coords = $v !== null ? [$o, $v, $d] : [$o, $d];
     [$feature, $err] = pt_ors_request($coords, $rig, $key);
+    // Error 2010: no road within 5 km of a point (the middle of a big park,
+    // like Yellowstone). Try again letting it look farther for the nearest road.
+    foreach ([-1, 50000] as $wider) {
+        if ($err === null || !preg_match('/error 20(10|03)$/', $GLOBALS['pt_ors_diag'] ?? '')) break;
+        [$feature, $err] = pt_ors_request($coords, $rig, $key, $wider);
+    }
     if ($err !== null) {
         $e = pt_err($err);
         if (!empty($GLOBALS['pt_ors_diag'])) $e['detail'] = $GLOBALS['pt_ors_diag'];
