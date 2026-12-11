@@ -40,7 +40,7 @@ RewriteRule ^rv-tech-finder/?$ /rv-tech-finder.html [L]
 # Old test page still goes home.
 RewriteRule ^rv-route-planner-test(/|\.html)?$ / [R=302,L]
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule ^(gear|vets|heat|about|pet-papers|install|reviews|fxw-dog-fence-review|blu-tech-review|necto-temperature-monitor-review|rvlock-keyless-entry-review|victron-battery-monitor-review|blu-waterstop-review|eco-worthy-battery-review|govee-vs-blu-waterstop|prime-rv-tank-treatment-review|prime-rv-gravity-sewer-hose-review|winter-rv-gear-for-dogs|terms|stories|my-nose-knows-service-dog|goodbye-old-camper|too-many-buttons-new-camper|gatlinburg-christmas-parade|shop|giveaway|gift-guide|cold|spring|fall|leaving-pet-in-rv|pet-weather-safety|crossing-the-border-with-pets|qr|checklist|pet-first-aid-kit)/?$ /page.php [L]
+RewriteRule ^(start-here|gear|vets|heat|about|pet-papers|install|reviews|fxw-dog-fence-review|blu-tech-review|necto-temperature-monitor-review|rvlock-keyless-entry-review|victron-battery-monitor-review|blu-waterstop-review|eco-worthy-battery-review|govee-vs-blu-waterstop|prime-rv-tank-treatment-review|prime-rv-gravity-sewer-hose-review|winter-rv-gear-for-dogs|terms|stories|my-nose-knows-service-dog|goodbye-old-camper|too-many-buttons-new-camper|gatlinburg-christmas-parade|shop|giveaway|gift-guide|cold|spring|fall|leaving-pet-in-rv|pet-weather-safety|crossing-the-border-with-pets|qr|checklist|pet-first-aid-kit)/?$ /page.php [L]
 </IfModule>
 
 <IfModule mod_headers.c>
