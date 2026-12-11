@@ -253,7 +253,8 @@
       <button type="button" class="btn ghost small" id="printTrip">Print trip sheet</button>
     </div>
     <div class="noprint" id="gmapsNote" style="margin-top:10px;padding:10px 12px;border-left:4px solid #C4707C;background:rgba(196,112,124,.16);color:#F3EAD3;border-radius:8px;font-weight:600;line-height:1.4">🐾 Biscuit adds placeholders to keep you on RV-safe roads. Google Maps calls them stops, so just drive on past them. Your pet break stops are real places to pull in.</div>
-    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">The Google Maps button sends your route with up to 5 of these. Google Maps doesn't know how big your camper is, and it picks its own roads between them and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
+    <div class="hint noprint" id="gmapsHint" style="margin-top:6px">The Google Maps button sends your route with a few of these checkpoints — that's all Google lets one link carry onto a phone. Driving with the Google Maps app? The leg buttons below carry the same RV-safe roads in shorter hops: open a leg, and when you reach its end, open the next one. Google Maps doesn't know how big your camper is, and it picks its own roads between checkpoints and if you miss a turn. If it tries to send you a different way, stick with the roads on this map and the directions below.</div>
+    <div id="legs" class="noprint" style="margin-top:8px"></div>
     <div id="dest"></div>
     <div id="border"></div>
     <div id="hills"></div>
@@ -909,7 +910,7 @@
       $('dest').innerHTML = '';
       destForecast(toChoice);
       $('nights').innerHTML = '';
-      $('gmaps').href = gmapsLink(pts);
+      setHandoff(pts);
       safeMap(pts, []);
       $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
       var picked = Array.prototype.map.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { return c.value; }).join(',');
@@ -944,7 +945,7 @@
       if (b.list) {
         extraMarkers.breaks = b.list.filter(function (x) { return x.stop; }).map(function (x) { return { lat: x.stop.lat, lng: x.stop.lng, title: x.stop.title, group: 'Pet break ' + x.n, color: '#C4707C', big: '🐾' }; });
         last.breakStops = b.list.filter(function (x) { return x.stop; }).map(function (x) { return x.stop; });
-        $('gmaps').href = gmapsLink(pts);
+        setHandoff(pts);
         safeMap(pts, allMarkers());
       }
     });
@@ -980,21 +981,19 @@
       if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
       if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
       if (wanted.vets) html += '<p class="hint" style="margin-top:8px">Need a vet somewhere else? Use the <a href="/vets">vet finder</a>.</p>';
-      if (wanted.rvtech) html += '<p class="hint" style="margin-top:8px">Mobile RV techs drive to you, so call and ask if they cover your spot.</p>';
+      if (wanted.rvtech) html += '<p class="hint" style="margin-top:8px">Mobile RV techs drive to you, so call and ask if they cover your spot. More in <a href="/rv-tech-finder">Biscuit\'s Pit Crew</a>.</p>';
       lists.innerHTML = html;
       extraMarkers.stops = markers;
       safeMap(pts, allMarkers());
     });
   }
 
-  /* Google Maps gets up to 5 checkpoints. The count was 9 until Dec 11, 2026, when a real 839-mile
-     trip reached the phone app as a short local route: 9 stops + start + finish sit at the app's
-     destination limit and the app dropped them. (Google's via: pass-through points were tested the
-     same night and rejected — Maps treats them as place searches.) 5 keeps the hand-off well under
-     the limit; the deviation-ranked picks are the points that matter most. Some are spread evenly
-     over the whole trip, the rest go where our safe route bends away from a straight line the most,
-     so Google has to follow our roads there. A stop on the way is always one of them. Between
-     checkpoints, and if the driver misses a turn, Google picks its own roads. */
+  /* keyPoints samples the route down to n checkpoints: some spread evenly over the whole trip, the
+     rest where our safe route bends away from a straight line the most, so Google has to follow our
+     roads there. A stop on the way (forced) is always one of them. How many checkpoints each Google
+     link may carry — and why the trip is also split into legs — is documented at handoffData below.
+     (Google's via: pass-through points were tested Dec 10–11, 2026 and rejected — Maps treats them
+     as place searches.) */
   function keyPoints(pts, n, forced) {
     var last = pts.length - 1, keep = {}, cum = [0];
     for (var i = 1; i < pts.length; i++) cum[i] = cum[i - 1] + miles(pts[i - 1], pts[i]);
@@ -1028,7 +1027,28 @@
     if (c && c.title !== 'My location' && /,/.test(c.label || '')) return c.label;
     return p[0].toFixed(5) + ',' + p[1].toFixed(5);
   }
-  function gmapsLink(pts) {
+  /* The hand-off, Dec 11, 2026 (v2). Google's own Maps URLs documentation
+     (developers.google.com/maps/documentation/urls/get-started) caps the waypoints parameter by the
+     platform the link opens on: "up to three waypoints supported on mobile browsers, and a maximum
+     of nine waypoints supported otherwise" — and warns that waypoints "are not supported on all
+     Google Maps products; in those cases this parameter will be ignored." Google Maps Help caps a
+     route in the app at nine stops INCLUDING the destination (start + 8 waypoints + finish = 10
+     places). The old 9-waypoint link carried 11 places — over the app cap — and a real 839-mile
+     trip reached the phone app as a short local route; the 5-waypoint link that followed still
+     broke the 3-waypoint mobile-browser cap. So no single link is trusted with more than THREE
+     waypoints, the one count documented to survive everywhere a link can land (desktop, phone
+     browser, Android/iOS app):
+       - The main "Open in Google Maps" button sends origin + destination + the 3 checkpoints that
+         matter most (keyPoints ranks them: a stop on the way first, then where our safe route bends
+         away from a straight line the most, spread over the whole trip).
+       - Under it, leg buttons carry the FULL checkpoint set (up to 9, ranked the same way) split
+         into chained legs of at most 3 waypoints each. Each leg ends where the next begins, so
+         opening the next leg at the end of one continues the same safe roads at full density —
+         and every leg link also stays within the 3-waypoint cap, so a leg works even when it
+         lands in a phone browser instead of the app.
+     Between checkpoints, and if the driver misses a turn, Google picks its own roads — the
+     directions list on this page stays the source of truth. */
+  function handoffData(pts) {
     var forced = [];
     if (last && last.via) {
       var bi = 0, bd = Infinity;
@@ -1048,16 +1068,57 @@
     });
     if (picks.length > 6) picks = [0, 1, 2, 3, 4, 5].map(function (k) { return picks[Math.round(k * (picks.length - 1) / 5)]; });
     forced = forced.concat(picks);
-    var kp = keyPoints(pts, 5, forced);
-    cpDots = kp.filter(function (k) { return picks.indexOf(k) < 0; }).map(function (k) { return pts[k]; });
-    var wp = kp.map(function (k) { var s = picks.indexOf(k) >= 0 ? real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); });
     var avoid = [];
     if ($('notoll').checked) avoid.push('tolls');
     if ($('nofer').checked) avoid.push('ferries');
-    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(placeText(last && last.from, pts[0])) + '&destination=' + encodeURIComponent(placeText(last && last.to, pts[pts.length - 1])) +
+    return { forced: forced, real: real, picks: picks, cum: cum, total: total, avoid: avoid };
+  }
+  function wpText(hd, pts, k) { var s = hd.picks.indexOf(k) >= 0 ? hd.real[k] : null; return s ? s.lat.toFixed(5) + ',' + s.lng.toFixed(5) : pts[k][0].toFixed(5) + ',' + pts[k][1].toFixed(5); }
+  function dirUrl(origin, destination, wp, avoid) {
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&destination=' + encodeURIComponent(destination) +
       (wp.length ? '&waypoints=' + encodeURIComponent(wp.join('|')) : '') + (avoid.length ? '&avoid=' + encodeURIComponent(avoid.join(',')) : '') + '&travelmode=driving';
   }
+  /* The main button: never more than 3 waypoints (see the note at handoffData). */
+  function gmapsLink(pts, hd) {
+    var kp = keyPoints(pts, 3, hd.forced);
+    return dirUrl(placeText(last && last.from, pts[0]), placeText(last && last.to, pts[pts.length - 1]),
+      kp.map(function (k) { return wpText(hd, pts, k); }), hd.avoid);
+  }
+  /* The legs: the full checkpoint set (up to 9), chained in hops of at most 3 waypoints.
+     No legs on short trips (120 miles or less): over that distance the main button's 3 checkpoints
+     plus Google's own routing stay on our roads, and the page stays uncluttered. The 120 is a
+     judgment call, not a Google limit — it is one number in gmapsLegs if it ever needs tuning. */
+  function gmapsLegs(pts, hd) {
+    var kp = keyPoints(pts, 9, hd.forced);
+    if (kp.length <= 3 || hd.total <= 120) return { legs: [], kp: kp };
+    var seq = [0].concat(kp, [pts.length - 1]), legs = [];
+    for (var s = 0; s < seq.length - 1; s += 4) {
+      var chunk = seq.slice(s, Math.min(s + 5, seq.length)), dIdx = chunk[chunk.length - 1];
+      var o = chunk[0] === 0 ? placeText(last && last.from, pts[0]) : wpText(hd, pts, chunk[0]);
+      var d = dIdx === pts.length - 1 ? placeText(last && last.to, pts[pts.length - 1]) : wpText(hd, pts, dIdx);
+      var wp = chunk.slice(1, -1).map(function (k) { return wpText(hd, pts, k); });
+      legs.push({
+        n: legs.length + 1, href: dirUrl(o, d, wp, hd.avoid),
+        label: 'Leg ' + (legs.length + 1) + ' · ' + (chunk[0] === 0 ? 'Start' : 'about mile ' + Math.round(hd.cum[chunk[0]])) +
+          ' → ' + (dIdx === pts.length - 1 ? 'your destination' : 'about mile ' + Math.round(hd.cum[dIdx]))
+      });
+    }
+    return { legs: legs, kp: kp };
+  }
+  function setHandoff(pts) {
+    var hd = handoffData(pts);
+    $('gmaps').href = gmapsLink(pts, hd);
+    var res = gmapsLegs(pts, hd), legs = res.legs, box = $('legs');
+    /* The map dots show the checkpoints Google actually gets: the leg set when legs are offered,
+       otherwise the main button's own 3. */
+    var dotKp = legs.length ? res.kp : keyPoints(pts, 3, hd.forced);
+    cpDots = dotKp.filter(function (k) { return hd.picks.indexOf(k) < 0; }).map(function (k) { return pts[k]; });
+    if (!legs.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="hint" style="margin-bottom:6px">Driving with the Google Maps app? These legs carry the same RV-safe roads in shorter hops — Google only lets one link hold a few checkpoints. Open a leg, and when you reach its end, open the next one.</div>' +
+      legs.map(function (l) { return '<a class="btn ghost small" target="_blank" rel="noopener" data-leg="' + l.n + '" href="' + l.href.replace(/&/g, '&amp;') + '" style="margin:0 6px 6px 0">' + l.label + '</a>'; }).join('');
+  }
   $('gmaps').addEventListener('click', function () { ev('route_google_maps'); });
+  $('legs').addEventListener('click', function (e) { var a = e.target.closest ? e.target.closest('a[data-leg]') : null; if (a) ev('route_google_maps_leg', { leg: +a.getAttribute('data-leg') }); });
 
   /* ---------- share ---------- */
   function shareUrl() {
