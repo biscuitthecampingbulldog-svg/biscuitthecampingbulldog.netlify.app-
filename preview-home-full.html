@@ -6,17 +6,17 @@
 <style>
 .nf{font-family:Barlow,system-ui,sans-serif;color:#1A1712;text-align:left}.nf *{box-sizing:border-box}.nf img{max-width:100%}
 [data-nf-season=spring] .nf .first{background:#3C5A46;color:#F1EDE1}[data-nf-season=summer] .nf .first{background:#B5761F;color:#FFF6E6}[data-nf-season=fall] .nf .first{background:#8A4A20;color:#FFF6E6}[data-nf-season=winter] .nf .first{background:#2E4A5C;color:#EEF4F7}
-.nf .eyebrow{font:600 12px/1.2 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A4A20}
-.nf h1{font:400 34px/1.06 'Alfa Slab One',serif;margin:12px 0 0;text-wrap:pretty}
-.nf h2{font:400 27px/1.1 'Alfa Slab One',serif;margin:10px 0 0;text-wrap:pretty}
+.nf .eyebrow{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A4A20}
+.nf h1{font:400 36px/1.06 'Alfa Slab One',serif;margin:12px 0 0;text-wrap:pretty}
+.nf h2{font:400 31px/1.1 'Alfa Slab One',serif;margin:10px 0 0;text-wrap:pretty}
 .nf p{font-size:17.5px;line-height:1.5;margin:14px 0 0;color:#4A4234}
-.nf .hero{display:grid;grid-template-columns:1fr;border-bottom:1px solid rgba(26,23,18,.16)}
+.nf .hero{display:grid;grid-template-columns:1fr;border-bottom:4px solid #D9C7A3}
 .nf .hero .photo{background:#E3D6BC;min-height:260px}
 .nf .hero .photo img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:38% 60%;display:block}
 .nf .hero .words{padding:28px 20px 30px;display:flex;flex-direction:column;justify-content:center}
 .nf .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .nf .badges span{background:#FFF9EE;border:1px solid rgba(26,23,18,.18);font:600 14px/1 Barlow,sans-serif;padding:9px 12px;color:#3C5A46}
-.nf .first{padding:26px 20px;color:#EEF4F7;background:#2E4A5C}
+.nf .first{padding:40px 20px 42px;color:#EEF4F7;background:#2E4A5C}
 .nf .first .eyebrow{color:inherit;opacity:.85}
 .nf .first h2{color:inherit}
 .nf .first p{color:inherit;opacity:.93}
@@ -25,18 +25,18 @@
 .nf .btn.main:hover{background:#ffffff}
 .nf .sos{margin-top:16px;font:600 15.5px/1.45 Barlow,sans-serif}
 .nf .sos a{color:inherit}
-.nf .tools{padding:30px 20px 34px;border-bottom:1px solid rgba(26,23,18,.16);background:#FFF9EE}
+.nf .tools{padding:42px 20px 44px;border-bottom:4px solid #D9C7A3;background:#FFF9EE}
 .nf .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
 .nf .tool{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(26,23,18,.2);background:#FFFFFF;padding:22px 20px}
 .nf .tool .num{font:400 25px/1 'Alfa Slab One',serif;color:#C6A15B}
 .nf .tool .name{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A4A20}
-.nf .tool h3{font:600 21px/1.25 Barlow,sans-serif;margin:0}
+.nf .tool h3{font:700 23px/1.25 Barlow,sans-serif;margin:0}
 .nf .tool p{margin:0;font-size:16.5px;flex:1}
 .nf .tool .btn{margin-top:6px;background:#C41E5F;color:#FFFFFF;align-self:flex-start}
 .nf .tool .btn:hover{background:#A3184E}
 .nf .tool.vet .btn{background:#A8352A}
 .nf .tool.vet .btn:hover{background:#932C22}
-@media (min-width:760px){.nf h1{font-size:50px}.nf h2{font-size:34px}.nf .hero{grid-template-columns:1.1fr 1fr}.nf .hero .words{padding:52px 48px}.nf .hero .photo,.nf .hero .photo img{min-height:520px}.nf .first,.nf .tools{padding:44px 48px}.nf .grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.nf h1{font-size:54px}.nf h2{font-size:44px}.nf .tool h3{font-size:25px}.nf .hero{grid-template-columns:1.1fr 1fr}.nf .hero .words{padding:52px 48px}.nf .hero .photo,.nf .hero .photo img{min-height:520px}.nf .first,.nf .tools{padding:68px 48px}.nf .grid{grid-template-columns:repeat(3,1fr)}}
 </style><meta charset="utf-8">
 <base href="/"><!-- all file links start from the site root, so state pages like /vets/tennessee find their pictures and scripts (added 2026-10-26) -->
 
@@ -577,7 +577,7 @@ a:hover{color:#A8352A}
             </div>
           </sc-for>
         </div>
-        <div id="start-here" style="order:-2;padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16);background:#FFF9EE">
+        <div id="start-here" style="order:-2;padding:{{ secPad }};border-bottom:4px solid #D9C7A3;background:#FFF9EE">
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New to RVing with pets?</div>
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 8px;text-wrap:pretty">Start here: RVing with pets</h2>
           <div style="font:400 16.5px/1.5 Barlow,sans-serif;color:#4A4234;margin-bottom:24px;max-width:62ch">These are the five pages I&rsquo;d read first before a trip with your pet. They&rsquo;re free to use, and you don&rsquo;t need an account.</div>
@@ -625,7 +625,7 @@ a:hover{color:#A8352A}
           </div>
         </div>
 
-        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px;margin-bottom:30px">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">The vet directory</div>
@@ -645,7 +645,7 @@ a:hover{color:#A8352A}
         </div>
 
         <!-- RV-safe route planner (added 2026-12-09) -->
-        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
             <div style="max-width:560px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: Biscuit’s Paw Trails</div>
@@ -657,7 +657,7 @@ a:hover{color:#A8352A}
         </div>
 
         <!-- RV tech finder (added 2026-12-10, back 2026-12-11) -->
-        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
             <div style="max-width:560px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: RV tech finder</div>
@@ -692,7 +692,7 @@ a:hover{color:#A8352A}
           </svg>
         </div>
         <sc-if value="{{ warmSeason }}" hint-placeholder-val="{{ true }}">
-        <div style="background:#B5761F;color:#FFF6E6;padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="background:#B5761F;color:#FFF6E6;padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:center">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Heat guide</div>
@@ -712,7 +712,7 @@ a:hover{color:#A8352A}
         </div>
         </sc-if>
         <sc-for list="{{ seasonBands }}" as="sb" hint-placeholder-count="1">
-        <div style="background:{{ sb.bg }};color:{{ sb.fg }};padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="background:{{ sb.bg }};color:{{ sb.fg }};padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:center">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">{{ sb.eyebrow }}</div>
@@ -769,7 +769,7 @@ a:hover{color:#A8352A}
             <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
           </svg>
         </div>
-        <div style="order:-1;padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="order:-1;padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C">Adventures</div>
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 8px;text-wrap:pretty">Life in the Smokies and Beyond</h2>
           <div style="font:400 16px/1.5 Barlow,sans-serif;color:#7A6E5B;margin-bottom:26px;max-width:64ch">Based near Gatlinburg, TN, we&rsquo;re surrounded by the beauty of Great Smoky Mountains National Park every single day. Here&rsquo;s a peek at our adventures.</div>
@@ -848,7 +848,7 @@ a:hover{color:#A8352A}
             <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
           </svg>
         </div>
-        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New on the site</div>
 <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Latest from Biscuit</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -873,7 +873,7 @@ a:hover{color:#A8352A}
 </div>
 </div>
 <sc-if value="{{ coldSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+<div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Winter safety</div>
 <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Keep your pet warm on the road</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -893,7 +893,7 @@ a:hover{color:#A8352A}
 </div>
 </sc-if>
 <sc-if value="{{ springSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+<div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Spring safety</div>
 <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Ticks, mud and busy campgrounds</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -913,7 +913,7 @@ a:hover{color:#A8352A}
 </div>
 </sc-if>
 <sc-if value="{{ fallSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+<div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Fall safety</div>
 <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Hunting season, mouse bait and cold nights</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -933,7 +933,7 @@ a:hover{color:#A8352A}
 </div>
 </sc-if>
 <sc-if value="{{ warmSeason }}" hint-placeholder-val="{{ true }}">
-<div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+<div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Summer safety</div>
 <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Keep your pet cool on the road</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -952,7 +952,7 @@ a:hover{color:#A8352A}
 </div>
 </div>
 </sc-if>
-<div style="background:#EFE3CE;padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16)">
+<div style="background:#EFE3CE;padding:{{ secPad }};border-bottom:4px solid #D9C7A3">
           <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:8px">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Biscuit&rsquo;s Picks</div>
@@ -1019,7 +1019,7 @@ a:hover{color:#A8352A}
             <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
           </svg>
         </div>
-        <div style="padding:{{ secPad }};border-bottom:1px solid rgba(26,23,18,.16);display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:start">
+        <div style="padding:{{ secPad }};border-bottom:4px solid #D9C7A3;display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:start">
           <div>
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Pet papers</div>
             <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Keep your pet&rsquo;s papers on your phone</h2>
@@ -4367,7 +4367,7 @@ if (isZip || isPostal) {
 areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(place),
       frameW: phone ? 'min(412px,100%)' : 'min(1240px,100%)',
       gut: phone ? '18px' : '34px',
-      secPad: phone ? '34px 20px' : '62px 40px',
+      secPad: phone ? '46px 20px' : '78px 40px',
       heroPad: phone ? '32px 20px 34px' : '62px 48px 60px 40px',
       heroImgH: phone ? '260px' : '520px',
       wideBorder: phone ? 'none' : '1px solid rgba(26,23,18,.16)',
@@ -4378,7 +4378,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       heatCols: phone ? '1fr' : '1.05fr .95fr',
       footCols: phone ? '1fr' : '1.3fr .8fr 1fr',
       h1Size: phone ? '36px' : '58px',
-      h2Size: phone ? '27px' : '38px',
+      h2Size: phone ? '31px' : '44px',
       leadSize: phone ? '17px' : '19.5px',
       wordSize: phone ? '26px' : '32px',
       logoSize: phone ? '62px' : '112px',
