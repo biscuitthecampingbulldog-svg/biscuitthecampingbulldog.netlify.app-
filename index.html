@@ -1,99 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8">
-<!-- New home page front and Start here page (live 2026-12-11, Jeffrey approved) -->
-<script>(function(){var m=new Date().getMonth();document.documentElement.setAttribute('data-nf-season',m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'fall':'winter');})();</script>
-<style>
-.nf-home,.nf-sh{font-family:Barlow,system-ui,sans-serif;color:#1A1712;text-align:left}.nf-home *,.nf-sh *{box-sizing:border-box}.nf-home img,.nf-sh img{max-width:100%}
-.nf-home{font-family:Barlow,system-ui,sans-serif;color:#1A1712;text-align:left}.nf-home *{box-sizing:border-box}.nf-home img{max-width:100%}
-[data-nf-season=spring] .nf-home .first{background:#3C5A46;color:#F1EDE1}[data-nf-season=summer] .nf-home .first{background:#B5761F;color:#FFF6E6}[data-nf-season=fall] .nf-home .first{background:#8A4A20;color:#FFF6E6}[data-nf-season=winter] .nf-home .first{background:#2E4A5C;color:#EEF4F7}
-.nf-home .eyebrow{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A4A20}
-.nf-home h1{font:400 36px/1.06 'Alfa Slab One',serif;margin:12px 0 0;text-wrap:pretty}
-.nf-home h2{font:400 31px/1.1 'Alfa Slab One',serif;margin:10px 0 0;text-wrap:pretty}
-.nf-home p{font-size:17.5px;line-height:1.5;margin:14px 0 0;color:#4A4234}
-.nf-home .hero{display:grid;grid-template-columns:1fr;border-bottom:4px solid #D9C7A3}
-.nf-home .hero .photo{background:#E3D6BC;min-height:260px}
-.nf-home .hero .photo img{width:100%;height:100%;min-height:260px;object-fit:cover;object-position:38% 60%;display:block}
-.nf-home .hero .words{padding:28px 20px 30px;display:flex;flex-direction:column;justify-content:center}
-.nf-home .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.nf-home .badges span{background:#FFF9EE;border:1px solid rgba(26,23,18,.18);font:600 14px/1 Barlow,sans-serif;padding:9px 12px;color:#3C5A46}
-.nf-home .first{padding:40px 20px 42px;color:#EEF4F7;background:#2E4A5C}
-.nf-home .first .eyebrow{color:inherit;opacity:.85}
-.nf-home .first h2{color:inherit}
-.nf-home .first p{color:inherit;opacity:.93}
-.nf-home .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 17px/1.2 Barlow,sans-serif;padding:17px 22px;min-height:52px;border:0;cursor:pointer}
-.nf-home .btn.main{margin-top:20px;width:100%;max-width:420px;background:#FFF9EE;color:#1A1712}
-.nf-home .btn.main:hover{background:#ffffff}
-.nf-home .sos{margin-top:16px;font:600 15.5px/1.45 Barlow,sans-serif}
-.nf-home .sos a{color:inherit}
-.nf-home .tools{padding:42px 20px 44px;border-bottom:4px solid #D9C7A3;background:#FFF9EE}
-.nf-home .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
-.nf-home .tool{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(26,23,18,.2);background:#FFFFFF;padding:22px 20px}
-.nf-home .tool .num{font:400 25px/1 'Alfa Slab One',serif;color:#C6A15B}
-.nf-home .tool .name{font:600 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A4A20}
-.nf-home .tool h3{font:700 23px/1.25 Barlow,sans-serif;margin:0}
-.nf-home .tool p{margin:0;font-size:16.5px;flex:1}
-.nf-home .tool .btn{margin-top:6px;background:#C41E5F;color:#FFFFFF;align-self:flex-start}
-.nf-home .tool .btn:hover{background:#A3184E}
-.nf-home .tool.vet .btn{background:#A8352A}
-.nf-home .tool.vet .btn:hover{background:#932C22}
-.nf-home .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.nf-home .pack{padding:44px 20px 46px;background:#C41E5F;color:#FFFFFF;border-bottom:4px solid #D9C7A3}
-.nf-home .pack .eyebrow{color:#FFE3EE}
-.nf-home .pack h2{color:#FFFFFF}
-.nf-home .pack p{color:#FFF3F7}
-.nf-home .packform{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;max-width:560px}
-.nf-home .packform input{flex:1 1 220px;min-width:0;font:400 17px/1.2 Barlow,sans-serif;padding:15px 14px;border:2px solid #FFFFFF;background:#FFFFFF;color:#1A1712;min-height:52px}
-.nf-home .packbtn{background:#1A1712;color:#FFFFFF;flex:0 0 auto}
-.nf-home .packbtn:hover{background:#000000}
-.nf-home .packmsg{margin-top:12px;font:600 16px/1.4 Barlow,sans-serif;min-height:1em}
-.nf-home .gear{padding:44px 20px 46px;background:#EFE3CE;border-bottom:4px solid #D9C7A3}
-.nf-home .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.nf-home .pick{display:flex;flex-direction:column;background:#FFFFFF;border:1px solid rgba(26,23,18,.2);color:#1A1712;text-decoration:none}
-.nf-home .pick .ph{display:block;background:#FFF9EE;aspect-ratio:4/3;overflow:hidden}
-.nf-home .pick .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.nf-home .pick .ph img.logo{object-fit:contain;padding:18% 12%}
-.nf-home .pick .body{display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px;flex:1}
-.nf-home .pname{font:700 17px/1.25 Barlow,sans-serif}
-.nf-home .ptxt{font:400 15px/1.4 Barlow,sans-serif;color:#4A4234;flex:1}
-.nf-home .offer{font:600 14px/1.35 Barlow,sans-serif;color:#3C5A46}
-.nf-home .pcta{font:600 15px/1.2 Barlow,sans-serif;color:#C41E5F;margin-top:4px}
-.nf-home .gearbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.nf-home .gbtn{background:#1A1712;color:#FFFFFF;flex:1 1 240px}
-.nf-home .gbtn.alt{background:#3C5A46}
-.nf-home .disc{font-size:13.5px;margin-top:14px;color:#6A5F4E}
-@media (min-width:760px){.nf-home .pack,.nf-home .gear{padding:68px 48px}.nf-home .picks{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.nf-home .gbtn{flex:0 0 auto}}
-@media (min-width:760px){.nf-home h1{font-size:54px}.nf-home h2{font-size:44px}.nf-home .tool h3{font-size:25px}.nf-home .hero{grid-template-columns:1.1fr 1fr}.nf-home .hero .words{padding:52px 48px}.nf-home .hero .photo,.nf-home .hero .photo img{min-height:520px}.nf-home .first,.nf-home .tools{padding:68px 48px}.nf-home .grid{grid-template-columns:repeat(3,1fr)}}
-.nf-sh{font-family:Barlow,system-ui,sans-serif;color:#1A1712;text-align:left}.nf-sh *{box-sizing:border-box}.nf-sh img{max-width:100%}
-.nf-sh .nfwrap{max-width:760px;margin:0 auto;padding:26px 18px 40px}.nf-sh .note{margin-top:26px;font:400 15px/1.5 Barlow,sans-serif;color:#4A4234;border-left:3px solid #3C5A46;padding:2px 0 2px 14px}@media (min-width:760px){.nf-sh .nfwrap{padding-top:40px}}
-.nf-sh .eyebrow{font:600 12px/1.2 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A4A20}
-.nf-sh h1{font:400 32px/1.08 'Alfa Slab One',serif;margin:12px 0 0;text-wrap:pretty}
-.nf-sh p{font-size:17.5px;line-height:1.5;margin:14px 0 0;color:#4A4234}
-.nf-sh .pic{margin:22px 0 0;border:1px solid rgba(26,23,18,.16);background:#E3D6BC}
-.nf-sh .pic img{display:block;width:100%;height:auto}
-.nf-sh .pic figcaption{font:400 14.5px/1.4 Barlow,sans-serif;color:#7A6E5B;background:#FFF9EE;padding:9px 12px}
-.nf-sh .share{margin-top:18px;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 15px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;min-height:46px}
-.nf-sh .share:hover{background:#EFE3CE}
-.nf-sh ol.steps{list-style:none;margin:28px 0 0;padding:0;counter-reset:s}
-.nf-sh .step{position:relative;border:1px solid rgba(26,23,18,.2);background:#FFFFFF;padding:22px 18px 22px 66px;margin-bottom:14px}
-.nf-sh .step .n{position:absolute;left:16px;top:20px;width:36px;height:36px;border-radius:50%;background:#C6A15B;color:#1A1712;font:400 19px/36px 'Alfa Slab One',serif;text-align:center}
-.nf-sh .step h2{font:600 21px/1.25 Barlow,sans-serif;margin:2px 0 0}
-.nf-sh .step p{font-size:16.5px;margin-top:8px}
-.nf-sh .step .why{font:600 13px/1.3 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#3C5A46;margin-top:12px}
-.nf-sh .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 16.5px/1.2 Barlow,sans-serif;padding:15px 20px;min-height:50px;margin-top:14px;background:#1A1712;color:#EFE0C4}
-.nf-sh .btn:hover{background:#2A251C}
-.nf-sh .step.last .btn{background:#A8352A;color:#FFF3E2}
-.nf-sh .step.last .btn:hover{background:#932C22}
-.nf-sh .also{display:block;margin-top:10px;font:600 15px/1.4 Barlow,sans-serif;color:#8A4A20}
-.nf-sh .step:not(.last)::after{content:"";position:absolute;left:33px;bottom:-15px;width:2px;height:14px;background:#C6A15B}
-.nf-sh .next{margin-top:26px;padding:22px 18px;background:#2E4A5C;color:#EEF4F7}
-.nf-sh .next .eyebrow{color:inherit;opacity:.85}
-.nf-sh .next h2{font:400 24px/1.15 'Alfa Slab One',serif;margin:10px 0 0}
-.nf-sh .next ul{list-style:none;margin:14px 0 0;padding:0}
-.nf-sh .next li{margin-top:10px;font:400 16.5px/1.45 Barlow,sans-serif}
-.nf-sh .next a{color:inherit;font-weight:700}
-@media (min-width:760px){.nf-sh h1{font-size:44px}}
-</style>
 <base href="/"><!-- all file links start from the site root, so state pages like /vets/tennessee find their pictures and scripts (added 2026-10-26) -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -4632,31 +4539,7 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.scrollIntoView({block:"start"});}});
 </script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}@media (max-width:779px){html{scroll-padding-bottom:100px}}</style>
 <script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0,ly=window.scrollY,up=false;function chk(){t=0;var y=window.scrollY;if(y<ly-8)up=true;else if(y>ly+8)up=false;ly=y;var on=y>window.innerHeight*1.5&&(up||window.innerWidth>=780);b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
-<script>
-/* New home page front and Start here page (2026-12-11). The markup is kept here and placed into
-   #nf-slot (home) and #sh-slot (/start-here) as the page builds. page.php also reads NF_HOME and NF_SH
-   for the plain-HTML version search engines and AI tools see. */
-(function(){var NF_HOME="<div class=\"nf-home\"><section class=\"hero\">\n    <div class=\"words\">\n      <div class=\"eyebrow\">Hi, I&rsquo;m Biscuit<\/div>\n      <h1>Helping RVers travel safely with their pets.<\/h1>\n      <p>I&rsquo;m an English Bulldog and a diabetic alert service dog. I live full-time in our camper with my mama Denise and daddy Jeffrey in the Great Smoky Mountains of Tennessee.<\/p>\n      <p>Mama and daddy built this site for the Pack: everything you need to keep your dog, cat or any other pet safe on the road. It&rsquo;s all free, and you don&rsquo;t need an account.<\/p>\n      <div class=\"badges\"><span>Service dog<\/span><span>Full-time RV life<\/span><span>Free for the Pack<\/span><\/div>\n    <\/div>\n    <div class=\"photo\">\n      <img src=\"/images/adv-service-dog-biscuit.jpg\" width=\"972\" height=\"548\" alt=\"Biscuit standing on a big rock in her red service dog harness\" />\n    <\/div>\n  <\/section>\n\n  <!-- 2. One clear first step (color follows the season, like the home page's season guide) -->\n  <section class=\"first\" id=\"first-step\">\n    <div class=\"eyebrow\">New to RVing with a pet?<\/div>\n    <h2>Start here. Five steps, in order.<\/h2>\n    <p>Papers, a first-aid kit, a packing list, hot and cold weather safety, and where the closest vet is. I walk you through it one step at a time.<\/p>\n    <a class=\"btn main\" href=\"/start-here\">Start here &rsaquo;<\/a>\n    <div class=\"sos\">Pet hurt or sick right now? <a href=\"/vets\">Find the closest vet &rsaquo;<\/a><\/div>\n  <\/section>\n\n  <!-- 3. The three tools, headlined -->\n  <section class=\"tools\">\n    <div class=\"eyebrow\">My three free tools<\/div>\n    <h2>Find a vet, plan the drive, fix the rig.<\/h2>\n    <div class=\"grid\">\n      <div class=\"tool vet\">\n        <div class=\"num\">1<\/div>\n        <div class=\"name\">Vet finder<\/div>\n        <h3>Find a vet near you<\/h3>\n        <p>Emergency vets, regular vets and pet-friendly campgrounds across the U.S. and Canada. Look up the closest ones before you need them.<\/p>\n        <a class=\"btn\" href=\"/vets\">Open the vet finder<\/a>\n      <\/div>\n      <div class=\"tool\">\n        <div class=\"num\">2<\/div>\n        <div class=\"name\">Biscuit&rsquo;s Paw Trails<\/div>\n        <h3>A route that fits your rig<\/h3>\n        <p>Enter your camper&rsquo;s height, width, length and weight, and I&rsquo;ll plan a way around low bridges and tight roads, with vets and pet stops along the way.<\/p>\n        <a class=\"btn\" href=\"/rv-route-planner\">Open Paw Trails<\/a>\n      <\/div>\n      <div class=\"tool\">\n        <div class=\"num\">3<\/div>\n        <div class=\"name\">Biscuit&rsquo;s Pit Crew<\/div>\n        <h3>Find an RV tech<\/h3>\n        <p>Something broke on the camper? Type a town or ZIP and I&rsquo;ll show mobile RV techs who come to you and repair shops close by, with emergency service marked.<\/p>\n        <a class=\"btn\" href=\"/rv-tech-finder\">Open Biscuit&rsquo;s Pit Crew<\/a>\n      <\/div>\n    <\/div>\n  <\/section>\n\n  \n  <section class=\"pack\" id=\"join-the-pack\">\n    <div class=\"eyebrow\">Join the Pack<\/div>\n    <h2>Get my trail notes by email<\/h2>\n    <p>Now and then mama and daddy send out my favorite finds, new vet finder areas and stories from the road. No spam, just bulldog snorts. You can leave the list any time.<\/p>\n    <form class=\"packform\" id=\"nf-pack-form\" novalidate>\n      <label for=\"nf-pack-email\" class=\"sr\">Your email address<\/label>\n      <input id=\"nf-pack-email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"Your email address\" required />\n      <button type=\"submit\" class=\"btn packbtn\" id=\"nf-pack-btn\">Join the Pack<\/button>\n    <\/form>\n    <div class=\"packmsg\" id=\"nf-pack-msg\" role=\"status\"><\/div>\n  <\/section>\n\n  <section class=\"gear\">\n    <div class=\"eyebrow\">Biscuit&rsquo;s favorite gear<\/div>\n    <h2>The things I use every day<\/h2>\n    <p>Mama and daddy only share what we use ourselves. When you shop through these links, it helps pay for this website at no extra cost to you.<\/p>\n    <div class=\"picks\"><a class=\"pick\" href=\"https://try.thefarmersdog.com/biscuitcamping\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-gear=\"The Farmer's Dog\"><span class=\"ph\"><img class=\"logo\" src=\"https://v.fastcdn.co/u/99e75b9e/65902029-0-The-Farmers-Dog-Logo.svg\" alt=\"The Farmer&rsquo;s Dog logo\" loading=\"lazy\" /><\/span><span class=\"body\"><span class=\"pname\">The Farmer&rsquo;s Dog<\/span><span class=\"ptxt\">My dinner now. Fresh food made for me and pre-portioned, and I actually eat it.<\/span><div class=\"offer\">New customers get 50 percent off their first box through our link.<\/div><span class=\"pcta\">Shop The Farmer&rsquo;s Dog &rsaquo;<\/span><\/span><\/a><a class=\"pick\" href=\"https://getnecto.com/?ref=biscuit\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-gear=\"Necto\"><span class=\"ph\"><img src=\"/images/picks/pick-necto.jpg\" alt=\"Biscuit relaxing in the camper with her Necto temperature monitor\" loading=\"lazy\" /><\/span><span class=\"body\"><span class=\"pname\">Necto Temperature Monitor<\/span><span class=\"ptxt\">Tells mama and daddy if my nap spot gets too cold or too hot while they&rsquo;re out.<\/span><div class=\"offer\">Code Biscuit takes 10 percent off.<\/div><span class=\"pcta\">Shop Necto &rsaquo;<\/span><\/span><\/a><a class=\"pick\" href=\"https://www.amazon.com/dp/B08MF1XBZW?tag=biscuit-website-20\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-gear=\"FXW\"><span class=\"ph\"><img src=\"/images/picks/pick-fxw-biscuit-fence.jpg\" alt=\"Biscuit napping by her FXW dog fence\" loading=\"lazy\" /><\/span><span class=\"body\"><span class=\"pname\">FXW Dog Playpen<\/span><span class=\"ptxt\">My own fenced yard at every campsite. We&rsquo;ve used FXW for years.<\/span><span class=\"pcta\">See it on Amazon &rsaquo;<\/span><\/span><\/a><a class=\"pick\" href=\"https://chewy.sjv.io/c/7017016/2846786/32975\" target=\"_blank\" rel=\"sponsored nofollow noopener\" data-gear=\"Chewy\"><span class=\"ph\"><img src=\"/images/picks/pick-chewy.jpg\" alt=\"Biscuit with her yak chew\" loading=\"lazy\" /><\/span><span class=\"body\"><span class=\"pname\">Chewy<\/span><span class=\"ptxt\">Where my yak chews and pet supplies come from.<\/span><span class=\"pcta\">Shop Chewy &rsaquo;<\/span><\/span><\/a><\/div>\n    <div class=\"gearbtns\"><a class=\"btn gbtn\" href=\"/gear\">See all of Biscuit&rsquo;s gear &rsaquo;<\/a><a class=\"btn gbtn alt\" href=\"/shop\">Visit Biscuit&rsquo;s shop &rsaquo;<\/a><\/div>\n    <p class=\"disc\">Some of these are affiliate links. If you buy through them we earn a small commission at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.<\/p>\n  <\/section>\n<\/div>";
-var NF_SH="<div class=\"nf-sh\"><div class=\"nfwrap\"><div class=\"eyebrow\">New to RVing with a pet?<\/div>\n  <h1>Start here: your first trip with a pet<\/h1>\n  <p>Hi Pack, it&rsquo;s Biscuit! If this is your first time RVing with a pet, this is the order mama and daddy would go in. Five steps, all free, and you don&rsquo;t need an account. Each step opens one of my pages. When you&rsquo;re done there, come back here for the next one.<\/p>\n\n  <figure class=\"pic\">\n    <img src=\"/images/start-here-biscuit-nap-2026.jpg\" width=\"900\" height=\"472\" alt=\"Biscuit napping on her bed in front of the fireplace in our camper\" />\n    <figcaption>Me, resting up for the next trip.<\/figcaption>\n  <\/figure>\n\n  <button type=\"button\" class=\"share\" id=\"share-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\"><\/circle><circle cx=\"6\" cy=\"12\" r=\"3\"><\/circle><circle cx=\"18\" cy=\"19\" r=\"3\"><\/circle><line x1=\"8.6\" y1=\"10.6\" x2=\"15.4\" y2=\"6.4\"><\/line><line x1=\"8.6\" y1=\"13.4\" x2=\"15.4\" y2=\"17.6\"><\/line><\/svg><span id=\"share-label\">Share this with a friend who RVs<\/span><\/button>\n\n  <ol class=\"steps\">\n    <li class=\"step\">\n      <span class=\"n\" aria-hidden=\"true\">1<\/span>\n      <h2>Get your pet&rsquo;s papers together<\/h2>\n      <p>Microchip number, rabies tag, vaccinations, medicines and your regular vet&rsquo;s phone number. Fill in your pet&rsquo;s card once and it stays on your phone, ready even with no signal.<\/p>\n      <div class=\"why\">Why first<\/div>\n      <p>It&rsquo;s exactly what a vet asks for the moment you walk in.<\/p>\n      <a class=\"btn\" href=\"/pet-papers\">Make your pet&rsquo;s card &rsaquo;<\/a>\n      <a class=\"also\" href=\"/crossing-the-border-with-pets\">Going to Canada or Mexico? Read the border guide &rsaquo;<\/a>\n    <\/li>\n    <li class=\"step\">\n      <span class=\"n\" aria-hidden=\"true\">2<\/span>\n      <h2>Put together a pet first-aid kit<\/h2>\n      <p>On the road, the nearest vet can be a long drive away. Here&rsquo;s what goes in a small kit, what each thing is for, and who to call. Print it and check things off.<\/p>\n      <a class=\"btn\" href=\"/pet-first-aid-kit\">See the first-aid checklist &rsaquo;<\/a>\n    <\/li>\n    <li class=\"step\">\n      <span class=\"n\" aria-hidden=\"true\">3<\/span>\n      <h2>Pack with the checklist<\/h2>\n      <p>Food, bowls, leash, a bed, papers and the rest, so nothing important gets left at home. There&rsquo;s a free printable too, no email needed.<\/p>\n      <a class=\"btn\" href=\"/checklist\">Open the packing checklist &rsaquo;<\/a>\n    <\/li>\n    <li class=\"step\">\n      <span class=\"n\" aria-hidden=\"true\">4<\/span>\n      <h2>Know how hot is too hot<\/h2>\n      <p>A parked camper heats up faster than you think. My heat guide shows what&rsquo;s safe and what&rsquo;s not, temperature by temperature. Flat-faced pets like me need extra care.<\/p>\n      <a class=\"btn\" href=\"/heat\">Read the heat guide &rsaquo;<\/a>\n      <a class=\"also\" href=\"/cold\">Cold out? Read the cold weather guide &rsaquo;<\/a>\n    <\/li>\n    <li class=\"step last\">\n      <span class=\"n\" aria-hidden=\"true\">5<\/span>\n      <h2>Find a vet near you<\/h2>\n      <p>Look up the closest emergency and regular vets, and pet-friendly campgrounds, before you need them. Then do it again wherever you park next.<\/p>\n      <a class=\"btn\" href=\"/vets\">Open the vet finder &rsaquo;<\/a>\n    <\/li>\n  <\/ol>\n\n  <section class=\"next\">\n    <div class=\"eyebrow\">Ready to roll?<\/div>\n    <h2>Two more tools for the drive<\/h2>\n    <ul>\n      <li><a href=\"/rv-route-planner\">Biscuit&rsquo;s Paw Trails &rsaquo;<\/a><br />Plan a route around low bridges and tight roads that fits your rig.<\/li>\n      <li><a href=\"/rv-tech-finder\">Biscuit&rsquo;s Pit Crew &rsaquo;<\/a><br />Find a mobile RV tech or a repair shop if something breaks.<\/li>\n    <\/ul>\n  <\/section>\n\n  <p class=\"note\">Every pet is different. Ask your own vet what&rsquo;s right for yours.<\/p><\/div><\/div>";
-function put(id,h){var s=document.getElementById(id);if(s&&!s.getAttribute('data-filled')){s.innerHTML=h;s.setAttribute('data-filled','1');}}
-function fill(){put('nf-slot',NF_HOME);put('sh-slot',NF_SH);}
-document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='nf-pack-form')return;e.preventDefault();
-var inp=document.getElementById('nf-pack-email'),msg=document.getElementById('nf-pack-msg'),btn=document.getElementById('nf-pack-btn');var email=(inp.value||'').trim();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please type your email address, like name@example.com.';inp.focus();return;}
-try{var fr=document.getElementById('ml-target-frame');if(!fr){fr=document.createElement('iframe');fr.name='ml-target-frame';fr.id='ml-target-frame';fr.style.display='none';document.body.appendChild(fr);}
-var fm=document.createElement('form');fm.action='https://assets.mailerlite.com/jsonp/2475264/forms/197554706022663499/subscribe';fm.method='POST';fm.target='ml-target-frame';fm.style.display='none';
-var i2=document.createElement('input');i2.type='email';i2.name='fields[email]';i2.value=email;fm.appendChild(i2);document.body.appendChild(fm);fm.submit();fm.remove();}
-catch(x){location.href='mailto:biscuit@biscuitthecampingbulldog.com?subject='+encodeURIComponent('Join the Pack - newsletter signup')+'&body='+encodeURIComponent('Please add this email to the Biscuit newsletter list: '+email);}
-try{if(typeof window.gtag==='function')window.gtag('event','newsletter_signup',{page_path:location.pathname});}catch(x){}
-msg.textContent='You’re on the list! Welcome to the Pack.';btn.textContent='You’re on the list';inp.value='';});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-gear]');if(!a)return;try{if(window.gtag)gtag('event','gear_click',{event_category:'home_front',event_label:a.getAttribute('data-gear')});}catch(x){}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#share-btn');if(!b)return;var l=document.getElementById('share-label');var url=location.origin+location.pathname;
-if(navigator.share){navigator.share({title:'Start here: RVing with your pet',url:url}).catch(function(){});return;}
-var done=function(){l.textContent='Link copied';setTimeout(function(){l.textContent='Share this with a friend who RVs';},2500);};
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){});}});
-new MutationObserver(fill).observe(document.documentElement,{childList:true,subtree:true});fill();
-})();
-</script>
+<script defer src="/home-front.js?v=20261211a"></script>
 
 </body>
 </html>

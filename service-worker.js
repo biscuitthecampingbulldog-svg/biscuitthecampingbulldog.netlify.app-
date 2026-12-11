@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   '/images/biscuit-logo-2026-450.webp',
   '/manifest.json',
   '/support.js',
+  '/home-front.js',
   '/lib/react-18.3.1.min.js',
   '/lib/react-dom-18.3.1.min.js'
 ];

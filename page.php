@@ -438,9 +438,10 @@ if (isset($PAGES[$path])) {
     '/gift-guide' => 'isGiftGuide', '/shop' => 'isShop', '/giveaway' => 'isGiveaway', '/about' => 'isAbout', '/reviews' => 'isReviews',
     '/fxw-dog-fence-review' => 'isFxwReview', '/blu-tech-review' => 'isBluReview', '/necto-temperature-monitor-review' => 'isNectoReview',
     '/rvlock-keyless-entry-review' => 'isRvlockReview', '/victron-battery-monitor-review' => 'isVictronReview', '/blu-waterstop-review' => 'isWaterstopReview', '/eco-worthy-battery-review' => 'isEcoWorthyReview', '/govee-vs-blu-waterstop' => 'isGoveeSwap', '/prime-rv-tank-treatment-review' => 'isPrimervReview', '/prime-rv-gravity-sewer-hose-review' => 'isGravityReview', '/winter-rv-gear-for-dogs' => 'isWinterGear', '/gatlinburg-christmas-parade' => 'isParadeStory');
-  /* New home page front and Start here page (2026-12-11): their words live in index.html as NF_HOME and NF_SH
-     (placed on the page by a script), so read them from there for the crawler version too. */
-  if (($path === '/' || $path === '/start-here') && preg_match('#var ' . ($path === '/' ? 'NF_HOME' : 'NF_SH') . '=("(?:\\\\.|[^"\\\\])*");#s', $html, $nfm)) {
+  /* New home page front and Start here page (2026-12-11): their words live in home-front.js as NF_HOME and NF_SH
+     (placed on the page by that script), so read them from there for the crawler version too. */
+  $nfsrc = ($path === '/' || $path === '/start-here') ? (string) @file_get_contents(__DIR__ . '/home-front.js') : '';
+  if ($nfsrc !== '' && preg_match('#var ' . ($path === '/' ? 'NF_HOME' : 'NF_SH') . '=("(?:\\\\.|[^"\\\\])*");#s', $nfsrc, $nfm)) {
     $nfh = json_decode($nfm[1]);
     if (is_string($nfh)) {
       $nfh = preg_replace('#<(form|script|style|button)\b.*?</\1>#is', ' ', $nfh);
