@@ -259,7 +259,10 @@
   function itemHtml(t) {
     var tel = telLink(t.phone), tel2 = telLink(t.phone, 1), mob = t.group === 'mobile';
     if (tel2 === tel) tel2 = '';
-    var where = [t.town, t.state].filter(Boolean).join(', ');
+    // Some home towns in the data still hold a research note; show just the state for those (Dec 11).
+    var tw = (t.town || '').split(' \u2014 ')[0];
+    if (tw.length > 30 || /not (stated|published)|unknown|^none\b|own (site|page)/i.test(tw)) tw = '';
+    var where = [tw, t.state].filter(Boolean).join(', ');
     var dist = t.mi != null ? (t.mi < 1 ? 'less than 1 mile away' : 'about ' + Math.round(t.mi) + ' mi away') : '';
     var meta = (mob ? (where ? (/^based /i.test(where) ? where : 'Based in ' + where) : 'Home town not listed') : where) + (dist ? ' · ' + dist : '');
     var extra = [];
