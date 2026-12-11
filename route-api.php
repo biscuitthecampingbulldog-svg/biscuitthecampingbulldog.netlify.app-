@@ -158,7 +158,7 @@ function pt_ors_request($coords, $rig, $key) {
         CURLOPT_HTTPHEADER => [
             'Authorization: ' . $key,
             'Content-Type: application/json',
-            'Accept: application/json',
+            'Accept: application/json, application/geo+json',  // the geojson address refuses plain json (406, error 2007)
         ],
         CURLOPT_POSTFIELDS => json_encode($body),
     ]);
