@@ -453,6 +453,16 @@ if (($path === '/vets' || $STATE_KEY !== '') && $VET_SRC !== '') {
   if ($hp !== false) $html = substr_replace($html, '<link rel="preload" href="/' . $VET_SRC . '" as="script">' . "\n", $hp, 0);
 }
 $html = preg_replace('#<html>#i', '<html lang="en">', $html, 1);
+/* Lighter pages (2026-12-11): leave the site-wide layouts and app code out of each page and load them
+   once from site-app.php, which phones keep and reuse for every page. TEST STAGE: only with ?lite=1 for now. */
+require_once __DIR__ . '/site-app.php';
+if (isset($_GET['lite']) && strpos($html, '<script defer src="./support.js"></script>') !== false) {
+  $parts = biscuit_app_parts($html);
+  $ver = biscuit_app_version();
+  if ($parts && $ver !== '' && biscuit_app_js($parts[1], $parts[2]) !== null) {
+    $html = str_replace('<script defer src="./support.js"></script>', '<script defer src="/site-app.php?v=' . $ver . '"></script>' . "\n" . '<script defer src="./support.js"></script>', $parts[0]);
+  }
+}
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 /* Speed (2026-12-01): give each page a fingerprint. A phone that already has this exact page
