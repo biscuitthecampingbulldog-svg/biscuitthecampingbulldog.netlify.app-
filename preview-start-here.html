@@ -51,14 +51,33 @@
   .note{margin-top:26px;font:400 15px/1.5 Barlow,sans-serif;color:#4A4234;border-left:3px solid #3C5A46;padding:2px 0 2px 14px}
   .note a{color:#8A4A20;font-weight:600}
   @media (min-width:760px){ h1{font-size:44px} main{padding-top:40px} }
+  .er{background:#D81E10;color:#fff;padding:11px 16px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font:500 14px/1.35 Barlow,sans-serif;text-align:center}
+  .er-tag{font:600 10.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.6);padding:6px 8px}
+  .er-btn{background:#fff;color:#B31608;font:600 13.5px/1 Barlow,sans-serif;padding:11px 14px;white-space:nowrap;text-decoration:none}
+  header.site{background:#1A1712;color:#EFE0C4;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 1px 0 rgba(198,161,91,.45)}
+  header.site .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  header.site .logo{width:58px;height:58px;border-radius:50%;overflow:hidden;background:#100E0A;border:3px solid #C6A15B;display:block;flex:none}
+  header.site .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  header.site .word{display:block;font:400 26px/1 'Alfa Slab One',serif;color:#EFE0C4}
+  header.site .sub{display:block;font:500 11px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C6A15B;margin-top:8px}
+  header.site .menu{width:46px;height:46px;border:1px solid rgba(239,224,196,.35);background:#2A251E;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  header.site .menu span{display:block;width:20px;height:2px;background:#EFE0C4}
 </style>
 </head>
 <body>
 <div class="ribbon"><b>Preview only.</b> Visitors can&rsquo;t see this page yet. It would live at biscuitthecampingbulldog.com/start-here</div>
 
-<header class="top">
-  <img src="/images/biscuit-logo-2026-450.webp" alt="Biscuit logo" width="44" height="44" />
-  <span>Biscuit the Camping Bulldog</span>
+<div class="er">
+  <span class="er-tag">Emergency</span>
+  <span>Pet in trouble right now?</span>
+  <a class="er-btn" href="/vets">Nearest 24-hour vet</a>
+</div>
+<header class="site">
+  <a class="brand" href="/">
+    <span class="logo"><img src="/images/biscuit-logo-2026-450.webp" alt="Biscuit the Camping Bulldog" width="58" height="58" /></span>
+    <span><span class="word">BISCUIT</span><span class="sub">The Camping Bulldog</span></span>
+  </a>
+  <a class="menu" href="/" aria-label="Menu"><span></span><span></span><span></span></a>
 </header>
 
 <main>
