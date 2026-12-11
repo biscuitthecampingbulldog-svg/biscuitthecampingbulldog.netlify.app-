@@ -950,6 +950,12 @@ function pt_park_guard($info, $res) {
     foreach (pt_photon_candidates(pt_photon($want, 8)) as $c) {
         if (str_starts_with(pt_norm($c['name']), $want) && $c['state'] !== '') { $park = $c; break; }
     }
+    if (!$park) {
+        // Photon misses some big parks (Everglades); ask Nominatim too (cached, 1 per second).
+        foreach (pt_nominatim_candidates(pt_nominatim($want, 5)) as $c) {
+            if (str_starts_with(pt_norm($c['name']), $want) && $c['state'] !== '') { $park = $c; break; }
+        }
+    }
     if (!$park) return $res;
     $parkItem = pt_to_item($park, 100, 'place');
     $near = function ($it) use ($park) {
