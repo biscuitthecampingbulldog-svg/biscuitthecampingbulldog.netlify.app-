@@ -398,8 +398,27 @@ function pt_photon_near($query, $lat, $lng, $limit = 10) {
          'lat' => round($lat, 4), 'lon' => round($lng, 4)]);
     try {
         $d = pt_fetch($url);
+        $GLOBALS['pt_photon_ok'] = ($GLOBALS['pt_photon_ok'] ?? 0) + 1;
         return $d['features'] ?? [];
     } catch (Exception $e) {
+        $GLOBALS['pt_photon_fail'] = ($GLOBALS['pt_photon_fail'] ?? 0) + 1;
+        return [];
+    }
+}
+
+/** Nominatim search kept inside a box (used for stops when Photon is not
+ *  answering this server). Throttled to one call a second, cached. */
+function pt_nominatim_box($query, $s, $w, $n, $e, $limit = 40) {
+    $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query(
+        ['q' => $query, 'format' => 'jsonv2', 'limit' => $limit,
+         'addressdetails' => 1, 'countrycodes' => 'us', 'bounded' => 1,
+         'viewbox' => round($w, 4) . ',' . round($n, 4) . ',' . round($e, 4) . ',' . round($s, 4)]);
+    try {
+        $d = pt_fetch($url, 1.05);
+        $GLOBALS['pt_nom_ok'] = ($GLOBALS['pt_nom_ok'] ?? 0) + 1;
+        return is_array($d) ? $d : [];
+    } catch (Exception $e) {
+        $GLOBALS['pt_nom_fail'] = ($GLOBALS['pt_nom_fail'] ?? 0) + 1;
         return [];
     }
 }
@@ -430,7 +449,7 @@ function pt_do_along($t, $rid) {
     }
     $routeFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (!is_file($routeFile)) return pt_err('no_answer');
-    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along-' . $t . '.json';
+    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along2-' . $t . '.json';
     if (is_file($alongFile) && (time() - filemtime($alongFile)) < PT_ROUTE_TTL) {
         $cached = json_decode(file_get_contents($alongFile), true);
         if (isset($cached['items'])) return ['ok' => true, 'items' => $cached['items']];
@@ -452,43 +471,78 @@ function pt_do_along($t, $rid) {
     $samples[] = $pts[count($pts) - 1];
 
     $found = [];  // dedupe key => ['item'=>, 'idx'=>]
+    $consider = function ($c) use ($t, $pts, &$found) {
+        if ($c['name'] === '' || !pt_along_accept($t, $c)) return;
+        $key = pt_norm($c['name']) . '|' . round($c['lat'], 3) . '|' . round($c['lng'], 3);
+        if (isset($found[$key])) return;
+        // distance to the route itself (nearest polyline point)
+        $best = INF; $bestIdx = 0;
+        foreach ($pts as $i => $p) {
+            $dd = pt_hav_mi($c['lat'], $c['lng'], $p[0], $p[1]);
+            if ($dd < $best) { $best = $dd; $bestIdx = $i; }
+        }
+        if ($best > 6) return;
+        $item = pt_to_item($c, 80, 'place');
+        $found[$key] = [
+            'idx' => $bestIdx,
+            'item' => [
+                'title' => $item['title'],
+                'label' => $item['label'],
+                'lat' => $item['lat'],
+                'lng' => $item['lng'],
+                'phone' => '',
+                'layer' => 'venue',
+                'st' => $c['state'],
+                'cc' => 'USA',
+                'conf' => 0.8,
+            ],
+        ];
+    };
+
+    $GLOBALS['pt_photon_ok'] = 0; $GLOBALS['pt_photon_fail'] = 0;
     foreach ($samples as $s) {
         foreach (PT_ALONG_QUERIES[$t] as $q) {
-            $cands = pt_photon_candidates(pt_photon_near($q, $s[0], $s[1]));
-            foreach ($cands as $c) {
-                if ($c['name'] === '' || !pt_along_accept($t, $c)) continue;
-                $key = pt_norm($c['name']) . '|' . round($c['lat'], 3) . '|' . round($c['lng'], 3);
-                if (isset($found[$key])) continue;
-                // distance to the route itself (nearest polyline point)
-                $best = INF; $bestIdx = 0;
-                foreach ($pts as $i => $p) {
-                    $dd = pt_hav_mi($c['lat'], $c['lng'], $p[0], $p[1]);
-                    if ($dd < $best) { $best = $dd; $bestIdx = $i; }
-                }
-                if ($best > 6) continue;
-                $item = pt_to_item($c, 80, 'place');
-                $found[$key] = [
-                    'idx' => $bestIdx,
-                    'item' => [
-                        'title' => $item['title'],
-                        'label' => $item['label'],
-                        'lat' => $item['lat'],
-                        'lng' => $item['lng'],
-                        'phone' => '',
-                        'layer' => 'venue',
-                        'st' => $c['state'],
-                        'cc' => 'USA',
-                        'conf' => 0.8,
-                    ],
-                ];
+            foreach (pt_photon_candidates(pt_photon_near($q, $s[0], $s[1])) as $c) $consider($c);
+        }
+        // Photon not answering this server: stop asking it, use the backup
+        if ($GLOBALS['pt_photon_ok'] === 0 && $GLOBALS['pt_photon_fail'] >= 2) break;
+    }
+    $usedBackup = false;
+    if ($GLOBALS['pt_photon_ok'] === 0) {
+        // Backup: OpenStreetMap's Nominatim, one boxed search per stretch of road
+        $usedBackup = true;
+        $total = $cum[count($cum) - 1];
+        $chunkMi = max(120, $total / 8);
+        $start = 0;
+        while ($start < count($pts) - 1) {
+            $end = $start;
+            while ($end < count($pts) - 1 && $cum[$end] - $cum[$start] < $chunkMi) $end++;
+            $s = 90; $n = -90; $w = 180; $e = -180;
+            for ($i = $start; $i <= $end; $i++) {
+                $s = min($s, $pts[$i][0]); $n = max($n, $pts[$i][0]);
+                $w = min($w, $pts[$i][1]); $e = max($e, $pts[$i][1]);
             }
+            $pad = 0.09;
+            foreach (PT_ALONG_QUERIES[$t] as $q) {
+                $rows = pt_nominatim_box($q, $s - $pad, $w - $pad, $n + $pad, $e + $pad);
+                foreach (pt_nominatim_candidates($rows) as $c) $consider($c);
+            }
+            $start = $end;
         }
     }
     $rows = array_values($found);
     usort($rows, function ($a, $b) { return $a['idx'] <=> $b['idx']; });
     $items = array_map(function ($r) { return $r['item']; }, array_slice($rows, 0, 60));
-    @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
-    return ['ok' => true, 'items' => $items];
+    $lookupsFailed = $GLOBALS['pt_photon_ok'] === 0
+        && (!$usedBackup || ($GLOBALS['pt_nom_ok'] ?? 0) === 0);
+    // never keep an empty answer that came from map services not answering
+    if (!($lookupsFailed && !$items)) {
+        @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
+    }
+    $out = ['ok' => true, 'items' => $items];
+    $out['detail'] = 'photon ' . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
+        . ($usedBackup ? ', backup ' . ($GLOBALS['pt_nom_ok'] ?? 0) . '/' . ($GLOBALS['pt_nom_fail'] ?? 0) : '');
+    return $out;
 }
 
 /* ---------------------------------------------------------------- main */
