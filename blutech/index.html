@@ -1346,11 +1346,25 @@
     if (localStorage.getItem('biscuit_internal') === '1') gtag('set', { traffic_type: 'internal' });
   } catch (e) {}
   gtag('config', 'G-T6H2CSSG6B');
+  /* Also count order-button taps as affiliate_click with the same partner names the main site uses (added 2026-12-12). */
+  var BISCUIT_PARTNERS = { 'amazon.com': 'Amazon', 'chewy.sjv.io': 'Chewy', 'chewy.com': 'Chewy', 'thefarmersdog.com': 'The Farmer\'s Dog', 'goblutech.com': 'Blu Tech', 'club.co': 'RVLock', 'rvlock.com': 'RVLock', 'cravot.com': 'CRAVOT', 'liquifiedrv.com': 'Prime RV', 'primerv.com': 'Prime RV', 'veritasvans.com': 'Veritas Vans', 'starlink.com': 'Starlink', 'xtremeheaters.com': 'Xtreme Heaters', 'getnecto.com': 'Necto', 'invertersrus.com': 'Inverters R Us', 'bluettipower.com': 'BLUETTI', 'harvesthosts.com': 'Harvest Hosts', 'awin1.com': 'Awin' };
+  var BISCUIT_AWIN = { '59271': 'BLUETTI', '111454': 'Harvest Hosts' };
+  function biscuitPartner(a) {
+    try {
+      var u = new URL(a.href, location.href), h = u.hostname.replace(/^www\./, '');
+      for (var d in BISCUIT_PARTNERS) {
+        if (h === d || h.slice(-(d.length + 1)) === '.' + d) return d === 'awin1.com' ? (BISCUIT_AWIN[u.searchParams.get('awinmid')] || 'Awin') : BISCUIT_PARTNERS[d];
+      }
+    } catch (err) {}
+    return null;
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.host === location.host) return;
     var card = a.closest('article, .card');
     var h = card && card.querySelector('h3');
+    var bp = biscuitPartner(a);
+    if (bp) { var bev = { partner: bp, link_url: (a.origin + a.pathname).slice(0, 100), product: h ? h.textContent.trim().slice(0, 100) : a.textContent.trim().slice(0, 100), page_path: location.pathname, transport_type: 'beacon' }; var basin = /amazon\./.test(a.hostname) ? (a.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i) || [])[1] : ''; if (basin) bev.asin = basin.toUpperCase(); gtag('event', 'affiliate_click', bev); }
     gtag('event', 'shop_order_click', {
       shop: 'Blu Tech',
       product: h ? h.textContent.trim().slice(0, 100) : a.textContent.trim().slice(0, 100),

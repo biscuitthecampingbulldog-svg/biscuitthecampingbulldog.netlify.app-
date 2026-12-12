@@ -290,7 +290,7 @@
 /* Biscuit GA4 click events (added 2026-10-02). One small module, no new tags.
    Never sends phone numbers or visitor location. */
 (function () {
-  var PARTNERS = { 'amazon.com': 'Amazon', 'chewy.sjv.io': 'Chewy', 'chewy.com': 'Chewy', 'thefarmersdog.com': 'The Farmer\'s Dog', 'goblutech.com': 'Blu Tech', 'club.co': 'RVLock', 'cravot.com': 'CRAVOT', 'liquifiedrv.com': 'Prime RV', 'primerv.com': 'Prime RV', 'veritasvans.com': 'Veritas Vans', 'starlink.com': 'Starlink', 'awin1.com': 'Awin', 'xtremeheaters.com': 'Xtreme Heaters', 'getnecto.com': 'Necto' };
+  var PARTNERS = { 'amazon.com': 'Amazon', 'chewy.sjv.io': 'Chewy', 'chewy.com': 'Chewy', 'thefarmersdog.com': 'The Farmer\'s Dog', 'goblutech.com': 'Blu Tech', 'club.co': 'RVLock', 'cravot.com': 'CRAVOT', 'liquifiedrv.com': 'Prime RV', 'primerv.com': 'Prime RV', 'veritasvans.com': 'Veritas Vans', 'starlink.com': 'Starlink', 'awin1.com': 'Awin', 'xtremeheaters.com': 'Xtreme Heaters', 'getnecto.com': 'Necto', 'invertersrus.com': 'Inverters R Us', 'rvlock.com': 'RVLock', 'bluettipower.com': 'BLUETTI', 'harvesthosts.com': 'Harvest Hosts' };
   var AWIN = { '59271': 'BLUETTI', '111454': 'Harvest Hosts' };
   function send(name, params) {
     try { if (typeof window.gtag === 'function') { params.page_path = location.pathname; if (name.indexOf('vet_') === 0) { var vm = location.pathname.match(/^\/vets\/([a-z-]+)/); params.vet_region = vm ? vm[1] : ''; params.vet_area = String(window.BISCUIT_AREA_LABEL || '').slice(0, 100); } window.gtag('event', name, params); } } catch (e) {}
@@ -304,6 +304,47 @@
       }
     }
     return null;
+  }
+  /* Which item a partner link is for (added 2026-12-12): the card's own name, so GA can show which items get tapped.
+     Amazon links also send their 10-character item number (asin). */
+  var GENERIC_LINK = /^(see|shop|buy|get|check|view|order|grab|find|read|tap|start|visit|learn)\b|^(on )?amazon\b|^(here|this|link)$/i;
+  function ownText(el) {
+    var t = '';
+    for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) t += c.nodeValue;
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  function productFor(a, u) {
+    var h = u.hostname.replace(/^www\./, '');
+    if (h.indexOf('amazon.') === 0 && /^\/shop\//.test(u.pathname)) return 'Amazon Storefront';
+    if (h.indexOf('amazon.') === 0 && (u.pathname === '/' || u.pathname === '')) return 'Amazon (any purchase)';
+    var link = (a.textContent || '').replace(/\s+/g, ' ').replace(/[\u203a>]+\s*$/, '').trim();
+    var name = '', k, texts = [], inner = a.querySelectorAll('*');
+    /* A whole card that is one link: its first line of text is the item name. */
+    for (k = 0; k < inner.length; k++) { var it = ownText(inner[k]); if (it.length >= 3 && it.length <= 120) texts.push(it); }
+    if (texts.length >= 2) return texts[0].slice(0, 100);
+    /* A link inside a sentence (reviews, guides): the link's own words, else the page's name. */
+    var around = a.parentElement ? ownText(a.parentElement).replace(/also:?|[\u00b7,|\u2022\-\u2013\u2014()]/gi, '').trim() : '';
+    if (around.length > 15) {
+      var c = link.replace(/^(you can )?(see|find|shop|get|grab|check out|buy)( the| our| it| them)?\s+/i, '').replace(/\s+(here|on amazon|at [^.]+|on [^.]+)?\s*[.!]?$/i, '').trim();
+      if (c.length >= 3 && !/\d+ ?%|percent|\bcode\b|^(here|this|it|them)$/i.test(c)) return c.slice(0, 100);
+      return (document.title || '').replace(/\s*\|.*$/, '').trim().slice(0, 100) || link.slice(0, 100);
+    }
+    var far = false;
+    for (var n = a.parentElement, i = 0; n && i < 4 && !name; i++, n = n.parentElement) {
+      far = i >= 2;
+      var els = n.querySelectorAll('*');
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el === a || el.contains(a) || el.closest('a') || !(el.compareDocumentPosition(a) & 4)) continue;
+        var t = ownText(el);
+        if (t.length >= 3 && t.length <= 120 && !/^(also:?|reviews?|our review|gear guides?|guides?|stor(y|ies)|top pick.*)$/i.test(t) && !/^[\u2039\u2190<]/.test(t)) { name = t; break; }
+      }
+    }
+    var specific = link && !GENERIC_LINK.test(link) && link.length >= 3;
+    if (!name) return (specific ? link : (link || h)).slice(0, 100);
+    if (specific && far && link.length >= 12) return link.slice(0, 100);
+    if (specific && name.toLowerCase().indexOf(link.toLowerCase()) === -1) name = name + ' (' + link + ')';
+    return name.slice(0, 100);
   }
   function cardName(el) {
     for (var n = el, i = 0; n && i < 8; i++, n = n.parentElement) {
@@ -324,7 +365,12 @@
     var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
     if (u.host === location.host) return;
     var p = partnerFor(u);
-    if (p) send('affiliate_click', { partner: p, link_url: (u.origin + u.pathname).slice(0, 100) });
+    if (p) {
+      var ev = { partner: p, link_url: (u.origin + u.pathname).slice(0, 100), product: productFor(a, u) };
+      var asin = u.hostname.indexOf('amazon.') !== -1 ? (u.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i) || [])[1] : '';
+      if (asin) ev.asin = asin.toUpperCase();
+      send('affiliate_click', ev);
+    }
   }, true);
   var lastTerm = '';
   function search(term) {
