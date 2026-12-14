@@ -95,6 +95,21 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
   ul.plain{margin:6px 0 0 18px;padding:0;font-size:16px;line-height:1.5}
+  /* "Request an update" form (Dec 14, 2026) */
+  .fixbtn{background:none;border:0;padding:0;color:#E8C98A;text-decoration:underline;font:400 14px Barlow,sans-serif;cursor:pointer;margin-top:6px;display:inline-block;text-align:left}
+  .rq-wrap{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px 40px}
+  .rq-box{max-width:560px;margin:0 auto;background:#2A251D;border:1px solid rgba(239,224,196,.22);border-radius:12px;padding:16px}
+  .rq-box h2{margin-bottom:6px}
+  .rq-box label.f{margin-top:12px}
+  .rq-box input[type=text],.rq-box input[type=email],.rq-box input[type=tel],.rq-box textarea{width:100%;font:500 17px Barlow,sans-serif;padding:11px 12px;border-radius:8px;border:1px solid rgba(239,224,196,.3);background:#1A1712;color:#F1EDE1}
+  .rq-box textarea{min-height:110px;resize:vertical}
+  .rq-kind{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .rq-kind label{flex:1 1 200px;display:flex;align-items:center;gap:10px;background:#1A1712;border:1px solid rgba(239,224,196,.2);border-radius:8px;padding:12px;font:600 16px/1.25 Barlow,sans-serif;cursor:pointer}
+  .rq-kind input{width:22px;height:22px;accent-color:#C41E5F;flex:none}
+  .rq-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  .rq-verify{font-size:15px;color:#E5D7BC;margin:12px 0 0}
+  .rq-ok{background:#3C5A46;color:#F1EDE1;border-radius:10px;padding:14px;font:600 17px/1.45 Barlow,sans-serif}
+  body.rq-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -141,7 +156,44 @@
   </div>
 
   <p class="credits">RV repair shop listings from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Mobile tech listings were checked on each tech's own website in December 2026. Town and ZIP spots: zipcodes (BSD license).</p>
+  <p class="credits hidden" id="reqFootWrap"><button type="button" class="fixbtn" data-req="-1" style="font-size:15px">Is this your listing? Request an update</button></p>
 </main>
+
+<div id="rq" class="rq-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
+  <div class="rq-box">
+    <form id="rqForm" novalidate>
+      <h2 id="rqTitle">Request a listing update</h2>
+      <p class="hint" style="margin:0">Spot something wrong, or want your business taken off the list? Tell us here. Nothing on the website changes until we check it.</p>
+      <div class="rq-kind" role="radiogroup" aria-label="What would you like?">
+        <label><input type="radio" name="kind" value="update" checked /> Update the listing</label>
+        <label><input type="radio" name="kind" value="remove" /> Request removal</label>
+      </div>
+      <label class="f" for="rqBiz">Business name</label>
+      <input id="rqBiz" name="business" type="text" maxlength="150" required />
+      <label class="f" for="rqName">Your name</label>
+      <input id="rqName" name="contact_name" type="text" maxlength="100" autocomplete="name" required />
+      <label class="f" for="rqEmail">Your email</label>
+      <input id="rqEmail" name="contact_email" type="email" maxlength="150" autocomplete="email" inputmode="email" required />
+      <label class="f" for="rqPhone">Phone on the listing</label>
+      <input id="rqPhone" name="listing_phone" type="tel" maxlength="40" />
+      <label class="f" for="rqChanges" id="rqChangesLbl">What needs changing?</label>
+      <textarea id="rqChanges" name="changes" maxlength="3000" placeholder="Like: new phone number, we moved to another town, we now take emergency calls"></textarea>
+      <label class="tog"><input type="checkbox" name="works_here" value="yes" id="rqWorks" /> I work for this business.</label>
+      <div class="rq-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="listing" id="rqListing" />
+      <input type="hidden" name="t" id="rqT" />
+      <div id="rqErr" class="warnbox hidden" role="alert"></div>
+      <button type="submit" class="btn big" id="rqSend">Send request</button>
+      <div class="row"><button type="button" class="btn ghost small" data-rqclose="1">Cancel</button></div>
+      <p class="rq-verify">We verify every change against your own website before we publish it.</p>
+    </form>
+    <div id="rqDone" class="hidden">
+      <h2>Thank you!</h2>
+      <div class="rq-ok" id="rqDoneText">Your request is on its way to Biscuit's inbox. Nothing on the listing changes until we check it against your own website.</div>
+      <div class="row"><button type="button" class="btn gold small" data-rqclose="1">Close</button></div>
+    </div>
+  </div>
+</div>
 
 <script src="/rv-tech-data.js?v=20261210" defer></script>
 <script>
@@ -149,6 +201,8 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var MAIL = 'biscuit@biscuitthecampingbulldog.com';
+  // "Request an update" form (Dec 14, 2026). Shown only with ?updateform=1 until Campfire okays it.
+  var REQ_ON = /[?&]updateform=1(&|$)/.test(location.search), REQ = [];
   var STEPS = [50, 100, 200, 400];
   var SHOW = 12;
   function ev(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
@@ -276,7 +330,8 @@
       (tel && tel2 ? '<a class="btn gold small" data-ev="call" href="' + tel2 + '">Call 2nd number</a>' : '') +
       (t.website ? '<a class="btn ghost small" data-ev="web" target="_blank" rel="noopener nofollow" href="' + esc(t.website) + '">Website</a>' : '') +
       (!mob && t.lat != null ? '<a class="btn ghost small" data-ev="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + t.lat + ',' + t.lng + '">Directions</a>' : '') + '</div>' +
-      '<a class="fix" data-ev="fix" href="' + esc(fixLink(t)) + '">Is this your business? Fix this listing</a></div>';
+      (REQ_ON ? '<button type="button" class="fixbtn" data-req="' + (REQ.push(t) - 1) + '">Is this your listing? Request an update</button>' :
+      '<a class="fix" data-ev="fix" href="' + esc(fixLink(t)) + '">Is this your business? Fix this listing</a>') + '</div>';
   }
   var gid = 0;
   function groupHtml(name, sub, color, list, emptyText) {
@@ -356,12 +411,66 @@
       function () { busy(false); showErr("I couldn't get your location. Type your town or ZIP code instead."); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
   });
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-more],[data-town],[data-ev],[data-all]');
+    var b = e.target.closest && e.target.closest('[data-more],[data-town],[data-ev],[data-all],[data-req],[data-rqclose]');
     if (!b) return;
+    if (b.getAttribute('data-req') != null) { openReq(+b.getAttribute('data-req')); return; }
+    if (b.getAttribute('data-rqclose')) { closeReq(); return; }
     if (b.getAttribute('data-all')) { $('emOnly').checked = false; if (lastPlace) search(lastPlace, false, 'all'); return; }
     if (b.getAttribute('data-more')) { $(b.getAttribute('data-more')).classList.remove('hidden'); b.parentNode.remove(); }
     else if (b.getAttribute('data-town')) { $('q').value = b.getAttribute('data-town'); run($('q').value); }
     else ev('tech_' + b.getAttribute('data-ev'));
+  });
+  // ---- "Request an update" form (Dec 14, 2026, Campfire's request). Sends to the Biscuit inbox only; never changes a listing.
+  var rqLast = null;
+  function rqKind() { var r = document.querySelector('#rqForm input[name=kind]:checked'); return r ? r.value : 'update'; }
+  function rqKindChanged() {
+    var rm = rqKind() === 'remove';
+    $('rqChangesLbl').textContent = rm ? 'Why should we remove it? (optional)' : 'What needs changing?';
+    $('rqChanges').placeholder = rm ? 'Like: we closed, or we no longer do RV work' : 'Like: new phone number, we moved to another town, we now take emergency calls';
+    $('rqTitle').textContent = rm ? 'Request removal' : 'Request a listing update';
+  }
+  function openReq(i) {
+    var t = i >= 0 ? REQ[i] : null;
+    rqLast = document.activeElement;
+    $('rqForm').reset(); $('rqForm').classList.remove('hidden'); $('rqDone').classList.add('hidden'); $('rqErr').classList.add('hidden');
+    $('rqSend').disabled = false; $('rqSend').textContent = 'Send request';
+    $('rqBiz').value = t ? t.name : '';
+    $('rqPhone').value = t ? (showPhone(t.phone) || String(t.phone || '')) : '';
+    $('rqListing').value = t ? t.name + ([(t.town || '').split(' \u2014 ')[0], t.state].filter(Boolean).length ? ' (' + [(t.town || '').split(' \u2014 ')[0], t.state].filter(Boolean).join(', ') + ')' : '') : '';
+    $('rqT').value = String(Date.now());
+    rqKindChanged();
+    $('rq').classList.remove('hidden'); document.body.classList.add('rq-open'); $('rq').scrollTop = 0;
+    setTimeout(function () { (t ? $('rqName') : $('rqBiz')).focus(); }, 30);
+    ev('tech_update_open', { from: t ? 'listing' : 'footer' });
+  }
+  function closeReq() {
+    $('rq').classList.add('hidden'); document.body.classList.remove('rq-open');
+    if (rqLast && rqLast.focus) try { rqLast.focus(); } catch (e) {}
+  }
+  function rqFail(msg) { $('rqErr').textContent = msg; $('rqErr').classList.remove('hidden'); $('rqSend').disabled = false; $('rqSend').textContent = 'Send request'; $('rqErr').scrollIntoView({ block: 'nearest' }); }
+  if (REQ_ON) $('reqFootWrap').classList.remove('hidden');
+  Array.prototype.forEach.call(document.querySelectorAll('#rqForm input[name=kind]'), function (r) { r.addEventListener('change', rqKindChanged); });
+  $('rq').addEventListener('click', function (e) { if (e.target === $('rq')) closeReq(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('rq').classList.contains('hidden')) closeReq(); });
+  $('rqForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('rqErr').classList.add('hidden');
+    var rm = rqKind() === 'remove';
+    if (!$('rqBiz').value.trim()) return rqFail('Please type the business name.');
+    if (!$('rqName').value.trim()) return rqFail('Please type your name.');
+    var em = $('rqEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return rqFail('Please type an email address we can reply to.');
+    if (!rm && !$('rqChanges').value.trim()) return rqFail('Please tell us what needs changing.');
+    $('rqSend').disabled = true; $('rqSend').innerHTML = '<span class="spin"></span> Sending…';
+    fetch('/pit-crew-request.php', { method: 'POST', body: new FormData($('rqForm')), credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) return rqFail((j && j.error) || "Sorry, the form couldn't send just now. Please email " + MAIL + ' instead.');
+        $('rqDoneText').textContent = rm ? "Your removal request is on its way to Biscuit's inbox. We'll check it and take the listing down if it should come off." : "Your request is on its way to Biscuit's inbox. Nothing on the listing changes until we check it against your own website.";
+        $('rqForm').classList.add('hidden'); $('rqDone').classList.remove('hidden'); $('rq').scrollTop = 0;
+        ev('tech_update_sent', { kind: rm ? 'remove' : 'update', works_here: $('rqWorks').checked ? 1 : 0 });
+      })
+      .catch(function () { rqFail("Sorry, the form couldn't send just now. Please email " + MAIL + ' instead.'); });
   });
   $('joinLink').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Pit Crew: please list my RV tech business') +
     '&body=' + encodeURIComponent("Hi Biscuit,\n\nPlease add my business to Biscuit's Pit Crew.\n\nBusiness name:\nPhone:\nMobile tech or shop:\nHome town and state:\nService area (how many miles):\nDo you take emergency calls? (yes / no):\nWebsite:\n\nThanks!");
