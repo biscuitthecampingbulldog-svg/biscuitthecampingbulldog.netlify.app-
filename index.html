@@ -212,6 +212,7 @@
     "/pet-weather-safety": "Pet Weather Safety in an RV | Biscuit the Camping Bulldog",
     "/pet-papers": "Pet Travel Papers Checklist | Biscuit the Camping Bulldog",
     "/crossing-the-border-with-pets": "Crossing the Border with Pets | Biscuit the Camping Bulldog",
+    "/campground-pet-rules": "Campground Pet Rules: Will They Take My Dog? | Biscuit the Camping Bulldog",
     "/about": "About Biscuit | Biscuit the Camping Bulldog",
     "/install": "Get Biscuit's App | Biscuit the Camping Bulldog",
     "/reviews": "Gear Reviews | Biscuit the Camping Bulldog",
@@ -1260,7 +1261,7 @@ a:hover{color:#A8352A}
           <div style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3C5A46">Where to stay</div>
             <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Pet-friendly campgrounds {{ placeNear }}</h2>
-            <div style="font:400 16px/1.5 Barlow,sans-serif;color:#7A6E5B;margin-top:9px;max-width:62ch">Places that welcome the whole pack. Call ahead about breed rules and how many pets they allow.</div>
+            <div style="font:400 16px/1.5 Barlow,sans-serif;color:#7A6E5B;margin-top:9px;max-width:62ch">Places that welcome the whole pack. Call ahead about breed rules and how many pets they allow. <a href="/campground-pet-rules" style="color:#8A4A20;font-weight:600;text-decoration:underline">What to ask before you book &rsaquo;</a></div>
             <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px;margin-top:22px">
               <sc-for list="{{ petCamps }}" as="v" hint-placeholder-count="3">
                 <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
@@ -1946,7 +1947,7 @@ a:hover{color:#A8352A}
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Before you walk out the door</h2>
         <div style="display:flex;flex-direction:column;gap:1px;background:rgba(26,23,18,.2);border:1px solid rgba(26,23,18,.2);margin-top:16px">
-          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Check the campground rules.</strong> Some campgrounds don&rsquo;t allow pets left alone, and many say no dog tied up outside unattended. Ask at the office when you check in.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Check the campground rules.</strong> Some campgrounds don&rsquo;t allow pets left alone, and many say no dog tied up outside unattended. Ask at the office when you check in. <a href="/campground-pet-rules" style="color:#8A4A20;font-weight:600;text-decoration:underline">Questions to ask a park before you book &rsaquo;</a></div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Look at the weather for the whole time you&rsquo;re gone.</strong> A cool morning can turn into a hot afternoon. If it&rsquo;s going to be a scorcher or a deep freeze, take your pet along or keep the trip short.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Set the air or heat and make sure it&rsquo;s running.</strong> Listen for it to kick on before you leave. Close the blinds on the sunny side in summer.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Turn on your temperature monitor</strong> and check that the alert numbers are right (more on that below).</div>
@@ -2314,6 +2315,96 @@ a:hover{color:#A8352A}
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Canada</a></li><li style="margin-top:6px"><a href="https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports/import-policies/products-and-products/pet-food" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Canada&rsquo;s pet food rules</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Mexico</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/dogs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: bringing a dog into the U.S. (screwworm)</a></li><li style="margin-top:6px"><a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">CDC: dogs coming from Canada or Mexico</a></li></ul>
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Need a vet on the road? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, with 24-hour emergency vets near popular RV spots.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPetRules }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="background:#3C5A46;color:#FFF9EE;padding:{{ secPad }}">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Campground pet rules</div>
+          <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Will they take my dog?</h1>
+          <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! &ldquo;Pets welcome&rdquo; on a campground&rsquo;s page doesn&rsquo;t always mean every pet. Some parks have breed lists, weight limits, a cap on how many pets, and rules about leaving us in the RV. Mama and daddy read real park rules so you know what to ask before you book.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 14, 2026. Park rules change, so always check the park&rsquo;s own pet page too.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+          <button type="button" onClick="{{ sharePage }}" style="margin:0;background:transparent;border:1px solid rgba(255,249,238,.55);color:#FFF9EE;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,249,238,.12)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg>
+            <span>{{ shareLabel }}</span>
+          </button>
+          <button type="button" onclick="window.print()" aria-label="Print or save the questions" style="margin:0;background:transparent;border:1px solid rgba(255,249,238,.55);color:#FFF9EE;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,249,238,.12)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print the questions</span></button>
+          </div>
+        </div>
+        <div style="padding:{{ secPad }}">
+          <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">The short version</div>
+            <ul style="margin:10px 0 0;padding-left:20px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>&ldquo;Pets allowed&rdquo; is only the start.</strong> Read the park&rsquo;s own pet rules or call before you book.</li><li style="margin-top:6px"><strong>Rules are set park by park,</strong> even inside the same chain. KOA&rsquo;s own article says pet policies vary by location.</li><li style="margin-top:6px"><strong>Bulldogs, bully mixes and big breeds:</strong> ask about breed lists first.</li><li style="margin-top:6px"><strong>Get the yes in writing,</strong> in an email or your reservation notes, so check-in goes smoothly.</li></ul>
+          </div>
+
+          <div style="display:grid;grid-template-columns:{{ heatCols }};gap:28px;align-items:start;margin-top:36px">
+            <div>
+              <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:0">Check my dog</h2>
+              <p style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:62ch">Tap your answers and I&rsquo;ll build your list of questions for the park. Nothing you tap leaves your phone.</p>
+              <sc-for list="{{ prQs }}" as="q" hint-placeholder-count="5">
+                <div style="margin-top:20px">
+                  <div style="font:600 17px/1.4 Barlow,sans-serif;color:#1A1712">{{ q.n }}. {{ q.q }}</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+                    <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3">
+                      <button type="button" onClick="{{ o.go }}" aria-pressed="{{ o.pressed }}" style="background:{{ o.bg }};color:{{ o.fg }};border:1px solid {{ o.line }};font:600 15px/1.3 Barlow,sans-serif;padding:12px 14px;cursor:pointer;text-align:left;min-height:46px">{{ o.mark }}{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:#FFF9EE;border:2px solid #3C5A46;padding:22px">
+              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3C5A46">Your questions for the park</div>
+              <sc-if value="{{ prNone }}" hint-placeholder-val="{{ true }}">
+                <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:12px 0 0">Tap an answer and your questions show up here. These four are on everyone&rsquo;s list:</p>
+              </sc-if>
+              <sc-if value="{{ prHasList }}" hint-placeholder-val="{{ false }}">
+                <sc-for list="{{ prList }}" as="r" hint-placeholder-count="2">
+                  <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(26,23,18,.15)">
+                    <div style="font:700 17px/1.4 Barlow,sans-serif;color:#1A1712">{{ r.head }}</div>
+                    <div style="font:400 16px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:6px">{{ r.text }}</div>
+                    <sc-if value="{{ r.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ r.href }}" style="display:inline-block;margin-top:6px;color:#8A4A20;font:600 15.5px/1.4 Barlow,sans-serif;text-decoration:underline">{{ r.link }} &rsaquo;</a></sc-if>
+                  </div>
+                </sc-for>
+              </sc-if>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(26,23,18,.15)">
+                <div style="font:700 17px/1.4 Barlow,sans-serif;color:#1A1712">Always ask</div>
+                <ul style="margin:8px 0 0;padding-left:20px;font:400 16px/1.55 Barlow,sans-serif;color:#4A4234"><li style="margin-top:4px">&ldquo;Is there a pet fee, and is it per pet or per stay?&rdquo;</li><li style="margin-top:4px">&ldquo;How long can the leash be, and do retractable leashes count?&rdquo;</li><li style="margin-top:4px">&ldquo;Where can dogs walk, and is there a fenced dog area?&rdquo;</li><li style="margin-top:4px">&ldquo;What shot records do you want to see?&rdquo;</li></ul>
+              </div>
+              <sc-if value="{{ prAny }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ prReset }}" style="margin-top:18px;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:12px 16px;cursor:pointer">Start over</button>
+              </sc-if>
+            </div>
+          </div>
+
+          <img src="images/adv-service-dog-biscuit.jpg" alt="Biscuit standing on a big rock in her red service dog harness, looking at the camera" loading="lazy" style="display:block;width:100%;max-width:760px;max-height:460px;object-fit:cover;object-position:center 30%;margin:40px 0 0;border:1px solid rgba(26,23,18,.2)" />
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">The pet rules RV parks use</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">Most parks use some mix of these. The examples come from each park&rsquo;s own rules page, read on December 14, 2026.</p>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:10px"><strong>Breed lists.</strong> Some parks ban certain breeds and their mixes. <a href="https://rvcoutdoors.com/pets/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">RVC Outdoors</a> lists Pit Bulls, Rottweilers, Doberman Pinschers, German Shepherds, Chow Chows and wolf hybrids. <a href="https://www.campland.com/pet-policies/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Campland on the Bay</a> in San Diego lists bulldogs, mastiffs and more. Other parks have no breed list at all: the <a href="https://koa.com/campgrounds/emmett/blog/dog-policy_f3794c68-3514-4a7f-9960-4c5eba98b4ca/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Emmett KOA</a> says it has no restriction on breed.</li><li style="margin-top:10px"><strong>Weight or size limits.</strong> Some parks set a top weight for dogs. Ask for the exact number, and know your dog&rsquo;s weight from the last vet visit.</li><li style="margin-top:10px"><strong>How many pets.</strong> Some parks cap pets per site, and the cap can change with the kind of stay. Campland on the Bay allows three for nightly and weekly campers, two for long stays and one in its primitive section.</li><li style="margin-top:10px"><strong>Leaving pets alone.</strong> <a href="https://thousandtrails.com/pet-friendly-campgrounds/pet-policies" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Thousand Trails</a> says pets must not be left tied or unattended at any time. RVC Outdoors says pets can&rsquo;t be left alone outside or inside an RV.</li><li style="margin-top:10px"><strong>Leash length.</strong> A 6-foot leash is the common rule. <a href="https://koa.com/blog/how-to-find-a-pet-friendly-campground/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">KOA&rsquo;s pet camping article</a> says to keep your dog on a 6-foot leash outside your tent, cabin or RV, and Campland counts retractable leashes in its 6-foot limit.</li><li style="margin-top:10px"><strong>Behavior.</strong> Thousand Trails doesn&rsquo;t allow noisy or aggressive pets, and the Emmett KOA asks that you keep control of your dog at all times, barking included.</li><li style="margin-top:10px"><strong>Fees and papers.</strong> Thousand Trails charges a pet fee that varies by location. Campland asks for proof of licensing and shots within 7 days of arriving. Ask each park about both.</li></ul>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Why bulldogs get a second look</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">I&rsquo;m an English Bulldog, so this one is personal. Some breed lists name bulldogs outright. Others ban &ldquo;mixes&rdquo; of a long list of breeds, and some leave it to management to decide what a dog looks like. A wide chest and a big, square head can look like a bully mix to someone at a busy front desk.</p>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">So my tip is simple: say the breed when you call, ask if it&rsquo;s on their list, and keep the answer in writing. A picture of your dog in the email doesn&rsquo;t hurt either.</p>
+          <div style="border-left:3px solid #C6A15B;padding:4px 0 4px 18px;margin-top:20px;font:400 18px/1.5 Barlow,sans-serif;color:#1A1712;max-width:60ch">Biscuit&rsquo;s tip: ask before you book, not at the gate. It&rsquo;s a lot easier to pick another park from your couch than from the check-in line.</div>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Traveling with a service dog</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">II&rsquo;m a diabetic alert service dog, so mama and daddy keep up with these rules. From thersquo;m a diabetic alert service dog, so this part matters to us. From the <a href="https://www.ada.gov/resources/service-animals-faqs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">ADA&rsquo;s service animal questions and answers</a>:</p>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px">The ADA doesn&rsquo;t limit which breeds can be service dogs.</li><li style="margin-top:6px">Staff may ask only two questions: is the dog needed because of a disability, and what work or task is it trained to do.</li><li style="margin-top:6px">No papers, ID or vest can be required. Online &ldquo;registrations&rdquo; don&rsquo;t give any rights under the ADA.</li><li style="margin-top:6px">The dog must stay under your control and be housebroken, or it can be asked to leave.</li><li style="margin-top:6px">Emotional support animals don&rsquo;t count as service animals under the ADA.</li></ul>
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:12px 0 0;max-width:66ch">Thousand Trails&rsquo; pet page says service animals are welcome without proof and without a pet fee, and Campland&rsquo;s breed list makes an exception for service dogs. Please don&rsquo;t put a vest on a pet to get around park rules. It makes life harder for working dogs like me.</p>
+
+          <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-top:36px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">Before-you-book checklist</div>
+            <ul style="margin:12px 0 0;padding:0;list-style:none;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:8px">&#9744; Read the park&rsquo;s own pet rules page</li><li style="margin-top:8px">&#9744; Ask about breed lists, and how they decide on mixes</li><li style="margin-top:8px">&#9744; Ask about a weight limit, and know your dog&rsquo;s weight</li><li style="margin-top:8px">&#9744; Ask how many pets are allowed per site</li><li style="margin-top:8px">&#9744; Ask if pets can stay inside the RV while you&rsquo;re out</li><li style="margin-top:8px">&#9744; Ask about the pet fee and the leash rule</li><li style="margin-top:8px">&#9744; Ask which shot records they want, and pack them</li><li style="margin-top:8px">&#9744; Get the answers in an email or your reservation notes</li></ul>
+          </div>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Check before you go</h2>
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">This page is a helper, not legal advice. Parks change their rules, so the park&rsquo;s own page and the front desk have the final word. The pages we read:</p>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://thousandtrails.com/pet-friendly-campgrounds/pet-policies" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Thousand Trails pet policies</a></li><li style="margin-top:6px"><a href="https://koa.com/blog/how-to-find-a-pet-friendly-campground/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">KOA: how to find a pet-friendly campground</a></li><li style="margin-top:6px"><a href="https://koa.com/campgrounds/emmett/blog/dog-policy_f3794c68-3514-4a7f-9960-4c5eba98b4ca/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Emmett KOA dog policy</a></li><li style="margin-top:6px"><a href="https://rvcoutdoors.com/pets/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">RVC Outdoors pet rules</a></li><li style="margin-top:6px"><a href="https://www.campland.com/pet-policies/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Campland on the Bay pet policies</a></li><li style="margin-top:6px"><a href="https://www.ada.gov/resources/service-animals-faqs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">ADA: service animal questions and answers</a></li></ul>
+
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Looking for a place to stay? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> lists pet-friendly campgrounds next to the vets in each RV area, all 50 states and Canada.</p>
         </div>
       </div>
     </sc-if>
@@ -3275,7 +3366,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', qr: '/qr' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', giveaway: '/giveaway', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', petRules: '/campground-pet-rules', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'Prime RV Gravity 20 ft Premium Sewer Hose Kit': ['gravityReview', 'Read our Gravity hose review \u203a'], 'ECO-WORTHY': ['ecoWorthyReview', 'Read our ECO-WORTHY review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3734,6 +3825,47 @@ class Component extends DCLogic {
       () => this.setState({ wxState: 'failed', wxError: 'Location was turned down, so I cannot look up today\u2019s temperature. The guide below works without it.' }),
       { timeout: 10000, maximumAge: 600000 }
     );
+  };
+
+  /* "Will they take my dog?" campground pet rules helper (added 2026-12-14, website idea 1).
+     Tap answers build a list of questions to ask the park. Every park example below was read
+     on that park's own page on December 14, 2026; recheck before changing any of them. */
+  petRulesProps = () => {
+    const a = this.state.pr || {};
+    const pick = (q, v) => () => {
+      this.setState(st => ({ pr: Object.assign({}, st.pr || {}, { [q]: (st.pr || {})[q] === v ? '' : v }) }));
+    };
+    const opt = (q, v, label) => {
+      const on = a[q] === v;
+      return { label, go: pick(q, v), pressed: on ? 'true' : 'false', bg: on ? '#3C5A46' : '#FFF9EE', fg: on ? '#FFF9EE' : '#1A1712', line: on ? '#3C5A46' : 'rgba(26,23,18,.3)', mark: on ? '✓ ' : '' };
+    };
+    const qs = [
+      { n: '1', q: 'What kind of dog is coming?', opts: [opt('breed', 'bully', 'A bulldog or bully mix'), opt('breed', 'big', 'A big breed (shepherd, husky, Rottie, Doberman, mastiff)'), opt('breed', 'mix', 'A mix, or not sure'), opt('breed', 'other', 'Something else')] },
+      { n: '2', q: 'How many pets are coming?', opts: [opt('pets', '1', 'Just one'), opt('pets', '2', 'Two'), opt('pets', '3', 'Three or more')] },
+      { n: '3', q: 'Will your pet ever stay in the RV while you’re out?', opts: [opt('alone', 'yes', 'Yes, sometimes'), opt('alone', 'no', 'No, they always come along')] },
+      { n: '4', q: 'How long are you staying?', opts: [opt('stay', 'short', 'A few nights'), opt('stay', 'long', 'A month or more')] },
+      { n: '5', q: 'Is your dog a service dog, trained to do a task for a disability?', opts: [opt('service', 'yes', 'Yes'), opt('service', 'no', 'No')] }
+    ];
+    const L = [];
+    const add = (head, text, href, link) => L.push({ head, text, hasLink: !!href, href: href || '', link: link || '' });
+    if (a.breed === 'bully') add('“Do you have a breed list, and are bulldogs or bully mixes on it?”', 'Some parks name bulldogs. Campland on the Bay in San Diego lists “American Bullies and Bulldogs” with the breeds it doesn’t allow, plus mixes of them. Ask how they decide on a mix, too.');
+    if (a.breed === 'big') add('“Is my dog’s breed on your list, and do you have a weight limit?”', 'Breed lists often name big dogs. RVC Outdoors lists German Shepherds, Rottweilers and Doberman Pinschers among breeds it doesn’t allow. Know your dog’s weight from the last vet visit.');
+    if (a.breed === 'mix') add('“How do you decide on a mixed-breed dog?”', 'Some breed lists cover mixes of the named breeds too, so a mix can be turned away even if the main breed isn’t on the list. Ask before you book, not at the gate.');
+    if (a.breed === 'other') add('“Do you have any breed or weight limits?”', 'Ask anyway. Rules are set park by park, and a quick answer now saves a long talk at check-in.');
+    if (a.pets === '2') add('“How many pets can we have on one site?”', 'Some parks stop at two, so make sure both are counted when you book.');
+    if (a.pets === '3') add('“How many pets can we have on one site?”', 'The answer can change with the kind of stay. Campland on the Bay allows three pets for nightly and weekly campers, two for long stays, and one in its primitive section.');
+    if (a.alone === 'yes') add('“Can my pet stay inside the RV while we’re out?”', 'This rule changes the most from park to park. Thousand Trails says pets must not be left unattended at any time, and RVC Outdoors says not inside or outside the RV. Where it’s allowed, plan for the heat and power first.', '/leaving-pet-in-rv', 'Leaving your pet in the RV safely');
+    if (a.stay === 'long') add('“Do your pet rules change for monthly stays?”', 'Some parks are stricter for long stays, and some want rabies and license papers soon after you arrive. Have them on your phone and in the glove box.', '/pet-papers', 'Pet papers checklist');
+    if (a.service === 'yes') add('Tell them it’s a service dog, not a pet', 'The ADA’s own service animal guide says breed rules don’t apply to a service dog, staff may ask only two questions (is the dog needed because of a disability, and what task is it trained to do), and no papers or vest can be required. Your dog still has to stay under your control and be housebroken. Emotional support animals don’t count as service dogs.');
+    const any = ['breed', 'pets', 'alone', 'stay', 'service'].some(k => !!a[k]);
+    return {
+      prQs: qs,
+      prList: L,
+      prHasList: L.length > 0,
+      prAny: any,
+      prNone: !any,
+      prReset: () => this.setState({ pr: {} })
+    };
   };
 
   sharePage = () => {
@@ -4360,7 +4492,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
-      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isStartHere: p === 'startHere', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr',
+      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isStartHere: p === 'startHere', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr', isPetRules: p === 'petRules', ...this.petRulesProps(),
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
@@ -4386,7 +4518,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
       showQR: () => { if (window.biscuitShowQR) window.biscuitShowQR(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
-      showPageShare: ['startHere', 'heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'vets', 'checklist', 'firstAid'].indexOf(p) === -1,
+      showPageShare: ['startHere', 'heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'petRules', 'vets', 'checklist', 'firstAid'].indexOf(p) === -1,
       vetUpdated: (() => { try { const el = document.querySelector('script[src*="vet-data.js?v="]'); const m = el && /v=(20\d{2})(\d{2})(\d{2})/.exec(el.getAttribute('src')); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''; } catch (e) { return ''; } })(), /* "Directory last updated" line on vet pages, read from the vet-data.js version (added 2026-12-04) */
       vetFixHref: 'mailto:biscuit@biscuitthecampingbulldog.com?subject=' + encodeURIComponent('Vet finder fix: ' + ((typeof window !== 'undefined' && window.location && window.location.pathname) || '/vets')),
       isInstall: p === 'install',
