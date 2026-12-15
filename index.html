@@ -1262,6 +1262,7 @@ a:hover{color:#A8352A}
                   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
                     <div style="flex:1;min-width:0">
                       <div style="font:600 20px/1.25 Barlow,sans-serif;color:#1A1712">{{ v.name }}</div>
+<sc-if value="{{ v.hasPaw }}" hint-placeholder-val="{{ false }}"><div style="display:inline-block;margin-top:6px;font:600 12px/1 Barlow,sans-serif;color:#fff;background:{{ v.pawBg }};padding:5px 8px;border-radius:12px">{{ v.pawText }}</div></sc-if>
                       <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:5px">{{ v.where }}</div>
 <sc-if value="{{ v.hasWhere }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ v.copyAddr }}" aria-label="Copy this address for your GPS" style="display:inline-block;margin-top:4px;background:transparent;border:none;padding:8px 0;font:600 14px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline;cursor:pointer">{{ v.copyLabel }}</button></sc-if>
                     </div>
@@ -1302,6 +1303,7 @@ a:hover{color:#A8352A}
                   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
                     <div style="flex:1;min-width:0">
                       <div style="font:600 20px/1.25 Barlow,sans-serif;color:#1A1712">{{ v.name }}</div>
+<sc-if value="{{ v.hasPaw }}" hint-placeholder-val="{{ false }}"><div style="display:inline-block;margin-top:6px;font:600 12px/1 Barlow,sans-serif;color:#fff;background:{{ v.pawBg }};padding:5px 8px;border-radius:12px">{{ v.pawText }}</div></sc-if>
                       <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:5px">{{ v.where }}</div>
 <sc-if value="{{ v.hasWhere }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ v.copyAddr }}" aria-label="Copy this address for your GPS" style="display:inline-block;margin-top:4px;background:transparent;border:none;padding:8px 0;font:600 14px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline;cursor:pointer">{{ v.copyLabel }}</button></sc-if>
                     </div>
@@ -3432,7 +3434,7 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261214a'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261215a'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -3959,7 +3961,7 @@ zipPre = allZ.filter(z => z.slice(0, 3) === vetQ.slice(0, 3)).length >= 2 ? vetQ
 }
 const matchQ = (v, q) => zipPre ? (v.zip || '').indexOf(zipPre) === 0 : (v.name + ' ' + v.where + ' ' + (v.city || '') + ' ' + (v.zip || '')).toLowerCase().includes(q);
 // Each place shows once on a state page, even when it is listed under several nearby areas.
-const onePerPlace = (list) => { const seen = {}; return list.filter(v => { const ph = (v.phone || '').replace(/[^0-9]/g, '').slice(-10); const k = ph.length === 10 ? 'p' + ph : 'n' + (v.name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); /* same phone number = same place (2026-10-26) */ if (seen[k]) return false; seen[k] = true; return true; }); };
+const onePerPlace = (list) => { const seen = {}; return list.filter(v => { const ph = (v.phone || '').replace(/[^0-9]/g, '').slice(-10); const k = (ph.length === 10 && v.tag !== 'National Park') ? 'p' + ph : 'n' + (v.name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); /* national park campgrounds share one park phone line, so keep them apart by name (2026-12-15) */ /* same phone number = same place (2026-10-26) */ if (seen[k]) return false; seen[k] = true; return true; }); };
     // Search looks through every state but never changes the state the visitor picked.
 // The picked state's matches come first, then matches from other states.
 const searchAll = (src) => vetQ ? [place.key].concat(Object.keys(src).filter(k => k !== place.key)).flatMap(k => (src[k] || []).filter(v => matchQ(v, vetQ))) : null;
@@ -3990,8 +3992,12 @@ const LOC = {
       copyAddr: () => this.copyAddress(v),
       copyLabel: this.state.copiedId === v.name + '|' + v.phone ? 'Copied!' : 'Copy address',
       map: 'https://maps.google.com/?q=' + encodeURIComponent(v.name + ' ' + (v.where && /\d/.test(v.where) ? v.where.replace(/\s*\u00b7\s*/g, ' ') : v.city)), /* street address when known (2026-12-05) */
-      tagBg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#A8352A' : v.tag === 'Campground' ? 'rgba(60,90,70,0.12)' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? 'rgba(138,74,32,0.14)' : 'rgba(26,23,18,0.08)',
-      tagFg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#FFF3E2' : v.tag === 'Campground' ? '#3C5A46' : (v.tag === 'State Park' || v.tag === 'Provincial Park') ? '#8A4A20' : '#4A4234',
+      tagBg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#A8352A' : v.tag === 'Campground' ? 'rgba(60,90,70,0.12)' : (v.tag === 'State Park' || v.tag === 'Provincial Park' || v.tag === 'National Park') ? 'rgba(138,74,32,0.14)' : 'rgba(26,23,18,0.08)',
+      tagFg: v.tag === 'Open 24/7' || v.tag === 'Emergency' ? '#FFF3E2' : v.tag === 'Campground' ? '#3C5A46' : (v.tag === 'State Park' || v.tag === 'Provincial Park' || v.tag === 'National Park') ? '#8A4A20' : '#4A4234',
+      hasPaw: v.pets === 'yes' || v.pets === 'some', /* paw badge for campgrounds where pets are confirmed (2026-12-15) */
+      pawText: v.pets === 'some' ? '\ud83d\udc3e Pets allowed with limits' : '\ud83d\udc3e Pet friendly',
+      pawBg: v.pets === 'some' ? '#8A6A3A' : '#C4707C',
+      petRank: v.pets === 'yes' ? 0 : v.pets === 'some' ? 1 : 2,
       share: () => this.shareListing(v),
       shareLabel: this.state.sharedId === v.name + '|' + v.phone ? 'Copied!' : 'Share',
       reportLabel: 'Report a change',
@@ -4132,8 +4138,10 @@ if (isZip || isPostal) {
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
     const camps = hideList ? [] : byDistance(onePerPlace((qPt && (isZip || isPostal)) ? nearList(this.CAMPS, qPt, sameIsle(qPt), ZIP_MILES, 3, 15) : searchAll(this.CAMPS) || fillNear(this.CAMPS, inArea(this.CAMPS[place.key] || []), () => true))).map((v, i) => card(withMiles(v), i, 'c'));
-    const petCamps = camps.filter(v => v.tag !== 'State Park' && v.tag !== 'Provincial Park');
-    const stateParks = camps.filter(v => v.tag === 'State Park' || v.tag === 'Provincial Park');
+    const isPark = v => v.tag === 'State Park' || v.tag === 'Provincial Park' || v.tag === 'National Park';
+    const petFirst = l => l.map((v, i) => [v, i]).sort((a, b) => (a[0].petRank - b[0].petRank) || (a[1] - b[1])).map(x => x[0]); /* pet-friendly campgrounds first, then by distance (2026-12-15) */
+    const petCamps = petFirst(camps.filter(v => !isPark(v)));
+    const stateParks = petFirst(camps.filter(isPark));
     const hasCamps = camps.length > 0;
     const hasPetCamps = petCamps.length > 0;
     const hasStateParks = stateParks.length > 0;
@@ -4396,7 +4404,7 @@ if (isZip || isPostal) {
       nm === 'BLUETTI' ? HOME_BLUETTI : (nm === 'FXW' ? Object.assign({}, GEAR_FROM['FXW'], { hasDisclosure: true, disclosure: GEAR_AMZ_NOTE }) : GEAR_FROM[nm]));
 
     return {
-      ...erBar, caChips, hasCaChips, isCaPlace: place.country === 'CA', isQcPlace: place.key === 'QC', parksWord: place.country === 'CA' ? 'Provincial parks' : 'State parks',
+      ...erBar, caChips, hasCaChips, isCaPlace: place.country === 'CA', isQcPlace: place.key === 'QC', parksWord: place.country === 'CA' ? 'Provincial and national parks' : 'State and national parks',
       views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       vetTotals: this.vetTotals || '', hasVetTotals: !!this.vetTotals && this.state.vetDataReady,
       searchNote, hasSearchNote: !!searchNote && !hideList,

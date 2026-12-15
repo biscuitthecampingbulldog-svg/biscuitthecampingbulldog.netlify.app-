@@ -100,6 +100,7 @@
   .item b{display:block;font-size:16px}
   .item .meta{font-size:14px;color:#CBB894;margin-top:2px}
   .item .row{margin-top:6px}
+  .paw{display:inline-block;font:800 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#C4707C;color:#fff;border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}.paw.some{background:#8A6A3A}.petq{font-size:13px;opacity:.85}
   .tag{display:inline-block;font:800 11px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#A8352A;color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:middle}
   .empty{padding:10px 14px;font-size:15px;color:#CBB894;border-top:1px solid rgba(243,234,211,.1)}
   .credits{font-size:13px;color:#CBB894;line-height:1.5;margin-top:18px}
@@ -260,6 +261,7 @@
     <div id="hills"></div>
     <div id="breaks"></div>
     <div id="nights"></div>
+    <div id="campsNear"></div>
     <div id="steps"></div>
     <div id="lists"></div>
   </section>
@@ -484,7 +486,7 @@
     if (vetData) return Promise.resolve(vetData);
     return new Promise(function (res) {
       if (window.BISCUIT_VET_DATA) { vetData = window.BISCUIT_VET_DATA; return res(vetData); }
-      var s = document.createElement('script'); s.src = '/vet-data.js'; s.async = true;
+      var s = document.createElement('script'); s.src = '/vet-data.js?v=20261215a'; s.async = true;
       s.onload = function () { vetData = window.BISCUIT_VET_DATA || { DATA: {} }; res(vetData); };
       s.onerror = function () { vetData = { DATA: {} }; res(vetData); };
       document.head.appendChild(s);
@@ -596,7 +598,7 @@
 
   /* ---------- steep hills (7% or more, a quarter mile or longer; 10%+ from a tenth of a mile) ---------- */
   var extraMarkers = {};
-  function allMarkers() { return [].concat(extraMarkers.hills || [], extraMarkers.breaks || [], extraMarkers.nights || [], extraMarkers.stops || []); }
+  function allMarkers() { return [].concat(extraMarkers.hills || [], extraMarkers.breaks || [], extraMarkers.nights || [], extraMarkers.near || [], extraMarkers.stops || []); }
   var GRADE = { 3: '7 to 10%', 4: '10 to 16%', 5: '16% or more' };
   function hillTitle(h) { return (h.dir === 'down' ? 'Steep downhill' : 'Steep climb') + ', ' + GRADE[h.lvl] + ' grade'; }
   function hillsHtml(hills, totalMi) {
@@ -611,15 +613,24 @@
   }
 
   /* ---------- overnight helper: campgrounds near the end of each day's drive ---------- */
+  /* Pet-friendly campgrounds get a paw print and come first (Jeffrey, Dec 15 2026). pets: 'yes' | 'some' | unknown, from the vet finder's checked pet rules. */
+  function campsAll(vd) {
+    var camps = [], seen = {};
+    Object.keys(vd.CAMPS || {}).forEach(function (st) {
+      (vd.CAMPS[st] || []).forEach(function (c) {
+        if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
+        var ph = String(c.phone || '').replace(/\D/g, ''), k = (ph.length >= 10 && !/^8(00|33|44|55|66|77|88)/.test(ph) ? ph + '|' + c.name.slice(0, 12) : c.name + '|' + c.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1; camps.push(c);
+      });
+    });
+    return camps;
+  }
+  function petRank(c) { return c.pets === 'yes' ? 0 : c.pets === 'some' ? 1 : 2; }
+  function campItem(c, d) { return { title: c.name, label: c.where, phone: c.phone, lat: c.lat, lng: c.lng, tag: c.tag === 'State Park' ? 'State park' : c.tag === 'National Park' ? 'National park' : c.tag === 'Provincial Park' ? 'Provincial park' : '', pets: c.pets || '', away: d }; }
+  function petBadge(c) { return c.pets === 'yes' ? '<span class="paw" title="Pets welcome here">🐾 Pet friendly</span>' : c.pets === 'some' ? '<span class="paw some" title="Pets allowed with limits">🐾 Pet rules vary</span>' : ''; }
+  function petLine(c) { return c.pets === 'some' ? '<div class="meta petq">Pets are allowed with limits here (some sites, loops or breeds). Call to check before you book.</div>' : c.pets ? '' : '<div class="meta petq">I haven\'t confirmed the pet rules here yet. Call to ask before you book.</div>'; }
   function overnights(pts, perDay, totalMi) {
     return loadVets().then(function (vd) {
-      var camps = [], seen = {};
-      Object.keys(vd.CAMPS || {}).forEach(function (st) {
-        (vd.CAMPS[st] || []).forEach(function (c) {
-          if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-          var ph = String(c.phone || '').replace(/\D/g, ''), k = ph.length >= 10 ? ph : (c.name + '|' + c.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1; camps.push(c);
-        });
-      });
+      var camps = campsAll(vd);
       var cum = [0];
       for (var i = 1; i < pts.length; i++) cum[i] = cum[i - 1] + miles(pts[i - 1], pts[i]);
       var scale = cum[cum.length - 1] > 0 ? totalMi / cum[cum.length - 1] : 1, out = [];
@@ -628,8 +639,8 @@
         while (idx < cum.length - 1 && cum[idx] < target) idx++;
         var spot = pts[idx];
         var near = camps.map(function (c) { return { c: c, d: miles(spot, [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 40; })
-          .sort(function (a, b) { return a.d - b.d; }).slice(0, 3)
-          .map(function (x) { return { title: x.c.name, label: x.c.where, phone: x.c.phone, lat: x.c.lat, lng: x.c.lng, tag: x.c.tag === 'State Park' ? 'State park' : '', away: x.d }; });
+          .sort(function (a, b) { return (petRank(a.c) - petRank(b.c)) || (a.d - b.d); }).slice(0, 3)
+          .map(function (x) { return campItem(x.c, x.d); });
         out.push({ day: day, mile: Math.round(day * perDay), lat: spot[0], lng: spot[1], camps: near });
       }
       return out;
@@ -642,7 +653,7 @@
         '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + n.lat.toFixed(5) + ',' + n.lng.toFixed(5) + '">See where</a></div></div>';
       var list = n.camps.length ? n.camps.map(function (c) {
         var tel = telLink(c.phone);
-        return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot</div>' + phoneLine(c.phone) +
+        return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot</div>' + petLine(c) + phoneLine(c.phone) +
           '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') : '<div class="empty" style="padding-left:26px">None of my campgrounds are close to this spot. The stores above may let you stay; always ask the manager.</div>';
       return head + list;
@@ -652,6 +663,25 @@
   }
 
   /* ---------- forecast and heat warning where you're going (U.S. only) ---------- */
+  function campsNear(to) {
+    var box = $('campsNear'), mine = to; if (!box || !to || typeof to.lat !== 'number') return;
+    loadVets().then(function (vd) {
+      if (!last || last.to !== mine) return;
+      var list = campsAll(vd).map(function (c) { return { c: c, d: miles([to.lat, to.lng], [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 35; })
+        .sort(function (a, b) { return (petRank(a.c) - petRank(b.c)) || (a.d - b.d); }).slice(0, 6).map(function (x) { return campItem(x.c, x.d); });
+      var paws = list.filter(function (c) { return c.pets === 'yes'; }).length;
+      var body = list.length ? list.map(function (c) {
+        var tel = telLink(c.phone);
+        return '<div class="item" data-g="near"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.max(1, Math.round(c.away)) + ' mi from ' + esc(mine.title || 'there') + '</div>' + petLine(c) + phoneLine(c.phone) +
+          '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
+      }).join('') + '<div class="empty">🐾 means I checked that pets are welcome there. Rules can change, so always call ahead. More campgrounds are in my <a href="/vets">vet finder</a>.</div>'
+        : '<div class="empty">None of my checked campgrounds are within 35 miles of where you\'re going yet. I add more every week. The <a href="/vets">vet finder</a> shows the closest ones by state.</div>';
+      box.innerHTML = '<details class="grp"' + (list.length ? ' open' : '') + '><summary><span class="dot" style="background:#C4707C"></span>Pet-friendly campgrounds near ' + esc(mine.title || 'where you\'re going') + '<span class="n">' + (paws || list.length) + '</span></summary>' + body + '</details>';
+      extraMarkers.near = list.map(function (c) { return { lat: c.lat, lng: c.lng, title: c.title, group: 'Campground near where you\'re going', color: '#C4707C', big: '🏕️' }; });
+      if (list.length && last.pts) safeMap(last.pts, allMarkers());
+      if (list.length) ev('route_camps_near', { shown: list.length, pet_friendly: paws });
+    }).catch(function () {});
+  }
   function destForecast(to) {
     var box = $('dest'), mine = to;
     fetch('https://api.weather.gov/points/' + to.lat.toFixed(4) + ',' + to.lng.toFixed(4), { headers: { Accept: 'application/geo+json' } })
@@ -910,8 +940,11 @@
       $('dest').innerHTML = '';
       destForecast(toChoice);
       $('nights').innerHTML = '';
+      $('campsNear').innerHTML = '';
+      extraMarkers = {}; /* a new route starts with a clean map (old overnight pins used to stay) */
       setHandoff(pts);
       safeMap(pts, []);
+      campsNear(toChoice);
       $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
       var picked = Array.prototype.map.call(document.querySelectorAll('input[name=show]:checked,input[name=store]:checked'), function (c) { return c.value; }).join(',');
       ev('route_planned', { miles: Math.round(j.meters / 1609.344), warnings: (j.notices || []).length, picked: picked, place_kind: kind || 'any', stop: last.via ? 1 : 0, no_tolls: $('notoll').checked ? 1 : 0, per_day: perDay >= 50 ? Math.round(perDay) : 0, steep: (j.hills || []).length });

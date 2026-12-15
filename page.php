@@ -103,11 +103,13 @@ function biscuit_state_listings($key, $city = '') {
     if (preg_match('#\n' . $key . ': \[\n(.*?)\n\]#s', $part, $m)) {
       foreach (explode("\n", $m[1]) as $line) {
         $row = array();
-        foreach (array('name', 'where', 'city', 'phone', 'tag', 'note') as $f) {
+        foreach (array('name', 'where', 'city', 'phone', 'tag', 'note', 'pets') as $f) {
           if (preg_match("#\b$f: '((?:\\\\.|[^'\\\\])*)'#", $line, $fm)) $row[$f] = stripslashes($fm[1]);
         }
         if ($city !== '' && (!isset($row['city']) || $row['city'] !== $city)) continue;
-        if (!empty($row['name'])) $list[strtolower(preg_replace('/[^0-9]/', '', isset($row['phone']) ? $row['phone'] : '') ?: $row['name'])] = $row;
+        $ph = preg_replace('/[^0-9]/', '', isset($row['phone']) ? $row['phone'] : '');
+        if (isset($row['tag']) && $row['tag'] === 'National Park') $ph = ''; /* park campgrounds share one phone line; keep them apart by name (2026-12-15) */
+        if (!empty($row['name'])) $list[strtolower($ph ?: $row['name'])] = $row;
       }
     }
     $out[] = array_values($list);
@@ -131,6 +133,8 @@ if ($STATE_KEY !== '') {
     $an = preg_replace('/,\s*[A-Z]{2}$/', '', $AREA);
     $d = "Vets near $an, $nm for RV travelers: " . ($er ? "$er emergency vet" . ($er > 1 ? 's' : '') . ', ' : '') . (count($SV) - $er) . ' regular vet' . (count($SV) - $er === 1 ? '' : 's') . ' and ' . count($SC) . ' pet-friendly campground' . (count($SC) === 1 ? '' : 's') . ', checked by hand. Call or get directions in one tap.';
     /* Keep Google's summary at 160 characters or less so it isn't cut off (11/20/26). */
+    /* An area with campgrounds only (like a national park): don't say "0 regular vets" (2026-12-15). */
+    if (count($SV) === 0 && count($SC) > 0) $d = count($SC) . ' pet-friendly campground' . (count($SC) === 1 ? '' : 's') . " near $an, $nm, checked by hand for RV travelers, plus the nearest vets in Biscuit's directory. Call or get directions in one tap.";
     if (strlen($d) > 160) $d = str_replace(' Call or get directions in one tap.', '', $d);
     if (strlen($d) > 160) $d = str_replace(' for RV travelers:', ':', $d);
     $PAGES[$path] = array("Vets & Pet-Friendly Campgrounds near $AREA | Biscuit the Camping Bulldog", $d, 'biscuit-hero-smokies.jpg');
@@ -325,7 +329,8 @@ if ($STATE_KEY !== '') {
     $items[] = array('@type' => 'ListItem', 'position' => $pos++, 'item' => $it);
   }
   foreach ($SC as $v) {
-    $it = array('@type' => 'Campground', 'name' => $v['name'], 'petsAllowed' => true);
+    $it = array('@type' => 'Campground', 'name' => $v['name']);
+    if (!empty($v['pets'])) $it['petsAllowed'] = true; /* only where Biscuit confirmed the pet rules (2026-12-15) */
     if (!empty($v['where'])) $it['address'] = $v['where'];
     if (!empty($v['phone'])) $it['telephone'] = $v['phone'];
     $items[] = array('@type' => 'ListItem', 'position' => $pos++, 'item' => $it);
@@ -394,7 +399,7 @@ if (isset($PAGES[$path])) {
     $ns .= '<h2>Vets ' . $e2($where) . '</h2><ul>';
     foreach ($SV as $v) $ns .= '<li><strong>' . $e2($v['name']) . '</strong>' . (!empty($v['tag']) ? ' (' . $e2($v['tag']) . ')' : '') . (!empty($v['where']) ? ' &mdash; ' . $e2($v['where']) : '') . (!empty($v['phone']) ? ' &mdash; <a href="tel:' . (function ($p) { $d = preg_replace('/[^0-9]/', '', $p); if (strlen($d) == 11 && $d[0] == '1') $d = substr($d, 1); return strlen($d) == 10 ? '+1' . $d : $d; })($v['phone']) . '">' . $e2($v['phone']) . '</a>' : '') . $nt($v) . '</li>';
     $ns .= '</ul><h2>Pet-friendly campgrounds and state parks ' . $e2($where) . '</h2><ul>';
-    foreach ($SC as $v) $ns .= '<li><strong>' . $e2($v['name']) . '</strong>' . (!empty($v['where']) ? ' &mdash; ' . $e2($v['where']) : '') . (!empty($v['phone']) ? ' &mdash; ' . $e2($v['phone']) : '') . $nt($v) . '</li>';
+    foreach ($SC as $v) $ns .= '<li><strong>' . $e2($v['name']) . '</strong>' . (!empty($v['pets']) ? ($v['pets'] === 'some' ? ' (pets allowed with limits)' : ' (pet friendly)') : '') . (!empty($v['where']) ? ' &mdash; ' . $e2($v['where']) : '') . (!empty($v['phone']) ? ' &mdash; ' . $e2($v['phone']) : '') . $nt($v) . '</li>';
     $ns .= '</ul><p>Hours and services change. Call ahead when you can. In an emergency, go to the nearest open clinic.' . ($VET_UPDATED !== '' ? ' Directory last updated ' . $e2($VET_UPDATED) . '.' : '') . ' Spot a wrong number or a closed clinic? <a href="mailto:biscuit@biscuitthecampingbulldog.com">Tell us</a>.</p>';
     /* Nearby RV areas, including ones across the state line (added 2026-12-04). */
     if ($AREA !== '') {
