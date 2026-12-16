@@ -570,9 +570,8 @@ a:hover{color:#A8352A}
     <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column">
         <div id="nf-slot" style="order:-2"></div>
-        <div style="order:-2;display:flex;justify-content:center;padding:14px 24px;border-bottom:1px solid rgba(26,23,18,.16)"><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button></div>
 
-        <div style="order:-2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(26,23,18,.16);background:#F5ECDC;padding:16px 24px">
+        <div style="order:8;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(26,23,18,.16);background:#F5ECDC;padding:16px 24px">
           <div style="display:flex;align-items:center;gap:12px">
             <img src="images/biscuit-logo-2026-450.webp" alt="Biscuit logo" style="width:34px;height:34px;border-radius:8px;flex:none;display:block">
             <div>
@@ -583,82 +582,8 @@ a:hover{color:#A8352A}
           <button type="button" onClick="{{ goInstall }}" style="flex:none;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 13.5px/1 Barlow,sans-serif;padding:11px 16px;cursor:pointer" style-hover="background:#EFE3CE;border-color:#8A4A20">Add to my phone</button>
         </div>
 
-        <div style="order:-2;display:grid;grid-template-columns:{{ statCols }};border-bottom:1px solid rgba(26,23,18,.16);background:#EFE3CE">
-          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
-            <div style="padding:26px 24px;border-right:1px solid rgba(26,23,18,.14);border-bottom:1px solid rgba(26,23,18,.1)">
-              <div style="font:400 36px/1 'Alfa Slab One',serif;color:#1A1712">{{ s.n }}</div>
-              <div style="font:500 13px/1.4 Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7A6E5B;margin-top:9px">{{ s.label }}</div>
-            </div>
-          </sc-for>
-        </div>
-        <div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px;margin-bottom:30px">
-            <div>
-              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">The vet directory</div>
-              <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Emergency vets, regular vets, one list</h2>
-            </div>
-            <button type="button" onClick="{{ goVets }}" style="flex:none;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:16px 22px;cursor:pointer" style-hover="background:#2A251C">Browse the directory</button>
-          </div>
-          <div style="display:grid;grid-template-columns:{{ threeCols }};gap:18px">
-            <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
-              <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
-                <div style="font:400 25px/1 'Alfa Slab One',serif;color:#C6A15B">{{ p.num }}</div>
-                <div style="font:600 20px/1.2 Barlow,sans-serif;color:#1A1712;margin-top:14px">{{ p.title }}</div>
-                <div style="font:400 16.5px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:9px">{{ p.body }}</div>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-
-        <!-- RV-safe route planner (added 2026-12-09) -->
-        <div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
-            <div style="max-width:560px">
-              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: Biscuit’s Paw Trails</div>
-              <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">A route that fits your rig</h2>
-              <div style="font:400 17px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:12px">Enter your camper's height, width, length and weight, and I'll plan a way around low bridges and tight roads, with vets, weather alerts, truck stops and favorite stops along the way. Free to use.</div>
-            </div>
-            <a href="/rv-route-planner" style="flex:none;background:#C41E5F;color:#FFFFFF;font:600 15px/1 Barlow,sans-serif;padding:16px 22px;text-decoration:none">Open Paw Trails</a>
-          </div>
-        </div>
-
-        <!-- RV tech finder (added 2026-12-10, back 2026-12-11) -->
-        <div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:22px">
-            <div style="max-width:560px">
-              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New: RV tech finder</div>
-              <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Biscuit’s Pit Crew</h2>
-              <div style="font:400 17px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:12px">Something broke on the camper? Type a town or ZIP and I'll show mobile RV techs who come to you and repair shops close by, with emergency service marked. Free to use.</div>
-            </div>
-            <a href="/rv-tech-finder" style="flex:none;background:#C41E5F;color:#FFFFFF;font:600 15px/1 Barlow,sans-serif;padding:16px 22px;text-decoration:none">Open Biscuit’s Pit Crew</a>
-          </div>
-        </div>
-
-        <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(-2px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-        </div>
         <sc-if value="{{ warmSeason }}" hint-placeholder-val="{{ true }}">
-        <div style="background:#B5761F;color:#FFF6E6;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
+        <div style="order:1;background:#B5761F;color:#FFF6E6;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:center">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Heat guide</div>
@@ -677,8 +602,9 @@ a:hover{color:#A8352A}
           </div>
         </div>
         </sc-if>
+
         <sc-for list="{{ seasonBands }}" as="sb" hint-placeholder-count="1">
-        <div style="background:{{ sb.bg }};color:{{ sb.fg }};padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
+        <div style="order:1;background:{{ sb.bg }};color:{{ sb.fg }};padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:center">
             <div>
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">{{ sb.eyebrow }}</div>
@@ -712,7 +638,7 @@ a:hover{color:#A8352A}
         </div>
         </sc-for>
 
-        <div style="order:-1;display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="order:2;display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
           <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
             <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
             <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
@@ -735,7 +661,8 @@ a:hover{color:#A8352A}
             <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
           </svg>
         </div>
-        <div style="order:-1;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
+
+        <div style="order:5;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C">Adventures</div>
           <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 8px;text-wrap:pretty">Life in the Smokies and Beyond</h2>
           <div style="font:400 16px/1.5 Barlow,sans-serif;color:#7A6E5B;margin-bottom:26px;max-width:64ch">Based near Gatlinburg, TN, we&rsquo;re surrounded by the beauty of Great Smoky Mountains National Park every single day. Here&rsquo;s a peek at our adventures.</div>
@@ -767,7 +694,7 @@ a:hover{color:#A8352A}
           </sc-if>
         </div>
 
-        <div style="order:-1;display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="order:4;display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
           <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
             <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
             <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
@@ -791,7 +718,7 @@ a:hover{color:#A8352A}
           </svg>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
+        <div style="order:6;display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
           <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
             <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
             <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
@@ -814,7 +741,8 @@ a:hover{color:#A8352A}
             <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
           </svg>
         </div>
-        <div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
+
+        <div style="order:3;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
 <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">New on the site</div>
 <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Latest from Biscuit</h2>
 <div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
@@ -828,164 +756,18 @@ a:hover{color:#A8352A}
 </div>
 </div>
 <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);display:flex;flex-direction:column">
-<img src="images/adv-service-dog-biscuit.jpg" alt="Biscuit standing on a big rock in her red service dog harness" loading="lazy" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:center 30%" />
+<img src="images/story-farmers-dog-full-bowl-2026.jpg" alt="Biscuit with a full bowl of her Farmer&rsquo;s Dog dinner" loading="lazy" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;object-position:center 30%" />
 <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1">
 <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Latest story</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">My Nose Knows: What This Service Dog Actually Does</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">People see the vest and think I&rsquo;m playing dress-up. I am not. Here&rsquo;s what my job really is.</div>
-<button type="button" onClick="{{ goSdmStory }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read my story &rsaquo;</button>
+<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Dinner Has My Name on It: Why I Switched to The Farmer&rsquo;s Dog</div>
+<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">A pack with my name on it, the longest wait of my day, and a bowl licked so clean it shines.</div>
+<button type="button" onClick="{{ goFdStory }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read my story &rsaquo;</button>
 </div>
 </div>
 </div>
 </div>
-<sc-if value="{{ coldSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-<div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Winter safety</div>
-<h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Keep your pet warm on the road</h2>
-<div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Cold weather guide</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Pet Cold Weather Guide</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">How cold is too cold? A temperature-by-temperature guide, plus keeping the camper warm, paws and road salt, and antifreeze safety.</div>
-<button type="button" onClick="{{ goColdTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the guide &rsaquo;</button>
-</div>
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Pet safety</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Leaving Your Pet in the RV</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">A before-you-leave checklist, a plan for when the power goes out, and how a temperature monitor keeps watch while you&rsquo;re away.</div>
-<button type="button" onClick="{{ goPetAloneTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the checklist &rsaquo;</button>
-</div>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ springSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-<div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Spring safety</div>
-<h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Ticks, mud and busy campgrounds</h2>
-<div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Spring guide</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Spring Pet Safety Guide</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">Tick checks, mud and puddles, pollen, snakes and crowded campgrounds, plus the gear that helps.</div>
-<button type="button" onClick="{{ goSpringTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the guide &rsaquo;</button>
-</div>
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Pet safety</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Leaving Your Pet in the RV</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">A before-you-leave checklist, a plan for when the power goes out, and how a temperature monitor keeps watch while you&rsquo;re away.</div>
-<button type="button" onClick="{{ goPetAloneTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the checklist &rsaquo;</button>
-</div>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ fallSeason }}" hint-placeholder-val="{{ false }}">
-<div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-<div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Fall safety</div>
-<h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Hunting season, mouse bait and cold nights</h2>
-<div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Fall guide</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Fall Pet Safety Guide</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">Bright colors for hunting season, mouse bait as campers close up, shorter days and cooler nights.</div>
-<button type="button" onClick="{{ goFallTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the guide &rsaquo;</button>
-</div>
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Pet safety</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Leaving Your Pet in the RV</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">A before-you-leave checklist, a plan for when the power goes out, and how a temperature monitor keeps watch while you&rsquo;re away.</div>
-<button type="button" onClick="{{ goPetAloneTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the checklist &rsaquo;</button>
-</div>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{ warmSeason }}" hint-placeholder-val="{{ true }}">
-<div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-<div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Summer safety</div>
-<h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 22px;text-wrap:pretty">Keep your pet cool on the road</h2>
-<div style="display:grid;grid-template-columns:{{ vetCols }};gap:18px">
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Heat guide</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Pet Heat Guide</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">Temperature by temperature, what is safe and what is not, for dogs, cats and small animals alike.</div>
-<button type="button" onClick="{{ goHeat }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the guide &rsaquo;</button>
-</div>
-<div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px">
-<div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#3C5A46">Pet safety</div>
-<div style="font:600 21px/1.3 Barlow,sans-serif;color:#1A1712">Leaving Your Pet in the RV</div>
-<div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;flex:1">A before-you-leave checklist, a plan for when the power goes out, and how a temperature monitor keeps watch while you&rsquo;re away.</div>
-<button type="button" onClick="{{ goPetAloneTop }}" style="align-self:flex-start;margin-top:4px;background:#1A1712;border:none;color:#EFE0C4;font:600 15px/1 Barlow,sans-serif;padding:14px 18px;cursor:pointer" style-hover="background:#2A251C">Read the checklist &rsaquo;</button>
-</div>
-</div>
-</div>
-</sc-if>
-<div style="background:#EFE3CE;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:8px">
-            <div>
-              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Biscuit&rsquo;s Picks</div>
-              <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">The gear we actually use</h2>
-            </div>
-            <div style="flex:none;font:600 12px/1 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A4A20;border:1px solid rgba(138,74,32,.45);padding:10px 12px;white-space:nowrap">Discount codes inside</div>
-          </div>
-          <div style="font:400 16.5px/1.5 Barlow,sans-serif;color:#4A4234;max-width:66ch;margin-bottom:26px">These are the products mama and I use and recommend on our adventures. I only put my paw print on things I actually love.</div>
-          <div style="display:grid;grid-template-columns:{{ threeCols }};gap:14px">
-            <sc-for list="{{ homePicks }}" as="k" hint-placeholder-count="7">
-              <a sc-camel-href="{{ k.href }}" target="_blank" rel="noopener sponsored nofollow" style="position:relative;background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-height:132px;text-decoration:none;color:#1A1712" style-hover="border-color:#8A4A20;background:#FFF9EE">
-                <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}">
-                  <span style="position:absolute;top:10px;right:10px;background:repeating-conic-gradient(#E8A4C4 0% 25%, #C97EA6 0% 50%) 0 0/14px 14px;color:#1A1712;font:700 10.5px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border:1px solid rgba(26,23,18,.25);box-shadow:0 2px 4px rgba(26,23,18,.18)">Biscuit&rsquo;s Pick</span>
-                </sc-if>
-                <sc-if value="{{ k.hasPhoto }}" hint-placeholder-val="{{ false }}">{{ k.photoEl }}</sc-if>
-                <span style="display:flex;align-items:center;justify-content:center;height:62px;background:{{ k.plateBg }};padding:0 16px;box-sizing:border-box">
-                  <sc-if value="{{ k.hasLogo }}" hint-placeholder-val="{{ true }}">{{ k.logoEl }}</sc-if>
-                  <sc-if value="{{ k.noLogo }}" hint-placeholder-val="{{ false }}">
-                    <span style="font:600 17px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#EFE0C4;text-align:center">{{ k.name }}</span>
-                  </sc-if>
-                </span>
-                <span style="display:block">
-                  <span style="display:block;font:600 17.5px/1.4 Barlow,sans-serif;color:#1A1712">{{ k.note }}</span>
-                </span>
-                <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-top:1px solid rgba(26,23,18,.14);padding-top:12px"><span style="font:600 13.5px/1 Barlow,sans-serif;color:#8A4A20">{{ k.cta }}</span><sc-if value="{{ k.hasDisclosure }}" hint-placeholder-val="{{ false }}"><span style="font:400 12px/1.35 Barlow,sans-serif;color:#6B6152">{{ k.disclosure }}</span></sc-if></span>
-              </a>
-            </sc-for>
-            <sc-for list="{{ pendingPicks }}" as="k" hint-placeholder-count="1">
-              <div style="background:#EFE3CE;border:1px dashed rgba(26,23,18,.3);padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;min-height:132px">
-                <span style="display:block">
-                  <span style="display:block;font:400 21px/1.15 'Alfa Slab One',serif;color:#7A6E5B">{{ k.name }}</span>
-                  <span style="display:block;font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:8px">{{ k.note }}</span>
-                </span>
-                <span style="display:block;font:600 13.5px/1 Barlow,sans-serif;color:#7A6E5B;border-top:1px solid rgba(26,23,18,.14);padding-top:12px">Coming soon</span>
-              </div>
-            </sc-for>
-          </div>
-          <a href="https://biscuitthecampingbulldog.com/gear" style="display:block;text-align:center;margin-top:18px;background:#3C5A46;color:#F1EDE1;font:700 18px/1.3 Barlow,sans-serif;padding:18px 14px;text-decoration:none" style-hover="background:#324C3B">Biscuit&rsquo;s partner gear and codes &rsaquo;</a>
-          <a href="/shop" style="display:block;text-align:center;margin-top:10px;background:#8A4A20;color:#FFF9EE;font:700 18px/1.3 Barlow,sans-serif;padding:18px 14px;text-decoration:none" style-hover="background:#6F3A18">Shop everything we use &rsaquo;</a>
-          <a href="https://www.amazon.com/shop/biscuit0b5" target="_blank" rel="sponsored nofollow noopener" onclick="if(window.gtag){gtag('event','amazon_storefront_click',{'event_category':'affiliate','event_label':'home_picks'});}" style="display:block;text-align:center;margin-top:10px;background:#FFF9EE;color:#8A4A20;font:700 18px/1.3 Barlow,sans-serif;padding:16px 14px;text-decoration:none;border:2px solid #8A4A20" style-hover="background:#F5ECDC">Shop Biscuit&rsquo;s Amazon Storefront &rsaquo;</a>
-          <div style="font:400 13.5px/1.55 Barlow,sans-serif;color:#7A6E5B;margin-top:20px;max-width:70ch">Affiliate disclosure: some links on this page are affiliate links. If you make a purchase, we earn a small commission at no extra cost to you. It helps keep Biscuit&rsquo;s adventures rolling. As an Amazon Associate I earn from qualifying purchases.</div>
-        </div>
 
-        <div style="display:flex;align-items:center;justify-content:center;gap:26px;padding:26px 0;border-bottom:1px solid rgba(26,23,18,.16)">
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(-2px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-          <svg width="24" height="24" viewBox="0 0 24 24" style="display:block;transform:translateY(7px) rotate(-12deg);opacity:.85" aria-hidden="true">
-            <ellipse cx="12" cy="16.5" rx="6.4" ry="5" fill="#C4707C"></ellipse>
-            <ellipse cx="5.6" cy="9.6" rx="2.5" ry="3.1" fill="#C4707C"></ellipse>
-            <ellipse cx="10.2" cy="6.6" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="15.4" cy="6.9" rx="2.5" ry="3.3" fill="#C4707C"></ellipse>
-            <ellipse cx="19.6" cy="10.4" rx="2.4" ry="3" fill="#C4707C"></ellipse>
-          </svg>
-        </div>
-        <div style="padding:{{ secPadH }};border-bottom:4px solid #D9C7A3;display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:start">
+        <div style="order:7;padding:{{ secPadH }};border-bottom:4px solid #D9C7A3;display:grid;grid-template-columns:{{ heatCols }};gap:40px;align-items:start">
           <div>
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Pet papers</div>
             <h2 style="font:400 {{ h2SizeH }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">Keep your pet&rsquo;s papers on your phone</h2>
@@ -1003,12 +785,9 @@ a:hover{color:#A8352A}
             <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:12px">Biscuit&rsquo;s Pet Camping &amp; RV Packing Checklist &mdash; no email required, just click and go.</div>
             <a href="https://biscuitthecampingbulldog.com/biscuit-packing-checklist.pdf" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','checklist_download',{'event_category':'engagement','event_label':'free_packing_checklist'});}" style="display:block;box-sizing:border-box;width:100%;margin-top:18px;text-align:center;text-decoration:none;background:#8A4A20;border:none;color:#FFF3E2;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#733D1A">Download the free checklist &rsaquo;</a>
             <a href="/checklist" style="display:block;margin-top:10px;text-align:center;font:600 15px/1.3 Barlow,sans-serif;color:#8A4A20;text-decoration:underline">Or read the checklist online &rsaquo;</a>
-            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C;margin-top:26px">Join the pack</div>
-            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Occasional gear picks and trail stories by email &mdash; no spam, just bulldog snorts.</div>
-            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:18px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.3);padding:18px 14px" style-focus="outline:2px solid #3C5A46;outline-offset:1px">
-            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
           </div>
         </div>
+
       </div>
     </sc-if>
 
@@ -4668,7 +4447,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
       wsLinkLabel: { winter: 'Winter', spring: 'Spring', summer: 'Summer', fall: 'Fall' }[BISCUIT_SEASON] + ' weather safety tips for pets',
-      showLoc: p === 'home' || p === 'vets',
+      showLoc: p === 'vets',
       vetQuery: this.state.vetQuery,
       onVetQuery: (e) => this.setState({ vetQuery: e.target.value, area: '' }),
       toggleEmerg: () => this.setState(st => ({ emergOnly: !st.emergOnly })),
@@ -4868,7 +4647,7 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.scrollIntoView({block:"start"});}});
 </script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}@media (max-width:779px){html{scroll-padding-bottom:100px}}</style>
 <script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0,ly=window.scrollY,up=false;function chk(){t=0;var y=window.scrollY;if(y<ly-8)up=true;else if(y>ly+8)up=false;ly=y;var on=y>window.innerHeight*1.5&&(up||window.innerWidth>=780);b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
-<script defer src="/home-front.js?v=20261216a"></script>
+<script defer src="/home-front.js?v=20261216b"></script>
 
 </body>
 </html>
