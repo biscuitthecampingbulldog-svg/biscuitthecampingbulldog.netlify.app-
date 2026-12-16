@@ -213,6 +213,7 @@
     "/pet-papers": "Pet Travel Papers Checklist | Biscuit the Camping Bulldog",
     "/crossing-the-border-with-pets": "Crossing the Border with Pets | Biscuit the Camping Bulldog",
     "/campground-pet-rules": "Campground Pet Rules: Will They Take My Dog? | Biscuit the Camping Bulldog",
+    "/travel-day-pet-safety": "Travel-Day Pet Safety: Riding in the Truck | Biscuit the Camping Bulldog",
     "/vet-ready-rv-towns": "Vet-Ready RV Towns: Nearest 24-Hour Vet | Biscuit the Camping Bulldog",
     "/national-parks-with-dogs": "National Parks with Your Dog: Where Dogs Can Go | Biscuit the Camping Bulldog",
     "/about": "About Biscuit | Biscuit the Camping Bulldog",
@@ -1357,6 +1358,7 @@ a:hover{color:#A8352A}
 <li><strong>Post a photo</strong> in the local lost-pet and community Facebook groups for the town you&rsquo;re in.</li>
 </ol>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#1A1712;margin-top:12px">Keep a current photo and your pet&rsquo;s microchip number in one place. <a href="/pet-papers" style="color:#8A4A20;font-weight:600;text-decoration:underline">Set up your pet&rsquo;s papers card &rsaquo;</a></div>
+<div style="font:400 15px/1.45 Barlow,sans-serif;color:#1A1712;margin-top:8px">Need a flyer for the campground office? <a href="/pet-papers#lost-flyer" style="color:#B3261E;font-weight:600;text-decoration:underline">Make a free lost pet flyer &rsaquo;</a> No email, and nothing leaves your phone.</div>
 </div>
         <div data-biscuit="vet-gear" style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Biscuit&rsquo;s road kit</div>
@@ -2162,6 +2164,7 @@ a:hover{color:#A8352A}
             </sc-if>
 
             <sc-if value="{{ papersViewing }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ hasPetPhoto }}" hint-placeholder-val="{{ false }}">{{ petPhotoEl }}</sc-if>
               <div style="display:flex;flex-direction:column;gap:1px;background:rgba(26,23,18,.16)">
                 <sc-for list="{{ paperRows }}" as="r" hint-placeholder-count="9">
                   <div style="background:#F5ECDC;padding:14px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap">
@@ -2173,6 +2176,7 @@ a:hover{color:#A8352A}
               <div style="display:flex;gap:9px;padding:16px 18px;border-top:1px solid rgba(26,23,18,.16);flex-wrap:wrap">
                 <button type="button" onClick="{{ startEdit }}" style="flex:1;min-width:150px;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:15px 8px;cursor:pointer" style-hover="background:#324C3B">Edit these details</button>
                 <button type="button" onClick="{{ startNew }}" style="flex:1;min-width:150px;border:1px solid rgba(26,23,18,.28);background:transparent;color:#1A1712;font:600 15px/1 Barlow,sans-serif;padding:15px 8px;cursor:pointer" style-hover="background:#EFE3CE;border-color:#8A4A20">Add another pet</button>
+                <button type="button" onClick="{{ openFlyer }}" style="flex:1 1 100%;background:#B3261E;border:none;color:#FFFFFF;font:600 15.5px/1 Barlow,sans-serif;padding:16px 8px;cursor:pointer" style-hover="background:#94201A">Make a lost pet flyer</button>
               </div>
             </sc-if>
 
@@ -2204,9 +2208,11 @@ a:hover{color:#A8352A}
             </sc-if>
           </div>
           <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
+            <div id="lost-flyer" style="border:2px solid #B3261E;padding:22px;scroll-margin-top:80px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">If your pet goes missing</div>
               <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:10px">Hold this screen up to a shelter or a stranger. Chip number, your cell and the photo are on one card, with no signal needed.</div>
+              <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:10px">Then make a lost pet flyer from your card in a minute: photo, name, markings and your phone number, ready to print or share to Facebook. It&rsquo;s made on your phone, and no email is needed.</div>
+              <button type="button" onClick="{{ openFlyer }}" style="margin-top:14px;width:100%;background:#B3261E;border:none;color:#FFFFFF;font:600 15.5px/1 Barlow,sans-serif;padding:16px 12px;cursor:pointer" style-hover="background:#94201A">Make a lost pet flyer</button>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">More than one pet</div>
@@ -2409,6 +2415,81 @@ a:hover{color:#A8352A}
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://thousandtrails.com/pet-friendly-campgrounds/pet-policies" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Thousand Trails pet policies</a></li><li style="margin-top:6px"><a href="https://koa.com/blog/how-to-find-a-pet-friendly-campground/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">KOA: how to find a pet-friendly campground</a></li><li style="margin-top:6px"><a href="https://koa.com/campgrounds/emmett/blog/dog-policy_f3794c68-3514-4a7f-9960-4c5eba98b4ca/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Emmett KOA dog policy</a></li><li style="margin-top:6px"><a href="https://rvcoutdoors.com/pets/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">RVC Outdoors pet rules</a></li><li style="margin-top:6px"><a href="https://www.campland.com/pet-policies/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Campland on the Bay pet policies</a></li><li style="margin-top:6px"><a href="https://www.ada.gov/resources/service-animals-faqs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">ADA: service animal questions and answers</a></li></ul>
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Looking for a place to stay? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> lists pet-friendly campgrounds next to the vets in each RV area, all 50 states and Canada. Visiting a national park? Here&rsquo;s <a href="/national-parks-with-dogs" style="color:#8A4A20;font-weight:600;text-decoration:underline">where dogs can go in 15 of them</a>.</p>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTravelDay }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <div style="background:#3C5A46;color:#FFF9EE;padding:{{ secPad }}">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Travel-day safety</div>
+          <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Keeping pets safe in the truck on moving day</h1>
+          <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! On moving day the camper gets packed, the slides come in, and then we ride. Mama and daddy read the crash-test results and what the vets say, so you can set up your truck before you roll.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 16, 2026. Test results and product lists change, so check the maker&rsquo;s page before you buy.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+          <button type="button" onClick="{{ sharePage }}" style="margin:0;background:transparent;border:1px solid rgba(255,249,238,.55);color:#FFF9EE;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,249,238,.12)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg>
+            <span>{{ shareLabel }}</span>
+          </button>
+          <button type="button" onclick="window.print()" aria-label="Print or save the travel-day checklist" style="margin:0;background:transparent;border:1px solid rgba(255,249,238,.55);color:#FFF9EE;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,249,238,.12)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print the checklist</span></button>
+          </div>
+        </div>
+        <div style="padding:{{ secPad }}">
+          <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">The short version</div>
+            <ul style="margin:10px 0 0;padding-left:20px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>Ride in the truck, never in the camper.</strong> The AKC says never let your dog ride in the trailer. It can get too hot and fill with exhaust.</li><li style="margin-top:6px"><strong>Back seat, not a lap.</strong> Oklahoma State&rsquo;s vet school says any size pet in your lap can be hurt or killed by the air bag in a crash.</li><li style="margin-top:6px"><strong>Buckle us in.</strong> A crash-tested harness on the seat belt, or a crash-tested crate tied down with the maker&rsquo;s own straps.</li><li style="margin-top:6px"><strong>No heads out the window, no truck bed.</strong> Flying bits can hurt our eyes and faces, and dogs can be thrown from a truck bed.</li><li style="margin-top:6px"><strong>Stop often</strong> for water, a stretch and a potty break.</li><li style="margin-top:6px"><strong>Never leave us in a parked truck when it&rsquo;s warm.</strong> <a href="/heat" style="color:#8A4A20;font-weight:600;text-decoration:underline">How fast a vehicle heats up &rsaquo;</a></li></ul>
+          </div>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Why we ride in the truck</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">It&rsquo;s tempting to leave a pet in the fifth wheel or travel trailer with their bed and toys. Please don&rsquo;t. The <a href="https://www.akc.org/expert-advice/travel/rv-travel-dog/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">AKC&rsquo;s RV travel page</a> says your dog should ride secured in the same vehicle as you, and never in the trailer, because it can get too hot and fill with exhaust. In the truck, you can see us, hear us and stop if something&rsquo;s wrong.</p>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">The back seat is the spot. The <a href="https://www.akc.org/expert-advice/travel/dog-seat-belts-what-you-need-to-know-to-keep-your-dog-safe/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">AKC&rsquo;s seat belt page</a> says the back seat is best so dogs aren&rsquo;t hurt by air bags, and <a href="https://news.okstate.edu/articles/veterinary-medicine/2018/vehicles-and-pets-what-you-need-to-know" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Oklahoma State&rsquo;s vet school</a> warns that a pet in your lap can be hurt or killed by the air bag.</p>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">What &ldquo;crash tested&rdquo; really means</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">Lots of harnesses and crates say &ldquo;crash tested&rdquo; on the box. That can mean the maker ran its own test, in its own way. <a href="https://www.whole-dog-journal.com/care/collars-harnesses-leashes-muzzles/dog-car-harnesses-review/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Whole Dog Journal&rsquo;s harness review</a> found brands using their own tests or child car seat rules, and says &ldquo;crash tested&rdquo; means little unless you can see the crash videos.</p>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">The name to look for is the <a href="https://centerforpetsafety.org/certified-products/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Center for Pet Safety</a> (CPS), a nonprofit that runs its own independent crash tests. When we checked their certified list, it had crates and carriers from Gunner, Lucky Duck, Cabela&rsquo;s, PawsInCar and Away.</p>
+          <div style="border-left:3px solid #C6A15B;padding:4px 0 4px 18px;margin-top:20px;font:400 18px/1.5 Barlow,sans-serif;color:#1A1712;max-width:60ch">Biscuit&rsquo;s tip: before you buy, look for the product and the exact size on the Center for Pet Safety&rsquo;s list or the maker&rsquo;s own page. Sizes matter. A rating for one size doesn&rsquo;t cover them all.</div>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Harness or crate?</h2>
+          <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:16px;align-items:start">
+            <div style="border:1px solid rgba(26,23,18,.2);padding:20px">
+              <div style="font:700 18px/1.3 Barlow,sans-serif;color:#1A1712">A crate, tied down</div>
+              <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:8px 0 0">Whole Dog Journal calls a well-built crate, tied down to the vehicle, the safest way for a dog to ride. Gunner says its 5-star rating was earned with the kennel tied down by Gunner&rsquo;s own straps, so use the maker&rsquo;s straps. Wire and household crates aren&rsquo;t on the list, and Whole Dog Journal warns that loose household crates come apart in crash tests.</p>
+            </div>
+            <div style="border:1px solid rgba(26,23,18,.2);padding:20px">
+              <div style="font:700 18px/1.3 Barlow,sans-serif;color:#1A1712">A harness on the seat belt</div>
+              <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:8px 0 0">When a crate won&rsquo;t fit in the back seat, a crash-tested car harness is the next best thing. It buckles into the seat belt and helps keep us from flying forward. Pick one made and tested for riding in a car.</p>
+            </div>
+          </div>
+
+          <figure style="margin:36px 0 0;max-width:520px">
+            <img src="images/story-first-trip-crate-2025.jpg" alt="Biscuit as a puppy asleep in a wire crate on the back seat of the truck, with the camper hitched up behind" loading="lazy" style="display:block;width:100%;height:auto;border:1px solid rgba(26,23,18,.2)" />
+            <figcaption style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:10px">That&rsquo;s me as a puppy on my first big trip, asleep in a wire crate on the back seat. Cute, right? But wire crates like that one aren&rsquo;t on the crash-tested list, so we&rsquo;re sharing what we&rsquo;ve learned since.</figcaption>
+          </figure>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Crash-tested gear to look at</h2>
+          <p style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">These are on the Center for Pet Safety&rsquo;s list or carry its rating on the maker&rsquo;s page. This is what the testers and the makers say about each one, not a review of our own.</p>
+          <div style="display:grid;grid-template-columns:{{ threeCols }};gap:14px;margin-top:18px">
+            <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:18px;display:flex;flex-direction:column;gap:8px;color:#1A1712"><span style="display:block;font:700 17px/1.3 Barlow,sans-serif">Gunner G1 Kennel</span><span style="display:block;font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;flex:1">The Center for Pet Safety lists the G1 Small, Medium and Intermediate as certified. Measure your dog and use Gunner&rsquo;s size guide. The link opens the Small.</span><a href="https://www.amazon.com/dp/B0GVGLBLRS?tag=biscuit-website-20" target="_blank" rel="noopener sponsored nofollow" style="display:block;text-align:center;background:#8A4A20;color:#FFF9EE;font:700 16px/1.2 Barlow,sans-serif;padding:13px 10px;text-decoration:none">See it on Amazon &rsaquo;</a></div>
+            <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:18px;display:flex;flex-direction:column;gap:8px;color:#1A1712"><span style="display:block;font:700 17px/1.3 Barlow,sans-serif">Gunner Tie-Down Strap Kit</span><span style="display:block;font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;flex:1">Gunner says its kennel earned its 5-star rating tied down with Gunner&rsquo;s own straps. A crate only protects us if it stays put.</span><a href="https://www.amazon.com/dp/B0CZ5TZ86M?tag=biscuit-website-20" target="_blank" rel="noopener sponsored nofollow" style="display:block;text-align:center;background:#8A4A20;color:#FFF9EE;font:700 16px/1.2 Barlow,sans-serif;padding:13px 10px;text-decoration:none">See it on Amazon &rsaquo;</a></div>
+            <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:18px;display:flex;flex-direction:column;gap:8px;color:#1A1712"><span style="display:block;font:700 17px/1.3 Barlow,sans-serif">Sleepypod Clickit Sport Plus harness</span><span style="display:block;font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;flex:1">Sleepypod&rsquo;s page says the Center for Pet Safety tested it and gave it 5 stars. Ask Sleepypod which size is rated for your dog&rsquo;s weight. The link opens the Medium.</span><a href="https://www.amazon.com/dp/B08JQQF9YX?tag=biscuit-website-20" target="_blank" rel="noopener sponsored nofollow" style="display:block;text-align:center;background:#8A4A20;color:#FFF9EE;font:700 16px/1.2 Barlow,sans-serif;padding:13px 10px;text-decoration:none">See it on Amazon &rsaquo;</a></div>
+            <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:18px;display:flex;flex-direction:column;gap:8px;color:#1A1712"><span style="display:block;font:700 17px/1.3 Barlow,sans-serif">PawsInCar Top Expandable Carrier</span><span style="display:block;font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;flex:1">For cats and little dogs. It&rsquo;s on the Center for Pet Safety&rsquo;s certified list.</span><a href="https://www.amazon.com/dp/B0GY1N7CHW?tag=biscuit-website-20" target="_blank" rel="noopener sponsored nofollow" style="display:block;text-align:center;background:#8A4A20;color:#FFF9EE;font:700 16px/1.2 Barlow,sans-serif;padding:13px 10px;text-decoration:none">See it on Amazon &rsaquo;</a></div>
+          </div>
+          <div style="font:400 13.5px/1.55 Barlow,sans-serif;color:#7A6E5B;margin-top:14px;max-width:70ch">Affiliate disclosure: these are affiliate links. If you make a purchase, we earn a small commission at no extra cost to you. It helps keep Biscuit&rsquo;s adventures rolling. As an Amazon Associate I earn from qualifying purchases.</div>
+
+          <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-top:36px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">Travel-day checklist</div>
+            <ul style="margin:12px 0 0;padding:0;list-style:none;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:8px">&#9744; Know where your pet is before the slides come in</li><li style="margin-top:8px">&#9744; Pets ride in the truck, never in the camper</li><li style="margin-top:8px">&#9744; Back seat, with the harness clipped to the seat belt or the crate strapped down</li><li style="margin-top:8px">&#9744; Leash, water and a bowl where you can reach them</li><li style="margin-top:8px">&#9744; Your pet&rsquo;s papers card saved on your phone</li><li style="margin-top:8px">&#9744; The nearest vet to tonight&rsquo;s stop looked up</li><li style="margin-top:8px">&#9744; Stops planned for water, a stretch and a potty break</li><li style="margin-top:8px">&#9744; No pets left in the parked truck when it&rsquo;s warm</li></ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+              <a href="/pet-papers" style="display:inline-block;background:#8A4A20;color:#FFF9EE;font:600 15px/1 Barlow,sans-serif;padding:13px 16px;text-decoration:none">Set up your pet&rsquo;s papers card &rsaquo;</a>
+              <a href="/vets" style="display:inline-block;background:#D81E10;color:#FFFFFF;font:600 15px/1 Barlow,sans-serif;padding:13px 16px;text-decoration:none">Find a vet near tonight&rsquo;s stop &rsaquo;</a>
+            </div>
+          </div>
+
+          <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Check before you go</h2>
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">This page is a helper, not a promise that any product will keep a pet safe in every crash. Follow the maker&rsquo;s instructions. The pages we read:</p>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://centerforpetsafety.org/certified-products/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Center for Pet Safety certified products</a></li><li style="margin-top:6px"><a href="https://gunner.com/pages/safety" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Gunner kennel safety</a></li><li style="margin-top:6px"><a href="https://sleepypod.com/sport" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Sleepypod Clickit Sport</a></li><li style="margin-top:6px"><a href="https://www.whole-dog-journal.com/care/collars-harnesses-leashes-muzzles/dog-car-harnesses-review/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Whole Dog Journal: dog car harnesses review</a></li><li style="margin-top:6px"><a href="https://www.akc.org/expert-advice/travel/rv-travel-dog/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">AKC: RV travel with a dog</a></li><li style="margin-top:6px"><a href="https://www.akc.org/expert-advice/travel/dog-seat-belts-what-you-need-to-know-to-keep-your-dog-safe/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">AKC: dog seat belts</a></li><li style="margin-top:6px"><a href="https://news.okstate.edu/articles/veterinary-medicine/2018/vehicles-and-pets-what-you-need-to-know" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Oklahoma State University: vehicles and pets</a></li></ul>
+
+          <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Heading out? Our <a href="/checklist" style="color:#8A4A20;font-weight:600;text-decoration:underline">RV packing checklist for pets</a> covers what to bring, and if your pet ever slips away at a stop, you can <a href="/pet-papers#lost-flyer" style="color:#8A4A20;font-weight:600;text-decoration:underline">make a lost pet flyer</a> in a minute.</p>
         </div>
       </div>
     </sc-if>
@@ -3569,7 +3650,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', firstTripStory: '/first-major-camping-trip', fdStory: '/why-i-switched-to-the-farmers-dog', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', petRules: '/campground-pet-rules', towns: '/vet-ready-rv-towns', parks: '/national-parks-with-dogs', qr: '/qr' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', ecoWorthyReview: '/eco-worthy-battery-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', firstTripStory: '/first-major-camping-trip', fdStory: '/why-i-switched-to-the-farmers-dog', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', petRules: '/campground-pet-rules', travelDay: '/travel-day-pet-safety', towns: '/vet-ready-rv-towns', parks: '/national-parks-with-dogs', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'Prime RV Gravity 20 ft Premium Sewer Hose Kit': ['gravityReview', 'Read our Gravity hose review \u203a'], 'ECO-WORTHY': ['ecoWorthyReview', 'Read our ECO-WORTHY review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3921,6 +4002,7 @@ class Component extends DCLogic {
   PAPER_FIELDS = [
     { key: 'name', label: 'Pet', hint: 'Biscuit' },
     { key: 'about', label: 'Breed, age, weight', hint: 'English Bulldog \u00b7 5 yrs \u00b7 52 lb' },
+    { key: 'markings', label: 'Markings', hint: 'White chest, brown ear, pink collar' },
     { key: 'chip', label: 'Microchip', hint: '985 141 000 000 000' },
     { key: 'rabies', label: 'Rabies tag', hint: 'Tag number and expiry' },
     { key: 'shots', label: 'Vaccinations', hint: 'What is current, and when' },
@@ -3941,7 +4023,35 @@ class Component extends DCLogic {
   };
 
   persistPapers = (pets) => {
-    try { localStorage.setItem(this.PAPERS_KEY, JSON.stringify(pets)); } catch (e) {}
+    try { localStorage.setItem(this.PAPERS_KEY, JSON.stringify(pets)); return true; } catch (e) { return false; }
+  };
+
+  // Lost pet flyer (added 2026-12-16): lost-flyer.js loads only when someone taps the button.
+  // The flyer's photo and markings can be kept with the pet's card, on this device only.
+  openFlyer = () => {
+    const ix = this.state.activePetIx;
+    const pet = (!this.state.papersEditing && this.state.pets[ix]) || {};
+    const hasPet = !this.state.papersEditing && !!this.state.pets[ix];
+    const go = () => window.BiscuitFlyer.open({
+      pet,
+      onSave: hasPet ? (extra) => {
+        const pets = [...this.state.pets];
+        if (!pets[ix]) return true;
+        const next = { ...pets[ix], markings: extra.markings };
+        if (extra.photo) next.photo = extra.photo; else delete next.photo;
+        pets[ix] = next;
+        const ok = this.persistPapers(pets);
+        if (!ok && extra.photo) { delete next.photo; this.persistPapers(pets); }
+        this.setState({ pets });
+        return ok;
+      } : null
+    });
+    if (window.BiscuitFlyer) return go();
+    const s = document.createElement('script');
+    s.src = '/lost-flyer.js?v=20261216a';
+    s.onload = go;
+    s.onerror = () => { try { alert('The flyer maker needs a signal the first time. Try again when you have one.'); } catch (e) {} };
+    document.head.appendChild(s);
   };
 
   startNew = () => {
@@ -3965,7 +4075,7 @@ class Component extends DCLogic {
       this.persistPapers(pets);
       this.setState({ pets, activePetIx: pets.length - 1, papersEditing: false, papersIsNew: false });
     } else {
-      pets[this.state.activePetIx] = draft;
+      pets[this.state.activePetIx] = { ...pets[this.state.activePetIx], ...draft };
       this.persistPapers(pets);
       this.setState({ pets, papersEditing: false });
     }
@@ -3987,6 +4097,9 @@ class Component extends DCLogic {
   componentDidMount() {
     this.loadVetData();
     this.loadPapers();
+    if (window.location.hash === '#lost-flyer') {
+      setTimeout(() => { const el = document.getElementById('lost-flyer'); if (el) el.scrollIntoView({ block: 'start' }); }, 900);
+    }
     window.addEventListener('resize', () => {
       const v = window.innerWidth < 780 ? 'phone' : 'desktop';
       if (v !== this.state.view) this.setState({ view: v });
@@ -4702,7 +4815,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
-      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isStartHere: p === 'startHere', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr', isPetRules: p === 'petRules', isTowns: p === 'towns', isParks: p === 'parks', ...this.petRulesProps(),
+      isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isStartHere: p === 'startHere', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr', isPetRules: p === 'petRules', isTravelDay: p === 'travelDay', isTowns: p === 'towns', isParks: p === 'parks', ...this.petRulesProps(),
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
       wsNowWinter: BISCUIT_SEASON === 'winter', wsNowSpring: BISCUIT_SEASON === 'spring', wsNowSummer: BISCUIT_SEASON === 'summer', wsNowFall: BISCUIT_SEASON === 'fall',
@@ -4728,7 +4841,7 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       saveApp: () => { if (window.biscuitSaveApp) window.biscuitSaveApp(); },
       showQR: () => { if (window.biscuitShowQR) window.biscuitShowQR(); },
       shareLabel: this.state.shareState === 'copied' ? 'Link copied!' : 'Share this page',
-      showPageShare: ['startHere', 'heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'petRules', 'towns', 'parks', 'vets', 'checklist', 'firstAid'].indexOf(p) === -1,
+      showPageShare: ['startHere', 'heat', 'cold', 'weather', 'spring', 'fall', 'petAlone', 'border', 'petRules', 'travelDay', 'towns', 'parks', 'vets', 'checklist', 'firstAid'].indexOf(p) === -1,
       vetUpdated: (() => { try { const el = document.querySelector('script[src*="vet-data.js?v="]'); const m = el && /v=(20\d{2})(\d{2})(\d{2})/.exec(el.getAttribute('src')); return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : ''; } catch (e) { return ''; } })(), /* "Directory last updated" line on vet pages, read from the vet-data.js version (added 2026-12-04) */
       vetFixHref: 'mailto:biscuit@biscuitthecampingbulldog.com?subject=' + encodeURIComponent('Vet finder fix: ' + ((typeof window !== 'undefined' && window.location && window.location.pathname) || '/vets')),
       isInstall: p === 'install',
@@ -4758,6 +4871,9 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
       goPapers: this.go('papers'),
       startNew: this.startNew,
       startEdit: this.startEdit,
+      openFlyer: this.openFlyer,
+      hasPetPhoto: !this.state.papersEditing && !!(this.state.pets[this.state.activePetIx] && this.state.pets[this.state.activePetIx].photo),
+      petPhotoEl: (!this.state.papersEditing && this.state.pets[this.state.activePetIx] && this.state.pets[this.state.activePetIx].photo) ? React.createElement('img', { src: this.state.pets[this.state.activePetIx].photo, alt: 'Photo of ' + (this.state.pets[this.state.activePetIx].name || 'your pet'), style: { display: 'block', width: '100%', maxHeight: 320, objectFit: 'cover', objectPosition: 'center 30%' } }) : null,
       savePet: this.savePet,
       cancelEdit: this.cancelEdit,
       deletePet: this.deletePet,
