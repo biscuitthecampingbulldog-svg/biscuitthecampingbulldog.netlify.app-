@@ -26,30 +26,56 @@ function biscuit_app_parts($html) {
   $rest = substr($html, 0, $h) . substr($html, $x, $ds - $x) . substr($html, $e);
   return array($rest, $tpl, $code);
 }
-function biscuit_app_js($tpl, $code) {
+/* Lighter download (added 2026-12-17, Campfire's page-weight item). Many style="..." blocks repeat hundreds
+   of times in the layouts. Each repeat is swapped for a short marker here, and a few lines in the browser swap
+   every marker back before the page is drawn, so the page gets exactly the same layouts, letter for letter.
+   If anything doesn't check out (for example the marker character shows up in index.html), nothing is packed. */
+function biscuit_app_pack($tpl) {
+  $mk = "\u{00A4}";
+  if (strpos($tpl, $mk) !== false) return null;
+  if (!preg_match_all('/ style="[^"]*"/', $tpl, $m)) return null;
+  $cnt = array_count_values($m[0]);
+  $keys = array();
+  foreach ($cnt as $k => $n) { if ($n >= 2 && strlen($k) >= 12 && ($n - 1) * strlen($k) > 40) $keys[] = $k; }
+  if (!$keys) return null;
+  usort($keys, function ($a, $b) { return (strlen($b) - strlen($a)) ?: strcmp($a, $b); });
+  $map = array();
+  foreach ($keys as $i => $k) $map[$k] = $mk . dechex($i) . $mk;
+  $packed = strtr($tpl, $map);
+  /* Check: unpacking must give back the original exactly. */
+  $back = preg_replace_callback('/\x{00A4}([0-9a-f]+)\x{00A4}/u', function ($x) use ($keys) { return $keys[hexdec($x[1])]; }, $packed);
+  if ($back !== $tpl) return null;
+  return array($packed, $keys);
+}
+function biscuit_app_js($tpl, $code, $pack = false) {
   $f = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
-  $t = json_encode($tpl, $f); $c = json_encode($code, $f);
-  if ($t === false || $c === false) return null;
+  $pk = $pack ? biscuit_app_pack($tpl) : null;
+  $t = json_encode($pk ? $pk[0] : $tpl, $f); $c = json_encode($code, $f);
+  $d = $pk ? json_encode($pk[1], $f) : '';
+  if ($t === false || $c === false || $d === false) return null;
   /* U+2028/2029 are fine in modern browsers, but escape them for older phones. */
   $t = str_replace(array("\xE2\x80\xA8", "\xE2\x80\xA9"), array('\u2028', '\u2029'), $t);
   $c = str_replace(array("\xE2\x80\xA8", "\xE2\x80\xA9"), array('\u2028', '\u2029'), $c);
+  $d = str_replace(array("\xE2\x80\xA8", "\xE2\x80\xA9"), array('\u2028', '\u2029'), $d);
+  $tv = $pk ? $t . ".replace(/\u00a4([0-9a-f]+)\u00a4/g,function(m,i){return D[parseInt(i,16)];})" : $t;
   return "/* Biscuit the Camping Bulldog: the site's page layouts and app code (see site-app.php). */\n"
-    . "(function(){var x=document.querySelector('x-dc'),s=document.querySelector('script[data-dc-script]');"
-    . "if(x&&!x.getAttribute('data-filled')){x.setAttribute('data-filled','1');x.insertAdjacentHTML('beforeend'," . $t . ");}"
+    . "(function(){var x=document.querySelector('x-dc'),s=document.querySelector('script[data-dc-script]')" . ($pk ? ",D=" . $d : "") . ";"
+    . "if(x&&!x.getAttribute('data-filled')){x.setAttribute('data-filled','1');x.insertAdjacentHTML('beforeend'," . $tv . ");}"
     . "if(s&&!s.textContent.replace(/\\s/g,''))s.textContent=" . $c . ";})();\n";
 }
+/* The ?v= number changes when index.html or this file changes. */
 function biscuit_app_version() {
   $v = @md5_file(__DIR__ . '/index.html');
-  return $v ? substr($v, 0, 12) : '';
+  return $v ? substr(md5($v . @md5_file(__FILE__)), 0, 12) : '';
 }
 
 if (basename($_SERVER['SCRIPT_FILENAME']) === 'site-app.php') {
   $html = @file_get_contents(__DIR__ . '/index.html');
   $parts = $html === false ? null : biscuit_app_parts($html);
-  $js = $parts ? biscuit_app_js($parts[1], $parts[2]) : null;
+  $js = $parts ? biscuit_app_js($parts[1], $parts[2], true) : null;
   header('Content-Type: application/javascript; charset=utf-8');
   if ($js === null) { http_response_code(500); header('Cache-Control: no-store'); echo "/* site-app: could not read index.html */\n"; exit; }
-  $ver = substr(md5($html), 0, 12);
+  $ver = substr(md5(md5($html) . @md5_file(__FILE__)), 0, 12);
   /* The right version can be kept for a year (a new index.html gets a new ?v=); any other is checked every time. */
   header('Cache-Control: ' . ((isset($_GET['v']) && $_GET['v'] === $ver) ? 'public, max-age=31536000, immutable' : 'no-cache'));
   $etag = md5($js);
