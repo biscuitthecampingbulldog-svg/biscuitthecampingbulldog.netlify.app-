@@ -91,6 +91,9 @@
   .empty{padding:12px 14px;font-size:15px;color:#BFB39C;border-top:1px solid rgba(239,224,196,.1)}
   .pick{margin-top:10px}
   .credits{font-size:13px;color:#BFB39C;line-height:1.5;margin-top:18px}
+  .sentyou{background:#2A3A2F;border-left:6px solid #C6A15B;border-radius:10px;padding:10px 14px;margin:12px 0 0;font-weight:600;color:#F3EAD8}
+  .card .sentyou{margin:10px 0 4px}
+  .disclaim{font-size:14px;color:#D8CCB4;line-height:1.5;margin-top:18px}
   .spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px}
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
@@ -123,6 +126,7 @@
   <h1>Biscuit's Pit Crew</h1>
   <div class="sub">RV Tech Finder</div>
   <p>Woof! When our camper breaks down, my daddy wants help fast, so I keep a list of RV techs. Type your town or ZIP code and I'll show the mobile RV techs who come to you first, then the RV repair shops near you.</p>
+  <p class="sentyou">Tell them Biscuit the Camping Bulldog's Pit Crew sent you.</p>
 
   <form id="f" class="card" autocomplete="off">
     <label class="f" for="q">Where are you? Town and state, or ZIP code</label>
@@ -156,6 +160,7 @@
     <p><b>Are you an RV tech?</b> Getting listed is free. <a id="joinLink" href="#">Email me your business name, phone and service area</a>.</p>
   </div>
 
+  <p class="disclaim">Listings are provided for information only. Biscuit the Camping Bulldog doesn't guarantee any tech's work — please check out any tech the same way you would anywhere else.</p>
   <p class="credits">RV repair shop listings from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, under the Open Database License. Mobile tech listings were checked on each tech's own website in December 2026. Town and ZIP spots: zipcodes (BSD license).</p>
   <p class="credits hidden" id="reqFootWrap"><button type="button" class="fixbtn" data-req="-1" style="font-size:15px">Is this your listing? Request an update</button></p>
 </main>
@@ -196,7 +201,7 @@
   </div>
 </div>
 
-<script src="/rv-tech-data.js?v=20261217a" defer></script>
+<script src="/rv-tech-data.js?v=20261218a" defer></script>
 <script>
 (function () {
   'use strict';
@@ -369,6 +374,7 @@
       var html = '<div class="card"><h2>RV techs near ' + esc(place.label) + '</h2>' +
         '<p class="hint" style="margin:0">' + (radius ? 'Within ' + radius + ' miles' : 'Closest I know') + (em ? ', emergency service only' : '') + '. Closest first.</p>' +
         notes.map(function (n) { return '<div class="widen">' + esc(n) + '</div>'; }).join('') +
+        '<p class="sentyou">Tell them Biscuit the Camping Bulldog\'s Pit Crew sent you.</p>' +
         groupHtml('Mobile RV techs', 'They come to you', '#3C5A46', mob, 'No mobile techs in this distance. Try the shops below or the directories further down.') +
         (unmapped.length ? groupHtml('More mobile techs in ' + (ST[place.st] || place.st), "They didn't list a home town, so call and ask where they go", '#6E8BA8', unmapped, '') : '') +
         (em && !shop.length ? '' : groupHtml('RV repair shops', 'You go to them. Call first', '#C6A15B', shop, 'No shops in this distance. Try the mobile techs above or the directories further down.')) +
