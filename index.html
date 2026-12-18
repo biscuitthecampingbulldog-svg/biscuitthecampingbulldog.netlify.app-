@@ -236,6 +236,7 @@
     "/gatlinburg-christmas-parade": "My First Gatlinburg Christmas Parade | Biscuit the Camping Bulldog",
     "/first-major-camping-trip": "My First Major Camping Trip | Biscuit the Camping Bulldog",
     "/why-i-switched-to-the-farmers-dog": "Why I Switched to The Farmer's Dog | Biscuit the Camping Bulldog",
+    "/giveaway": "Win a Veritas Starlink Mini Mount | Biscuit the Camping Bulldog",
     "/too-many-buttons-new-camper": "Too Many Buttons | Biscuit the Camping Bulldog",
     "/my-nose-knows-service-dog": "My Nose Knows: What This Service Dog Actually Does | Biscuit the Camping Bulldog",
     "/gear": "Biscuit's Road-Tested Gear | Biscuit the Camping Bulldog",
@@ -2716,6 +2717,60 @@ a:hover{color:#A8352A}
       </div>
     </sc-if>
 
+    <!-- Veritas Starlink Mini Mount giveaway (built 2026-12-18 for Muse/Campfire, Jammy at Veritas confirmed the wording): page shows from Jan 5, 2027 ET; entries Jan 12 - Mar 13, 2027 ET; drawing Mar 14. Entering joins the Pack list AND the "Veritas Giveaway 2027 Entries" list. Being in the Pack alone is not an entry. -->
+    <sc-if value="{{ isGiveaway }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:{{ secPad }};max-width:74ch">
+        <div style="font:600 11.5px/1.3 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C4707C">Giveaway &middot; January 12 &ndash; March 13, 2027</div>
+        <h1 style="font:400 {{ h1Size }}/1.08 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">&#127881; Giveaway! Win a Veritas Starlink Mini Mount</h1>
+        <div style="font:600 17px/1.4 Barlow,sans-serif;color:#8A4A20;margin-top:10px">Prize sponsored by Veritas</div>
+        <img src="images/picks/pick-veritas-mini-mount.jpg" alt="Our Starlink Mini on its Veritas mount on the roof of our truck" style="display:block;width:100%;max-width:640px;aspect-ratio:4 / 3;object-fit:cover;margin-top:22px;border:1px solid rgba(26,23,18,.15)" />
+        <p style="font:400 {{ leadSize }}/1.55 Barlow,sans-serif;color:#4A4234;margin:22px 0 0">Hi, I&rsquo;m Biscuit! The Veritas Starlink Mini Mount is the mount we use for our Starlink Mini on the roof of our truck. Now one of you can win one, free.</p>
+        <h2 style="font:400 26px/1.15 'Alfa Slab One',serif;color:#3C5A46;margin:30px 0 0">How to enter</h2>
+        <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:12px 0 0">Add your first name and email below while entries are open. That&rsquo;s your entry, and it also adds you to my Pack email list. One entry per person. Each giveaway is entered on its own, so if you&rsquo;re already in the Pack, enter here too to be in this drawing.</p>
+        <p style="font:600 16px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0">No purchase necessary. Open to U.S. residents, 18 and older.</p>
+        <div style="margin-top:24px;background:#EFE0C4;border:1px solid rgba(26,23,18,.2);padding:18px 20px;font:400 16px/1.6 Barlow,sans-serif;color:#1A1712">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8A4A20;margin-bottom:10px">Giveaway details</div>
+          <div><b>Prize:</b> One (1) Veritas Starlink Mini Mount, prize sponsored by Veritas.</div>
+          <div style="margin-top:6px"><b>In the box (from Veritas&rsquo;s product page):</b> white hardtop, four-piece frame, eight stainless steel screws and an Allen key.</div>
+          <div style="margin-top:6px"><b>Not included:</b> the prize is the mount only. The Starlink Mini, mounting feet, roof attachments (like the magnets and suction cups) and accessories are sold separately.</div>
+          <div style="margin-top:6px"><b>Entries:</b> Tuesday, January 12, 2027 through Saturday, March 13, 2027 at 11:59 PM ET</div>
+          <div style="margin-top:6px"><b>Winner drawn:</b> Sunday, March 14, 2027</div>
+          <div style="margin-top:6px">The winner is told by email and announced on Biscuit&rsquo;s Facebook and Instagram, and has 7 days to reply before another winner is drawn.</div>
+        </div>
+        <div style="margin-top:24px;background:#F5ECDC;border:2px solid #3C5A46;padding:20px">
+          <sc-if value="{{ gwBefore }}" hint-placeholder-val="{{ false }}">
+            <div style="font:400 24px/1.2 'Alfa Slab One',serif;color:#3C5A46;text-align:center;padding:10px 0">Entries open January 12!</div>
+            <div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;text-align:center">Come back then to enter. Pack members enter here too, one time.</div>
+          </sc-if>
+          <sc-if value="{{ gwShowForm }}" hint-placeholder-val="{{ false }}">
+            <label for="gw-name" style="display:block;font:600 14px/1 Barlow,sans-serif;color:#1A1712">First name</label>
+            <input id="gw-name" type="text" autocomplete="given-name" placeholder="your first name" value="{{ gwName }}" onChange="{{ onGwName }}" style="width:100%;box-sizing:border-box;margin-top:10px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#FFFFFF;border:1px solid rgba(26,23,18,.3);padding:16px 14px" style-focus="outline:2px solid #3C5A46;outline-offset:1px" />
+            <label for="gw-email" style="display:block;font:600 14px/1 Barlow,sans-serif;color:#1A1712;margin-top:16px">Email address</label>
+            <input id="gw-email" type="email" autocomplete="email" placeholder="your email address" value="{{ gwEmail }}" onChange="{{ onGwEmail }}" style="width:100%;box-sizing:border-box;margin-top:10px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#FFFFFF;border:1px solid rgba(26,23,18,.3);padding:16px 14px" style-focus="outline:2px solid #3C5A46;outline-offset:1px" />
+            <div style="font:600 15px/1.4 Barlow,sans-serif;color:#A8352A;margin-top:10px">{{ gwErr }}</div>
+            <button type="button" onClick="{{ gwEnter }}" style="width:100%;margin-top:12px;background:#C4707C;border:none;color:#FFFFFF;font:600 19px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#A85A66">Enter to Win &#128062;</button>
+            <div style="font:400 13.5px/1.5 Barlow,sans-serif;color:#6B6152;margin-top:10px;text-align:center">No purchase necessary. Open to U.S. residents, 18 and older.</div>
+          </sc-if>
+          <sc-if value="{{ gwDone }}" hint-placeholder-val="{{ false }}">
+            <div style="font:400 24px/1.2 'Alfa Slab One',serif;color:#3C5A46;text-align:center;padding:6px 0">You&rsquo;re in!</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;text-align:center">Good luck, and thanks for being in my Pack. I draw the winner on March 14, 2027, and the winner hears from us by email.</div>
+            <div style="margin-top:18px;border-top:1px solid rgba(26,23,18,.18);padding-top:16px;text-align:left">
+              <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">While you&rsquo;re here</div>
+              <a href="https://veritasvans.com/product/starlink-mini-mount/ref/profile-php/" target="_blank" rel="sponsored nofollow noopener" style="display:block;margin-top:12px;background:#1A1712;color:#EFE0C4;font:600 16px/1.35 Barlow,sans-serif;padding:14px 16px;text-decoration:none" style-hover="background:#2A251D">See the Starlink Mini Mount at Veritas &rsaquo;</a>
+              <div style="font:400 13px/1.45 Barlow,sans-serif;color:#6B6152;margin-top:6px">Affiliate link: we earn a small commission at no cost to you.</div>
+              <a href="/vets?utm_source=website&amp;utm_medium=giveaway_thanks&amp;utm_campaign=vet_finder" style="display:block;margin-top:12px;background:#FFF9EE;color:#8A4A20;border:2px solid #8A4A20;font:600 16px/1.35 Barlow,sans-serif;padding:12px 16px;text-decoration:none" style-hover="background:#F3E6D0">Traveling with a pet? Find vets and pet-friendly campgrounds near you &rsaquo;</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ gwEnded }}" hint-placeholder-val="{{ false }}">
+            <div style="font:400 24px/1.2 'Alfa Slab One',serif;color:#3C5A46;text-align:center;padding:10px 0">Entries are closed.</div>
+            <div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;text-align:center">Thank you to everyone who entered! I draw the winner on March 14, 2027. Watch my Facebook and Instagram for the winner.</div>
+            <a href="/vets?utm_source=website&amp;utm_medium=giveaway_ended&amp;utm_campaign=vet_finder" style="display:block;margin-top:16px;background:#3C5A46;color:#F1EDE1;font:600 16px/1.35 Barlow,sans-serif;padding:14px 16px;text-decoration:none;text-align:center" style-hover="background:#324C3B">Traveling with a pet? Find vets and pet-friendly campgrounds &rsaquo;</a>
+          </sc-if>
+        </div>
+        <div style="font:400 13px/1.55 Barlow,sans-serif;color:#6B6152;margin-top:22px">No purchase necessary. Open to U.S. residents, 18 and older. One entry per person; entering again with the same email does not add entries. Entries are taken on this page from January 12, 2027 through March 13, 2027 at 11:59 PM ET. Each giveaway is entered separately: being on Biscuit&rsquo;s Pack email list does not enter you in this drawing by itself. One winner is picked at random on March 14, 2027, told by email, and has 7 days to reply before another winner is drawn. The prize, one Veritas Starlink Mini Mount, is sponsored by Veritas. The Starlink Mini, mounting feet, roof attachments and accessories are not included. By entering, you join Biscuit&rsquo;s Pack email list; unsubscribe anytime. This giveaway is run by Biscuit the Camping Bulldog. Biscuit is a Veritas affiliate and may earn a commission on purchases through our links. This giveaway is not sponsored, endorsed or run by Facebook or Instagram.</div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isFdStory }}" hint-placeholder-val="{{ false }}">
       <div style="padding:{{ secPad }};max-width:74ch">
         <button type="button" onClick="{{ goStories }}" style="background:transparent;border:none;padding:0;cursor:pointer;font:600 13px/1 Barlow,sans-serif;color:#8A4A20;text-decoration:underline" style-hover="color:#A8352A">&lsaquo; All stories</button>
@@ -3379,7 +3434,7 @@ const SEASON_BANDS = {
     picksTitle: 'What helps us through winter',
     picks: [ NECTO_PICK, AMZ_PICK('Camco 50 ft Heated Drinking Water Hose', 'Keeps our water flowing in freezing weather.', 'B01ABONAS8'), AMZ_PICK('GYALAPERI Dog Sweaters (3-pack)', 'For chilly mountain mornings.', 'B0D79BCWKL'), AMZ_PICK('Musher\u2019s Secret Paw Wax (60 g)', 'Paw protection for rough gravel and winter road salt.', 'B0002IJQDC'), { name: 'Xtreme Heaters', note: 'Keeps an RV underbelly above freezing. On our list for the new camper; we haven\u2019t tried it yet.', href: 'https://xtremeheaters.com/?ref=Biscuit', cta: 'Shop Xtreme Heaters \u203a' } ] }
 };
-const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', firstTripStory: '/first-major-camping-trip', fdStory: '/why-i-switched-to-the-farmers-dog', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', petRules: '/campground-pet-rules', towns: '/vet-ready-rv-towns', parks: '/national-parks-with-dogs', cats: '/rving-with-a-cat', qr: '/qr' };
+const PAGE_PATHS = { home: '/', gear: '/gear', vets: '/vets', heat: '/heat', about: '/about', papers: '/pet-papers', install: '/install', reviews: '/reviews', fxwReview: '/fxw-dog-fence-review', bluReview: '/blu-tech-review', nectoReview: '/necto-temperature-monitor-review', rvlockReview: '/rvlock-keyless-entry-review', victronReview: '/victron-battery-monitor-review', waterstopReview: '/blu-waterstop-review', goveeSwap: '/govee-vs-blu-waterstop', primervReview: '/prime-rv-tank-treatment-review', gravityReview: '/prime-rv-gravity-sewer-hose-review', winterGear: '/winter-rv-gear-for-dogs', terms: '/terms', shop: '/shop', stories: '/stories', sdmStory: '/my-nose-knows-service-dog', oldCamperStory: '/goodbye-old-camper', buttonsStory: '/too-many-buttons-new-camper', paradeStory: '/gatlinburg-christmas-parade', firstTripStory: '/first-major-camping-trip', fdStory: '/why-i-switched-to-the-farmers-dog', giftGuide: '/gift-guide', cold: '/cold', petAlone: '/leaving-pet-in-rv', checklist: '/checklist', startHere: '/start-here', firstAid: '/pet-first-aid-kit', spring: '/spring', fall: '/fall', weather: '/pet-weather-safety', border: '/crossing-the-border-with-pets', petRules: '/campground-pet-rules', towns: '/vet-ready-rv-towns', parks: '/national-parks-with-dogs', cats: '/rving-with-a-cat', giveaway: '/giveaway', qr: '/qr' };
 const REVIEW_FOR = { 'FXW': ['fxwReview', 'Read the FXW Dog Fence review \u203a'], 'Necto': ['nectoReview', 'Read our Necto review \u203a'], 'RVLock': ['rvlockReview', 'Read our RVLock review \u203a'], 'Prime RV': ['primervReview', 'Read our Prime RV review \u203a'], 'Prime RV Gravity 20 ft Premium Sewer Hose Kit': ['gravityReview', 'Read our Gravity hose review \u203a'] };
 // One page per state for Google (added 2026-10-26): /vets/tennessee, /vets/new-york ...
 const stateSlug = (name) => String(name || '').toLowerCase().replace(/[^a-z]+/g, '-');
@@ -3399,8 +3454,15 @@ function pageFromPath(pathname) {
   const clean = (pathname || '/').replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   if (stateFromPath(clean)) return 'vets';
   const found = Object.keys(PAGE_PATHS).find((k) => PAGE_PATHS[k] !== '/' && PAGE_PATHS[k] === clean);
+  if (found === 'giveaway' && !gwVisible()) return 'home';
   return found || 'home';
 }
+/* Veritas Mini Mount giveaway clock (2026-12-18). The page shows from Jan 5, 2027 ET; entries Jan 12 - Mar 13, 2027 ET.
+   ?gwpreview=1 shows the page early (private preview); with it, ?gwdate=YYYY-MM-DD pretends it is that day (noon ET) for testing. */
+const GW_SHOW = Date.parse('2027-01-05T00:00:00-05:00'), GW_OPEN = Date.parse('2027-01-12T00:00:00-05:00'), GW_CLOSE = Date.parse('2027-03-14T00:00:00-05:00');
+function gwPreview() { try { return /[?&]gwpreview=1(&|$)/.test(window.location.search); } catch (e) { return false; } }
+function gwNow() { try { if (gwPreview()) { const m = window.location.search.match(/[?&]gwdate=(\d{4}-\d{2}-\d{2})/); if (m) { const t = Date.parse(m[1] + 'T12:00:00-05:00'); if (!isNaN(t)) return t; } } } catch (e) {} return Date.now(); }
+function gwVisible() { return gwPreview() || Date.now() >= GW_SHOW; }
 class Component extends DCLogic {
   state = { page: (typeof window !== 'undefined' ? pageFromPath(window.location.pathname) : 'home'), view: (typeof window !== 'undefined' && window.innerWidth < 780) ? 'phone' : 'desktop', menuOpen: false, loc: 'idle', locNote: '', placeIx: 0, query: '', vetQuery: '', emergOnly: false, email: '', subbed: false, reported: {}, wx: null, wxState: 'idle', wxError: '', pets: [], activePetIx: 0, papersEditing: false, papersIsNew: false, draft: {}, shareState: 'idle' , vetDataReady: false, vetDataError: false, locSource: 'none', area: '' };
 
@@ -4544,7 +4606,34 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       isAbout: p === 'about',
       isReviews: p === 'reviews',
       goReviews: this.go('reviews'),
-      isFxwReview: p === 'fxwReview', isBluReview: p === 'bluReview', isNectoReview: p === 'nectoReview', isRvlockReview: p === 'rvlockReview', isVictronReview: p === 'victronReview', isWaterstopReview: p === 'waterstopReview', isGoveeSwap: p === 'goveeSwap', isPrimervReview: p === 'primervReview', isGravityReview: p === 'gravityReview', isWinterGear: p === 'winterGear', isShop: p === 'shop', isGiftGuide: p === 'giftGuide', hhSaleOn: Date.now() < Date.parse('2027-01-13T00:00:00-05:00'), hhLogoWide: React.createElement('img', { src: 'https://www.harvesthosts.com/images/navbar-horizontal-logo.png', alt: 'Harvest Hosts', width: 200, height: 28, loading: 'lazy', referrerPolicy: 'no-referrer', onError: (e) => { e.currentTarget.style.display = 'none'; }, style: { display: 'block', height: 28, width: 'auto', maxWidth: '100%', margin: '0 0 10px' } }), /* Harvest Hosts' own logo, loaded from harvesthosts.com (added 2026-12-01, Jeffrey asked) */ hhSaleOff: Date.now() >= Date.parse('2027-01-13T00:00:00-05:00'), giftBoxOn: Date.now() < Date.parse('2026-12-26T00:00:00-05:00'), nectoWinnerShow: p === 'home' && Date.now() >= Date.parse('2026-12-15T00:00:00-05:00') && Date.now() < Date.parse('2026-12-23T00:00:00-05:00'), holidayBannerShow: p !== 'giftGuide' && Date.now() >= Date.parse('2026-12-01T00:00:00-05:00') && Date.now() < Date.parse('2026-12-26T00:00:00-05:00'), winterBannerShow: p !== 'winterGear' && Date.now() >= Date.parse('2026-12-26T00:00:00-05:00') && Date.now() < Date.parse('2027-03-20T00:00:00-04:00'), isStories: p === 'stories', goStories: () => { this.go('stories')(); try { window.scrollTo(0, 0); } catch (e) {} }, isSdmStory: p === 'sdmStory', isOldCamperStory: p === 'oldCamperStory', isButtonsStory: p === 'buttonsStory', isParadeStory: p === 'paradeStory', isFirstTripStory: p === 'firstTripStory', isFdStory: p === 'fdStory', goSdmStory: () => { this.go('sdmStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goOldCamperStory: () => { this.go('oldCamperStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goButtonsStory: () => { this.go('buttonsStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goParadeStory: () => { this.go('paradeStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goFirstTripStory: () => { this.go('firstTripStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goFdStory: () => { this.go('fdStory')(); try { window.scrollTo(0, 0); } catch (e) {} },
+      isFxwReview: p === 'fxwReview', isBluReview: p === 'bluReview', isNectoReview: p === 'nectoReview', isRvlockReview: p === 'rvlockReview', isVictronReview: p === 'victronReview', isWaterstopReview: p === 'waterstopReview', isGoveeSwap: p === 'goveeSwap', isPrimervReview: p === 'primervReview', isGravityReview: p === 'gravityReview', isWinterGear: p === 'winterGear', isShop: p === 'shop', isGiftGuide: p === 'giftGuide', hhSaleOn: Date.now() < Date.parse('2027-01-13T00:00:00-05:00'), hhLogoWide: React.createElement('img', { src: 'https://www.harvesthosts.com/images/navbar-horizontal-logo.png', alt: 'Harvest Hosts', width: 200, height: 28, loading: 'lazy', referrerPolicy: 'no-referrer', onError: (e) => { e.currentTarget.style.display = 'none'; }, style: { display: 'block', height: 28, width: 'auto', maxWidth: '100%', margin: '0 0 10px' } }), /* Harvest Hosts' own logo, loaded from harvesthosts.com (added 2026-12-01, Jeffrey asked) */ hhSaleOff: Date.now() >= Date.parse('2027-01-13T00:00:00-05:00'), giftBoxOn: Date.now() < Date.parse('2026-12-26T00:00:00-05:00'), nectoWinnerShow: p === 'home' && Date.now() >= Date.parse('2026-12-15T00:00:00-05:00') && Date.now() < Date.parse('2026-12-23T00:00:00-05:00'), holidayBannerShow: p !== 'giftGuide' && Date.now() >= Date.parse('2026-12-01T00:00:00-05:00') && Date.now() < Date.parse('2026-12-26T00:00:00-05:00'), winterBannerShow: p !== 'winterGear' && Date.now() >= Date.parse('2026-12-26T00:00:00-05:00') && Date.now() < Date.parse('2027-03-20T00:00:00-04:00'), isStories: p === 'stories', goStories: () => { this.go('stories')(); try { window.scrollTo(0, 0); } catch (e) {} }, isSdmStory: p === 'sdmStory', isOldCamperStory: p === 'oldCamperStory', isButtonsStory: p === 'buttonsStory', isParadeStory: p === 'paradeStory', isFirstTripStory: p === 'firstTripStory', isFdStory: p === 'fdStory', isGiveaway: p === 'giveaway', gwBefore: p === 'giveaway' && gwNow() < GW_OPEN, gwEnded: p === 'giveaway' && gwNow() >= GW_CLOSE, gwShowForm: p === 'giveaway' && !this.state.gwDone && gwNow() >= GW_OPEN && gwNow() < GW_CLOSE, gwDone: p === 'giveaway' && !!this.state.gwDone && gwNow() < GW_CLOSE, gwName: this.state.gwName || '', gwEmail: this.state.gwEmail || '', gwErr: this.state.gwErr || '', onGwName: (e) => this.setState({ gwName: e.target.value, gwErr: '' }), onGwEmail: (e) => this.setState({ gwEmail: e.target.value, gwErr: '' }), gwEnter: () => {
+        const name = (this.state.gwName || '').trim();
+        const email = (this.state.gwEmail || '').trim();
+        const now = gwNow();
+        if (now < GW_OPEN || now >= GW_CLOSE) { this.setState({ gwErr: 'Entries are not open right now.' }); return; }
+        if (!name) { this.setState({ gwErr: 'Please add your first name.' }); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { this.setState({ gwErr: 'Please enter a real email address.' }); return; }
+        /* Step 1: the Pack signup form (single opt-in, same as Join the Pack), so the person is an active Pack member.
+           Step 2, 2 seconds later: the giveaway entry form, which adds them to the Pack AND the "Veritas Giveaway 2027 Entries" list.
+           Each goes to its own hidden frame so one can't cancel the other. MailerLite keeps one record per email, so entering twice adds no extra entry. */
+        const send = (formId, frameName) => {
+          let frame = document.getElementById(frameName);
+          if (!frame) { frame = document.createElement('iframe'); frame.name = frameName; frame.id = frameName; frame.style.display = 'none'; document.body.appendChild(frame); }
+          const form = document.createElement('form');
+          form.action = 'https://assets.mailerlite.com/jsonp/2475264/forms/' + formId + '/subscribe';
+          form.method = 'POST'; form.target = frameName; form.style.display = 'none';
+          [['fields[email]', email], ['fields[name]', name], ['ml-submit', '1'], ['anticsrf', 'true']].forEach(([n, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; form.appendChild(i); });
+          document.body.appendChild(form); form.submit(); form.remove();
+        };
+        try {
+          send('197554706022663499', 'ml-gw-frame-1');
+          setTimeout(() => { try { send('207161210080068614', 'ml-gw-frame-2'); } catch (e) {} }, 2000);
+        } catch (e) {
+          window.location.href = 'mailto:biscuit@biscuitthecampingbulldog.com?subject=' + encodeURIComponent('Veritas Mini Mount giveaway entry') + '&body=' + encodeURIComponent('Please enter me in the Veritas Starlink Mini Mount giveaway: ' + name + ' ' + email);
+        }
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'giveaway_entry', { page_path: location.pathname, giveaway: 'veritas_mini_mount_2027' }); } catch (e) {}
+        this.setState({ gwDone: true, gwErr: '' });
+      }, goSdmStory: () => { this.go('sdmStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goOldCamperStory: () => { this.go('oldCamperStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goButtonsStory: () => { this.go('buttonsStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goParadeStory: () => { this.go('paradeStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goFirstTripStory: () => { this.go('firstTripStory')(); try { window.scrollTo(0, 0); } catch (e) {} }, goFdStory: () => { this.go('fdStory')(); try { window.scrollTo(0, 0); } catch (e) {} },
       goFxwReview: this.go('fxwReview'),
       goBluReview: () => { this.go('bluReview')(); try { window.scrollTo(0, 0); } catch (e) {} },
       goNectoReview: () => { this.go('nectoReview')(); try { window.scrollTo(0, 0); } catch (e) {} },

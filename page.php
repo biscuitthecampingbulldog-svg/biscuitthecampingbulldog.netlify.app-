@@ -49,6 +49,7 @@ $PAGES = array(
   '/about' => array('About Biscuit | Biscuit the Camping Bulldog', "Meet Biscuit, an English Bulldog service dog who lives full-time in an RV in the Great Smoky Mountains with her mama Denise and daddy Jeffrey. Big heart!", 'adv-roadtrip.jpg'),
   '/install' => array("Get Biscuit's App | Biscuit the Camping Bulldog", "Add Biscuit's free app to your phone's home screen. It opens to her home page with the 24-hour vet button on top, and the vet list works with no signal.", 'biscuit-hero-smokies.jpg'),
   '/qr' => array("Biscuit's QR Codes | Biscuit the Camping Bulldog", "Scan Biscuit the Camping Bulldog's QR codes to open her website, her Facebook page and The Pack, her Facebook group for RVers who travel with dogs and pets.", 'biscuit-hero-smokies.jpg'),
+  '/giveaway' => array("Win a Veritas Starlink Mini Mount | Biscuit the Camping Bulldog", "Enter Biscuit's giveaway to win a Veritas Starlink Mini Mount, prize sponsored by Veritas. Entries Jan 12 to Mar 13, 2027. No purchase necessary. U.S. residents.", 'biscuit-hero-smokies.jpg'),
   '/terms' => array('Terms of Use | Biscuit the Camping Bulldog', "Terms of use and copyright for biscuitthecampingbulldog.com, the vet-first pet travel website from Biscuit, an English Bulldog service dog living in an RV.", 'biscuit-hero-smokies.jpg')
 );
 $uri = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH);
@@ -56,6 +57,14 @@ $path = rtrim($uri, '/');
 if ($path === '' || $path === '/index.html') $path = '/';
 if ($path === '/page.php') $path = isset($_GET['p']) ? rtrim($_GET['p'], '/') : '/';
 if ($path === '') $path = '/';
+/* Veritas Mini Mount giveaway (added 2026-12-18): /giveaway shows from Jan 5, 2027 ET. Before that it goes home,
+   except a private preview with ?gwpreview=1 (kept out of search). index.html follows the same dates. */
+$GW_PREVIEW = ($path === '/giveaway' && isset($_GET['gwpreview']) && $_GET['gwpreview'] === '1');
+if ($path === '/giveaway' && time() < strtotime('2027-01-05T00:00:00-05:00') && !$GW_PREVIEW) {
+  header('Cache-Control: no-cache, no-store, must-revalidate');
+  header('Location: /', true, 302);
+  exit;
+}
 /* One page per state for search engines (added 2026-10-26): /vets/tennessee, /vets/new-york ...
    Each gets its own title, description and address, plus a list of that state's vets and
    campgrounds (read straight from vet-data.js, so new areas show up by themselves). */
@@ -274,6 +283,7 @@ if (isset($PAGES[$path])) {
     . "<meta property=\"og:site_name\" content=\"$NAME\">\n<meta property=\"og:title\" content=\"$title\">\n<meta property=\"og:description\" content=\"$desc\">\n"
     . "<meta property=\"og:image\" content=\"$img\">\n<meta property=\"og:url\" content=\"$url\">\n"
     . "<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"$title\">\n<meta name=\"twitter:description\" content=\"$desc\">\n<meta name=\"twitter:image\" content=\"$img\">\n";
+  if ($path === '/giveaway' && $GW_PREVIEW && time() < strtotime('2027-01-05T00:00:00-05:00')) $head .= "<meta name=\"robots\" content=\"noindex, nofollow\">\n";
   $html = preg_replace_callback('#<head><meta charset="utf-8">\s*#i', function ($m) use ($head) { return '<head>' . $head; }, $html, 1);
 }
 /* Review and story schema written into the page itself, so search engines and AI tools see it without running JavaScript (added 2026-10-06).
@@ -352,7 +362,7 @@ if ($STATE_KEY !== '') {
 /* Extra schema (added 2026-10-27): breadcrumbs on every subpage, FAQ on the heat guide and pet papers
    (questions answered on those pages), and the gear list. Keep the FAQ answers matching the page text. */
 $LD2 = array();
-$CRUMB_NAMES = array('/start-here' => 'Start here', '/qr' => 'QR codes', '/gear' => 'Gear', '/vets' => 'Find a vet', '/heat' => 'Pet heat safety guide', '/pet-papers' => 'Pet papers', '/checklist' => 'Packing checklist', '/pet-first-aid-kit' => 'Pet first-aid kit checklist', '/reviews' => 'Reviews', '/shop' => 'Shop', '/gift-guide' => 'Christmas gift guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety', '/crossing-the-border-with-pets' => 'Crossing the border with pets', '/campground-pet-rules' => 'Campground pet rules', '/vet-ready-rv-towns' => 'Vet-ready RV towns', '/national-parks-with-dogs' => 'National parks with your dog', '/rving-with-a-cat' => 'RVing with a cat', '/leaving-pet-in-rv' => 'Leaving your pet in the RV', '/stories' => 'Stories', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
+$CRUMB_NAMES = array('/giveaway' => 'Veritas Mini Mount giveaway', '/start-here' => 'Start here', '/qr' => 'QR codes', '/gear' => 'Gear', '/vets' => 'Find a vet', '/heat' => 'Pet heat safety guide', '/pet-papers' => 'Pet papers', '/checklist' => 'Packing checklist', '/pet-first-aid-kit' => 'Pet first-aid kit checklist', '/reviews' => 'Reviews', '/shop' => 'Shop', '/gift-guide' => 'Christmas gift guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety', '/crossing-the-border-with-pets' => 'Crossing the border with pets', '/campground-pet-rules' => 'Campground pet rules', '/vet-ready-rv-towns' => 'Vet-ready RV towns', '/national-parks-with-dogs' => 'National parks with your dog', '/rving-with-a-cat' => 'RVing with a cat', '/leaving-pet-in-rv' => 'Leaving your pet in the RV', '/stories' => 'Stories', '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
 $CRUMB_PARENT = array('/fxw-dog-fence-review' => '/reviews', '/blu-tech-review' => '/reviews', '/necto-temperature-monitor-review' => '/reviews', '/rvlock-keyless-entry-review' => '/reviews', '/victron-battery-monitor-review' => '/reviews', '/blu-waterstop-review' => '/reviews', '/govee-vs-blu-waterstop' => '/reviews', '/prime-rv-tank-treatment-review' => '/reviews', '/prime-rv-gravity-sewer-hose-review' => '/reviews', '/winter-rv-gear-for-dogs' => '/reviews', '/my-nose-knows-service-dog' => '/stories', '/goodbye-old-camper' => '/stories', '/too-many-buttons-new-camper' => '/stories', '/gatlinburg-christmas-parade' => '/stories', '/first-major-camping-trip' => '/stories', '/why-i-switched-to-the-farmers-dog' => '/stories');
 if ($path !== '/' && $STATE_KEY === '' && isset($PAGES[$path])) {
   $cl = array(array('@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $SITE . '/'));
@@ -519,6 +529,7 @@ if (isset($LD[$path])) {
    links to every page and, on state pages, every vet and campground. */
 $e2 = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
 $NAV = array('/' => 'Home', '/start-here' => 'Start here: your first RV trip with a pet, five steps in order', '/vets' => 'Find a vet near you (all 50 states and Canada)', '/rv-route-planner' => "Biscuit's Paw Trails: RV-safe route planner (low bridges avoided, vets and stops along the way)", '/rv-tech-finder' => "Biscuit's Pit Crew: find a mobile RV tech or RV repair shop near you", '/heat' => 'Pet heat safety guide', '/cold' => 'Pet cold weather guide', '/spring' => 'Spring pet safety guide', '/fall' => 'Fall pet safety guide', '/pet-weather-safety' => 'Pet weather safety in an RV, season by season', '/leaving-pet-in-rv' => 'Leaving your pet in the RV safely', '/pet-papers' => 'Pet travel papers checklist', '/checklist' => 'Pet camping and RV packing checklist', '/pet-first-aid-kit' => 'RV pet first-aid kit checklist', '/crossing-the-border-with-pets' => 'Crossing the border with your pet (Canada, Mexico, back home)', '/campground-pet-rules' => 'Campground pet rules: will they take my dog? Questions to ask before you book', '/vet-ready-rv-towns' => 'Vet-ready RV towns: 77 popular RV towns ranked by distance to the nearest 24-hour emergency vet', '/national-parks-with-dogs' => 'National parks with your dog: where dogs can go in 15 parks, and the closest emergency vet', '/rving-with-a-cat' => 'RVing with a cat: litter box, stopping escapes at the door, travel days, harness training, and what to do if your cat gets out', '/gear' => "Biscuit's road-tested gear", '/shop' => 'Shop what we use', '/gift-guide' => "Biscuit's Christmas gift guide", '/reviews' => 'Gear reviews', '/winter-rv-gear-for-dogs' => 'Winter RV gear for dogs', '/stories' => "Biscuit's stories", '/about' => 'About Biscuit', '/install' => "Get Biscuit's app", '/terms' => 'Terms of use');
+if (time() >= strtotime('2027-01-05T00:00:00-05:00') && time() < strtotime('2027-03-15T00:00:00-04:00')) $NAV['/giveaway'] = 'Giveaway: win a Veritas Starlink Mini Mount (entries Jan 12 to Mar 13, 2027)'; /* Veritas giveaway, added 2026-12-18 */
 if (isset($PAGES[$path])) {
   $np = $PAGES[$path];
   $ns = '<noscript><div style="max-width:760px;margin:0 auto;padding:16px;font-family:sans-serif">';
