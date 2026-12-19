@@ -202,6 +202,12 @@
   })();
 </script>
 <script>
+  /* "Reviewed by a vet" (website idea 12, Dec 19 2026). Shows a line on the heat, cold, weather and first-aid guides.
+     It stays hidden until a real vet Jeffrey and Denise trust agrees. To switch one on, fill in BOTH name and date,
+     e.g. "heat": { "name": "Dr. Jane Smith, DVM, Cosby Animal Clinic", "date": "January 5, 2027" }. page.php reads this same list. */
+  window.BISCUIT_VET_REVIEW = {"heat":{"name":"","date":""},"cold":{"name":"","date":""},"weather":{"name":"","date":""},"firstAid":{"name":"","date":""}};
+</script>
+<script>
   /* Page titles: each page gets its own browser tab title (and its own name in Google Analytics).
      Pattern for every new page or review: "Page Name | Biscuit the Camping Bulldog". Add new pages here. */
   window.BISCUIT_HOME_TITLE = "Biscuit the Camping Bulldog \u2014 vet-first travel for every pet";
@@ -1180,6 +1186,10 @@ a:hover{color:#A8352A}
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Heat guide</div>
           <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">How hot is too hot for your pet?</h1>
           <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Below is what we go by. Flat-faced dogs, cats, rabbits and birds all overheat sooner than people expect, and a camper without power heats up fast. Cut every number below by ten degrees for bulldogs, frenchies, pugs, boxers and Persian cats.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 19, 2026.</p>
+          <sc-if value="{{ vetRevOn }}" hint-placeholder-val="{{ false }}">
+            <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:6px 0 0;max-width:60ch;opacity:.93">&#10003; Reviewed by a vet: {{ vetRevName }}, on {{ vetRevDate }}.</p>
+          </sc-if>
           <button type="button" onClick="{{ sharePage }}" style="margin-top:20px;background:transparent;border:1px solid rgba(255,246,230,.55);color:#FFF6E6;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:rgba(255,246,230,.14)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg>
             <span>{{ shareLabel }}</span>
@@ -1212,7 +1222,7 @@ a:hover{color:#A8352A}
             <div style="border-top:1px solid rgba(26,23,18,.16);margin-top:18px;padding-top:16px">
               <div style="background:#A8352A;color:#FFF3E2;padding:26px 26px 28px">
                 <div style="font:600 14px/1.3 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase">This is the air outside, not inside your camper</div>
-                <div style="font:400 20px/1.5 Barlow,sans-serif;margin-top:13px;max-width:58ch">A parked camper, car or trailer runs 30 to 40&deg;F hotter than the air outside, and it gets there in under an hour. On a mild 75&deg;F afternoon that is well past 110&deg;F inside. On an 85&deg;F day, the inside of a parked car hits about 104&deg;F in 10 minutes and 114&deg;F in 20. Never judge what it is like in there by what it feels like out here, and never leave a pet inside without air conditioning you can confirm is running.</div>
+                <div style="font:400 20px/1.5 Barlow,sans-serif;margin-top:13px;max-width:58ch">A parked car can climb about 20&deg;F in 10 minutes and more than 40&deg;F in an hour, and a closed-up camper or trailer with no air conditioning heats up the same way. On a mild 75&deg;F afternoon that can mean well past 110&deg;F inside. On an 85&deg;F day, the inside of a parked car hits about 104&deg;F in 10 minutes and 114&deg;F in 20. Never judge what it is like in there by what it feels like out here, and never leave a pet inside without air conditioning you can confirm is running.</div>
               </div>
             </div>
             <div style="font:400 13px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:14px;max-width:62ch">The temperature lookup is done by a public weather service, which needs the coordinates to answer. We do not store them, and we do not know who asked. Everything below works with no signal at all.</div>
@@ -1230,7 +1240,7 @@ a:hover{color:#A8352A}
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:22px">
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Signs to stop immediately</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Loud raspy breathing, thick ropey drool, bright red or purple gums, wobbling, refusing to move. Get into air conditioning and call the nearest emergency vet.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Loud raspy breathing, thick ropey drool, bright red or purple gums, wobbling, refusing to move. Wet your pet with cool (not ice-cold) water, get into air conditioning and call the nearest emergency vet.</div>
               <button type="button" onClick="{{ goVets }}" style="margin-top:18px;background:#A8352A;border:none;color:#FFF3E2;font:600 15px/1 Barlow,sans-serif;padding:15px 20px;cursor:pointer" style-hover="background:#932C22">Nearest ER {{ placeNear }}</button>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
@@ -1265,6 +1275,10 @@ a:hover{color:#A8352A}
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Cold guide</div>
           <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">How cold is too cold for your pet?</h1>
           <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! Short noses and short coats like mine don&rsquo;t love the cold, and a camper loses heat a lot faster than a house. Here&rsquo;s what mama and daddy go by when the temperature drops, plus how to keep the rig warm and safe for your pet all winter.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 19, 2026.</p>
+          <sc-if value="{{ vetRevOn }}" hint-placeholder-val="{{ false }}">
+            <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:6px 0 0;max-width:60ch;opacity:.93">&#10003; Reviewed by a vet: {{ vetRevName }}, on {{ vetRevDate }}.</p>
+          </sc-if>
           <button type="button" onClick="{{ sharePage }}" style="margin-top:20px;background:transparent;border:1px solid rgba(238,244,247,.55);color:#EEF4F7;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(238,244,247,.12)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span>{{ shareLabel }}</span>
@@ -1275,7 +1289,7 @@ a:hover{color:#A8352A}
           <div style="display:flex;flex-direction:column;gap:1px;background:rgba(26,23,18,.2);border:1px solid rgba(26,23,18,.2);margin-top:12px">
             <div style="background:#F5ECDC;padding:20px 22px;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div style="flex:none;width:130px;font:600 19px/1.2 Barlow,sans-serif;color:#3C5A46">Above 45&deg;F</div><div style="flex:1;min-width:200px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Most dogs are fine. Small, thin-coated, young, senior or sick pets can start to feel chilly. A sweater helps.</div></div>
             <div style="background:#F5ECDC;padding:20px 22px;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div style="flex:none;width:130px;font:600 19px/1.2 Barlow,sans-serif;color:#B5761F">32 to 45&deg;F</div><div style="flex:1;min-width:200px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Watch the vulnerable ones closely. Keep walks shorter, dry off wet fur fast, and put a coat on short-coated and flat-faced dogs.</div></div>
-            <div style="background:#F5ECDC;padding:20px 22px;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div style="flex:none;width:130px;font:600 19px/1.2 Barlow,sans-serif;color:#C0581F">20 to 32&deg;F</div><div style="flex:1;min-width:200px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Most dogs are now at risk of hypothermia and frostbite. Quick potty breaks, coat and booties, and nobody stays outside alone.</div></div>
+            <div style="background:#F5ECDC;padding:20px 22px;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div style="flex:none;width:130px;font:600 19px/1.2 Barlow,sans-serif;color:#C0581F">20 to 32&deg;F</div><div style="flex:1;min-width:200px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Small, short-coated, young, senior and sick dogs are now at real risk of hypothermia and frostbite. Quick potty breaks, coat and booties, and nobody stays outside alone.</div></div>
             <div style="background:#F5ECDC;padding:20px 22px;display:flex;gap:22px;align-items:baseline;flex-wrap:wrap"><div style="flex:none;width:130px;font:600 19px/1.2 Barlow,sans-serif;color:#A8352A">Below 20&deg;F</div><div style="flex:1;min-width:200px;font:400 17px/1.5 Barlow,sans-serif;color:#4A4234">Even cold-loving breeds need close watching. Bathroom trips only, then right back inside. Wind and wet fur make it feel even colder.</div></div>
           </div>
           <div style="font:400 14px/1.5 Barlow,sans-serif;color:#6B6152;margin-top:10px;max-width:66ch">Cats, rabbits and other small pets belong inside when it&rsquo;s cold. Every pet is different, so ask your own vet what&rsquo;s right for yours.</div>
@@ -1288,7 +1302,7 @@ a:hover{color:#A8352A}
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2E4A5C">Test your alarms</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Heaters, the furnace and generators can all make carbon monoxide. Test the camper&rsquo;s carbon monoxide and propane alarms before winter. Keep space heaters away from bedding and curious noses, and only use ones that shut off if they tip over.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Propane heaters, the furnace, the stove and generators can all make carbon monoxide. Test the camper&rsquo;s carbon monoxide and propane alarms before winter. Keep space heaters at least 3 feet from bedding and curious noses, and only use ones that shut off if they tip over.</div>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2E4A5C">Warm spot, off the floor</div>
@@ -1303,19 +1317,19 @@ a:hover{color:#A8352A}
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Outside: paws, salt and antifreeze</h2>
           <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
             <p style="margin:0 0 12px"><strong>Wipe paws after every walk.</strong> Ice melt and road salt sting cracked pads and upset tummies when pups lick them off. Paw wax or booties help on salty campground roads.</p>
-            <p style="margin:0 0 12px"><strong>Car antifreeze is deadly.</strong> The kind in car and truck engines (ethylene glycol) tastes sweet, and even a few licks can kill a dog or cat. Wipe up drips under vehicles right away and call a poison line or vet at once if your pet gets into it.</p>
+            <p style="margin:0 0 12px"><strong>Car antifreeze is deadly.</strong> The kind in car and truck engines (ethylene glycol) tastes sweet, and even a small amount can kill: about a teaspoon or two for a cat, a few teaspoons for a dog. Wipe up drips under vehicles right away and call a poison line or vet at once if your pet gets into it.</p>
             <p style="margin:0 0 12px"><strong>Pink RV antifreeze is safer, not safe.</strong> RV and &ldquo;pet-safe&rdquo; antifreeze is usually propylene glycol, which is much less toxic, but a lot of it can still make pets sick, and cats are very sensitive to it. Keep jugs closed and clean up spills when you winterize.</p>
           </div>
 
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:22px">
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Signs your pet is too cold</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Whining, shivering, lifting paws, slowing down or looking for a warm spot. Hypothermia looks like shivering that stops, sluggishness, confusion and stiff, clumsy walking. Frostbite shows up as pale, cold ears, tail tips or paw pads. Warm your pet up slowly with blankets (never a heating pad on high) and call the nearest vet.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Whining, shivering, lifting paws, slowing down or looking for a warm spot. Hypothermia looks like weakness, sluggishness and confusion, and shivering that stops means it&rsquo;s getting worse. Frostbite shows up as pale, cold ears, tail tips or paw pads. Warm your pet up slowly with blankets (never a heating pad on high) and call the nearest vet.</div>
               <button type="button" onClick="{{ goVets }}" style="margin-top:18px;background:#A8352A;border:none;color:#FFF3E2;font:600 15px/1 Barlow,sans-serif;padding:15px 20px;cursor:pointer" style-hover="background:#932C22">Nearest ER {{ placeNear }}</button>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Pet poison hotlines (24/7)</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Both may charge a consultation fee. Save these in your phone before you need them.</span></div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Expect a consultation fee from either one. Save these in your phone before you need them.</span></div>
             </div>
           </div>
           <div style="border:1px solid rgba(26,23,18,.2);background:#FFF9EE;padding:20px 22px;margin-top:22px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712">Leaving your pet in the camper on a cold day? Read <a href="/leaving-pet-in-rv" style="color:#8A4A20;font-weight:600">how we keep Biscuit safe when she stays home</a>, including what to do if the power goes out. Hot weather instead? See the <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a>.</div>
@@ -1344,6 +1358,10 @@ a:hover{color:#A8352A}
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Weather safety</div>
           <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Weather safety for pets in an RV, season by season</h1>
           <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! A camper isn&rsquo;t a house. It heats up fast, cools down fast and rocks in a big wind. Here&rsquo;s what mama and daddy watch for all year, starting with the season we&rsquo;re in right now.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 19, 2026.</p>
+          <sc-if value="{{ vetRevOn }}" hint-placeholder-val="{{ false }}">
+            <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:6px 0 0;max-width:60ch;opacity:.93">&#10003; Reviewed by a vet: {{ vetRevName }}, on {{ vetRevDate }}.</p>
+          </sc-if>
           <button type="button" onClick="{{ sharePage }}" style="margin-top:20px;background:transparent;border:1px solid rgba(255,249,238,.55);color:#FFF9EE;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,249,238,.12)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span>{{ shareLabel }}</span>
@@ -1357,7 +1375,7 @@ a:hover{color:#A8352A}
                 <p style="margin:0 0 12px"><strong>Cold nights.</strong> Small, short-coated, flat-faced, young and senior pets get cold first, and a camper loses heat fast. Our <a href="/cold" style="color:#8A4A20;font-weight:600">cold weather guide</a> shows how cold is too cold, temperature by temperature.</p>
                 <p style="margin:0 0 12px"><strong>When the power goes out.</strong> Electric heaters stop with the campground power. A propane furnace keeps going if the propane tank and house battery are full. Here&rsquo;s <a href="/leaving-pet-in-rv" style="color:#8A4A20;font-weight:600">how we plan for it when Biscuit stays home</a>.</p>
                 <p style="margin:0 0 12px"><strong>Winter storms.</strong> Ice and snow can knock out power and close roads. Before one hits, top up propane and batteries and stock extra pet food, water and medicine.</p>
-                <p style="margin:0 0 12px"><strong>Salt and antifreeze.</strong> Wipe paws after every walk, and wipe up car antifreeze drips right away. Even a few licks can kill a dog or cat. See our <a href="/winter-rv-gear-for-dogs" style="color:#8A4A20;font-weight:600">winter RV gear for dogs</a> for what keeps me warm.</p>
+                <p style="margin:0 0 12px"><strong>Salt and antifreeze.</strong> Wipe paws after every walk, and wipe up car antifreeze drips right away. Even a small amount can kill a dog or cat. See our <a href="/winter-rv-gear-for-dogs" style="color:#8A4A20;font-weight:600">winter RV gear for dogs</a> for what keeps me warm.</p>
               </div>
             </div>
             <div style="order:{{ wsOrderSpring }};border:1px solid rgba(26,23,18,.2);border-left:6px solid #3C5A46;padding:22px 22px 10px">
@@ -1372,7 +1390,7 @@ a:hover{color:#A8352A}
             <div style="order:{{ wsOrderSummer }};border:1px solid rgba(26,23,18,.2);border-left:6px solid #B5761F;padding:22px 22px 10px">
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#9A6418;margin:0">Summer</h2><span style="font:600 14px/1 Barlow,sans-serif;color:#6B6152">June to August</span><sc-if value="{{ wsNowSummer }}" hint-placeholder-val="{{ false }}"><span style="font:600 12px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#9A6418;color:#FFF9EE;padding:7px 10px">Right now</span></sc-if></div>
               <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
-                <p style="margin:0 0 12px"><strong>Heat.</strong> A parked camper runs 30 to 40&deg;F hotter than the air outside. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> shows what&rsquo;s safe, temperature by temperature.</p>
+                <p style="margin:0 0 12px"><strong>Heat.</strong> A parked car can get more than 40&deg;F hotter than the air outside within an hour, and a closed-up camper with no air conditioning heats up the same way. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> shows what&rsquo;s safe, temperature by temperature.</p>
                 <p style="margin:0 0 12px"><strong>Air conditioning or power failure.</strong> If the AC quits on a hot day, a pet shut inside has minutes, not hours. Here&rsquo;s <a href="/leaving-pet-in-rv" style="color:#8A4A20;font-weight:600">how we plan for it when Biscuit stays home</a>.</p>
                 <p style="margin:0 0 12px"><strong>Thunder and fireworks.</strong> Both scare a lot of pets. Keep your pet leashed outside and make sure the ID tag and microchip have your current phone number.</p>
                 <p style="margin:0 0 12px"><strong>Wildfire smoke and hurricanes.</strong> Smoky air is hard on pets, and coastal storms can mean leaving fast. Smoke and evacuation tips are below.</p>
@@ -1401,7 +1419,7 @@ a:hover{color:#A8352A}
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:18px">
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2E4A5C">An RV is not a shelter</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">The National Weather Service says mobile homes are not safe in a tornado, and RVs can be blown over. Your pet needs a sturdy building, just like you do.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">The National Weather Service says mobile homes and vehicles aren&rsquo;t safe in a tornado, and that includes an RV. Your pet needs a sturdy building, just like you do.</div>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2E4A5C">Ask at check-in</div>
@@ -1429,19 +1447,19 @@ a:hover{color:#A8352A}
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">If you have to leave</h2>
           <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
             <p style="margin:0 0 12px"><strong>Take your pet with you.</strong> Pets left behind in a disaster often get hurt or lost.</p>
-            <p style="margin:0 0 12px"><strong>Know where you can go.</strong> Many evacuation centers, including Red Cross ones, don&rsquo;t take pets. Line up a pet-friendly hotel, campground or friend outside the area. Our <a href="/vets" style="color:#8A4A20;font-weight:600">vet finder</a> lists pet-friendly campgrounds in every state.</p>
-            <p style="margin:0 0 12px"><strong>Pack a pet go-bag:</strong> a few days of food and water, bowls, any medicine, vaccine and rabies records, a leash, and a carrier with your name and phone number on it. Make sure the ID tag is current and the microchip is registered with your phone number. Our <a href="/pet-papers" style="color:#8A4A20;font-weight:600">pet papers checklist</a> covers the records.</p>
+            <p style="margin:0 0 12px"><strong>Know where you can go.</strong> Many evacuation centers can&rsquo;t take pets, or keep them at a separate site. Only service animals are always allowed in Red Cross shelters, so line up a pet-friendly hotel, campground or friend outside the area. Our <a href="/vets" style="color:#8A4A20;font-weight:600">vet finder</a> lists pet-friendly campgrounds in every state.</p>
+            <p style="margin:0 0 12px"><strong>Pack a pet go-bag:</strong> food and water for at least a few days (the CDC suggests two weeks), bowls, any medicine, vaccine and rabies records, a leash, and a carrier with your name and phone number on it. Make sure the ID tag is current and the microchip is registered with your phone number. Our <a href="/pet-papers" style="color:#8A4A20;font-weight:600">pet papers checklist</a> covers the records.</p>
           </div>
 
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Call a vet now if you see</h2>
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:18px">
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Too hot</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Loud, raspy breathing, thick drool, bright red or purple gums, wobbling or refusing to move. Get into air conditioning and call the nearest emergency vet.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Loud, raspy breathing, thick drool, bright red or purple gums, wobbling or refusing to move. Wet your pet with cool (not ice-cold) water, get into air conditioning and call the nearest emergency vet.</div>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Too cold</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Shivering that stops, sluggishness, confusion, stiff and clumsy walking, or pale, cold ears and paw pads. Warm your pet slowly with blankets and call the nearest vet.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Weakness, sluggishness, confusion, shivering that stops, or pale, cold ears and paw pads. Warm your pet slowly with blankets and call the nearest vet.</div>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Smoke trouble</div>
@@ -1456,7 +1474,7 @@ a:hover{color:#A8352A}
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Pet poison hotlines (24/7)</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Both may charge a consultation fee. Save these in your phone before you need them.</span></div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Expect a consultation fee from either one. Save these in your phone before you need them.</span></div>
             </div>
           </div>
           <div style="font:400 14px/1.5 Barlow,sans-serif;color:#6B6152;margin-top:18px;max-width:70ch">Where this comes from: the National Weather Service, the CDC, the EPA, the American Veterinary Medical Association, the ASPCA, the American Kennel Club and Cornell University&rsquo;s College of Veterinary Medicine. Every pet is different, so ask your own vet what&rsquo;s right for yours.</div>
@@ -1485,6 +1503,7 @@ a:hover{color:#A8352A}
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Spring guide</div>
           <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Spring with your pet: ticks, mud and busy campgrounds</h1>
           <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! Spring means green trails and full campgrounds. It also brings ticks, mud and a sneezy nose or two. Here&rsquo;s what mama and daddy watch for once the weather warms up.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 19, 2026.</p>
           <button type="button" onClick="{{ sharePage }}" style="margin-top:20px;background:transparent;border:1px solid rgba(255,255,255,.5);color:#F1EDE1;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,255,255,.12)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span>{{ shareLabel }}</span>
@@ -1529,7 +1548,7 @@ a:hover{color:#A8352A}
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Pet poison hotlines (24/7)</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Both may charge a consultation fee. Save these in your phone before you need them.</span></div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Expect a consultation fee from either one. Save these in your phone before you need them.</span></div>
             </div>
           </div>
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">What helps us in spring</h2>
@@ -1567,6 +1586,7 @@ a:hover{color:#A8352A}
           <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.82">Fall guide</div>
           <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;margin:14px 0 0;max-width:22ch;text-wrap:pretty">Fall with your pet: hunting season, mouse bait and cold nights</h1>
           <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;margin:16px 0 0;max-width:60ch;opacity:.93">Hi Pack, it&rsquo;s Biscuit! Fall in the mountains is my favorite: cool air, crunchy leaves and quieter campgrounds. It also brings a few new things to watch for. Here&rsquo;s mama and daddy&rsquo;s fall list.</p>
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;margin:14px 0 0;max-width:60ch;opacity:.93">Last checked: December 19, 2026.</p>
           <button type="button" onClick="{{ sharePage }}" style="margin-top:20px;background:transparent;border:1px solid rgba(255,255,255,.5);color:#FFF6E6;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:rgba(255,255,255,.12)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
             <span>{{ shareLabel }}</span>
@@ -1592,7 +1612,7 @@ a:hover{color:#A8352A}
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D81E10">Pet poison hotlines (24/7)</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Both may charge a consultation fee. Save these in your phone before you need them.</span></div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">ASPCA Animal Poison Control: <a href="tel:+18884264435" style="color:#8A4A20;font-weight:600">(888) 426-4435</a><br>Pet Poison Helpline: <a href="tel:+18557647661" style="color:#8A4A20;font-weight:600">(855) 764-7661</a><br><span style="font-size:15px;color:#4A4234">Expect a consultation fee from either one. Save these in your phone before you need them.</span></div>
             </div>
           </div>
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Shorter days, cooler nights</h2>
@@ -1607,7 +1627,7 @@ a:hover{color:#A8352A}
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A4A20">Ticks don&rsquo;t quit</div>
-              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Ticks stay busy in fall leaves and tall grass. Keep checking your pet after every walk until it&rsquo;s truly cold.</div>
+              <div style="font:400 17px/1.55 Barlow,sans-serif;color:#1A1712;margin-top:11px">Ticks stay busy in fall leaves and tall grass. Adult deer ticks stay out in late fall and even winter on any day above freezing, so keep up the checks after every walk.</div>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:24px 22px">
               <div style="font:600 17px/1.3 Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8A4A20">Mushrooms after rain</div>
@@ -1652,6 +1672,7 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Free checklist</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Pet camping and RV packing checklist</h1>
         <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! Here&rsquo;s what to pack for your dog or cat before you roll out, so nothing important gets left at home. Want it on paper? Grab the free printable version. No email needed.</p>
+        <p style="font:600 14.5px/1.5 Barlow,sans-serif;color:#6B6152;margin:12px 0 0">Last checked: December 19, 2026.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
           <a href="https://biscuitthecampingbulldog.com/biscuit-packing-checklist.pdf" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','checklist_download',{'event_category':'engagement','event_label':'checklist_page'});}" style="background:#8A4A20;color:#FFF3E2;font:600 16px/1 Barlow,sans-serif;padding:16px 20px;text-decoration:none" style-hover="background:#733D1A">Download the printable checklist &rsaquo;</a>
           <button type="button" onClick="{{ sharePage }}" style="background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
@@ -1719,6 +1740,7 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Safety</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Leaving your pet in the RV: how we keep Biscuit safe</h1>
         <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! When mama and daddy run errands, I stay home in the camper and nap. That only works because they follow the same routine every single time. Here it is, so your pet can stay home safely too.</p>
+        <p style="font:600 14.5px/1.5 Barlow,sans-serif;color:#6B6152;margin:12px 0 0">Last checked: December 19, 2026.</p>
         <p style="font:600 15.5px/1.5 Barlow,sans-serif;margin:12px 0 0"><a href="/checklist" style="color:#8A4A20;text-decoration:underline">Getting ready for a trip? See the pet packing checklist &rsaquo;</a></p>
         <div style="font:400 13px/1.4 Barlow,sans-serif;color:#6B6152;margin:10px 0 0">Some links on this page are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. We only share gear we actually use.</div>
         <button type="button" onClick="{{ sharePage }}" style="margin-top:18px;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
@@ -1728,7 +1750,7 @@ a:hover{color:#A8352A}
 
         <div style="background:#A8352A;color:#FFF3E2;padding:24px 26px;margin-top:28px">
           <div style="font:600 14px/1.3 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase">The big one: power loss</div>
-          <div style="font:400 19px/1.5 Barlow,sans-serif;margin-top:12px;max-width:60ch">A parked camper runs 30 to 40&deg;F hotter than the air outside, and it gets there in under an hour. If the air conditioning stops on a summer day, a pet shut inside has minutes, not hours. Campground power can trip, a surge protector can cut it on a bad pedestal, and generators run out of fuel. Plan for it before you leave.</div>
+          <div style="font:400 19px/1.5 Barlow,sans-serif;margin-top:12px;max-width:60ch">A parked car can get almost 30&deg;F hotter than the air outside in 20 minutes and more than 40&deg;F hotter within an hour, and a closed-up camper with the air off heats up the same way. If the air conditioning stops on a summer day, a pet shut inside has minutes, not hours. Campground power can trip, a surge protector can cut it on a bad pedestal, and generators run out of fuel. Plan for it before you leave.</div>
         </div>
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Before you walk out the door</h2>
@@ -1749,12 +1771,12 @@ a:hover{color:#A8352A}
           <p style="margin:0 0 12px"><strong>Decide ahead of time who goes back.</strong> Know how long it would take you to get back to the camper from where you&rsquo;re going. If that&rsquo;s more than a few minutes in summer heat, line up a neighbor or the campground office who can open the door and get your pet somewhere cool.</p>
           <p style="margin:0 0 12px"><strong>In summer:</strong> know where the nearest air-conditioned building is (camp store, office, your truck with the AC running) and have a spare key where your helper can reach it.</p>
           <p style="margin:0 0 12px"><strong>In winter:</strong> electric heaters stop when the power does, but a propane furnace keeps going if the propane tank and house battery are full. Top them up before you head out. Our <a href="/cold" style="color:#8A4A20;font-weight:600">cold weather guide</a> has more.</p>
-          <p style="margin:0 0 12px"><strong>Generators:</strong> if you count on one to run the air conditioning, fill the tank first and check that it isn&rsquo;t set to shut off during the campground&rsquo;s quiet hours.</p>
+          <p style="margin:0 0 12px"><strong>Generators:</strong> if you count on one to run the air conditioning, fill the tank first and check that its auto-start isn&rsquo;t set to stay off during the campground&rsquo;s quiet hours.</p>
         </div>
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">Get a temperature monitor</h2>
         <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
-          <p style="margin:0 0 12px">A pet temperature monitor sits in the camper and texts or calls you if it gets too hot or too cold inside. It&rsquo;s the one thing that tells you there&rsquo;s a problem while you&rsquo;re still in the grocery line. When you shop for one, look for:</p>
+          <p style="margin:0 0 12px">A pet temperature monitor sits in the camper and sends you an alert if it gets too hot or too cold inside. It&rsquo;s the one thing that tells you there&rsquo;s a problem while you&rsquo;re still in the grocery line. When you shop for one, look for:</p>
           <ul style="margin:0 0 12px;padding-left:22px">
             <li style="margin-bottom:6px">Its own cell connection, so it works without campground Wi-Fi</li>
             <li style="margin-bottom:6px">Alerts to more than one phone</li>
@@ -1775,7 +1797,7 @@ a:hover{color:#A8352A}
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">If something goes wrong</h2>
         <div style="font:400 17px/1.6 Barlow,sans-serif;color:#1A1712;margin-top:14px;max-width:66ch">
-          <p style="margin:0 0 12px">Overheating looks like loud, raspy breathing, thick drool, bright red or purple gums, wobbling or not wanting to move. A pet that&rsquo;s too cold shivers, slows down and gets stiff and clumsy. Either way, get your pet to a comfortable temperature and call the nearest vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> has the warning signs in detail. And keep a pet first-aid kit in the camper (<a href="/pet-first-aid-kit" style="color:#8A4A20;font-weight:600">here&rsquo;s our checklist</a>).</p>
+          <p style="margin:0 0 12px">Overheating looks like heavy or loud panting, lots of drool, bright red gums, wobbling, weakness, throwing up or collapsing. A pet that&rsquo;s too cold shivers, seems weak or sleepy, and may act confused. If the shivering stops, it&rsquo;s getting worse. Either way, get your pet to a comfortable temperature and call the nearest vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> has the warning signs in detail. And keep a pet first-aid kit in the camper (<a href="/pet-first-aid-kit" style="color:#8A4A20;font-weight:600">here&rsquo;s our checklist</a>).</p>
         </div>
         <button type="button" onClick="{{ goVets }}" style="margin-top:6px;background:#A8352A;border:none;color:#FFF3E2;font:600 15px/1 Barlow,sans-serif;padding:15px 20px;cursor:pointer" style-hover="background:#932C22">Find the nearest vet {{ placeNear }}</button>
 
@@ -1803,6 +1825,10 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Free checklist</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">RV pet first-aid kit checklist</h1>
         <p style="font:400 {{ leadSize }}/1.5 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:62ch">Hi Pack, it&rsquo;s Biscuit! On the road, the nearest vet can be a long drive away, so mama and daddy say every camper with a pet needs a little first-aid kit. Here&rsquo;s what goes in it, what each thing is for, and who to call. Print it and check things off as you pack.</p>
+        <p style="font:600 14.5px/1.5 Barlow,sans-serif;color:#6B6152;margin:12px 0 0">Last checked: December 19, 2026.</p>
+        <sc-if value="{{ vetRevOn }}" hint-placeholder-val="{{ false }}">
+          <p style="font:600 14.5px/1.5 Barlow,sans-serif;color:#3C5A46;margin:6px 0 0">&#10003; Reviewed by a vet: {{ vetRevName }}, on {{ vetRevDate }}.</p>
+        </sc-if>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
           <button type="button" onclick="window.print()" aria-label="Print or save this checklist" style="background:#8A4A20;border:none;color:#FFF3E2;font:600 16px/1 Barlow,sans-serif;padding:16px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#733D1A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this checklist</span></button>
           <button type="button" onClick="{{ sharePage }}" style="background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE">
@@ -1830,7 +1856,7 @@ a:hover{color:#A8352A}
 <li style="margin-bottom:8px">&#9744; Nonstick bandages</li>
 <li style="margin-bottom:8px">&#9744; Self-sticking bandage wrap (&ldquo;vet wrap&rdquo;)</li>
 <li style="margin-bottom:8px">&#9744; Adhesive tape</li>
-<li style="margin-bottom:8px">&#9744; Saline solution for rinsing wounds and eyes (contact-lens saline works)</li>
+<li style="margin-bottom:8px">&#9744; Plain sterile saline for rinsing wounds and eyes (not contact-lens cleaning solution)</li>
 <li style="margin-bottom:8px">&#9744; Cotton balls or swabs</li>
 <li style="margin-bottom:8px">&#9744; Disposable gloves</li>
         </ul>
@@ -1856,19 +1882,19 @@ a:hover{color:#A8352A}
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:36px 0 0">Only if a vet or poison control tells you to</h2>
         <ul style="margin:14px 0 0;padding-left:0;list-style:none;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712;max-width:62ch">
-<li style="margin-bottom:8px">&#9744; Fresh 3% hydrogen peroxide. Some vets keep it in the kit to make a pet throw up after eating something bad, but only use it if a vet or a poison control expert tells you to. Never put it on a wound.</li>
+<li style="margin-bottom:8px">&#9744; Fresh 3% hydrogen peroxide. Some vets keep it in the kit to make a pet throw up after eating something bad, but only use it if a vet or a poison control expert tells you to. Never use it on cats, and never put it on a wound.</li>
         </ul>
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">When to use what</h2>
         <div style="display:flex;flex-direction:column;gap:1px;background:rgba(26,23,18,.2);border:1px solid rgba(26,23,18,.2);margin-top:16px;max-width:66ch">
-          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Bleeding:</strong> press gently with gauze or a clean towel, then wrap it to hold it in place, and head to the vet.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Bleeding:</strong> press firmly with gauze or a clean towel and hold it for at least 3 minutes before you peek. Then wrap it to hold it in place and head to the vet.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Small scrapes:</strong> rinse with saline. Don&rsquo;t use hydrogen peroxide or rubbing alcohol on a wound. For anything deeper than a scratch, call a vet before you clean it.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Something in the eye:</strong> flush gently with saline and call a vet. Don&rsquo;t use human eye drops unless a vet says to.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Ate something bad:</strong> call a vet or a pet poison hotline right away. Don&rsquo;t make your pet throw up or give anything by mouth unless they tell you to.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>A hurt leg:</strong> don&rsquo;t try to straighten it. Keep your pet still and get to a vet. A towel slung under the belly helps you carry a big dog; wrap a cat or small dog in a towel and put them in a carrier.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Bumps and swelling:</strong> wrap the ice pack in a towel and hold it on for 10 to 15 minutes at a time.</div>
           <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>Feels hot or cold:</strong> a normal temperature for dogs and cats is about 100 to 102.5&deg;F. Above 104&deg;F or below 99&deg;F, call a vet right away. Our <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a> and <a href="/cold" style="color:#8A4A20;font-weight:600">cold weather guide</a> have the warning signs.</div>
-          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>The muzzle:</strong> even the sweetest pet may bite when they hurt. A muzzle keeps everyone safe, but never muzzle a pet that&rsquo;s throwing up.</div>
+          <div style="background:#F5ECDC;padding:16px 20px;font:400 17px/1.5 Barlow,sans-serif;color:#1A1712"><strong>The muzzle:</strong> even the sweetest pet may bite when they hurt. A muzzle keeps everyone safe, but never muzzle a pet that&rsquo;s throwing up, struggling to breathe or hurt in the chest, and never leave a muzzled pet alone. Flat-faced pups like me need a special short-nose muzzle, so ask your vet.</div>
         </div>
 
         <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:40px 0 0">No human medicine without a vet</h2>
@@ -1887,7 +1913,7 @@ a:hover{color:#A8352A}
           <a href="/vets" style="display:inline-block;margin-top:12px;background:#C4707C;color:#1A1712;font:600 16px/1 Barlow,sans-serif;padding:14px 18px;text-decoration:none">Find vets on your route &rsaquo;</a>
           <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:18px"><strong>ASPCA Animal Poison Control:</strong> <a href="tel:+18884264435" style="color:#EFE0C4;font-weight:600">(888) 426-4435</a>, open 24/7.</div>
           <div style="font:400 17px/1.55 Barlow,sans-serif;margin-top:8px"><strong>Pet Poison Helpline:</strong> <a href="tel:+18557647661" style="color:#EFE0C4;font-weight:600">(855) 764-7661</a>, open 24/7.</div>
-          <div style="font:400 14px/1.5 Barlow,sans-serif;margin-top:10px;color:#C9B99A">Both poison lines may charge a consultation fee.</div>
+          <div style="font:400 14px/1.5 Barlow,sans-serif;margin-top:10px;color:#C9B99A">Expect a consultation fee from either poison line.</div>
         </div>
 
         <div style="border-top:1px solid rgba(26,23,18,.2);margin-top:34px;padding-top:24px;display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
@@ -1927,6 +1953,7 @@ a:hover{color:#A8352A}
         <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Pet papers</div>
         <h1 style="font:400 {{ h1Size }}/1.05 'Alfa Slab One',serif;color:#1A1712;margin:14px 0 0;max-width:24ch;text-wrap:pretty">Keep your pet&rsquo;s papers where I keep mine.</h1>
         <p style="font:400 {{ leadSize }}/1.55 Barlow,sans-serif;color:#4A4234;margin:16px 0 0;max-width:60ch">Fill this in once. It stays in your own browser, on your own device &mdash; nothing is uploaded, nothing is tracked, and it is never sent to this website. Denise never sees it, and neither does anyone else. It opens with no signal, which is what matters at a campground, and it is exactly what a vet asks for the moment you walk in.</p>
+        <p style="font:600 14.5px/1.5 Barlow,sans-serif;color:#6B6152;margin:12px 0 0">Last checked: December 19, 2026.</p>
         <p style="font:600 15.5px/1.5 Barlow,sans-serif;margin:12px 0 0"><a href="/checklist" style="color:#8A4A20;text-decoration:underline">Packing for a trip? See the pet camping and RV packing checklist &rsaquo;</a></p>
         <div style="display:grid;grid-template-columns:{{ heatCols }};gap:22px;margin-top:30px;align-items:start">
           <div style="border:1px solid rgba(26,23,18,.2)">
@@ -2006,11 +2033,11 @@ a:hover{color:#A8352A}
           <div style="display:grid;grid-template-columns:{{ heatCols }};gap:18px;margin-top:20px">
             <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">Going into Canada</div>
-              <ul style="margin:10px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>Rabies certificate</strong> for dogs over 3 months old: signed by a licensed vet, describing your dog, and showing a rabies shot given within the last 3 years. Bring the paper certificate, not just the tag.</li><li style="margin-top:6px"><strong>Puppies under 3 months</strong> don&rsquo;t need the shot, but you must be able to prove their age.</li><li style="margin-top:6px"><strong>No health certificate</strong> is needed for a pet dog that is traveling with you.</li><li style="margin-top:6px"><strong>Pet food:</strong> up to 20 kg (about 44 lb) per pet, made in the USA, in the original store packaging, and only for the pet riding with you.</li></ul>
+              <ul style="margin:10px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>Rabies certificate</strong> for dogs over 3 months old: signed by a licensed vet, describing your dog, and showing a rabies shot that&rsquo;s still current (not past its due date), in English or French. Bring the paper certificate, not just the tag.</li><li style="margin-top:6px"><strong>Puppies under 3 months</strong> don&rsquo;t need the shot, but you must be able to prove their age.</li><li style="margin-top:6px"><strong>No health certificate</strong> is needed for a pet dog that is traveling with you.</li><li style="margin-top:6px"><strong>Pet food:</strong> up to 20 kg (about 44 lb) per pet, made in the USA, in the original store packaging, and only for the pet riding with you. No raw pet food: kibble and canned food only.</li></ul>
             </div>
             <div style="border:1px solid rgba(26,23,18,.2);padding:22px">
               <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">Coming back into the U.S.</div>
-              <ul style="margin:10px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px">Your dog must be <strong>at least 6 months old</strong>.</li><li style="margin-top:6px">Your dog needs a <strong>microchip</strong> a standard scanner can read.</li><li style="margin-top:6px">Fill in the free <strong>CDC Dog Import Form</strong> online before you reach the border: one per dog, good for 6 months. Keep the receipt.</li><li style="margin-top:6px">Your dog has to <strong>look healthy</strong> at the crossing.</li></ul>
+              <ul style="margin:10px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px">Your dog must be <strong>at least 6 months old</strong>.</li><li style="margin-top:6px">Your dog needs a <strong>microchip</strong> a universal scanner can read.</li><li style="margin-top:6px">Fill in the free <strong>CDC Dog Import Form</strong> online before you reach the border: one per dog, good for 6 months. Keep the receipt.</li><li style="margin-top:6px">Your dog has to <strong>look healthy</strong> at the crossing.</li></ul>
             </div>
           </div>
           <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-top:18px">
@@ -2071,7 +2098,7 @@ a:hover{color:#A8352A}
 
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Going into Canada</h2>
           <p style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">For a pet dog or cat riding along with you by car or RV.</p>
-          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><strong>Rabies certificate</strong> for dogs and cats over 3 months old. It has to come from a licensed vet and show a rabies shot given within the last 3 years. For cats, the date and the kind of vaccine must be on it. Bring the paper, not just the tag.</li><li style="margin-top:6px"><strong>Puppies and kittens under 3 months</strong> don&rsquo;t need the shot, but you must be able to prove their age.</li><li style="margin-top:6px"><strong>No health certificate</strong> for one or two pet dogs traveling with their owner, a service dog with its handler, or a pet cat.</li><li style="margin-top:6px"><strong>More than two dogs, or a dog you&rsquo;re selling, fostering or rehoming?</strong> Different rules apply, so check with Canada first.</li><li style="margin-top:6px"><strong>Pet food:</strong> up to 20 kg (about 44 lb) per pet, made in the USA, in its store packaging, and only for the pet riding with you.</li></ul>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><strong>Rabies certificate</strong> for dogs and cats over 3 months old. It has to come from a licensed vet, be in English or French, and show a rabies shot that&rsquo;s still current (not past its due date). For cats, the date and the kind of vaccine must be on it. Bring the paper, not just the tag.</li><li style="margin-top:6px"><strong>Puppies and kittens under 3 months</strong> don&rsquo;t need the shot, but you must be able to prove their age.</li><li style="margin-top:6px"><strong>No health certificate</strong> for one or two pet dogs traveling with their owner, a service dog with its handler, or a pet cat.</li><li style="margin-top:6px"><strong>More than two dogs, or a dog you&rsquo;re selling, fostering or rehoming?</strong> Different rules apply, so check with Canada first.</li><li style="margin-top:6px"><strong>Pet food:</strong> up to 20 kg (about 44 lb) per pet, made in the USA, in its store packaging, and only for the pet riding with you. No raw pet food: kibble and canned food only.</li></ul>
 
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Going into Mexico</h2>
           <div style="border:1px solid rgba(26,23,18,.2);border-left:6px solid #9A6418;padding:18px 22px;margin-top:14px;max-width:70ch">
@@ -2086,11 +2113,11 @@ a:hover{color:#A8352A}
 
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Coming back into the U.S. (dogs)</h2>
           <p style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin:10px 0 0;max-width:66ch">The CDC rules, from Canada or Mexico. They&rsquo;re the same at a land crossing, even if your dog never gets out of the truck.</p>
-          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px">Your dog must be <strong>at least 6 months old</strong>. Don&rsquo;t take a younger puppy across: it can&rsquo;t come back in yet.</li><li style="margin-top:6px">Your dog needs a <strong>microchip</strong> a standard scanner can read.</li><li style="margin-top:6px">Fill in the free <strong>CDC Dog Import Form</strong> online before you reach the border, one per dog. Show the receipt on your phone or on paper.</li><li style="margin-top:6px">The receipt is <strong>good for 6 months</strong> of crossings from the same country. Coming back from a different country (Canada one trip, Mexico the next) needs a new one.</li><li style="margin-top:6px">Your dog has to <strong>look healthy</strong> at the crossing.</li></ul>
+          <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px">Your dog must be <strong>at least 6 months old</strong>. Don&rsquo;t take a younger puppy across: it can&rsquo;t come back in yet.</li><li style="margin-top:6px">Your dog needs a <strong>microchip</strong> a universal scanner can read.</li><li style="margin-top:6px">Fill in the free <strong>CDC Dog Import Form</strong> online before you reach the border, one per dog. Show the receipt on your phone or on paper.</li><li style="margin-top:6px">The receipt is <strong>good for 6 months</strong> of crossings from the same country. Coming back from a different country (Canada one trip, Mexico the next) needs a new one.</li><li style="margin-top:6px">Your dog has to <strong>look healthy</strong> at the crossing.</li></ul>
 
           <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-top:36px">
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">Before-you-go checklist</div>
-            <ul style="margin:12px 0 0;padding:0;list-style:none;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:8px">&#9744; Rabies certificate, the original plus a copy</li><li style="margin-top:8px">&#9744; Microchip checked at your vet, and the number written down</li><li style="margin-top:8px">&#9744; CDC Dog Import Form receipt for each dog, for the trip home</li><li style="margin-top:8px">&#9744; Flea and tick treatment up to date</li><li style="margin-top:8px">&#9744; Pet food in its store bags (Canada: up to 20 kg per pet; Mexico: that day&rsquo;s food only)</li><li style="margin-top:8px">&#9744; Mexico: screwworm certificate from your U.S. vet, within 5 days of crossing</li><li style="margin-top:8px">&#9744; Mexico: a vet lined up there for the certificate home</li><li style="margin-top:8px">&#9744; Mexico: a clean carrier with no loose bedding</li><li style="margin-top:8px">&#9744; Your pet card from our <a href="/pet-papers" style="color:#8A4A20;font-weight:600;text-decoration:underline">Pet Papers</a> page</li></ul>
+            <ul style="margin:12px 0 0;padding:0;list-style:none;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:8px">&#9744; Rabies certificate, the original plus a copy</li><li style="margin-top:8px">&#9744; Microchip checked at your vet, and the number written down</li><li style="margin-top:8px">&#9744; CDC Dog Import Form receipt for each dog, for the trip home</li><li style="margin-top:8px">&#9744; Flea and tick treatment up to date</li><li style="margin-top:8px">&#9744; Pet food in its store bags (Canada: up to 20 kg per pet, no raw food; Mexico: that day&rsquo;s food only)</li><li style="margin-top:8px">&#9744; Mexico: screwworm certificate from your U.S. vet, within 5 days of crossing</li><li style="margin-top:8px">&#9744; Mexico: a vet lined up there for the certificate home</li><li style="margin-top:8px">&#9744; Mexico: a clean carrier with no loose bedding</li><li style="margin-top:8px">&#9744; Your pet card from our <a href="/pet-papers" style="color:#8A4A20;font-weight:600;text-decoration:underline">Pet Papers</a> page</li></ul>
           </div>
 
           <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Driving state to state</h2>
@@ -2156,7 +2183,7 @@ a:hover{color:#A8352A}
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:14px 0 0;max-width:66ch">Before you go, put your cat&rsquo;s photo, chip number and your cell on a card in our <a href="/pet-papers" style="color:#8A4A20;font-weight:600;text-decoration:underline">Pet Papers</a> page. It works with no signal.</p>
 
           <h2 id="border" style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#3C5A46;margin:36px 0 0">Crossing into Canada with a cat</h2>
-          <ul style="margin:14px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><strong>Going in:</strong> cats over 3 months old need a rabies certificate from a licensed vet, showing a shot given within the last 3 years, the date and the kind of vaccine. No health certificate is needed for a pet cat.</li><li style="margin-top:6px"><strong>Coming back to the U.S.:</strong> the CDC doesn&rsquo;t ask for rabies proof for cats, but your cat has to look healthy, and the state you&rsquo;re headed to may have its own rules. The CDC Dog Import Form is for dogs only.</li></ul>
+          <ul style="margin:14px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><strong>Going in:</strong> cats over 3 months old need a rabies certificate from a licensed vet, showing a shot that&rsquo;s still current, the date and the kind of vaccine. No health certificate is needed for a pet cat.</li><li style="margin-top:6px"><strong>Coming back to the U.S.:</strong> the CDC doesn&rsquo;t ask for rabies proof for cats, but your cat has to look healthy, and the state you&rsquo;re headed to may have its own rules. The CDC Dog Import Form is for dogs only.</li></ul>
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:12px 0 0;max-width:66ch">Going to Mexico too? See my <a href="/crossing-the-border-with-pets" style="color:#8A4A20;font-weight:600;text-decoration:underline">crossing the border guide</a>.</p>
 
           <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-top:36px">
@@ -4583,6 +4610,9 @@ areaSelectEl: this.buildAreaSelect(place), nearbyAreasEl: this.buildNearbyAreas(
       isGear: p === 'gear',
       goGear: this.go('gear'),
       isHeat: p === 'heat',
+      vetRevOn: (function () { var v = (window.BISCUIT_VET_REVIEW || {})[p]; return !!(v && String(v.name || '').trim() && String(v.date || '').trim()); })(),
+      vetRevName: String(((window.BISCUIT_VET_REVIEW || {})[p] || {}).name || '').trim(),
+      vetRevDate: String(((window.BISCUIT_VET_REVIEW || {})[p] || {}).date || '').trim(),
       isCold: p === 'cold', isPetAlone: p === 'petAlone', isChecklist: p === 'checklist', isStartHere: p === 'startHere', isFirstAid: p === 'firstAid', isSpring: p === 'spring', isFall: p === 'fall', isWeather: p === 'weather', isBorder: p === 'border', isQr: p === 'qr', isPetRules: p === 'petRules', isTowns: p === 'towns', isParks: p === 'parks', isCats: p === 'cats', ...this.petRulesProps(),
       wsColor: { winter: '#2E4A5C', spring: '#3C5A46', summer: '#9A6418', fall: '#8A4A20' }[BISCUIT_SEASON],
       wsOrderWinter: WS_ORDER('winter'), wsOrderSpring: WS_ORDER('spring'), wsOrderSummer: WS_ORDER('summer'), wsOrderFall: WS_ORDER('fall'),
