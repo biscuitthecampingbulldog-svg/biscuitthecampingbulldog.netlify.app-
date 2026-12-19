@@ -26,7 +26,7 @@ jobs:
       - id: s
         run: |
           echo "states=$(python3 -c "import json,os;o=open('road/only.txt').read().split() if os.path.exists('road/only.txt') else [];print(json.dumps(sorted(o or {a['k'].split('|')[0] for a in json.load(open('road/pairs.json'))})))")" >> $GITHUB_OUTPUT
-          echo "regions=$(cat jobs/_regions.json)" >> $GITHUB_OUTPUT
+          echo "regions=$(python3 -c "import json,os;o=open('road/only.txt').read().split() if os.path.exists('road/only.txt') else [];print(json.dumps(sorted({r for st in o for r in json.load(open('jobs/'+st+'.json'))['regions']})) if o else open('jobs/_regions.json').read())")" >> $GITHUB_OUTPUT
   fetch:
     needs: plan
     runs-on: ubuntu-latest
@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for r in 50489313403 50491600376; do gh run download $r -R ${{ github.repository }} -n roads-${{ matrix.id }} -D . && { echo "hit=1" >> $GITHUB_OUTPUT; break; }; done; ls -la
+          for r in 50493677687 50491600376 50489313403; do gh run download $r -R ${{ github.repository }} -n roads-${{ matrix.id }} -D . && { echo "hit=1" >> $GITHUB_OUTPUT; break; }; done; ls -la
       - if: steps.prev.outputs.hit != '1'
         run: |
           U=$(python3 -c "import json;print(json.load(open('jobs/_urls.json'))['${{ matrix.id }}'])")
