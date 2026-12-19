@@ -7,6 +7,9 @@ on:
 permissions:
   contents: write
   actions: read
+concurrency:
+  group: road-miles
+  cancel-in-progress: true
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -15,9 +18,20 @@ jobs:
       regions: ${{ steps.s.outputs.regions }}
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          curl -sSfL --retry 10 --retry-delay 20 --retry-all-errors -A 'road-miles-build/1.0' -o idx.json https://download.geofabrik.de/index-v1.json
+      - name: Pick map regions
+        run: |
+          # Geofabrik turns away some GitHub machines. Try for a short while, then fall back to the saved catalog.
+          curl -sSfL --connect-timeout 20 --retry 3 --retry-delay 10 --retry-all-errors -A 'road-miles-build/1.0' -o idx.json https://download.geofabrik.de/index-v1.json || rm -f idx.json
           mkdir -p jobs && python3 road/select.py idx.json
+          if ! git diff --quiet road/regions.json 2>/dev/null || [ -n "$(git status --porcelain road/regions.json)" ]; then
+            git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+            git add road/regions.json && git commit -qm "Save map region catalog [skip ci]" && git pull --rebase -q && git push -q || echo "catalog not saved this time"
+          fi
+      - name: Check the backup map site answers
+        run: |
+          for u in https://download.openstreetmap.fr/extracts/north-america/us/indiana-latest.osm.pbf https://download.openstreetmap.fr/extracts/north-america/canada/ontario-latest.osm.pbf; do
+            echo "$u -> $(curl -s -o /dev/null -I -w '%{http_code} %{size_download}' --connect-timeout 20 "$u" || echo unreachable)"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: jobs
@@ -42,17 +56,36 @@ jobs:
           name: jobs
           path: jobs
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: roads.osm.pbf
+          key: roads-${{ matrix.id }}-2026-12
       - id: prev
+        if: steps.cache.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for r in 50502644917 50499735107 50497416686 50493677687 50491600376 50489313403; do gh run download $r -R ${{ github.repository }} -n roads-${{ matrix.id }} -D . && { echo "hit=1" >> $GITHUB_OUTPUT; break; }; done; ls -la
-      - if: steps.prev.outputs.hit != '1'
+          for r in 50505724423 50502644917 50499735107 50497416686 50493677687 50491600376 50489313403; do gh run download $r -R ${{ github.repository }} -n roads-${{ matrix.id }} -D . && { echo "hit=1" >> $GITHUB_OUTPUT; break; }; done; ls -la
+      - if: steps.cache.outputs.cache-hit != 'true' && steps.prev.outputs.hit != '1'
         run: |
           U=$(python3 -c "import json;print(json.load(open('jobs/_urls.json'))['${{ matrix.id }}'])")
-          curl -sSfL --retry 4 --retry-delay 15 --retry-all-errors -A 'road-miles-build/1.0' -o in.pbf "$U"
+          # Geofabrik first; if it turns this machine away, the same extract from openstreetmap.fr.
+          P=${U#https://download.geofabrik.de/}
+          ok=
+          F=$(basename "$P" | sed 's/-latest/@/;s/-/_/g;s/@/-latest/')
+          for url in "$U" "https://download.openstreetmap.fr/extracts/$P" "https://download.openstreetmap.fr/extracts/$(dirname "$P")/$F"; do
+            echo "trying $url"
+            curl -sSfL --connect-timeout 20 --retry 3 --retry-delay 15 --retry-all-errors -A 'road-miles-build/1.0' -o in.pbf "$url" && osmium fileinfo in.pbf >/dev/null && { ok=1; break; }
+          done
+          [ -n "$ok" ] || { echo "no source would send ${{ matrix.id }}"; exit 1; }
           osmium tags-filter in.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,road w/route=ferry r/type=restriction -o roads.osm.pbf
           rm in.pbf; ls -la
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: roads.osm.pbf
+          key: roads-${{ matrix.id }}-2026-12
       - uses: actions/upload-artifact@v4
         with:
           name: roads-${{ matrix.id }}
@@ -85,7 +118,7 @@ jobs:
           BB=$(python3 -c "import json;print(','.join(str(x) for x in json.load(open('job.json'))['bbox']))")
           i=0
           for id in $(python3 -c "import json;print(' '.join(json.load(open('job.json'))['regions']))"); do
-            i=$((i+1)); gh run download ${{ github.run_id }} -R ${{ github.repository }} -n roads-$id -D $D/r$i || { echo "missing $id"; continue; }
+            i=$((i+1)); gh run download ${{ github.run_id }} -R ${{ github.repository }} -n roads-$id -D $D/r$i || { echo "::error::map region $id is missing for ${{ matrix.st }}"; exit 1; }
             osmium extract -b $BB -s simple $D/r$i/roads.osm.pbf -o $D/cut$i.pbf --overwrite; rm -r $D/r$i
           done
           osmium merge $D/cut*.pbf -o $D/map.osm.pbf --overwrite; rm $D/cut*.pbf; ls -la $D
@@ -104,8 +137,8 @@ jobs:
           path: out-${{ matrix.st }}.json
           retention-days: 2
   merge:
-    needs: build
-    if: always()
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && needs.build.result != 'skipped'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -123,4 +156,4 @@ jobs:
           print(len(out), 'areas', sum(len(v) for v in out.values()), 'pairs')
           PY
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add road/road-miles.json && git commit -m "Road miles results [skip ci]" && git push
+          git add road/road-miles.json && git commit -m "Road miles results [skip ci]" && git pull --rebase -q && git push

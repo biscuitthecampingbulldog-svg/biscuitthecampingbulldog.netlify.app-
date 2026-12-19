@@ -1,5 +1,6 @@
-import json, sys, math
-idx = json.load(open(sys.argv[1]))
+import json, sys, math, os
+# The map catalog comes from Geofabrik's index when it answers; otherwise from the copy saved on the last good run.
+idx = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) and os.path.getsize(sys.argv[1]) > 1000 else None
 ALL = json.load(open('road/pairs.json'))
 CAP = 200  # trips longer than this (straight line) are left out of the map area and show straight-line miles
 def mb(a, q):
@@ -7,7 +8,7 @@ def mb(a, q):
     h = math.sin(dLa / 2) ** 2 + math.cos(a[0] * t) * math.cos(q[0] * t) * math.sin(dLo / 2) ** 2
     return 2 * R * math.asin(math.sqrt(h))
 regs = []
-for f in idx['features']:
+for f in (idx['features'] if idx else []):
     p = f['properties']
     if p.get('parent') not in ('us', 'canada') or 'pbf' not in p.get('urls', {}) or p['id'].startswith('us-'): continue
     xs = []; ys = []
@@ -17,6 +18,12 @@ for f in idx['features']:
             for x in c: walk(x)
     walk(f['geometry']['coordinates'])
     regs.append({'id': p['id'].replace('/', '_'), 'url': p['urls']['pbf'], 'bb': [min(xs), min(ys), max(xs), max(ys)]})
+if regs:
+    json.dump(regs, open('road/regions.json', 'w'), separators=(',', ':'))
+    print('catalog from Geofabrik index,', len(regs), 'regions')
+else:
+    regs = json.load(open('road/regions.json'))
+    print('Geofabrik index unreachable; using saved catalog,', len(regs), 'regions')
 need = set(); states = sorted({a['k'].split('|')[0] for a in ALL})
 for st in states:
     areas = [a for a in ALL if a['k'].split('|')[0] == st]
