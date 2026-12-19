@@ -1,0 +1,75 @@
+name: road-miles
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [road/pairs.json, .github/workflows/road-miles.yml, road/*.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      states: ${{ steps.s.outputs.states }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "states=$(python3 -c "import json;print(json.dumps(sorted({a['k'].split('|')[0] for a in json.load(open('road/pairs.json'))})))")" >> $GITHUB_OUTPUT
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        st: ${{ fromJson(needs.plan.outputs.states) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - run: python3 road/select.py ${{ matrix.st }}
+      - name: Download and cut map data
+        run: |
+          mkdir -p /mnt/m && sudo chown $USER /mnt/m || mkdir -p $HOME/m
+          D=/mnt/m; [ -w $D ] || D=$HOME/m; echo "D=$D" >> $GITHUB_ENV
+          BB=$(python3 -c "import json;print(','.join(str(x) for x in json.load(open('job.json'))['bbox']))")
+          i=0
+          for u in $(python3 -c "import json;print(' '.join(json.load(open('job.json'))['urls']))"); do
+            i=$((i+1)); curl -sSfL -A 'road-miles-build/1.0' -o $D/in.pbf "$u"
+            osmium extract -b $BB -s simple $D/in.pbf -o $D/cut$i.pbf --overwrite; rm $D/in.pbf
+          done
+          osmium merge $D/cut*.pbf -o $D/all.pbf --overwrite; rm $D/cut*.pbf
+          osmium tags-filter $D/all.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,road w/route=ferry r/type=restriction -o $D/map.osm.pbf --overwrite
+          rm $D/all.pbf; ls -la $D
+      - name: Build road network
+        run: |
+          IMG=ghcr.io/project-osrm/osrm-backend:v5.27.1
+          docker run --rm -v $D:/data $IMG osrm-extract -p /opt/car.lua /data/map.osm.pbf
+          docker run --rm -v $D:/data $IMG osrm-partition /data/map.osrm
+          docker run --rm -v $D:/data $IMG osrm-customize /data/map.osrm
+          docker run -d --name osrm -p 5000:5000 -v $D:/data $IMG osrm-routed --algorithm mld --max-table-size 500 /data/map.osrm
+          for i in $(seq 1 60); do curl -s http://127.0.0.1:5000/ >/dev/null && break; sleep 2; done
+      - run: python3 road/query.py out-${{ matrix.st }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ matrix.st }}
+          path: out-${{ matrix.st }}.json
+  merge:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - run: |
+          python3 - <<'PY'
+          import json, glob
+          out = {}
+          for f in sorted(glob.glob('parts/*/*.json')): out.update(json.load(open(f)))
+          json.dump(out, open('road/road-miles.json', 'w'), separators=(',', ':'), sort_keys=True)
+          print(len(out), 'areas', sum(len(v) for v in out.values()), 'pairs')
+          PY
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add road/road-miles.json && git commit -m "Road miles results [skip ci]" && git push
