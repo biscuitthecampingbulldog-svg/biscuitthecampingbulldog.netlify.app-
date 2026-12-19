@@ -4224,7 +4224,7 @@ if (isZip || isPostal) {
     // Distance (added 2026-10-26): every listing has a map spot from its ZIP (lat/lng),
     // with the 3-digit ZIP area as a backup. Straight-line miles, rounded.
     const uPt = qPt || areaPt || this.state.userPt;
-    const refName = qPt ? qName : areaPt ? areaPick.split(',')[0].split(' / ')[0] : '';
+    const refName = qPt ? qName : areaPt ? areaPick.split(',')[0].split(' / ')[0].split(' (')[0].trim() : '';
     const Z3 = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
     const ptOf = (v) => (typeof v.lat === 'number' && typeof v.lng === 'number') ? [v.lat, v.lng] : (Z3[(v.zip || '').slice(0, 3)] || null);
     const milesTo = (v) => {
