@@ -42,7 +42,13 @@ jobs:
           name: jobs
           path: jobs
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
-      - run: |
+      - id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in 50489313403; do gh run download $r -R ${{ github.repository }} -n roads-${{ matrix.id }} -D . && { echo "hit=1" >> $GITHUB_OUTPUT; break; }; done; ls -la
+      - if: steps.prev.outputs.hit != '1'
+        run: |
           U=$(python3 -c "import json;print(json.load(open('jobs/_urls.json'))['${{ matrix.id }}'])")
           curl -sSfL --retry 30 --retry-delay 30 --retry-max-time 3000 --retry-all-errors -A 'road-miles-build/1.0' -o in.pbf "$U"
           osmium tags-filter in.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,road w/route=ferry r/type=restriction -o roads.osm.pbf

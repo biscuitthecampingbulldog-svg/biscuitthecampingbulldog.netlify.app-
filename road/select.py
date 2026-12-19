@@ -9,7 +9,7 @@ def mb(a, q):
 regs = []
 for f in idx['features']:
     p = f['properties']
-    if p.get('parent') not in ('us', 'canada') or 'pbf' not in p.get('urls', {}): continue
+    if p.get('parent') not in ('us', 'canada') or 'pbf' not in p.get('urls', {}) or p['id'].startswith('us-'): continue
     xs = []; ys = []
     def walk(c):
         if isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
