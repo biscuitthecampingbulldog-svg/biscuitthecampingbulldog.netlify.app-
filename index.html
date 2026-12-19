@@ -4148,7 +4148,12 @@ if (areaPick) {
   /* The area's center comes from its own campgrounds first, since vets are often borrowed from far away; listings whose note says "nearest" are skipped (2026-12-05). */
   const inA = (src) => (this[src][place.key] || []).filter(v => v.city === areaPick && typeof v.lat === 'number');
   const loc = (list) => list.filter(v => !/nearest/i.test(v.note || ''));
-  const pts = [loc(inA('CAMPS')), loc(inA('DATA')), inA('CAMPS').concat(inA('DATA'))].find(l => l.length) || [];
+  /* 2026-12-19: listings whose own address is in a town the area is named after come first, so "about N mi from <town>" is measured from that town and not from a borrowed campground 40 miles off. */
+  const townOf = (w) => { const s = String(w || ''); return (s.includes('·') ? s.split('·').pop() : (s.split(',').slice(-2, -1)[0] || '')).split(',')[0].trim().toLowerCase(); };
+  const areaParts = areaPick.replace(/,\s*[A-Z]{2}$/, '').split(/\s*(?:\/|\(|\)|,)\s*/).map(s => s.trim().toLowerCase()).filter(s => s.length > 2);
+  const allA = inA('CAMPS').concat(inA('DATA'));
+  const byTown = areaParts.map(p => allA.filter(v => { const t = townOf(v.where); return t === p || t.startsWith(p + ' '); })).find(l => l.length) || [];
+  const pts = [byTown, loc(inA('CAMPS')), loc(inA('DATA')), allA].find(l => l.length) || [];
   // Use the ZIP that shows up most often under this area (usually the town itself), not an average that drifts toward outlying listings.
   if (pts.length) { const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); areaPt = [hit.lat, hit.lng]; }
 }
