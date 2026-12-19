@@ -29,8 +29,8 @@ jobs:
           fi
       - name: Check the backup map site answers
         run: |
-          for u in https://download.openstreetmap.fr/extracts/north-america/us/indiana-latest.osm.pbf https://download.openstreetmap.fr/extracts/north-america/canada/ontario-latest.osm.pbf; do
-            echo "$u -> $(curl -s -o /dev/null -I -w '%{http_code} %{size_download}' --connect-timeout 20 "$u" || echo unreachable)"
+          for d in north-america/us north-america/canada; do
+            echo "$d: $(curl -s --connect-timeout 20 https://download.openstreetmap.fr/extracts/$d/ | grep -oE 'href="[^"]*-latest\.osm\.pbf"' | wc -l) map files on openstreetmap.fr"
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -73,8 +73,10 @@ jobs:
           # Geofabrik first; if it turns this machine away, the same extract from openstreetmap.fr.
           P=${U#https://download.geofabrik.de/}
           ok=
-          F=$(basename "$P" | sed 's/-latest/@/;s/-/_/g;s/@/-latest/')
-          for url in "$U" "https://download.openstreetmap.fr/extracts/$P" "https://download.openstreetmap.fr/extracts/$(dirname "$P")/$F"; do
+          M=https://download.openstreetmap.fr/extracts/$(dirname "$P")/
+          B=$(basename "$P" -latest.osm.pbf)
+          ALT=$(curl -s --connect-timeout 20 "$M" | grep -oE "href=\"(${B}|${B//-/_})-latest\.osm\.pbf\"" | head -1 | cut -d'"' -f2)
+          for url in "$U" ${ALT:+"$M$ALT"}; do
             echo "trying $url"
             curl -sSfL --connect-timeout 20 --retry 3 --retry-delay 15 --retry-all-errors -A 'road-miles-build/1.0' -o in.pbf "$url" && osmium fileinfo in.pbf >/dev/null && { ok=1; break; }
           done
@@ -156,4 +158,4 @@ jobs:
           print(len(out), 'areas', sum(len(v) for v in out.values()), 'pairs')
           PY
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add road/road-miles.json && git commit -m "Road miles results [skip ci]" && git pull --rebase -q && git push
+          if git diff --quiet road/road-miles.json; then echo "Results unchanged; nothing to save."; else git add road/road-miles.json && git commit -m "Road miles results [skip ci]" && git pull --rebase -q && git push; fi
