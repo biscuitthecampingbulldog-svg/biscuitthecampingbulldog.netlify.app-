@@ -13,6 +13,13 @@ jobs:
       states: ${{ steps.s.outputs.states }}
     steps:
       - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL --retry 6 --retry-all-errors -A 'road-miles-build/1.0' -o idx.json https://download.geofabrik.de/index-v1.json
+          mkdir -p jobs && python3 road/select.py idx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jobs
+          path: jobs
       - id: s
         run: echo "states=$(python3 -c "import json;print(json.dumps(sorted({a['k'].split('|')[0] for a in json.load(open('road/pairs.json'))})))")" >> $GITHUB_OUTPUT
   build:
@@ -27,7 +34,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
-      - run: python3 road/select.py ${{ matrix.st }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: jobs
+          path: jobs
+      - run: cp jobs/${{ matrix.st }}.json job.json
       - name: Download and cut map data
         run: |
           mkdir -p /mnt/m && sudo chown $USER /mnt/m || mkdir -p $HOME/m
@@ -35,7 +46,7 @@ jobs:
           BB=$(python3 -c "import json;print(','.join(str(x) for x in json.load(open('job.json'))['bbox']))")
           i=0
           for u in $(python3 -c "import json;print(' '.join(json.load(open('job.json'))['urls']))"); do
-            i=$((i+1)); curl -sSfL -A 'road-miles-build/1.0' -o $D/in.pbf "$u"
+            i=$((i+1)); curl -sSfL --retry 6 --retry-all-errors -A 'road-miles-build/1.0' -o $D/in.pbf "$u"
             osmium extract -b $BB -s simple $D/in.pbf -o $D/cut$i.pbf --overwrite; rm $D/in.pbf
           done
           osmium merge $D/cut*.pbf -o $D/all.pbf --overwrite; rm $D/cut*.pbf
@@ -63,6 +74,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: parts
+          pattern: out-*
       - run: |
           python3 - <<'PY'
           import json, glob
