@@ -17,8 +17,8 @@ jobs:
           unzip -o -q gaz.zip
           f=$(ls *place_national*.txt | head -1)
           head -2 "$f"
-          # USPS state, NAME, lat, lng
-          awk -F'\t' 'NR==1{for(i=1;i<=NF;i++){gsub(/[ \r]/,"",$i);h[$i]=i};next}{gsub(/\r/,"");printf "%s\t%s\t%s\t%s\n",$h["USPS"],$h["NAME"],$h["INTPTLAT"],$h["INTPTLONG"]}' "$f" > geo/places.tsv
+          # USPS state, NAME, lat, lng, land square miles
+          awk -F'\t' 'NR==1{for(i=1;i<=NF;i++){gsub(/[ \r]/,"",$i);h[$i]=i};next}{gsub(/\r/,"");printf "%s\t%s\t%s\t%s\t%s\n",$h["USPS"],$h["NAME"],$h["INTPTLAT"],$h["INTPTLONG"],$h["ALAND_SQMI"]}' "$f" > geo/places.tsv
           wc -l geo/places.tsv
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add geo/places.tsv && git commit -m "Town center points from the Census Gazetteer [skip ci]" && git pull --rebase -q && git push
