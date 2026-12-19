@@ -16,7 +16,8 @@ for a in job['areas']:
         d = r['distances'][0][j + 1]; snap = r['destinations'][j + 1].get('distance', 0)
         sl = mb(a['c'], q)
         if d is None or snap > 5000 or snap0 > 5000 or (d / 1609.34) < sl * 0.97 - 0.5:
-            bad += 1; continue
+            bad += 1; print('REJ', a['k'], '%.4f,%.4f' % (q[0], q[1]), 'snap', round(snap), 'snap0', round(snap0), 'road', None if d is None else round(d / 1609.34, 1), 'line', round(sl, 1)); continue
+        if snap > 1500: print('FAR', a['k'], '%.4f,%.4f' % (q[0], q[1]), 'snap', round(snap))
         row['%.4f,%.4f' % (q[0], q[1])] = round((d + snap + snap0) / 1609.34, 1)
     out[a['k']] = row
 json.dump(out, open(sys.argv[1], 'w'))
