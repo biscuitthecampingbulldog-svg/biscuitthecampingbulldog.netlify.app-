@@ -931,6 +931,9 @@ a:hover{color:#A8352A}
 </sc-if>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:12px">Directory last updated {{ vetUpdated }}. Clinic hours change, so call ahead when you can. Spot a wrong number or a closed clinic? <a sc-camel-href="{{ vetFixHref }}" onclick="if(window.gtag){gtag('event','vet_fix_report',{'event_category':'vet_page'});}" style="color:#8A4A20;font-weight:600;text-decoration:underline">Tell me</a> and I&rsquo;ll fix it.</div>
 </sc-if>
+<sc-if value="{{ roadCredit }}" hint-placeholder-val="{{ false }}">
+<div style="font:400 13.5px/1.45 Barlow,sans-serif;color:#6B604E;margin-top:10px">Driving miles worked out from map data by &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#6B604E;text-decoration:underline">OpenStreetMap</a> contributors. They follow roads from the middle of town, so your own trip may differ a little.</div>
+</sc-if>
 <div style="font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;margin-top:10px">Camper broke down too? Find a mobile RV tech or repair shop in <a href="/rv-tech-finder" style="color:#8A4A20;font-weight:600">Biscuit’s Pit Crew</a>.</div>
         <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know someone who RVs with a pet? Send them this.</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button><button type="button" onclick="window.print()" aria-label="Print or save this list" style="margin:0;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:13px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg><span>Print or save this list</span></button></div>
 <sc-if value="{{ showSaveApp }}" hint-placeholder-val="{{ false }}">
@@ -3567,7 +3570,8 @@ class Component extends DCLogic {
       if (!window.BISCUIT_ZIP3) { const z = document.createElement('script'); z.src = 'zip3.js?v=20261026a'; z.async = true; z.onload = () => this.setState({ zip3Ready: true }); document.head.appendChild(z); }
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
-      s.src = 'vet-data.js?v=20261219c'; /* bump this version after every vet-data.js update so visitors get the new data */
+      if (!window.BISCUIT_ROAD) { const r = document.createElement('script'); r.src = 'road-miles.js?v=20261219c'; r.async = true; r.onload = () => this.setState({ roadReady: true }); document.head.appendChild(r); } /* driving miles for area pages, worked out ahead of time from OpenStreetMap (2026-12-19) */
+      s.src = 'vet-data.js?v=20261219d'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -4157,7 +4161,10 @@ if (areaPick) {
   for (const part of areaParts) { const p = part.toLowerCase(); const m = allA.filter(v => { const t = townOf(v.where); return t === p || t.startsWith(p + ' '); }); if (m.length) { byTown = m; areaTown = part; break; } }
   const pts = [byTown, loc(inA('CAMPS')), loc(inA('DATA')), allA].find(l => l.length) || [];
   // Use the ZIP that shows up most often under this area (usually the town itself), not an average that drifts toward outlying listings.
-  if (pts.length) { const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); areaPt = [hit.lat, hit.lng]; }
+  if (pts.length) { const kc = Math.cos(pts[0].lat * Math.PI / 180); const cost = (p) => pts.reduce((t, q) => t + Math.hypot(p.lat - q.lat, (p.lng - q.lng) * kc), 0); let best = pts[0], bc = cost(best); for (const q of pts) { const k = cost(q); if (k < bc - 1e-6) { best = q; bc = k; } } areaPt = [best.lat, best.lng]; }
+  /* 2026-12-19: the town's own center point (USGS place names list), worked out ahead of time and loaded with the driving miles; until that file loads, the listing in the middle of the others stands in. */
+  const rc = (typeof window !== 'undefined' && window.BISCUIT_ROAD_C) ? window.BISCUIT_ROAD_C[place.key + '|' + areaPick] : null;
+  if (rc) { areaPt = [rc[0], rc[1]]; if (rc[2]) areaTown = rc[2]; }
 }
 const milesBetween = (a, q) => { const R = 3958.8, t = Math.PI / 180, dLa = (q[0] - a[0]) * t, dLo = (q[1] - a[1]) * t; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(q[0] * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 /* Hawaiian islands (2026-12-06): you can't drive between islands, so a spot on one island lists
@@ -4233,6 +4240,10 @@ if (isZip || isPostal) {
     const uPt = qPt || areaPt || this.state.userPt;
     const refName = qPt ? qName : areaPt ? (areaTown || areaPick.split(',')[0].split(' / ')[0].split(' (')[0].trim()) : '';
     const Z3 = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
+    /* Driving miles (2026-12-19): area pages use road miles worked out ahead of time from OpenStreetMap map data (road-miles.js).
+       ZIP, postal code and "use my location" searches can't be worked out ahead of time, so they stay straight-line and say so. */
+    const roadMap = (!qPt && areaPt && typeof window !== 'undefined' && window.BISCUIT_ROAD) ? (window.BISCUIT_ROAD[place.key + '|' + areaPick] || null) : null;
+    const roadOf = (v) => (roadMap && typeof v.lat === 'number' && typeof v.lng === 'number') ? (typeof roadMap[v.lat.toFixed(4) + ',' + v.lng.toFixed(4)] === 'number' ? roadMap[v.lat.toFixed(4) + ',' + v.lng.toFixed(4)] : null) : null;
     const ptOf = (v) => (typeof v.lat === 'number' && typeof v.lng === 'number') ? [v.lat, v.lng] : (Z3[(v.zip || '').slice(0, 3)] || null);
     const milesTo = (v) => {
       const q = uPt && ptOf(v); if (!q) return null;
@@ -4240,9 +4251,10 @@ if (isZip || isPostal) {
       const h = Math.sin(dLa / 2) ** 2 + Math.cos(uPt[0] * toR) * Math.cos(q[0] * toR) * Math.sin(dLo / 2) ** 2;
       return 2 * R * Math.asin(Math.sqrt(h));
     };
+    const distOf = (v) => { const r = roadOf(v); return r !== null ? r : milesTo(v); };
     const offPen = (v) => { const p = ptOf(v); return p && isleOf(uPt) && isleOf(p) !== isleOf(uPt) ? 1000 : 0; };
-    const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: milesTo(v) === null ? null : milesTo(v) + offPen(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
-    const withMiles = (v) => { const d = milesTo(v); if (d === null) return v; const kmS = (place.country === 'CA' || isPostal) ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + ' from ' + refName) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away'); return { ...v, facts: [m].concat(v.facts || []) }; };
+    const byDistance = (list) => uPt ? list.map((v, i) => ({ v, i, d: distOf(v) === null ? null : distOf(v) + offPen(v) })).sort((x, y) => (x.d === null ? 1e9 : x.d) - (y.d === null ? 1e9 : y.d) || x.i - y.i).map(x => x.v) : list;
+    const withMiles = (v) => { const r = roadOf(v); const d = r !== null ? r : milesTo(v); if (d === null) return v; const kmS = (place.country === 'CA' || isPostal) ? ' (' + Math.round(d * 1.609) + ' km)' : ''; const how = r !== null ? ' by road' : ''; const sl = r !== null ? '' : ' (straight line)'; const m = refName ? (d < 2 ? 'In ' + refName : 'About ' + Math.round(d) + ' mi' + kmS + how + ' from ' + refName + sl) : (d < 1 ? 'Under 1 mi away' : 'About ' + Math.round(d) + ' mi' + kmS + ' away' + sl); return { ...v, facts: [m].concat(v.facts || []) }; };
     // Emergency button with a real location: the nearest 24-hour vets in ANY state (a closer one may be over the state line).
     const nearMode = !!uPt && this.state.emergOnly && !vetQ && !areaPick && this.state.locSource !== 'picked';
     const isER = (v) => v.tag === 'Open 24/7' || v.tag === 'Emergency';
@@ -4258,7 +4270,8 @@ if (isZip || isPostal) {
     const ph10 = (v) => (v.phone || '').replace(/[^0-9]/g, '').slice(-10);
     let erExtra = [];
     if (uPt && !nearMode && (!vetQ || qPt)) {
-      const pool = byDistance(onePerPlace(Object.keys(this.DATA).filter(k => countryOf(k) === wantC).flatMap(k => (this.DATA[k] || []).filter(v => isER(v) && v.phone && typeof v.lat === 'number')))).filter(v => milesTo(v) <= 500);
+      let pool = byDistance(onePerPlace(Object.keys(this.DATA).filter(k => countryOf(k) === wantC).flatMap(k => (this.DATA[k] || []).filter(v => isER(v) && v.phone && typeof v.lat === 'number')))).filter(v => milesTo(v) <= 500);
+      if (roadMap) { const rk = (v) => { const r = roadOf(v); return r !== null ? r : milesTo(v) + 1e4; }; pool.sort((a, b) => rk(a) - rk(b)); } /* nearest by road first on area pages */
       const want = this.state.emergOnly ? pool.slice(0, 3) : [pool[0], pool.find(v => v.tag === 'Open 24/7')].filter(Boolean);
       erExtra = want.filter((v, i, a) => a.indexOf(v) === i && !vetsAll.some(w => ph10(w) === ph10(v))).map(v => /nearest|miles? away|\bmi away/i.test(v.note || '') ? Object.assign({}, v, { note: '' }) : v); /* a note written for another area ("about 55 miles away") is dropped, since the miles line shows the real distance */
     }
@@ -4272,8 +4285,8 @@ if (isZip || isPostal) {
     const vets = hideList ? [] : onePerPlace(vetsSorted).map((v, i) => card(withMiles(v), i, 'v'));
     /* Sticky "Call nearest ER" bar on phones (2026-12-05): only when we know where the visitor is or which area they picked. */
     const erCard = (uPt && !hideList) ? vets.find(v => (v.tag === 'Open 24/7' || v.tag === 'Emergency') && v.hasPhone) : null;
-    const erD = erCard ? milesTo(erCard) : null;
-    const erBar = { erBarShow: phone && p === 'vets', erBarCall: !!erCard, erBarFind: !erCard && !locatingNow, erTel: erCard ? erCard.tel : '', erLine: erCard ? erCard.name + (erD !== null && erD >= 2 ? ' \u00b7 about ' + Math.round(erD) + ' mi' + ((place.country === 'CA' || isPostal) ? ' (' + Math.round(erD * 1.609) + ' km)' : '') : '') : '' };
+    const erD = erCard ? distOf(erCard) : null;
+    const erBar = { erBarShow: phone && p === 'vets', erBarCall: !!erCard, erBarFind: !erCard && !locatingNow, erTel: erCard ? erCard.tel : '', erLine: erCard ? erCard.name + (erD !== null && erD >= 2 ? ' \u00b7 about ' + Math.round(erD) + ' mi' + ((place.country === 'CA' || isPostal) ? ' (' + Math.round(erD * 1.609) + ' km)' : '') + (roadOf(erCard) !== null ? ' by road' : '') : '') : '', roadCredit: !!roadMap && p === 'vets' };
     const vetDataLoading = !this.state.vetDataReady || hideList;
     const noVetMatches = vets.length === 0 && this.state.vetDataReady && !hideList;
     this.syncVetSchema(p === 'vets', vets);
