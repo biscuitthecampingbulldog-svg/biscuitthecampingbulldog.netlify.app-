@@ -1,0 +1,36 @@
+name: gnis
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [.github/workflows/gnis.yml]
+permissions:
+  contents: write
+jobs:
+  gnis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          # USGS Geographic Names (public domain): the mapped center point of every US town
+          curl -sSfL --retry 3 --retry-all-errors -o dn.zip https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_National_Text.zip
+          mkdir dn && unzip -q dn.zip -d dn && find dn -type f | head
+          python3 - <<'PY'
+          import csv, glob, io, sys
+          f = [p for p in glob.glob('dn/**/*.txt', recursive=True) if 'Domestic' in p or 'National' in p][0]
+          print('file', f)
+          out = open('geo/towns.tsv', 'w'); n = 0
+          with open(f, encoding='utf-8', errors='replace', newline='') as fh:
+              r = csv.reader(fh, delimiter='|'); h = next(r); print(h)
+              ix = {k.strip().lower(): i for i, k in enumerate(h)}
+              for row in r:
+                  try:
+                      if row[ix['feature_class']] != 'Populated Place': continue
+                      la = row[ix['prim_lat_dec']]; lo = row[ix['prim_long_dec']]
+                      if not la or float(la) == 0: continue
+                      out.write('\t'.join([row[ix['state_name']], row[ix['feature_name']], la, lo]) + '\n'); n += 1
+                  except Exception as e: pass
+          print('towns', n)
+          PY
+          head -3 geo/towns.tsv
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add geo/towns.tsv && git commit -m "Town center points from USGS Geographic Names [skip ci]" && git pull --rebase -q && git push
