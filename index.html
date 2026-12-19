@@ -4144,15 +4144,17 @@ const LOC = {
 const inArea = (list) => areaPick ? list.filter(v => v.city === areaPick) : list;
 // Center of the picked area.
 let areaPt = null;
+let areaTown = '';
 if (areaPick) {
   /* The area's center comes from its own campgrounds first, since vets are often borrowed from far away; listings whose note says "nearest" are skipped (2026-12-05). */
   const inA = (src) => (this[src][place.key] || []).filter(v => v.city === areaPick && typeof v.lat === 'number');
   const loc = (list) => list.filter(v => !/nearest/i.test(v.note || ''));
   /* 2026-12-19: listings whose own address is in a town the area is named after come first, so "about N mi from <town>" is measured from that town and not from a borrowed campground 40 miles off. */
   const townOf = (w) => { const s = String(w || ''); return (s.includes('·') ? s.split('·').pop() : (s.split(',').slice(-2, -1)[0] || '')).split(',')[0].trim().toLowerCase(); };
-  const areaParts = areaPick.replace(/,\s*[A-Z]{2}$/, '').split(/\s*(?:\/|\(|\)|,)\s*/).map(s => s.trim().toLowerCase()).filter(s => s.length > 2);
+  const areaParts = areaPick.replace(/,\s*[A-Z]{2}$/, '').split(/\s*(?:\/|\(|\)|,)\s*/).map(s => s.trim()).filter(s => s.length > 2);
   const allA = inA('CAMPS').concat(inA('DATA'));
-  const byTown = areaParts.map(p => allA.filter(v => { const t = townOf(v.where); return t === p || t.startsWith(p + ' '); })).find(l => l.length) || [];
+  let byTown = [];
+  for (const part of areaParts) { const p = part.toLowerCase(); const m = allA.filter(v => { const t = townOf(v.where); return t === p || t.startsWith(p + ' '); }); if (m.length) { byTown = m; areaTown = part; break; } }
   const pts = [byTown, loc(inA('CAMPS')), loc(inA('DATA')), allA].find(l => l.length) || [];
   // Use the ZIP that shows up most often under this area (usually the town itself), not an average that drifts toward outlying listings.
   if (pts.length) { const tally = {}; pts.forEach(v => { tally[v.zip] = (tally[v.zip] || 0) + 1; }); const topZip = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; const hit = pts.find(v => v.zip === topZip); areaPt = [hit.lat, hit.lng]; }
@@ -4229,7 +4231,7 @@ if (isZip || isPostal) {
     // Distance (added 2026-10-26): every listing has a map spot from its ZIP (lat/lng),
     // with the 3-digit ZIP area as a backup. Straight-line miles, rounded.
     const uPt = qPt || areaPt || this.state.userPt;
-    const refName = qPt ? qName : areaPt ? areaPick.split(',')[0].split(' / ')[0].split(' (')[0].trim() : '';
+    const refName = qPt ? qName : areaPt ? (areaTown || areaPick.split(',')[0].split(' / ')[0].split(' (')[0].trim()) : '';
     const Z3 = (typeof window !== 'undefined' && window.BISCUIT_ZIP3) || {};
     const ptOf = (v) => (typeof v.lat === 'number' && typeof v.lng === 'number') ? [v.lat, v.lng] : (Z3[(v.zip || '').slice(0, 3)] || null);
     const milesTo = (v) => {
