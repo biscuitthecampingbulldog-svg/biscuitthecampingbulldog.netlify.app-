@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          split -l 2000 -d geo/input.csv part-
+          split -l 2000 -d --additional-suffix=.csv geo/input.csv part-
           : > geo/output.csv
           for f in part-*; do
             for t in 1 2 3; do
