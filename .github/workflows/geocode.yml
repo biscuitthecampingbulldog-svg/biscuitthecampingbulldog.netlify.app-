@@ -1,0 +1,26 @@
+name: geocode
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [geo/input.csv, .github/workflows/geocode.yml]
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          split -l 2000 -d geo/input.csv part-
+          : > geo/output.csv
+          for f in part-*; do
+            for t in 1 2 3; do
+              curl -sS --max-time 600 --form addressFile=@$f --form benchmark=Public_AR_Current \
+                https://geocoding.geo.census.gov/geocoder/locations/addressbatch -o out.csv && [ -s out.csv ] && break
+              sleep 20
+            done
+            cat out.csv >> geo/output.csv; echo "$f $(wc -l < out.csv)"
+          done
+          grep -c ',Match,' geo/output.csv || true
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add geo/output.csv && git commit -m "Geocode results [skip ci]" && git pull --rebase -q && git push
