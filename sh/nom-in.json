@@ -1,39 +1,21 @@
 [
 {
-"id": 0,
-"k": "36.9140,-84.1680",
-"name": "Corbin Animal Health & Wellness Center",
-"lat": 36.914,
-"lng": -84.168,
-"r": 40000,
-"pat": "Corbin.*Health"
-},
-{
 "id": 1,
 "k": "36.9140,-84.1680",
-"name": "Cumberland Falls State Resort Park Campground",
+"name": "Cumberland Falls State Resort Park",
 "lat": 36.914,
 "lng": -84.168,
-"r": 60000,
-"pat": "Cumberland.*Falls"
+"r": 0,
+"pat": "Cumberland Falls State Resort Park"
 },
 {
 "id": 3,
 "k": "31.9570,-83.7830",
-"name": "Cordele Animal Hospital",
+"name": "1101 South Greer Street, Cordele",
 "lat": 31.957,
 "lng": -83.783,
-"r": 40000,
-"pat": "Cordele"
-},
-{
-"id": 4,
-"k": "31.9570,-83.7830",
-"name": "Crisp County Animal Hospital",
-"lat": 31.957,
-"lng": -83.783,
-"r": 40000,
-"pat": "Crisp.*County"
+"r": 0,
+"pat": "1101 South Greer Street, Cordele"
 },
 {
 "id": 6,
@@ -41,278 +23,233 @@
 "name": "UW Veterinary Care",
 "lat": 43.056,
 "lng": -89.388,
-"r": 40000,
-"pat": "UW"
-},
-{
-"id": 7,
-"k": "43.0560,-89.3880",
-"name": "VEG (Veterinary Emergency Group) Madison",
-"lat": 43.056,
-"lng": -89.388,
-"r": 40000,
-"pat": "VEG.*Madison"
-},
-{
-"id": 9,
-"k": "42.5580,-88.4520",
-"name": "Lake Geneva Animal Hospital",
-"lat": 42.558,
-"lng": -88.452,
-"r": 40000,
-"pat": "Lake.*Geneva"
-},
-{
-"id": 10,
-"k": "42.5580,-88.4520",
-"name": "Lake Geneva Veterinary Clinic",
-"lat": 42.558,
-"lng": -88.452,
-"r": 40000,
-"pat": "Lake.*Geneva"
+"r": 0,
+"pat": "UW Veterinary Care"
 },
 {
 "id": 12,
 "k": "44.2950,-90.8310",
-"name": "Northwood Vet Service",
+"name": "County Road A Black River Falls",
 "lat": 44.295,
 "lng": -90.831,
-"r": 40000,
-"pat": "Northwood"
+"r": 0,
+"pat": "County Road A Black River Falls"
 },
 {
 "id": 13,
 "k": "44.2950,-90.8310",
-"name": "Country Pet Clinic",
+"name": "County Road C Black River Falls",
 "lat": 44.295,
 "lng": -90.831,
-"r": 40000,
-"pat": "Country"
+"r": 0,
+"pat": "County Road C Black River Falls"
 },
 {
 "id": 14,
 "k": "44.2950,-90.8310",
-"name": "Castle Mound Campground (Black River State Forest)",
+"name": "Castle Mound",
 "lat": 44.295,
 "lng": -90.831,
-"r": 60000,
-"pat": "Castle.*Mound"
+"r": 0,
+"pat": "Castle Mound"
 },
 {
 "id": 16,
 "k": "43.6710,-89.7480",
-"name": "Pine Knoll Veterinary Clinic",
+"name": "County Road H Wisconsin Dells",
 "lat": 43.671,
 "lng": -89.748,
-"r": 40000,
-"pat": "Pine.*Knoll"
+"r": 0,
+"pat": "County Road H Wisconsin Dells"
 },
 {
 "id": 17,
 "k": "43.6710,-89.7480",
-"name": "Wisconsin Dells KOA Holiday",
+"name": "Wisconsin Dells KOA",
 "lat": 43.671,
 "lng": -89.748,
-"r": 60000,
-"pat": "Wisconsin.*Dells"
+"r": 0,
+"pat": "Wisconsin Dells KOA"
 },
 {
 "id": 19,
 "k": "31.5860,-90.4520",
-"name": "Animal Medical Center",
+"name": "1337 Brookway Boulevard Brookhaven",
 "lat": 31.586,
 "lng": -90.452,
-"r": 40000,
-"pat": "Medical"
+"r": 0,
+"pat": "1337 Brookway Boulevard Brookhaven"
 },
 {
 "id": 20,
 "k": "31.5860,-90.4520",
-"name": "Lincoln Civic Center RV Park",
+"name": "Lincoln Civic Center",
 "lat": 31.586,
 "lng": -90.452,
-"r": 60000,
-"pat": "Lincoln.*Civic"
+"r": 0,
+"pat": "Lincoln Civic Center"
 },
 {
 "id": 22,
 "k": "33.4510,-88.8200",
-"name": "Smith Animal Hospital",
+"name": "Highway 389 Starkville",
 "lat": 33.451,
 "lng": -88.82,
-"r": 40000,
-"pat": "Smith"
+"r": 0,
+"pat": "Highway 389 Starkville"
 },
 {
 "id": 23,
 "k": "33.4510,-88.8200",
-"name": "Starkville KOA Holiday",
+"name": "Starkville KOA",
 "lat": 33.451,
 "lng": -88.82,
-"r": 60000,
-"pat": "Starkville.*KOA"
+"r": 0,
+"pat": "Starkville KOA"
 },
 {
 "id": 25,
 "k": "31.7620,-93.0920",
-"name": "Good Hope Veterinary Hospital",
+"name": "South Drive Natchitoches",
 "lat": 31.762,
 "lng": -93.092,
-"r": 40000,
-"pat": "Good.*Hope"
+"r": 0,
+"pat": "South Drive Natchitoches"
 },
 {
 "id": 26,
 "k": "31.7620,-93.0920",
-"name": "Natchitoches Pecan Orchard RV Park",
+"name": "Pecan Orchard RV Park",
 "lat": 31.762,
 "lng": -93.092,
-"r": 60000,
-"pat": "Natchitoches.*Pecan"
+"r": 0,
+"pat": "Pecan Orchard RV Park"
 },
 {
 "id": 28,
 "k": "29.6980,-91.2650",
-"name": "Morgan City Veterinary Hospital",
+"name": "Chennault Street Morgan City",
 "lat": 29.698,
 "lng": -91.265,
-"r": 40000,
-"pat": "Morgan.*City"
+"r": 0,
+"pat": "Chennault Street Morgan City"
 },
 {
 "id": 29,
 "k": "29.6980,-91.2650",
-"name": "Lake End Park Campground",
+"name": "Lake End Park",
 "lat": 29.698,
 "lng": -91.265,
-"r": 60000,
-"pat": "Lake.*End"
-},
-{
-"id": 31,
-"k": "29.7030,-98.1240",
-"name": "Comal Pet Hospital",
-"lat": 29.703,
-"lng": -98.124,
-"r": 40000,
-"pat": "Comal"
+"r": 0,
+"pat": "Lake End Park"
 },
 {
 "id": 32,
 "k": "29.7030,-98.1240",
-"name": "NB Animal Urgent Care",
+"name": "Business Interstate 35 New Braunfels",
 "lat": 29.703,
 "lng": -98.124,
-"r": 40000,
-"pat": "NB.*Urgent"
+"r": 0,
+"pat": "Business Interstate 35 New Braunfels"
 },
 {
 "id": 33,
 "k": "29.7030,-98.1240",
-"name": "Texas Hill Country Resort",
+"name": "Texas Hill Country River Region",
 "lat": 29.703,
 "lng": -98.124,
-"r": 60000,
-"pat": "Texas.*Hill"
+"r": 0,
+"pat": "Texas Hill Country River Region"
 },
 {
 "id": 35,
 "k": "30.8670,-93.9980",
-"name": "Lakes Area Veterinary Hospital",
+"name": "US Highway 190 Jasper Texas",
 "lat": 30.867,
 "lng": -93.998,
-"r": 40000,
-"pat": "Lakes"
+"r": 0,
+"pat": "US Highway 190 Jasper Texas"
 },
 {
 "id": 36,
 "k": "30.8670,-93.9980",
-"name": "Jasper Animal Hospital",
+"name": "Texas 63 Jasper",
 "lat": 30.867,
 "lng": -93.998,
-"r": 40000,
-"pat": "Jasper"
+"r": 0,
+"pat": "Texas 63 Jasper"
 },
 {
 "id": 37,
 "k": "30.8670,-93.9980",
-"name": "Mill Creek Park (Sam Rayburn Reservoir)",
+"name": "Mill Creek Park",
 "lat": 30.867,
 "lng": -93.998,
-"r": 60000,
-"pat": "Mill.*Creek"
+"r": 0,
+"pat": "Mill Creek Park"
 },
 {
 "id": 39,
 "k": "31.7590,-95.6340",
-"name": "Palestine Veterinary Hospital",
+"name": "North Loop 256 Palestine",
 "lat": 31.759,
 "lng": -95.634,
-"r": 40000,
-"pat": "Palestine"
+"r": 0,
+"pat": "North Loop 256 Palestine"
 },
 {
 "id": 40,
 "k": "31.7590,-95.6340",
-"name": "Palestine RV Park",
+"name": "County Road 148 Palestine",
 "lat": 31.759,
 "lng": -95.634,
-"r": 60000,
-"pat": "Palestine"
+"r": 0,
+"pat": "County Road 148 Palestine"
 },
 {
 "id": 42,
 "k": "29.7030,-96.5530",
-"name": "Colorado Valley Veterinary Services",
+"name": "Business Highway 71 Columbus Texas",
 "lat": 29.703,
 "lng": -96.553,
-"r": 40000,
-"pat": "Colorado.*Valley"
+"r": 0,
+"pat": "Business Highway 71 Columbus Texas"
 },
 {
 "id": 43,
 "k": "29.7030,-96.5530",
-"name": "Columbus RV Park & Campground",
+"name": "New World Drive Columbus",
 "lat": 29.703,
 "lng": -96.553,
-"r": 60000,
-"pat": "Columbus"
+"r": 0,
+"pat": "New World Drive Columbus"
 },
 {
 "id": 45,
 "k": "38.5180,-109.3850",
-"name": "Moab Veterinary Clinic",
+"name": "Spanish Valley Drive Moab",
 "lat": 38.518,
 "lng": -109.385,
-"r": 40000,
-"pat": "Moab"
+"r": 0,
+"pat": "Spanish Valley Drive Moab"
 },
 {
 "id": 46,
 "k": "38.5180,-109.3850",
-"name": "Moab RV and Glamping Resort",
+"name": "Moab RV Resort",
 "lat": 38.518,
 "lng": -109.385,
-"r": 60000,
-"pat": "Moab.*Glamping"
-},
-{
-"id": 48,
-"k": "42.9352,-71.4527",
-"name": "Veterinary Emergency Center of Manchester",
-"lat": 42.9352,
-"lng": -71.4527,
-"r": 40000,
-"pat": "Manchester"
+"r": 0,
+"pat": "Moab RV Resort"
 },
 {
 "id": 49,
 "k": "42.9352,-71.4527",
-"name": "UrgentVet Manchester",
+"name": "2305 Brown Avenue Manchester",
 "lat": 42.9352,
 "lng": -71.4527,
-"r": 40000,
-"pat": "UrgentVet.*Manchester"
+"r": 0,
+"pat": "2305 Brown Avenue Manchester"
 },
 {
 "id": 51,
@@ -320,44 +257,26 @@
 "name": "Nixon Animal Hospital",
 "lat": 35.841,
 "lng": -92.079,
-"r": 40000,
-"pat": "Nixon"
+"r": 0,
+"pat": "Nixon Animal Hospital"
 },
 {
 "id": 52,
 "k": "35.8410,-92.0790",
-"name": "Mountain View Animal Hospital",
+"name": "West Main Street Mountain View Arkansas",
 "lat": 35.841,
 "lng": -92.079,
-"r": 40000,
-"pat": "Mountain.*View"
+"r": 0,
+"pat": "West Main Street Mountain View Arkansas"
 },
 {
 "id": 54,
 "k": "37.2710,-108.3300",
-"name": "Mancos Valley Veterinary Hospital",
+"name": "West Frontage Road Mancos",
 "lat": 37.271,
 "lng": -108.33,
-"r": 40000,
-"pat": "Mancos.*Valley"
-},
-{
-"id": 55,
-"k": "37.2710,-108.3300",
-"name": "Morefield Campground (Mesa Verde National Park)",
-"lat": 37.271,
-"lng": -108.33,
-"r": 60000,
-"pat": "Morefield"
-},
-{
-"id": 57,
-"k": "40.7150,-111.8930",
-"name": "MedVet Salt Lake City",
-"lat": 40.715,
-"lng": -111.893,
-"r": 40000,
-"pat": "MedVet.*Salt"
+"r": 0,
+"pat": "West Frontage Road Mancos"
 },
 {
 "id": 58,
@@ -365,107 +284,71 @@
 "name": "Lake City Veterinary Clinic",
 "lat": 40.715,
 "lng": -111.893,
-"r": 40000,
-"pat": "Lake.*City"
+"r": 0,
+"pat": "Lake City Veterinary Clinic"
 },
 {
 "id": 60,
 "k": "38.0710,-120.5720",
-"name": "Angels Camp Veterinary Hospital",
+"name": "Deer Creek Road Angels Camp",
 "lat": 38.071,
 "lng": -120.572,
-"r": 40000,
-"pat": "Angels"
-},
-{
-"id": 61,
-"k": "38.0710,-120.5720",
-"name": "Glory Hole Recreation Area (New Melones Lake)",
-"lat": 38.071,
-"lng": -120.572,
-"r": 60000,
-"pat": "Glory.*Hole"
+"r": 0,
+"pat": "Deer Creek Road Angels Camp"
 },
 {
 "id": 63,
 "k": "40.2980,-121.2270",
-"name": "Chester Veterinary Clinic",
+"name": "Main Street Chester California",
 "lat": 40.298,
 "lng": -121.227,
-"r": 40000,
-"pat": "Chester"
+"r": 0,
+"pat": "Main Street Chester California"
 },
 {
 "id": 64,
 "k": "40.2980,-121.2270",
-"name": "Almanor Campground (Lassen National Forest)",
+"name": "Almanor Campground",
 "lat": 40.298,
 "lng": -121.227,
-"r": 60000,
-"pat": "Almanor"
+"r": 0,
+"pat": "Almanor Campground"
 },
 {
 "id": 66,
 "k": "48.4760,-120.1800",
-"name": "Methow Valley Veterinary Hospital",
+"name": "Methow Valley Veterinary",
 "lat": 48.476,
 "lng": -120.18,
-"r": 40000,
-"pat": "Methow.*Valley"
-},
-{
-"id": 67,
-"k": "48.4760,-120.1800",
-"name": "Pine Near RV Park",
-"lat": 48.476,
-"lng": -120.18,
-"r": 60000,
-"pat": "Pine.*Near"
-},
-{
-"id": 69,
-"k": "47.0000,-120.5160",
-"name": "Ellensburg Animal Hospital",
-"lat": 47,
-"lng": -120.516,
-"r": 40000,
-"pat": "Ellensburg"
-},
-{
-"id": 70,
-"k": "47.0000,-120.5160",
-"name": "Valley Veterinary Hospital",
-"lat": 47,
-"lng": -120.516,
-"r": 40000,
-"pat": "Valley"
+"r": 0,
+"pat": "Methow Valley Veterinary"
 },
 {
 "id": 72,
 "k": "48.4140,-119.5270",
-"name": "Alpine Veterinary Clinic",
+"name": "East Riverside Drive Omak",
 "lat": 48.414,
 "lng": -119.527,
-"r": 40000,
-"pat": "Alpine"
+"r": 0,
+"pat": "East Riverside Drive Omak"
 },
 {
 "id": 73,
 "k": "48.4140,-119.5270",
-"name": "Carl Precht Memorial RV Park",
+"name": "Eastside Park Omak",
 "lat": 48.414,
 "lng": -119.527,
-"r": 60000,
-"pat": "Carl.*Precht"
+"r": 0,
+"pat": "Eastside Park Omak"
 },
 {
 "id": 75,
 "k": "48.5560,-109.6880",
-"name": "Bear Paw Veterinary Services",
+"name": "Bear Paw Veterinary",
 "lat": 48.556,
 "lng": -109.688,
-"r": 40000,
-"pat": "Bear.*Paw"
+"r": 0,
+"pat": "Bear Paw Veterinary"
 },
 {
 "id": 76,
@@ -473,187 +356,142 @@
 "name": "Hansen Family Campground",
 "lat": 48.556,
 "lng": -109.688,
-"r": 60000,
-"pat": "Hansen.*Family"
+"r": 0,
+"pat": "Hansen Family Campground"
 },
 {
 "id": 78,
 "k": "48.7790,-104.5600",
-"name": "Plentywood Veterinary Clinic",
+"name": "Highway 16 Plentywood",
 "lat": 48.779,
 "lng": -104.56,
-"r": 40000,
-"pat": "Plentywood"
+"r": 0,
+"pat": "Highway 16 Plentywood"
 },
 {
 "id": 79,
 "k": "48.7790,-104.5600",
-"name": "Bolster Dam Campground",
+"name": "Bolster Dam",
 "lat": 48.779,
 "lng": -104.56,
-"r": 60000,
-"pat": "Bolster.*Dam"
+"r": 0,
+"pat": "Bolster Dam"
 },
 {
 "id": 81,
 "k": "38.3210,-75.2220",
-"name": "Assateague Island National Seashore Campground",
+"name": "Oceanside Campground Assateague",
 "lat": 38.321,
 "lng": -75.222,
-"r": 60000,
-"pat": "Assateague.*Island"
-},
-{
-"id": 82,
-"k": "38.3210,-75.2220",
-"name": "Assateague State Park",
-"lat": 38.321,
-"lng": -75.222,
-"r": 60000,
-"pat": "Assateague"
+"r": 0,
+"pat": "Oceanside Campground Assateague"
 },
 {
 "id": 84,
 "k": "35.6440,-101.5840",
-"name": "Sanford-Yake Campground (Lake Meredith NRA)",
+"name": "Sanford-Yake",
 "lat": 35.644,
 "lng": -101.584,
-"r": 60000,
-"pat": "Sanford.*Yake"
+"r": 0,
+"pat": "Sanford-Yake"
 },
 {
 "id": 85,
 "k": "35.6440,-101.5840",
-"name": "Fritch Fortress Campground (Lake Meredith NRA)",
+"name": "Fritch Fortress",
 "lat": 35.644,
 "lng": -101.584,
-"r": 60000,
-"pat": "Fritch.*Fortress"
+"r": 0,
+"pat": "Fritch Fortress"
 },
 {
 "id": 87,
 "k": "33.2550,-107.2290",
-"name": "Cedar Cove RV Park",
+"name": "Cedar Cove",
 "lat": 33.255,
 "lng": -107.229,
-"r": 60000,
-"pat": "Cedar.*Cove"
+"r": 0,
+"pat": "Cedar Cove"
 },
 {
 "id": 88,
 "k": "33.2550,-107.2290",
-"name": "Elephant Butte Lake State Park",
+"name": "Elephant Butte Lake State Park Visitor Center",
 "lat": 33.255,
 "lng": -107.229,
-"r": 60000,
-"pat": "Elephant.*Butte"
-},
-{
-"id": 90,
-"k": "33.6670,-114.2400",
-"name": "La Posa Long Term Visitor Area (BLM)",
-"lat": 33.667,
-"lng": -114.24,
-"r": 60000,
-"pat": "La.*Posa"
+"r": 0,
+"pat": "Elephant Butte Lake State Park Visitor Center"
 },
 {
 "id": 91,
 "k": "33.6670,-114.2400",
-"name": "Road Runner BLM Camping Area (Milepost 99)",
+"name": "Road Runner",
 "lat": 33.667,
 "lng": -114.24,
-"r": 60000,
-"pat": "Road.*Runner"
+"r": 0,
+"pat": "Road Runner"
 },
 {
 "id": 93,
 "k": "37.6200,-112.1700",
-"name": "North Campground (Bryce Canyon National Park)",
+"name": "North Campground",
 "lat": 37.62,
 "lng": -112.17,
-"r": 60000,
-"pat": "North"
+"r": 0,
+"pat": "North Campground"
 },
 {
 "id": 94,
 "k": "37.6200,-112.1700",
-"name": "Sunset Campground (Bryce Canyon National Park)",
+"name": "Sunset Campground",
 "lat": 37.62,
 "lng": -112.17,
-"r": 60000,
-"pat": "Sunset"
-},
-{
-"id": 95,
-"k": "37.6200,-112.1700",
-"name": "Ruby's Inn RV Park & Campground",
-"lat": 37.62,
-"lng": -112.17,
-"r": 60000,
-"pat": "Ruby"
-},
-{
-"id": 96,
-"k": "37.6200,-112.1700",
-"name": "Bryce Canyon Pines Campground",
-"lat": 37.62,
-"lng": -112.17,
-"r": 60000,
-"pat": "Bryce.*Canyon"
-},
-{
-"id": 98,
-"k": "37.1300,-110.2190",
-"name": "The View Campground",
-"lat": 37.13,
-"lng": -110.219,
-"r": 60000,
-"pat": "View"
-},
-{
-"id": 99,
-"k": "37.1300,-110.2190",
-"name": "Goulding's RV & Campground",
-"lat": 37.13,
-"lng": -110.219,
-"r": 60000,
-"pat": "Gould"
-},
-{
-"id": 100,
-"k": "37.1300,-110.2190",
-"name": "Monument Valley KOA Journey",
-"lat": 37.13,
-"lng": -110.219,
-"r": 60000,
-"pat": "Monument.*Valley"
+"r": 0,
+"pat": "Sunset Campground"
 },
 {
 "id": 102,
 "k": "45.6390,-111.1710",
-"name": "Bozeman Campground & RV Park",
+"name": "Bozeman Campground",
 "lat": 45.639,
 "lng": -111.171,
-"r": 60000,
-"pat": "Bozeman"
+"r": 0,
+"pat": "Bozeman Campground"
 },
 {
 "id": 103,
 "k": "45.6390,-111.1710",
-"name": "Chisholm & Hood Creek Campgrounds, Hyalite Reservoir",
+"name": "Hood Creek Campground",
 "lat": 45.639,
 "lng": -111.171,
-"r": 60000,
-"pat": "Chisholm.*Hood"
+"r": 0,
+"pat": "Hood Creek Campground"
 },
 {
-"id": 999,
-"k": "36.3150,-106.4580",
-"name": "Ghost Ranch",
-"lat": 36.315,
-"lng": -106.458,
-"r": 20000,
-"pat": "Ghost Ranch"
+"id": 1103,
+"k": "45.6390,-111.1710",
+"name": "Chisholm Campground",
+"lat": 45.639,
+"lng": -111.171,
+"r": 0,
+"pat": ""
+},
+{
+"id": 1088,
+"k": "33.2550,-107.2290",
+"name": "Elephant Butte Lake State Park",
+"lat": 33.255,
+"lng": -107.229,
+"r": 0,
+"pat": ""
+},
+{
+"id": 1006,
+"k": "43.0560,-89.3880",
+"name": "2015 Linden Drive Madison",
+"lat": 43.056,
+"lng": -89.388,
+"r": 0,
+"pat": ""
 }
 ]
