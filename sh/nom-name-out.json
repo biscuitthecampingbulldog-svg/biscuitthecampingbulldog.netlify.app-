@@ -1,0 +1,3772 @@
+{
+"0": {
+"nom": [],
+"pho": [
+{
+"name": "San Juan Health and Wellness Center",
+"lat": 36.727277,
+"lon": -108.2120228,
+"k": "amenity",
+"v": "clinic",
+"street": "West Animas Street",
+"hn": null,
+"city": "Farmington",
+"state": "New Mexico"
+}
+]
+},
+"1": {
+"nom": [],
+"pho": []
+},
+"3": {
+"nom": [],
+"pho": [
+{
+"name": "Hospital Drive",
+"lat": 31.9768056,
+"lon": -83.7812659,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Cordele",
+"state": "Georgia"
+},
+{
+"name": "Crisp Regional Hospital",
+"lat": 31.9776104,
+"lon": -83.7812683,
+"k": "amenity",
+"v": "hospital",
+"street": "North 7th Street",
+"hn": "902",
+"city": "Cordele",
+"state": "Georgia"
+},
+{
+"name": "Leesburg Animal Hospital",
+"lat": 31.7222284,
+"lon": -84.1728639,
+"k": "amenity",
+"v": "animal_shelter",
+"street": "Walnut Street",
+"hn": null,
+"city": "Leesburg",
+"state": "Georgia"
+},
+{
+"name": "Thomasville Animal Hospital",
+"lat": 30.835801,
+"lon": -83.9568518,
+"k": "amenity",
+"v": "veterinary",
+"street": "Smith Avenue",
+"hn": "1103",
+"city": "Thomasville",
+"state": "Georgia"
+},
+{
+"name": "Northside Animal Hospital",
+"lat": 32.5194645,
+"lon": -84.9659928,
+"k": "amenity",
+"v": "veterinary",
+"street": "Veterans Parkway",
+"hn": "5377",
+"city": "Columbus",
+"state": "Georgia"
+},
+{
+"name": "Northside Animal Hospital & Urgent Care",
+"lat": 30.8797282,
+"lon": -83.299611,
+"k": "amenity",
+"v": "veterinary",
+"street": "Club Villas Drive",
+"hn": null,
+"city": "Valdosta",
+"state": "Georgia"
+}
+]
+},
+"4": {
+"nom": [],
+"pho": [
+{
+"name": "Carroll County Animal Hospital",
+"lat": 33.6049971,
+"lon": -85.1034801,
+"k": "amenity",
+"v": "veterinary",
+"street": "Columbia Drive",
+"hn": null,
+"city": "Carrollton",
+"state": "Georgia"
+},
+{
+"name": "Town and County Animal Hospital PC",
+"lat": 34.7878901,
+"lon": -86.9725089,
+"k": "amenity",
+"v": "veterinary",
+"street": "Jefferson Street South",
+"hn": "1642",
+"city": "Athens",
+"state": "AL"
+},
+{
+"name": "Tri-County Small Animal Hospital",
+"lat": 36.024562,
+"lon": -84.3145592,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Tri County Boulevard",
+"hn": "1054",
+"city": "Oliver Springs",
+"state": "TN"
+},
+{
+"name": "Country Animal Hospital",
+"lat": 43.8230915,
+"lon": -72.5960576,
+"k": "amenity",
+"v": "veterinary",
+"street": "Vermont Route 107",
+"hn": "1533",
+"city": "Bethel",
+"state": "VT"
+},
+{
+"name": "Country Court Animal Hospital",
+"lat": 42.1381501,
+"lon": -87.961312,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Dundee Road",
+"hn": "125",
+"city": "Buffalo Grove",
+"state": "IL"
+},
+{
+"name": "Mayo Town & Country Animal Hospital",
+"lat": 30.0527898,
+"lon": -83.1606405,
+"k": "amenity",
+"v": "veterinary",
+"street": "E Main Street",
+"hn": "974",
+"city": "Mayo",
+"state": "FL"
+}
+]
+},
+"6": {
+"nom": [],
+"pho": [
+{
+"name": "Isthmus Veterinary Care - Marc Siegel, DVM",
+"lat": 43.0947156,
+"lon": -89.3641012,
+"k": "amenity",
+"v": "veterinary",
+"street": "Fordem Avenue",
+"hn": "1730",
+"city": "Madison",
+"state": "WI"
+},
+{
+"name": "Community Care Veterinary Clinic",
+"lat": 43.0935896,
+"lon": -89.3438729,
+"k": "amenity",
+"v": "veterinary",
+"street": "Atwood Avenue",
+"hn": "2733",
+"city": "Madison",
+"state": "WI"
+},
+{
+"name": "Odyssey Veterinary Care",
+"lat": 43.014251,
+"lon": -89.430891,
+"k": "amenity",
+"v": "veterinary",
+"street": "Brendan Avenue",
+"hn": null,
+"city": "Fitchburg",
+"state": "Wisconsin"
+},
+{
+"name": "Brook-Falls Veterinary Hospital & Exotic Care, Inc.",
+"lat": 43.1051724,
+"lon": -88.09647,
+"k": "amenity",
+"v": "veterinary",
+"street": "Lisbon Road",
+"hn": "N48W14850",
+"city": "Menomonee Falls",
+"state": "WI"
+},
+{
+"name": "Oak Creek Veterinary Care",
+"lat": 42.8990041,
+"lon": -87.9110789,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Howell Avenue",
+"hn": "8000",
+"city": "Oak Creek",
+"state": "WI"
+},
+{
+"name": "UW Health Union Corners Urgent Care",
+"lat": 43.0983692,
+"lon": -89.3503234,
+"k": "amenity",
+"v": "clinic",
+"street": "East Washington Avenue",
+"hn": null,
+"city": "Madison",
+"state": "Wisconsin"
+}
+]
+},
+"7": {
+"nom": [],
+"pho": [
+{
+"name": "Veterinary Emergency Group",
+"lat": 43.0610049,
+"lon": -89.5120639,
+"k": "amenity",
+"v": "veterinary",
+"street": "Mineral Point Road",
+"hn": null,
+"city": "Madison",
+"state": "Wisconsin"
+},
+{
+"name": "VEG Veterinary Emergency Group",
+"lat": 40.5498342,
+"lon": -111.8913358,
+"k": "amenity",
+"v": "veterinary",
+"street": "S State Street",
+"hn": "11084",
+"city": "Sandy",
+"state": "UT"
+},
+{
+"name": "VEG - Veterinary Emergency Group",
+"lat": 32.6956039,
+"lon": -97.0232363,
+"k": "amenity",
+"v": "veterinary",
+"street": "South State Highway 161",
+"hn": null,
+"city": "Grand Prairie",
+"state": "Texas"
+},
+{
+"name": "Veterinary Emergency Group (VEG)",
+"lat": 40.7537294,
+"lon": -74.0294729,
+"k": "amenity",
+"v": "veterinary",
+"street": "14th Street",
+"hn": null,
+"city": "Hoboken",
+"state": "New Jersey"
+},
+{
+"name": "VEG",
+"lat": 35.1470886,
+"lon": -80.8319438,
+"k": "amenity",
+"v": "veterinary",
+"street": "Sharon Road",
+"hn": "4716",
+"city": "Charlotte",
+"state": "NC"
+},
+{
+"name": "VEG",
+"lat": 40.7437441,
+"lon": -73.9924157,
+"k": "amenity",
+"v": "veterinary",
+"street": "6th Avenue",
+"hn": "735",
+"city": "New York",
+"state": "New York"
+}
+]
+},
+"9": {
+"nom": [],
+"pho": [
+{
+"name": "Geneva Lakes Animal Hospital",
+"lat": 42.5306554,
+"lon": -88.5843071,
+"k": "amenity",
+"v": "veterinary",
+"street": "Ridge Road",
+"hn": "100",
+"city": "Walworth",
+"state": "WI"
+}
+]
+},
+"10": {
+"nom": [
+{
+"name": "Lake Geneva Veterinary Clinic",
+"disp": "Lake Geneva Veterinary Clinic, State Highway 120, Town of Linn, Walworth County, Wisconsin, United States",
+"lat": "42.5332141",
+"lon": "-88.4419216",
+"cat": "amenity",
+"type": "veterinary",
+"addr": {
+"amenity": "Lake Geneva Veterinary Clinic",
+"road": "State Highway 120",
+"city": "Town of Linn",
+"county": "Walworth County",
+"state": "Wisconsin",
+"ISO3166-2-lvl4": "US-WI",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Lake Geneva Veterinary Clinic",
+"lat": 42.5332141,
+"lon": -88.4419216,
+"k": "amenity",
+"v": "veterinary",
+"street": "State Highway 120",
+"hn": null,
+"city": "Town of Linn",
+"state": "Wisconsin"
+}
+]
+},
+"12": {
+"nom": [],
+"pho": [
+{
+"name": "BrodHead Vet Service",
+"lat": 42.586991,
+"lon": -89.4195846,
+"k": "landuse",
+"v": "commercial",
+"street": null,
+"hn": null,
+"city": "Town of Spring Grove",
+"state": "Wisconsin"
+},
+{
+"name": "Northwood Country Market",
+"lat": 43.9383063,
+"lon": -90.8242991,
+"k": "shop",
+"v": "supermarket",
+"street": "West Wisconsin Street",
+"hn": "1003",
+"city": "Sparta",
+"state": "WI"
+},
+{
+"name": "Northwoods Drive",
+"lat": 43.9844741,
+"lon": -92.0575362,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Saint Charles",
+"state": "Minnesota"
+},
+{
+"name": "Northwoods Road",
+"lat": 43.9882439,
+"lon": -92.0596394,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Saint Charles",
+"state": "Minnesota"
+},
+{
+"name": "Northwood Drive",
+"lat": 43.983956,
+"lon": -91.6786131,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Wilson Township",
+"state": "Minnesota"
+},
+{
+"name": "Northwood Court",
+"lat": 44.937314,
+"lon": -91.2829205,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Town of Lafayette",
+"state": "Wisconsin"
+}
+]
+},
+"13": {
+"nom": [],
+"pho": [
+{
+"name": "Pet Care Clinic of the High Country",
+"lat": 36.2019514,
+"lon": -81.6815588,
+"k": "amenity",
+"v": "veterinary",
+"street": "NC Highway 105",
+"hn": "1614",
+"city": "Boone",
+"state": "North Carolina"
+},
+{
+"name": "Jollyes Pet Clinic",
+"lat": 52.5287908,
+"lon": -2.029146,
+"k": "amenity",
+"v": "veterinary",
+"street": "Black Country Park",
+"hn": null,
+"city": "Sandwell",
+"state": "England"
+},
+{
+"name": "Purple Pups Pet Clinic and Salon - TRCC Branch",
+"lat": 14.678053,
+"lon": 121.0922847,
+"k": "amenity",
+"v": "veterinary",
+"street": "Solomon Street",
+"hn": null,
+"city": "Quezon City",
+"state": "Metro Manila"
+}
+]
+},
+"14": {
+"nom": [],
+"pho": [
+{
+"name": "Black River State Forest Campground",
+"lat": 46.1168588,
+"lon": -85.3635953,
+"k": "tourism",
+"v": "camp_site",
+"street": "Peters Creek Road",
+"hn": null,
+"city": "Garfield Township",
+"state": "Michigan"
+},
+{
+"name": "Aspen Campground - East Fork Black River",
+"lat": 33.8071737,
+"lon": -109.3145812,
+"k": "tourism",
+"v": "camp_site",
+"street": "Forest Road 276",
+"hn": null,
+"city": null,
+"state": "Arizona"
+},
+{
+"name": "Deer Creek (East Fork - Black River) Campground",
+"lat": 33.8034857,
+"lon": -109.3200887,
+"k": "tourism",
+"v": "camp_site",
+"street": "Forest Road 276",
+"hn": null,
+"city": null,
+"state": "Arizona"
+}
+]
+},
+"16": {
+"nom": [],
+"pho": [
+{
+"name": "Pine Ridge Veterinary Clinic",
+"lat": 43.9636923,
+"lon": -78.1785414,
+"k": "amenity",
+"v": "veterinary",
+"street": "Ontario Street",
+"hn": "483",
+"city": "Cobourg",
+"state": "Ontario"
+},
+{
+"name": "Bluffs Veterinary Clinic",
+"lat": 41.1776709,
+"lon": -104.0781766,
+"k": "amenity",
+"v": "veterinary",
+"street": "West 7th Street",
+"hn": "722",
+"city": "Pine Bluffs",
+"state": "WY"
+},
+{
+"name": "Island Veterinary Clinic",
+"lat": -29.0410931,
+"lon": 167.9659461,
+"k": "amenity",
+"v": "veterinary",
+"street": "Cascade Road",
+"hn": "3",
+"city": "Burnt Pine",
+"state": "Norfolk Island"
+},
+{
+"name": "Avoca Veterinary clinic",
+"lat": 41.4760851,
+"lon": -95.3421315,
+"k": "building",
+"v": "yes",
+"street": "South Pine Street",
+"hn": null,
+"city": "Avoca",
+"state": "Iowa"
+},
+{
+"name": "McLendon Veterinary Clinic",
+"lat": 33.2056859,
+"lon": -87.5166803,
+"k": "amenity",
+"v": "veterinary",
+"street": "University Boulevard East",
+"hn": "1525",
+"city": "Tuscaloosa",
+"state": "AL"
+},
+{
+"name": "Pines Veterinary Clinic & Pet Grooming Center",
+"lat": 16.3891063,
+"lon": 120.601039,
+"k": "shop",
+"v": "pet_grooming",
+"street": "Kennon Road",
+"hn": null,
+"city": "Baguio",
+"state": "Cordillera Administrative Region"
+}
+]
+},
+"17": {
+"nom": [],
+"pho": [
+{
+"name": "Holiday Inn Express",
+"lat": 43.5778683,
+"lon": -89.7774655,
+"k": "tourism",
+"v": "hotel",
+"street": "Wisconsin Dells Parkway South",
+"hn": "1033",
+"city": "Lake Delton",
+"state": "WI"
+}
+]
+},
+"19": {
+"nom": [],
+"pho": [
+{
+"name": "Animal Medical Center",
+"lat": 32.2746671,
+"lon": -90.1972248,
+"k": "shop",
+"v": "pet",
+"street": "I- 20 Frontage Road",
+"hn": null,
+"city": "Jackson",
+"state": "Mississippi"
+},
+{
+"name": "Animal Medical Center",
+"lat": 31.3245592,
+"lon": -89.3416021,
+"k": "amenity",
+"v": "veterinary",
+"street": "Hardy Street",
+"hn": "3422",
+"city": "Hattiesburg",
+"state": "MS"
+},
+{
+"name": "Animal Medical Center",
+"lat": 33.4541265,
+"lon": -88.8148915,
+"k": "amenity",
+"v": "veterinary",
+"street": "MS 12",
+"hn": "113",
+"city": "Starkville",
+"state": "MS"
+},
+{
+"name": "Animal Medical Center",
+"lat": 37.3466136,
+"lon": -92.9307603,
+"k": "amenity",
+"v": "veterinary",
+"street": "Jump Road",
+"hn": null,
+"city": null,
+"state": "Missouri"
+},
+{
+"name": "Animal Medical Center of Senatobia",
+"lat": 34.6199445,
+"lon": -89.9963291,
+"k": "building",
+"v": "commercial",
+"street": "Westwood Drive",
+"hn": null,
+"city": "Senatobia",
+"state": "MS"
+},
+{
+"name": "Animal Medical Center Of Panola County",
+"lat": 32.145477,
+"lon": -94.3710318,
+"k": "amenity",
+"v": "veterinary",
+"street": "TX-315",
+"hn": "1092",
+"city": "Carthage",
+"state": "TX"
+}
+]
+},
+"20": {
+"nom": [],
+"pho": [
+{
+"name": "Mineola Civic Center and RV Park",
+"lat": 32.6745222,
+"lon": -95.4800351,
+"k": "leisure",
+"v": "park",
+"street": "North Newsom Street",
+"hn": "1150",
+"city": "Mineola",
+"state": "TX"
+},
+{
+"name": "Mineola Civic Center and RV Park",
+"lat": 32.6745222,
+"lon": -95.4800351,
+"k": "tourism",
+"v": "caravan_site",
+"street": "North Newsom Street",
+"hn": "1150",
+"city": "Mineola",
+"state": "TX"
+},
+{
+"name": "Lincoln Park Community Center",
+"lat": 42.2338143,
+"lon": -83.1933258,
+"k": "amenity",
+"v": "community_centre",
+"street": "Dix Highway",
+"hn": "3525",
+"city": "Lincoln Park",
+"state": "MI"
+},
+{
+"name": "Lincoln Savings Bank",
+"lat": 41.5602509,
+"lon": -93.7834711,
+"k": "amenity",
+"v": "bank",
+"street": "Mills Civic Parkway",
+"hn": "5545",
+"city": "West Des Moines",
+"state": "Iowa"
+},
+{
+"name": "Livingston Civic Center",
+"lat": 45.6550946,
+"lon": -110.5565895,
+"k": "building",
+"v": "yes",
+"street": "River Drive",
+"hn": null,
+"city": "Livingston",
+"state": "Montana"
+},
+{
+"name": "Iberville Parish Civic Center",
+"lat": 30.2632506,
+"lon": -91.2459412,
+"k": "building",
+"v": "public",
+"street": "River West Drive",
+"hn": null,
+"city": null,
+"state": "LA"
+}
+]
+},
+"22": {
+"nom": [],
+"pho": [
+{
+"name": "Smith Animal Hospital",
+"lat": 34.9694199,
+"lon": -81.9525478,
+"k": "amenity",
+"v": "veterinary",
+"street": "Asheville Highway",
+"hn": "1080",
+"city": "Spartanburg",
+"state": "SC"
+},
+{
+"name": "Smith Mountain Lake Animal Hospital",
+"lat": 37.1633093,
+"lon": -79.6418997,
+"k": "amenity",
+"v": "veterinary",
+"street": "Moneta Road",
+"hn": "15029",
+"city": "Moneta",
+"state": "VA"
+},
+{
+"name": "Lort Smith Animal Hospital",
+"lat": -37.8000874,
+"lon": 144.9531533,
+"k": "amenity",
+"v": "veterinary",
+"street": "Villiers Street",
+"hn": "24-34",
+"city": "Melbourne",
+"state": "VIC"
+},
+{
+"name": "Thomasville Animal Hospital",
+"lat": 30.835801,
+"lon": -83.9568518,
+"k": "amenity",
+"v": "veterinary",
+"street": "Smith Avenue",
+"hn": "1103",
+"city": "Thomasville",
+"state": "Georgia"
+},
+{
+"name": "Tyler Animal Emergency Hospital",
+"lat": 32.303943,
+"lon": -95.3161487,
+"k": "amenity",
+"v": "veterinary",
+"street": "Caperton Boulevard",
+"hn": null,
+"city": "Tyler",
+"state": "Texas"
+},
+{
+"name": "Downtown Greensboro Animal Hospital",
+"lat": 36.0788618,
+"lon": -79.7906024,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Smith Street",
+"hn": "120",
+"city": "Greensboro",
+"state": "NC"
+}
+]
+},
+"23": {
+"nom": [],
+"pho": [
+{
+"name": "Holiday Inn Express",
+"lat": 33.4555706,
+"lon": -88.8151832,
+"k": "tourism",
+"v": "hotel",
+"street": "East Wood Street",
+"hn": null,
+"city": "Starkville",
+"state": "Mississippi"
+},
+{
+"name": "KOA Holiday",
+"lat": 30.4865341,
+"lon": -89.1054529,
+"k": "tourism",
+"v": "caravan_site",
+"street": "US 49",
+"hn": "14031",
+"city": "Gulfport",
+"state": "MS"
+},
+{
+"name": "KOA Holiday",
+"lat": 30.3956991,
+"lon": -87.4530173,
+"k": "tourism",
+"v": "caravan_site",
+"street": "County Road 99",
+"hn": "11650",
+"city": "Lillian",
+"state": "AL"
+},
+{
+"name": "Philadelphia South / Clarksboro KOA Holiday",
+"lat": 39.8065836,
+"lon": -75.2381304,
+"k": "landuse",
+"v": "recreation_ground",
+"street": null,
+"hn": null,
+"city": "East Greenwich Township",
+"state": "New Jersey"
+},
+{
+"name": "Baton Rouge KOA Holiday",
+"lat": 30.4474299,
+"lon": -90.9622766,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Vincent Road",
+"hn": "7628",
+"city": "Denham Springs",
+"state": "LA"
+},
+{
+"name": "Grayville KOA Holiday",
+"lat": 38.2431958,
+"lon": -88.0030707,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Koehler Street",
+"hn": null,
+"city": "Grayville",
+"state": "Illinois"
+}
+]
+},
+"25": {
+"nom": [],
+"pho": [
+{
+"name": "Good Hands Veterinary Hospital",
+"lat": 33.9095596,
+"lon": -83.4555682,
+"k": "amenity",
+"v": "veterinary",
+"street": "Daniells Bridge Road",
+"hn": null,
+"city": null,
+"state": "Georgia"
+},
+{
+"name": "Good Shepherd Veterinary Hospital",
+"lat": 40.694421,
+"lon": -80.0455661,
+"k": "amenity",
+"v": "veterinary",
+"street": "Fox Trot Drive",
+"hn": null,
+"city": "Adams Township",
+"state": "Pennsylvania"
+},
+{
+"name": "Good Samaritan Veterinary Hospital",
+"lat": 37.713002,
+"lon": -122.1390896,
+"k": "amenity",
+"v": "veterinary",
+"street": "East 14th Street",
+"hn": null,
+"city": "San Leandro",
+"state": "California"
+},
+{
+"name": "Good Samaritan Veterinary Hospital",
+"lat": 37.7130528,
+"lon": -122.1390448,
+"k": "building",
+"v": "yes",
+"street": "East 14th Street",
+"hn": "14100",
+"city": "San Leandro",
+"state": "California"
+},
+{
+"name": "Good Hope Hospital",
+"lat": 52.5680065,
+"lon": -1.8116768,
+"k": "amenity",
+"v": "hospital",
+"street": "Rectory Road",
+"hn": null,
+"city": "Sutton Coldfield",
+"state": "England"
+},
+{
+"name": "Port Hope Veterinary Hospital",
+"lat": 43.9481329,
+"lon": -78.289335,
+"k": "amenity",
+"v": "veterinary",
+"street": "Peter Street",
+"hn": "25",
+"city": "Port Hope",
+"state": "Ontario"
+}
+]
+},
+"26": {
+"nom": [],
+"pho": []
+},
+"28": {
+"nom": [],
+"pho": [
+{
+"name": "Dodge City Veterinary Hospital",
+"lat": 30.4852244,
+"lon": -90.9429137,
+"k": "amenity",
+"v": "veterinary",
+"street": "Centerville Street Northeast",
+"hn": null,
+"city": "Denham Springs",
+"state": "Louisiana"
+},
+{
+"name": "Crescent City Veterinary Hospital",
+"lat": 29.917085,
+"lon": -90.1164718,
+"k": "amenity",
+"v": "veterinary",
+"street": "Jefferson Avenue",
+"hn": "524",
+"city": "New Orleans",
+"state": "LA"
+},
+{
+"name": "Live Oak Veterinary Hospital",
+"lat": 37.115386,
+"lon": -121.6377599,
+"k": "amenity",
+"v": "veterinary",
+"street": "Vineyard Boulevard",
+"hn": "16025",
+"city": "Morgan Hill",
+"state": "CA"
+},
+{
+"name": "Canal Street Veterinary Hospital",
+"lat": 29.9738855,
+"lon": -90.1001934,
+"k": "amenity",
+"v": "veterinary",
+"street": "Canal Street",
+"hn": "4022",
+"city": "New Orleans",
+"state": "Louisiana"
+},
+{
+"name": "Ochsner St. Mary Hospital",
+"lat": 29.7086244,
+"lon": -91.2009357,
+"k": "amenity",
+"v": "hospital",
+"street": "Marguerite Street",
+"hn": "1125",
+"city": "Morgan City",
+"state": "Louisiana"
+},
+{
+"name": "Bayou City Veterinary Hospital",
+"lat": 29.7708217,
+"lon": -95.4086625,
+"k": "amenity",
+"v": "veterinary",
+"street": "Washington Avenue",
+"hn": "4720",
+"city": "Houston",
+"state": "TX"
+}
+]
+},
+"29": {
+"nom": [],
+"pho": [
+{
+"name": "Trails End Campground",
+"lat": 41.3820718,
+"lon": -74.9390643,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Shohola Parkway South",
+"hn": null,
+"city": "Shohola Township",
+"state": "Pennsylvania"
+}
+]
+},
+"31": {
+"nom": [
+{
+"name": "Comal Pet Hospital & Resort",
+"disp": "Comal Pet Hospital & Resort, Interstate 35 North, Rhine Terrace, New Braunfels, Comal County, Texas, 78130, United States",
+"lat": "29.7016116",
+"lon": "-98.0914402",
+"cat": "amenity",
+"type": "animal_boarding",
+"addr": {
+"amenity": "Comal Pet Hospital & Resort",
+"road": "Interstate 35 North",
+"hamlet": "Rhine Terrace",
+"city": "New Braunfels",
+"county": "Comal County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78130",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Comal Pet Hospital & Resort",
+"lat": 29.7016116,
+"lon": -98.0914402,
+"k": "amenity",
+"v": "animal_boarding",
+"street": "Interstate 35 North",
+"hn": null,
+"city": "New Braunfels",
+"state": "Texas"
+}
+]
+},
+"32": {
+"nom": [],
+"pho": [
+{
+"name": "Dallas Animal Urgent Care",
+"lat": 32.9240084,
+"lon": -96.8061331,
+"k": "amenity",
+"v": "veterinary",
+"street": "Preston Road",
+"hn": "12835",
+"city": "Dallas",
+"state": "TX"
+},
+{
+"name": "Northside Animal Hospital & Urgent Care",
+"lat": 30.8797282,
+"lon": -83.299611,
+"k": "amenity",
+"v": "veterinary",
+"street": "Club Villas Drive",
+"hn": null,
+"city": "Valdosta",
+"state": "Georgia"
+},
+{
+"name": "Livewell Animal Urgent Care",
+"lat": 35.2127958,
+"lon": -80.8570013,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Kingston Avenue",
+"hn": "134",
+"city": "Charlotte",
+"state": "NC"
+},
+{
+"name": "Arrow Animal Urgent Care",
+"lat": 47.4416221,
+"lon": -122.223407,
+"k": "amenity",
+"v": "veterinary",
+"street": "Lind Avenue Southwest",
+"hn": "4208",
+"city": "Renton",
+"state": "WA"
+},
+{
+"name": "Livewell Animal Urgent Care",
+"lat": 40.3589132,
+"lon": -111.7689388,
+"k": "amenity",
+"v": "veterinary",
+"street": "South North County Boulevard",
+"hn": "425",
+"city": "Pleasant Grove",
+"state": "UT"
+},
+{
+"name": "Tulsa Animal Urgent Care",
+"lat": 36.074717,
+"lon": -95.8680908,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Mingo Road East",
+"hn": "6119",
+"city": "Tulsa",
+"state": "Oklahoma"
+}
+]
+},
+"33": {
+"nom": [
+{
+"name": "Hyatt Hill Country Resort",
+"disp": "Hyatt Hill Country Resort, Hyatt Resort Drive, Westover Hills, San Antonio, Bexar County, Texas, 78251, United States",
+"lat": "29.4614991",
+"lon": "-98.6817656",
+"cat": "leisure",
+"type": "resort",
+"addr": {
+"leisure": "Hyatt Hill Country Resort",
+"road": "Hyatt Resort Drive",
+"suburb": "Westover Hills",
+"city": "San Antonio",
+"county": "Bexar County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78251",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Hyatt Regency Hill Country Resort and Spa",
+"disp": "Hyatt Regency Hill Country Resort and Spa, 9800, Hyatt Resort Drive, Westover Hills, San Antonio, Bexar County, Texas, 78251, United States",
+"lat": "29.4612112",
+"lon": "-98.6814886",
+"cat": "leisure",
+"type": "resort",
+"addr": {
+"leisure": "Hyatt Regency Hill Country Resort and Spa",
+"house_number": "9800",
+"road": "Hyatt Resort Drive",
+"suburb": "Westover Hills",
+"city": "San Antonio",
+"county": "Bexar County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78251",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Hill Country RV & Cottage Resort",
+"disp": "Hill Country RV & Cottage Resort, 131, South Ruekle Road, New Braunfels, Comal County, Texas, 78130, United States",
+"lat": "29.6724446",
+"lon": "-98.1510015",
+"cat": "tourism",
+"type": "caravan_site",
+"addr": {
+"tourism": "Hill Country RV & Cottage Resort",
+"house_number": "131",
+"road": "South Ruekle Road",
+"city": "New Braunfels",
+"county": "Comal County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78130",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Holiday Inn Club Vacations Hill Country Resort",
+"disp": "Holiday Inn Club Vacations Hill Country Resort, 17545, FM 306, Comal County, Texas, 78133, United States",
+"lat": "29.9077076",
+"lon": "-98.2124615",
+"cat": "leisure",
+"type": "resort",
+"addr": {
+"leisure": "Holiday Inn Club Vacations Hill Country Resort",
+"house_number": "17545",
+"road": "FM 306",
+"county": "Comal County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78133",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "JW Marriott San Antonio Hill Country Resort & Spa",
+"disp": "JW Marriott San Antonio Hill Country Resort & Spa, Resort Parkway, Bexar County, Texas, 78261, United States",
+"lat": "29.6669717",
+"lon": "-98.4008109",
+"cat": "tourism",
+"type": "hotel",
+"addr": {
+"tourism": "JW Marriott San Antonio Hill Country Resort & Spa",
+"road": "Resort Parkway",
+"county": "Bexar County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78261",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Holiday Inn Club Vacations Hill Country Resort - Ambassador Section",
+"disp": "Holiday Inn Club Vacations Hill Country Resort - Ambassador Section, 559, Nottingham, Comal County, Texas, 78133, United States",
+"lat": "29.9131596",
+"lon": "-98.2127863",
+"cat": "leisure",
+"type": "resort",
+"addr": {
+"leisure": "Holiday Inn Club Vacations Hill Country Resort - Ambassador Section",
+"house_number": "559",
+"road": "Nottingham",
+"county": "Comal County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "78133",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "JW Marriott San Antonio Hill Country Resort & Spa",
+"lat": 29.6669717,
+"lon": -98.4008109,
+"k": "tourism",
+"v": "hotel",
+"street": "Resort Parkway",
+"hn": null,
+"city": null,
+"state": "Texas"
+},
+{
+"name": "Hill Country RV & Cottage Resort",
+"lat": 29.6724446,
+"lon": -98.1510015,
+"k": "tourism",
+"v": "caravan_site",
+"street": "South Ruekle Road",
+"hn": "131",
+"city": "New Braunfels",
+"state": "TX"
+},
+{
+"name": "Hyatt Hill Country Resort",
+"lat": 29.4614991,
+"lon": -98.6817656,
+"k": "leisure",
+"v": "resort",
+"street": "Hyatt Resort Drive",
+"hn": null,
+"city": "San Antonio",
+"state": "Texas"
+},
+{
+"name": "Holiday Inn Club Vacations Hill Country Resort",
+"lat": 29.9077076,
+"lon": -98.2124615,
+"k": "leisure",
+"v": "resort",
+"street": "FM 306",
+"hn": "17545",
+"city": "Canyon Lake",
+"state": "TX"
+},
+{
+"name": "Holiday Inn Club Vacations Hill Country Resort - Presidential Section",
+"lat": 29.9114818,
+"lon": -98.2117335,
+"k": "leisure",
+"v": "resort",
+"street": "April Drive",
+"hn": "549",
+"city": "Canyon Lake",
+"state": "TX"
+},
+{
+"name": "Holiday Inn Club Vacations Hill Country Resort - Ambassador Section",
+"lat": 29.9131596,
+"lon": -98.2127863,
+"k": "leisure",
+"v": "resort",
+"street": "Nottingham",
+"hn": "559",
+"city": "Canyon Lake",
+"state": "TX"
+}
+]
+},
+"35": {
+"nom": [],
+"pho": [
+{
+"name": "Twin Lakes Veterinary Hospital",
+"lat": 47.3156033,
+"lon": -122.3504192,
+"k": "amenity",
+"v": "veterinary",
+"street": "Southwest 320th Street",
+"hn": "1060",
+"city": "Federal Way",
+"state": "WA"
+},
+{
+"name": "VCA Lakes Region Veterinary Hospital",
+"lat": 43.5608182,
+"lon": -71.4533258,
+"k": "amenity",
+"v": "veterinary",
+"street": "Union Avenue",
+"hn": null,
+"city": "Laconia",
+"state": "New Hampshire"
+},
+{
+"name": "Big Lake Area Veterinary Hospital",
+"lat": 45.331595,
+"lon": -93.7312323,
+"k": "amenity",
+"v": "veterinary",
+"street": "County Road 43 South",
+"hn": null,
+"city": "Big Lake",
+"state": "Minnesota"
+},
+{
+"name": "57B-Veterinary Hospital Post Mortem Area",
+"lat": 35.3062233,
+"lon": -120.670424,
+"k": "building",
+"v": "yes",
+"street": "Mount Bishop Road",
+"hn": null,
+"city": null,
+"state": "California"
+},
+{
+"name": "Lighthouse Veterinary Hospital",
+"lat": 49.4029393,
+"lon": -124.6280844,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Island Highway",
+"hn": "6030",
+"city": "Area H (Lighthouse Country)",
+"state": "British Columbia"
+},
+{
+"name": "Omemee Veterinary Hospital",
+"lat": 44.2952597,
+"lon": -78.573184,
+"k": "amenity",
+"v": "veterinary",
+"street": "King Street West",
+"hn": "128",
+"city": "Omemee",
+"state": "Ontario"
+}
+]
+},
+"36": {
+"nom": [],
+"pho": [
+{
+"name": "Jasper Animal Hospital",
+"lat": 40.0133179,
+"lon": -105.1288504,
+"k": "amenity",
+"v": "veterinary",
+"street": "Northpark Drive",
+"hn": "2675",
+"city": "Lafayette",
+"state": "CO"
+},
+{
+"name": "Wayside Animal Hospital",
+"lat": 34.4725013,
+"lon": -84.4208624,
+"k": "amenity",
+"v": "veterinary",
+"street": "Cove Road",
+"hn": null,
+"city": "Jasper",
+"state": "Georgia"
+},
+{
+"name": "Parkview Animal Hospital",
+"lat": 37.063482,
+"lon": -94.5323861,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Maiden Lane",
+"hn": "2508",
+"city": "Joplin",
+"state": "MO"
+},
+{
+"name": "Carthage Animal Hospital",
+"lat": 37.150357,
+"lon": -94.3144242,
+"k": "amenity",
+"v": "veterinary",
+"street": "Fairlawn Drive",
+"hn": "2213",
+"city": "Carthage",
+"state": "MO"
+},
+{
+"name": "Parkview Animal Hospital",
+"lat": 41.6994515,
+"lon": -93.0265078,
+"k": "amenity",
+"v": "veterinary",
+"street": "1st Avenue East",
+"hn": "2012",
+"city": "Newton",
+"state": "Iowa"
+},
+{
+"name": "Valley Zoo Animal Hospital",
+"lat": 53.5127842,
+"lon": -113.555338,
+"k": "amenity",
+"v": "veterinary",
+"street": "Buena Vista Road NW",
+"hn": null,
+"city": "Edmonton",
+"state": "Alberta"
+}
+]
+},
+"37": {
+"nom": [],
+"pho": []
+},
+"39": {
+"nom": [],
+"pho": [
+{
+"name": "Syler Veterinary Clinic",
+"lat": 32.1700638,
+"lon": -95.8424106,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Palestine Street",
+"hn": "2007",
+"city": "Athens",
+"state": "TX"
+},
+{
+"name": "Crockett Veterinary Hospital",
+"lat": 31.3296653,
+"lon": -95.4391073,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Houston Avenue",
+"hn": "2100",
+"city": "Crockett",
+"state": "TX"
+},
+{
+"name": "I & GN Hospital and Nurses' Quarters",
+"lat": 31.75321,
+"lon": -95.63149,
+"k": "historic",
+"v": "memorial",
+"street": "South Magnolia Street",
+"hn": null,
+"city": "Palestine",
+"state": "Texas"
+},
+{
+"name": "C4 Veterinary Hospital",
+"lat": 32.5104145,
+"lon": -94.8167437,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Marshall Avenue",
+"hn": "5607",
+"city": "Longview",
+"state": "TX"
+},
+{
+"name": "Carthage Veterinary Hospital",
+"lat": 32.1829028,
+"lon": -94.3365932,
+"k": "amenity",
+"v": "veterinary",
+"street": "US Highway 59 North",
+"hn": "1024",
+"city": "Carthage",
+"state": "TX"
+},
+{
+"name": "Stone Creek Veterinary Hospital",
+"lat": 32.7284682,
+"lon": -96.4586171,
+"k": "amenity",
+"v": "veterinary",
+"street": "College Avenue",
+"hn": "1300",
+"city": "Forney",
+"state": "TX"
+}
+]
+},
+"40": {
+"nom": [
+{
+"name": "East Park Avenue",
+"disp": "East Park Avenue, Palestine, Anderson County, Texas, 75801, United States",
+"lat": "31.7576521",
+"lon": "-95.6156634",
+"cat": "highway",
+"type": "primary",
+"addr": {
+"road": "East Park Avenue",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75801",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "East Park Avenue",
+"disp": "East Park Avenue, Palestine, Anderson County, Texas, 75801, United States",
+"lat": "31.7570319",
+"lon": "-95.6275823",
+"cat": "highway",
+"type": "tertiary",
+"addr": {
+"road": "East Park Avenue",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75801",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Westwood Mobile Home Park Road",
+"disp": "Westwood Mobile Home Park Road, Palestine, Anderson County, Texas, 75803, United States",
+"lat": "31.7301222",
+"lon": "-95.6786505",
+"cat": "highway",
+"type": "residential",
+"addr": {
+"road": "Westwood Mobile Home Park Road",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75803",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "West Park Avenue",
+"disp": "West Park Avenue, Palestine, Anderson County, Texas, 75801, United States",
+"lat": "31.7561591",
+"lon": "-95.6309636",
+"cat": "highway",
+"type": "tertiary",
+"addr": {
+"road": "West Park Avenue",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75801",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "West Park Avenue",
+"disp": "West Park Avenue, Palestine, Anderson County, Texas, 75801, United States",
+"lat": "31.7557860",
+"lon": "-95.6323746",
+"cat": "highway",
+"type": "residential",
+"addr": {
+"road": "West Park Avenue",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75801",
+"country": "United States",
+"country_code": "us"
+}
+},
+{
+"name": "Park Road 70",
+"disp": "Park Road 70, Palestine, Anderson County, Texas, 75891, United States",
+"lat": "31.7448811",
+"lon": "-95.5740400",
+"cat": "highway",
+"type": "unclassified",
+"addr": {
+"road": "Park Road 70",
+"town": "Palestine",
+"county": "Anderson County",
+"state": "Texas",
+"ISO3166-2-lvl4": "US-TX",
+"postcode": "75891",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Lake Palestine Gateway RV Park",
+"lat": 32.3140664,
+"lon": -95.4538406,
+"k": "tourism",
+"v": "caravan_site",
+"street": "East Highway 31",
+"hn": "1300",
+"city": "Chandler",
+"state": "TX"
+},
+{
+"name": "Ben Taylor Park",
+"lat": 30.5308912,
+"lon": -89.7067028,
+"k": "leisure",
+"v": "park",
+"street": "Palestine Road",
+"hn": "200",
+"city": "Picayune",
+"state": "MS"
+}
+]
+},
+"42": {
+"nom": [],
+"pho": [
+{
+"name": "Valley Veterinary Services",
+"lat": 42.279227,
+"lon": -73.2597547,
+"k": "amenity",
+"v": "veterinary",
+"street": "Pleasant Street",
+"hn": "920",
+"city": "Lee",
+"state": "Massachusetts"
+},
+{
+"name": "Eastern Colorado Veterinary Services",
+"lat": 39.2652787,
+"lon": -103.6768986,
+"k": "amenity",
+"v": "veterinary",
+"street": "1st Avenue",
+"hn": "474",
+"city": "Limon",
+"state": "CO"
+},
+{
+"name": "Champlain Valley Veterinary Services",
+"lat": 44.6961581,
+"lon": -73.4923749,
+"k": "amenity",
+"v": "veterinary",
+"street": "Route 3",
+"hn": "453",
+"city": "Plattsburgh",
+"state": "NY"
+},
+{
+"name": "Hope Veterinary Services",
+"lat": 49.3798958,
+"lon": -121.4440218,
+"k": "amenity",
+"v": "veterinary",
+"street": "Fraser Avenue",
+"hn": null,
+"city": "Hope",
+"state": "British Columbia"
+},
+{
+"name": "Valet Vet Mobile Veterinary Services",
+"lat": 33.665451,
+"lon": -112.1105934,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Behrend Drive",
+"hn": null,
+"city": "Phoenix",
+"state": "Arizona"
+},
+{
+"name": "Valley Veterinary Hospital",
+"lat": 40.151762,
+"lon": -105.1110567,
+"k": "amenity",
+"v": "veterinary",
+"street": "Grand Avenue",
+"hn": null,
+"city": "Longmont",
+"state": "Colorado"
+}
+]
+},
+"43": {
+"nom": [],
+"pho": [
+{
+"name": "Thousand Trails Colorado River RV Campground",
+"lat": 29.72815,
+"lon": -96.6083463,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Thousand Trails Lane",
+"hn": "1062",
+"city": "Columbus",
+"state": "Texas"
+},
+{
+"name": "Palm RV Park Campground & Cabin Rental",
+"lat": 29.4052243,
+"lon": -95.1819987,
+"k": "shop",
+"v": "caravan",
+"street": "Thompson Road",
+"hn": "125",
+"city": "Alvin",
+"state": "TX"
+},
+{
+"name": "Funtime RV Park Campground",
+"lat": 27.8333024,
+"lon": -97.0665815,
+"k": "tourism",
+"v": "caravan_site",
+"street": "West Avenue C",
+"hn": null,
+"city": "Port Aransas",
+"state": "Texas"
+},
+{
+"name": "Loyola Beach RV Park & Campground",
+"lat": 27.3247112,
+"lon": -97.6873982,
+"k": "tourism",
+"v": "caravan_site",
+"street": "RM 628",
+"hn": "1002",
+"city": "Riviera",
+"state": "TX"
+},
+{
+"name": "Landa RV and Campground",
+"lat": 29.7069803,
+"lon": -98.1296201,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Elizabeth Avenue",
+"hn": null,
+"city": "New Braunfels",
+"state": "Texas"
+},
+{
+"name": "Camp Tonkawa Springs RV Park & Campground",
+"lat": 31.829117,
+"lon": -94.6079741,
+"k": "tourism",
+"v": "caravan_site",
+"street": "CR 153",
+"hn": "4675",
+"city": "Garrison",
+"state": "TX"
+}
+]
+},
+"45": {
+"nom": [],
+"pho": [
+{
+"name": "Montrose Veterinary Clinic",
+"lat": 38.4616322,
+"lon": -107.8668598,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Townsend Avenue",
+"hn": null,
+"city": "Montrose",
+"state": "Colorado"
+},
+{
+"name": "Black Canyon Veterinary Clinic",
+"lat": 38.4869645,
+"lon": -107.8662918,
+"k": "amenity",
+"v": "veterinary",
+"street": "North Cedar Avenue",
+"hn": null,
+"city": "Montrose",
+"state": "Colorado"
+},
+{
+"name": "VA Outpatient Clinic",
+"lat": 38.5617452,
+"lon": -109.5492778,
+"k": "amenity",
+"v": "clinic",
+"street": "Dogwood Avenue",
+"hn": null,
+"city": "Moab",
+"state": "Utah"
+},
+{
+"name": "Cl\u00ednica Veterin\u00e0ria 13 & Abril",
+"lat": 39.5921023,
+"lon": -0.458701,
+"k": "amenity",
+"v": "veterinary",
+"street": "Avinguda de l'Alcalde Vicent Cremades Alc\u00e0cer",
+"hn": "9",
+"city": "B\u00e9tera",
+"state": "Comunitat Valenciana"
+},
+{
+"name": "Cl\u00ednica veterinaria Marina",
+"lat": 41.3885804,
+"lon": 2.1958997,
+"k": "amenity",
+"v": "veterinary",
+"street": "Carrer de Salvador Espriu",
+"hn": "23",
+"city": "Barcelona",
+"state": "Catalunya"
+},
+{
+"name": "Cl\u00ednica Veterin\u00e1ria de Telheiras",
+"lat": 38.7655738,
+"lon": -9.1718248,
+"k": "amenity",
+"v": "veterinary",
+"street": "Rua Professor Jo\u00e3o de Castro Mendes",
+"hn": "10A",
+"city": "Lisboa",
+"state": null
+}
+]
+},
+"46": {
+"nom": [],
+"pho": [
+{
+"name": "Palm Creek RV Resort and Picnic Grounds",
+"lat": 36.7098008,
+"lon": -114.6938641,
+"k": "tourism",
+"v": "caravan_site",
+"street": "West Warm Springs Road",
+"hn": "3215",
+"city": "Moapa",
+"state": "NV"
+}
+]
+},
+"48": {
+"nom": [
+{
+"name": "Veterinary Emergency Center of Manchester",
+"disp": "Veterinary Emergency Center of Manchester, 2743, Brown Avenue, Goffs Falls, Manchester, Hillsborough County, New Hampshire, 03103, United States",
+"lat": "42.9359638",
+"lon": "-71.4522752",
+"cat": "amenity",
+"type": "veterinary",
+"addr": {
+"amenity": "Veterinary Emergency Center of Manchester",
+"house_number": "2743",
+"road": "Brown Avenue",
+"neighbourhood": "Goffs Falls",
+"city": "Manchester",
+"county": "Hillsborough County",
+"state": "New Hampshire",
+"ISO3166-2-lvl4": "US-NH",
+"postcode": "03103",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Veterinary Emergency Center of Manchester",
+"lat": 42.9359638,
+"lon": -71.4522752,
+"k": "amenity",
+"v": "veterinary",
+"street": "Brown Avenue",
+"hn": "2743",
+"city": "Manchester",
+"state": "New Hampshire"
+}
+]
+},
+"49": {
+"nom": [],
+"pho": []
+},
+"51": {
+"nom": [],
+"pho": [
+{
+"name": "Central Arkansas Animal Hospital",
+"lat": 35.2237064,
+"lon": -91.7358695,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Booth Road",
+"hn": null,
+"city": "Searcy",
+"state": "Arkansas"
+},
+{
+"name": "Rohlman Animal Hospital",
+"lat": 35.1715852,
+"lon": -92.7196328,
+"k": "amenity",
+"v": "veterinary",
+"street": "Bruce Street",
+"hn": null,
+"city": "Morrilton",
+"state": "Arkansas"
+},
+{
+"name": "Little Woods Animal Hospital",
+"lat": 34.9487997,
+"lon": -92.0610751,
+"k": "amenity",
+"v": "veterinary",
+"street": "Rainbow Drive",
+"hn": "102",
+"city": "Cabot",
+"state": "Arkansas"
+},
+{
+"name": "Jacksonville Animal Hospital",
+"lat": 34.8783617,
+"lon": -92.1098849,
+"k": "amenity",
+"v": "veterinary",
+"street": "North 1st Street",
+"hn": "1304",
+"city": "Jacksonville",
+"state": "AR"
+},
+{
+"name": "Parkway Animal Hospital",
+"lat": 35.2831645,
+"lon": -93.1022215,
+"k": "amenity",
+"v": "veterinary",
+"street": "North Elmira Avenue",
+"hn": "407",
+"city": "Russellville",
+"state": "AR"
+},
+{
+"name": "Lonoke Animal Hospital",
+"lat": 34.7937972,
+"lon": -91.897067,
+"k": "amenity",
+"v": "veterinary",
+"street": "North Center Street",
+"hn": null,
+"city": "Lonoke",
+"state": "Arkansas"
+}
+]
+},
+"52": {
+"nom": [],
+"pho": [
+{
+"name": "Mountain View Animal Hospital",
+"lat": 44.2690255,
+"lon": -121.1876109,
+"k": "amenity",
+"v": "veterinary",
+"street": "Southwest 17th Street",
+"hn": "865",
+"city": "Redmond",
+"state": "OR"
+},
+{
+"name": "Mountain View Animal Hospital",
+"lat": 34.2383365,
+"lon": -84.4546691,
+"k": "amenity",
+"v": "veterinary",
+"street": "Cumming Highway",
+"hn": "2241",
+"city": "Canton",
+"state": "GA"
+},
+{
+"name": "Mountain View Animal Hospital",
+"lat": 43.6362973,
+"lon": -116.2745071,
+"k": "amenity",
+"v": "veterinary",
+"street": "North Cole Road",
+"hn": null,
+"city": "Boise",
+"state": "Idaho"
+},
+{
+"name": "Mountain View Animal Hospital",
+"lat": 40.5801142,
+"lon": -111.8528585,
+"k": "amenity",
+"v": "veterinary",
+"street": "South 1335 East",
+"hn": "9414",
+"city": "Sandy",
+"state": "UT"
+},
+{
+"name": "Mountain View Animal Hospital",
+"lat": 40.5498895,
+"lon": -105.096519,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Shields Street",
+"hn": "2737",
+"city": "Fort Collins",
+"state": "CO"
+},
+{
+"name": "Mountain View Animal Hospital",
+"lat": 44.0750215,
+"lon": -103.2517566,
+"k": "amenity",
+"v": "veterinary",
+"street": "Jackson Boulevard",
+"hn": "1130",
+"city": "Rapid City",
+"state": "SD"
+}
+]
+},
+"54": {
+"nom": [],
+"pho": [
+{
+"name": "Valley Veterinary Hospital",
+"lat": 40.151762,
+"lon": -105.1110567,
+"k": "amenity",
+"v": "veterinary",
+"street": "Grand Avenue",
+"hn": null,
+"city": "Longmont",
+"state": "Colorado"
+},
+{
+"name": "Valley Veterinary Hospital",
+"lat": 37.917238,
+"lon": -122.0402048,
+"k": "amenity",
+"v": "veterinary",
+"street": "Ygnacio Valley Road",
+"hn": null,
+"city": "Walnut Creek",
+"state": "California"
+},
+{
+"name": "Dayton Valley Veterinary Hospital",
+"lat": 39.278948,
+"lon": -119.5599715,
+"k": "amenity",
+"v": "veterinary",
+"street": "Enterprise Way",
+"hn": "14",
+"city": "Dayton",
+"state": "NV"
+},
+{
+"name": "Napa Valley Veterinary Hospital",
+"lat": 38.2808696,
+"lon": -122.2896065,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Imola Avenue",
+"hn": "1325",
+"city": "Napa",
+"state": "CA"
+},
+{
+"name": "Central Valley Veterinary Hospital",
+"lat": 49.9164899,
+"lon": -119.4432998,
+"k": "amenity",
+"v": "veterinary",
+"street": "Kane Road",
+"hn": "1940",
+"city": "Kelowna",
+"state": "British Columbia"
+},
+{
+"name": "Happy Valley Veterinary Hospital",
+"lat": 40.7778391,
+"lon": -77.7919223,
+"k": "amenity",
+"v": "veterinary",
+"street": "Boal Avenue",
+"hn": "128",
+"city": "Boalsburg",
+"state": "PA"
+}
+]
+},
+"55": {
+"nom": [
+{
+"name": "Morefield Campground",
+"disp": "Morefield Campground, Mile 4, Navajo Road, Montezuma County, Colorado, 81330, United States",
+"lat": "37.3019209",
+"lon": "-108.4186898",
+"cat": "tourism",
+"type": "camp_site",
+"addr": {
+"tourism": "Morefield Campground",
+"house_number": "Mile 4",
+"road": "Navajo Road",
+"county": "Montezuma County",
+"state": "Colorado",
+"ISO3166-2-lvl4": "US-CO",
+"postcode": "81330",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Morefield Campground",
+"lat": 37.3019209,
+"lon": -108.4186898,
+"k": "tourism",
+"v": "camp_site",
+"street": "Main Park Road",
+"hn": "Mile 4",
+"city": "Mesa Verde National Park",
+"state": "CO"
+}
+]
+},
+"57": {
+"nom": [],
+"pho": [
+{
+"name": "Salt Lake City",
+"lat": 40.7596198,
+"lon": -111.886797,
+"k": "place",
+"v": "city",
+"street": null,
+"hn": null,
+"city": null,
+"state": "Utah"
+},
+{
+"name": "MedVet",
+"lat": 40.719176,
+"lon": -111.9001715,
+"k": "amenity",
+"v": "veterinary",
+"street": "Bearcat Drive",
+"hn": null,
+"city": "South Salt Lake",
+"state": "Utah"
+},
+{
+"name": "Salt Lake City International Airport",
+"lat": 40.7900661,
+"lon": -111.9798985,
+"k": "aeroway",
+"v": "aerodrome",
+"street": "West Terminal Drive",
+"hn": "3920",
+"city": "Salt Lake City",
+"state": "UT"
+},
+{
+"name": "Salt Lake City Cemetery",
+"lat": 40.7776669,
+"lon": -111.8584724,
+"k": "landuse",
+"v": "cemetery",
+"street": null,
+"hn": null,
+"city": "Salt Lake City",
+"state": "Utah"
+},
+{
+"name": "Salt Lake Temple",
+"lat": 40.7704367,
+"lon": -111.8919131,
+"k": "amenity",
+"v": "place_of_worship",
+"street": "North West Temple",
+"hn": "50",
+"city": "Salt Lake City",
+"state": "UT"
+},
+{
+"name": "Salt Lake City Intermodal Hub",
+"lat": 40.7635675,
+"lon": -111.9086353,
+"k": "building",
+"v": "transportation",
+"street": "South 600 West",
+"hn": "30",
+"city": "Salt Lake City",
+"state": "UT"
+}
+]
+},
+"58": {
+"nom": [],
+"pho": [
+{
+"name": "Bear Lake Veterinary Clinic",
+"lat": 28.6694029,
+"lon": -81.4523888,
+"k": "amenity",
+"v": "veterinary",
+"street": null,
+"hn": null,
+"city": "Forest City",
+"state": "Florida"
+},
+{
+"name": "Lake Street Veterinary Clinic",
+"lat": 45.2218562,
+"lon": -85.0160528,
+"k": "amenity",
+"v": "veterinary",
+"street": "Lakeview Drive",
+"hn": null,
+"city": "Boyne City",
+"state": "Michigan"
+},
+{
+"name": "Tri-Municipal Veterinary Clinic",
+"lat": 53.5432472,
+"lon": -113.8800935,
+"k": "amenity",
+"v": "veterinary",
+"street": "Century Crossing",
+"hn": "150",
+"city": "Spruce Grove",
+"state": "AB"
+}
+]
+},
+"60": {
+"nom": [],
+"pho": [
+{
+"name": "Mountain Parks Veterinary Hospital, Adventure Camp & Pet Lodge",
+"lat": 39.6089482,
+"lon": -105.319718,
+"k": "amenity",
+"v": "veterinary",
+"street": "Hwy 73",
+"hn": "5920",
+"city": "Evergreen",
+"state": "CO"
+},
+{
+"name": "El Camino Veterinary Hospital",
+"lat": 38.6100009,
+"lon": -121.3706889,
+"k": "amenity",
+"v": "veterinary",
+"street": "El Camino Avenue",
+"hn": "4000",
+"city": null,
+"state": "CA"
+},
+{
+"name": "San Francisco SPCA Veterinary Hospital - Mission Campus",
+"lat": 37.7672325,
+"lon": -122.4124314,
+"k": "amenity",
+"v": "veterinary",
+"street": "Alabama Street",
+"hn": "201",
+"city": "San Francisco",
+"state": "CA"
+},
+{
+"name": "Campbell River Veterinary Hospital",
+"lat": 49.9670699,
+"lon": -125.2096738,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Island Highway",
+"hn": "2566",
+"city": "Campbell River",
+"state": "British Columbia"
+},
+{
+"name": "Rancho Sequoia Veterinary Hospital",
+"lat": 34.2714,
+"lon": -118.73122,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Los Angeles Avenue",
+"hn": "3380",
+"city": "Simi Valley",
+"state": "CA"
+},
+{
+"name": "Boulevard Veterinary Hospital",
+"lat": 34.6983192,
+"lon": -118.1346975,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Lancaster Boulevard",
+"hn": "354",
+"city": "Lancaster",
+"state": "CA"
+}
+]
+},
+"61": {
+"nom": [],
+"pho": [
+{
+"name": "New Melones Lake Marina",
+"lat": 38.0016041,
+"lon": -120.5443683,
+"k": "building",
+"v": "yes",
+"street": "Glory Hole Road",
+"hn": "6503",
+"city": "Angels Camp",
+"state": "CA"
+}
+]
+},
+"63": {
+"nom": [],
+"pho": [
+{
+"name": "Lenape Veterinary Clinic",
+"lat": 39.9056666,
+"lon": -75.6408745,
+"k": "amenity",
+"v": "veterinary",
+"street": "Lenape Road",
+"hn": "1430",
+"city": "West Chester",
+"state": "PA"
+},
+{
+"name": "All Creatures Veterinary Clinic",
+"lat": 47.6203456,
+"lon": -117.2554875,
+"k": "amenity",
+"v": "veterinary",
+"street": "South Dishman-Mica Road",
+"hn": "11105",
+"city": "Spokane Valley",
+"state": "Washington"
+},
+{
+"name": "The Erdington Veterinary Clinic",
+"lat": 52.5327276,
+"lon": -1.8267957,
+"k": "amenity",
+"v": "veterinary",
+"street": "Chester Road",
+"hn": "749",
+"city": "Birmingham",
+"state": "England"
+},
+{
+"name": "Aardvark Veterinary Clinic",
+"lat": 53.2734962,
+"lon": -2.9097976,
+"k": "amenity",
+"v": "veterinary",
+"street": "Chester Road",
+"hn": "43",
+"city": "Ellesmere Port",
+"state": "England"
+},
+{
+"name": "Kingston Veterinary Clinic",
+"lat": 41.2647791,
+"lon": -75.8934953,
+"k": "amenity",
+"v": "veterinary",
+"street": "Chester Street",
+"hn": "361",
+"city": "Kingston",
+"state": "Pennsylvania"
+},
+{
+"name": "Birch Health Veterinary Clinic",
+"lat": 53.1537683,
+"lon": -2.6684275,
+"k": "amenity",
+"v": "veterinary",
+"street": "Birch Heath Road",
+"hn": null,
+"city": "Tarporley",
+"state": "England"
+}
+]
+},
+"64": {
+"nom": [],
+"pho": [
+{
+"name": "Lassen National Forest Almanor District Mineral Work Center",
+"lat": 40.3533683,
+"lon": -121.5777578,
+"k": "office",
+"v": "government",
+"street": "State Highway 36 East",
+"hn": null,
+"city": "Mineral",
+"state": "California"
+}
+]
+},
+"66": {
+"nom": [],
+"pho": [
+{
+"name": "Valley Veterinary Hospital",
+"lat": 46.9991122,
+"lon": -120.5124498,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Vantage Highway",
+"hn": "2090",
+"city": "Ellensburg",
+"state": "WA"
+},
+{
+"name": "Central Valley Veterinary Hospital",
+"lat": 49.9164899,
+"lon": -119.4432998,
+"k": "amenity",
+"v": "veterinary",
+"street": "Kane Road",
+"hn": "1940",
+"city": "Kelowna",
+"state": "British Columbia"
+},
+{
+"name": "Clover Valley Veterinary Hospital",
+"lat": 49.1286715,
+"lon": -122.5887544,
+"k": "amenity",
+"v": "veterinary",
+"street": "Highway 10",
+"hn": "22970",
+"city": "Langley Township",
+"state": "British Columbia"
+},
+{
+"name": "Duvall Veterinary Hospital",
+"lat": 47.7375025,
+"lon": -121.9854684,
+"k": "amenity",
+"v": "veterinary",
+"street": "Northeast Valley Street",
+"hn": null,
+"city": "Duvall",
+"state": "Washington"
+},
+{
+"name": "Pine Tree Veterinary Hospital",
+"lat": 47.3546597,
+"lon": -122.019971,
+"k": "amenity",
+"v": "veterinary",
+"street": "Maple Valley-Black Diamond Road Southeast",
+"hn": "27539",
+"city": "Maple Valley",
+"state": "WA"
+},
+{
+"name": "Cheam View Veterinary Hospital",
+"lat": 49.1536275,
+"lon": -121.9522146,
+"k": "amenity",
+"v": "veterinary",
+"street": "Young Road",
+"hn": null,
+"city": "Chilliwack",
+"state": "British Columbia"
+}
+]
+},
+"67": {
+"nom": [
+{
+"name": "Pine Near RV Park",
+"disp": "Pine Near RV Park, Castle Avenue, Winthrop, Okanogan County, Washington, 98862, United States",
+"lat": "48.4763619",
+"lon": "-120.1796550",
+"cat": "tourism",
+"type": "caravan_site",
+"addr": {
+"tourism": "Pine Near RV Park",
+"road": "Castle Avenue",
+"village": "Winthrop",
+"county": "Okanogan County",
+"state": "Washington",
+"ISO3166-2-lvl4": "US-WA",
+"postcode": "98862",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Pine Near RV Park",
+"lat": 48.4763619,
+"lon": -120.179655,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Castle Avenue",
+"hn": null,
+"city": "Winthrop",
+"state": "Washington"
+}
+]
+},
+"69": {
+"nom": [
+{
+"name": "Ellensburg Animal Hospital",
+"disp": "Ellensburg Animal Hospital, 1800, East Vantage Highway, Ellensburg, Kittitas County, Washington, 98926, United States",
+"lat": "46.9990703",
+"lon": "-120.5180910",
+"cat": "amenity",
+"type": "veterinary",
+"addr": {
+"amenity": "Ellensburg Animal Hospital",
+"house_number": "1800",
+"road": "East Vantage Highway",
+"town": "Ellensburg",
+"county": "Kittitas County",
+"state": "Washington",
+"ISO3166-2-lvl4": "US-WA",
+"postcode": "98926",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Ellensburg Animal Hospital",
+"lat": 46.9990703,
+"lon": -120.518091,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Vantage Highway",
+"hn": "1800",
+"city": "Ellensburg",
+"state": "WA"
+}
+]
+},
+"70": {
+"nom": [
+{
+"name": "Valley Veterinary Hospital",
+"disp": "Valley Veterinary Hospital, 2090, East Vantage Highway, Ellensburg, Kittitas County, Washington, 98926, United States",
+"lat": "46.9991122",
+"lon": "-120.5124498",
+"cat": "amenity",
+"type": "veterinary",
+"addr": {
+"amenity": "Valley Veterinary Hospital",
+"house_number": "2090",
+"road": "East Vantage Highway",
+"town": "Ellensburg",
+"county": "Kittitas County",
+"state": "Washington",
+"ISO3166-2-lvl4": "US-WA",
+"postcode": "98926",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Valley Veterinary Hospital",
+"lat": 46.9991122,
+"lon": -120.5124498,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Vantage Highway",
+"hn": "2090",
+"city": "Ellensburg",
+"state": "WA"
+},
+{
+"name": "Pine Tree Veterinary Hospital",
+"lat": 47.3546597,
+"lon": -122.019971,
+"k": "amenity",
+"v": "veterinary",
+"street": "Maple Valley-Black Diamond Road Southeast",
+"hn": "27539",
+"city": "Maple Valley",
+"state": "WA"
+},
+{
+"name": "Happy Valley Veterinary Hospital",
+"lat": 45.4284039,
+"lon": -122.4991924,
+"k": "amenity",
+"v": "veterinary",
+"street": "Southeast Happy Valley Town Center Drive",
+"hn": "15957",
+"city": "Happy Valley",
+"state": "OR"
+},
+{
+"name": "Duvall Veterinary Hospital",
+"lat": 47.7375025,
+"lon": -121.9854684,
+"k": "amenity",
+"v": "veterinary",
+"street": "Northeast Valley Street",
+"hn": null,
+"city": "Duvall",
+"state": "Washington"
+},
+{
+"name": "Clover Valley Veterinary Hospital",
+"lat": 49.1286715,
+"lon": -122.5887544,
+"k": "amenity",
+"v": "veterinary",
+"street": "Highway 10",
+"hn": "22970",
+"city": "Langley Township",
+"state": "British Columbia"
+},
+{
+"name": "Central Valley Veterinary Hospital",
+"lat": 49.9164899,
+"lon": -119.4432998,
+"k": "amenity",
+"v": "veterinary",
+"street": "Kane Road",
+"hn": "1940",
+"city": "Kelowna",
+"state": "British Columbia"
+}
+]
+},
+"72": {
+"nom": [],
+"pho": [
+{
+"name": "Alpine Veterinary Clinic",
+"lat": 50.9968421,
+"lon": -114.0685309,
+"k": "amenity",
+"v": "veterinary",
+"street": "61 Avenue SW",
+"hn": "321",
+"city": "Calgary",
+"state": "Alberta"
+}
+]
+},
+"73": {
+"nom": [],
+"pho": []
+},
+"75": {
+"nom": [],
+"pho": [
+{
+"name": "Hoof & Paw Veterinary Services",
+"lat": 39.1349733,
+"lon": -77.7142214,
+"k": "amenity",
+"v": "veterinary",
+"street": "South 20th Street",
+"hn": "211",
+"city": "Purcellville",
+"state": "VA"
+},
+{
+"name": "Bear Creek Veterinary Services",
+"lat": 37.3136653,
+"lon": -120.3693012,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Bear Creek Drive",
+"hn": "6550",
+"city": "Merced",
+"state": "CA"
+},
+{
+"name": "Beartooth Veterinary Services",
+"lat": 45.6708767,
+"lon": -108.7661792,
+"k": "amenity",
+"v": "veterinary",
+"street": "East Main Street",
+"hn": "419",
+"city": "Laurel",
+"state": "MT"
+},
+{
+"name": "Sunny South Veterinary Services",
+"lat": 49.7157111,
+"lon": -112.7818559,
+"k": "building",
+"v": "yes",
+"street": "41 Street N",
+"hn": null,
+"city": "Lethbridge",
+"state": "Alberta"
+},
+{
+"name": "All Paws Veterinary Services",
+"lat": 37.5678285,
+"lon": -85.2620783,
+"k": "amenity",
+"v": "veterinary",
+"street": "West Walnut Street",
+"hn": "445",
+"city": "Lebanon",
+"state": "KY"
+},
+{
+"name": "Nagel & Co. Veterinary Services",
+"lat": 51.4321628,
+"lon": -114.0260779,
+"k": "amenity",
+"v": "veterinary",
+"street": "Railway Street",
+"hn": "1626",
+"city": "Crossfield",
+"state": "Alberta"
+}
+]
+},
+"76": {
+"nom": [],
+"pho": [
+{
+"name": "Ross Hill Park Family Campground",
+"lat": 41.6213619,
+"lon": -71.9854965,
+"k": "leisure",
+"v": "nature_reserve",
+"street": "Ross Hill Road",
+"hn": "170",
+"city": "Lisbon",
+"state": "CT"
+},
+{
+"name": "Fisher Family Campground",
+"lat": 29.650511,
+"lon": -99.5337502,
+"k": "leisure",
+"v": "park",
+"street": null,
+"hn": null,
+"city": null,
+"state": "Texas"
+},
+{
+"name": "Payne Lake Family Campground",
+"lat": 49.1000047,
+"lon": -113.6345424,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Township Road 21",
+"hn": null,
+"city": null,
+"state": "Alberta"
+},
+{
+"name": "Cedar Hansen Campground",
+"lat": 43.7888159,
+"lon": -94.731979,
+"k": "highway",
+"v": "service",
+"street": null,
+"hn": null,
+"city": "Galena Township",
+"state": "Minnesota"
+},
+{
+"name": "Natures Hideaway Family Campground",
+"lat": 50.808442,
+"lon": -113.7799799,
+"k": "tourism",
+"v": "camp_site",
+"street": "2253 Drive E",
+"hn": "144192",
+"city": "De Winton",
+"state": "Alberta"
+},
+{
+"name": "Martha\u2019s Vineyard Family Campground",
+"lat": 41.4351355,
+"lon": -70.610322,
+"k": "highway",
+"v": "service",
+"street": null,
+"hn": null,
+"city": "Tisbury",
+"state": "Massachusetts"
+}
+]
+},
+"78": {
+"nom": [],
+"pho": [
+{
+"name": "Sheridan Dental Clinic",
+"lat": 48.7764169,
+"lon": -104.5582907,
+"k": "amenity",
+"v": "dentist",
+"street": "West 3rd Avenue",
+"hn": null,
+"city": "Plentywood",
+"state": "Montana"
+},
+{
+"name": "Medical Clinic",
+"lat": 48.7793893,
+"lon": -104.5635631,
+"k": "amenity",
+"v": "doctors",
+"street": "West Laurel Avenue",
+"hn": "440",
+"city": "Plentywood",
+"state": "MT"
+},
+{
+"name": "Beach Veterinary Clinic",
+"lat": 46.9143559,
+"lon": -103.9968836,
+"k": "amenity",
+"v": "veterinary",
+"street": "6th Avenue Southeast",
+"hn": null,
+"city": "Beach",
+"state": "North Dakota"
+},
+{
+"name": "Cl\u00ednica Veterin\u00e0ria 13 & Abril",
+"lat": 39.5921023,
+"lon": -0.458701,
+"k": "amenity",
+"v": "veterinary",
+"street": "Avinguda de l'Alcalde Vicent Cremades Alc\u00e0cer",
+"hn": "9",
+"city": "B\u00e9tera",
+"state": "Comunitat Valenciana"
+},
+{
+"name": "Cl\u00ednica veterinaria Marina",
+"lat": 41.3885804,
+"lon": 2.1958997,
+"k": "amenity",
+"v": "veterinary",
+"street": "Carrer de Salvador Espriu",
+"hn": "23",
+"city": "Barcelona",
+"state": "Catalunya"
+},
+{
+"name": "Cl\u00ednica Veterin\u00e1ria de Telheiras",
+"lat": 38.7655738,
+"lon": -9.1718248,
+"k": "amenity",
+"v": "veterinary",
+"street": "Rua Professor Jo\u00e3o de Castro Mendes",
+"hn": "10A",
+"city": "Lisboa",
+"state": null
+}
+]
+},
+"79": {
+"nom": [],
+"pho": [
+{
+"name": "Spring Lake Campground Dam",
+"lat": 44.8580748,
+"lon": -90.2102864,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": "Town of Brighton",
+"state": "Wisconsin"
+},
+{
+"name": "Newton KOA Campground Dam",
+"lat": 41.6859893,
+"lon": -93.0131282,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": "Newton",
+"state": "Iowa"
+},
+{
+"name": "Windmill Campground Dam",
+"lat": 38.9283603,
+"lon": -92.7401874,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": null,
+"state": "Missouri"
+},
+{
+"name": "Central Campground Dam",
+"lat": 34.5000894,
+"lon": -96.958627,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": "Sulphur",
+"state": "Oklahoma"
+},
+{
+"name": "RLDS Church Campground Upper Lake Dam",
+"lat": 39.0473391,
+"lon": -93.9897108,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": null,
+"state": "Missouri"
+},
+{
+"name": "Bar B Campground Pond Dam",
+"lat": 44.0289212,
+"lon": -69.9374075,
+"k": "waterway",
+"v": "dam",
+"street": null,
+"hn": null,
+"city": "Bowdoin",
+"state": "Maine"
+}
+]
+},
+"81": {
+"nom": [],
+"pho": [
+{
+"name": "Assateague Island National Seashore",
+"lat": 38.1485979,
+"lon": -75.1858333,
+"k": "boundary",
+"v": "protected_area",
+"street": null,
+"hn": null,
+"city": "West Ocean City",
+"state": "Maryland"
+},
+{
+"name": "Assateague Island National Seashore Headquarters",
+"lat": 38.2486979,
+"lon": -75.1560296,
+"k": "office",
+"v": "government",
+"street": "Stephen Decatur Highway",
+"hn": null,
+"city": null,
+"state": "Maryland"
+},
+{
+"name": "Assateague State Park Ranger Station",
+"lat": 38.2082957,
+"lon": -75.1528491,
+"k": "amenity",
+"v": "ranger_station",
+"street": "Stephen Decatur Highway",
+"hn": "6915",
+"city": "Berlin",
+"state": "MD"
+}
+]
+},
+"82": {
+"nom": [
+{
+"name": "Assateague State Park",
+"disp": "Assateague State Park, 7307, Golf Club Shores, Berlin, Worcester County, Maryland, 21811, United States",
+"lat": "38.2522368",
+"lon": "-75.1606247",
+"cat": "leisure",
+"type": "park",
+"addr": {
+"park": "Assateague State Park",
+"house_number": "7307",
+"hamlet": "Golf Club Shores",
+"town": "Berlin",
+"county": "Worcester County",
+"state": "Maryland",
+"ISO3166-2-lvl4": "US-MD",
+"postcode": "21811",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Assateague State Park",
+"lat": 38.2522368,
+"lon": -75.1606247,
+"k": "leisure",
+"v": "park",
+"street": "Stephen Decatur Highway",
+"hn": "7307",
+"city": "Berlin",
+"state": "MD"
+},
+{
+"name": "Assateague State Park Headquarters",
+"lat": 38.2521204,
+"lon": -75.1603904,
+"k": "office",
+"v": "government",
+"street": "Stephen Decatur Highway",
+"hn": null,
+"city": null,
+"state": "Maryland"
+},
+{
+"name": "Assateague State Park Campground",
+"lat": 38.2245311,
+"lon": -75.1434896,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Loop I",
+"hn": null,
+"city": null,
+"state": "Maryland"
+},
+{
+"name": "Assateague State Park Ranger Station",
+"lat": 38.2082957,
+"lon": -75.1528491,
+"k": "amenity",
+"v": "ranger_station",
+"street": "Stephen Decatur Highway",
+"hn": "6915",
+"city": "Berlin",
+"state": "MD"
+},
+{
+"name": "Assateague Court",
+"lat": 38.4417213,
+"lon": -75.0645569,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": "Ocean City",
+"state": "Maryland"
+}
+]
+},
+"84": {
+"nom": [],
+"pho": []
+},
+"85": {
+"nom": [],
+"pho": []
+},
+"87": {
+"nom": [],
+"pho": [
+{
+"name": "Cedar Creek RV Park",
+"lat": 38.4860431,
+"lon": -107.8598196,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Rose Lane",
+"hn": "126",
+"city": "Montrose",
+"state": "CO"
+},
+{
+"name": "Fishermans Cove RV Park",
+"lat": 27.5664806,
+"lon": -82.56369,
+"k": "highway",
+"v": "residential",
+"street": null,
+"hn": null,
+"city": null,
+"state": "Florida"
+},
+{
+"name": "Cedar Stays RV Park",
+"lat": 30.5839523,
+"lon": -98.227266,
+"k": "tourism",
+"v": "caravan_site",
+"street": "East Ranch Road 1431",
+"hn": "3380",
+"city": "Marble Falls",
+"state": "TX"
+},
+{
+"name": "Cedar Valley RV Park",
+"lat": 30.1169787,
+"lon": -97.4252097,
+"k": "tourism",
+"v": "caravan_site",
+"street": "State Highway 71 West",
+"hn": null,
+"city": null,
+"state": "Texas"
+},
+{
+"name": "Blue Sky Cedar Creek Lake RV Park",
+"lat": 32.3252845,
+"lon": -96.2068644,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Main Place Boulevard",
+"hn": "201",
+"city": "Seven Points",
+"state": "TX"
+},
+{
+"name": "Cedar Creek Resort & RV Park",
+"lat": 38.9467616,
+"lon": -92.1428837,
+"k": "tourism",
+"v": "camp_site",
+"street": "Pinetree Drive",
+"hn": null,
+"city": null,
+"state": "Missouri"
+}
+]
+},
+"88": {
+"nom": [
+{
+"name": "Elephant Butte Lake State Park",
+"disp": "Elephant Butte Lake State Park, Sierra County, New Mexico, United States",
+"lat": "33.4143919",
+"lon": "-107.1668570",
+"cat": "boundary",
+"type": "protected_area",
+"addr": {
+"protected_area": "Elephant Butte Lake State Park",
+"county": "Sierra County",
+"state": "New Mexico",
+"ISO3166-2-lvl4": "US-NM",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Elephant Butte Lake State Park",
+"lat": 33.4143919,
+"lon": -107.166857,
+"k": "boundary",
+"v": "protected_area",
+"street": null,
+"hn": null,
+"city": null,
+"state": "New Mexico"
+},
+{
+"name": "Rio Lago RV Park",
+"lat": 33.1942498,
+"lon": -107.225474,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Lakeshore Road",
+"hn": null,
+"city": "Elephant Butte",
+"state": "New Mexico"
+}
+]
+},
+"90": {
+"nom": [],
+"pho": [
+{
+"name": "La Posa West Long Term Visitor Area",
+"lat": 33.6485806,
+"lon": -114.2221925,
+"k": "tourism",
+"v": "camp_site",
+"street": "Hagley Loop",
+"hn": null,
+"city": "Quartzsite",
+"state": "Arizona"
+},
+{
+"name": "La Posa North Long Term Visitor Area",
+"lat": 33.6459106,
+"lon": -114.1944351,
+"k": "tourism",
+"v": "camp_site",
+"street": "East Kuehn Street",
+"hn": null,
+"city": "Quartzsite",
+"state": "Arizona"
+},
+{
+"name": "La Posa Tyson Wash Long Term Visitor Area",
+"lat": 33.614755,
+"lon": -114.2272089,
+"k": "tourism",
+"v": "camp_site",
+"street": "Old Yuma Road",
+"hn": null,
+"city": "Quartzsite",
+"state": "Arizona"
+},
+{
+"name": "La Posa South Long Term Visitor Area",
+"lat": 33.624133,
+"lon": -114.1894577,
+"k": "tourism",
+"v": "camp_site",
+"street": "Pipeline Road",
+"hn": null,
+"city": null,
+"state": "Arizona"
+}
+]
+},
+"91": {
+"nom": [],
+"pho": []
+},
+"93": {
+"nom": [],
+"pho": []
+},
+"94": {
+"nom": [],
+"pho": []
+},
+"95": {
+"nom": [],
+"pho": [
+{
+"name": "Ruby's RV Park & Campground",
+"lat": 37.6688225,
+"lon": -112.160975,
+"k": "tourism",
+"v": "camp_site",
+"street": "South Main Street",
+"hn": "300",
+"city": "Bryce Canyon City",
+"state": "UT"
+},
+{
+"name": "Budget Host Westgate Inn Motel and Westgate RV Campground",
+"lat": 37.1495591,
+"lon": -84.1156273,
+"k": "tourism",
+"v": "motel",
+"street": "Russell Dyche Memorial Highway",
+"hn": "254",
+"city": "London",
+"state": "KY"
+},
+{
+"name": "Nites Inn Motel & RV Park",
+"lat": 46.9817526,
+"lon": -120.5440646,
+"k": "tourism",
+"v": "motel",
+"street": "South Ruby Street",
+"hn": null,
+"city": "Ellensburg",
+"state": "Washington"
+},
+{
+"name": "Indian Campground & RV Park",
+"lat": 44.3556311,
+"lon": -106.6886959,
+"k": "tourism",
+"v": "camp_site",
+"street": "King Lane",
+"hn": null,
+"city": "Buffalo",
+"state": "Wyoming"
+},
+{
+"name": "Eby Pines RV Park and Campground",
+"lat": 41.7217182,
+"lon": -85.7488052,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Vistula Street",
+"hn": null,
+"city": null,
+"state": "Indiana"
+},
+{
+"name": "Last Resort Rv Park & Campground",
+"lat": 39.1985088,
+"lon": -86.2050474,
+"k": "tourism",
+"v": "caravan_site",
+"street": "State Road 46 E",
+"hn": "2248",
+"city": "Nashville",
+"state": "IN"
+}
+]
+},
+"96": {
+"nom": [],
+"pho": [
+{
+"name": "Bryce Canyon Pines",
+"lat": 37.7106366,
+"lon": -112.211525,
+"k": "tourism",
+"v": "hotel",
+"street": "West Highway 12",
+"hn": "2540",
+"city": "Bryce Canyon",
+"state": "UT"
+},
+{
+"name": "Bryce Canyon Pines",
+"lat": 37.7100211,
+"lon": -112.2103835,
+"k": "amenity",
+"v": "restaurant",
+"street": "West Highway 12",
+"hn": "2476",
+"city": "Bryce Canyon",
+"state": "UT"
+},
+{
+"name": "Ruby's RV Park & Campground",
+"lat": 37.6688225,
+"lon": -112.160975,
+"k": "tourism",
+"v": "camp_site",
+"street": "South Main Street",
+"hn": "300",
+"city": "Bryce Canyon City",
+"state": "UT"
+},
+{
+"name": "Sunset Campground",
+"lat": 37.6219656,
+"lon": -112.1747018,
+"k": "tourism",
+"v": "camp_site",
+"street": "Bryce Canyon Scenic Drive",
+"hn": null,
+"city": null,
+"state": "Utah"
+},
+{
+"name": "North Campground",
+"lat": 37.6372479,
+"lon": -112.1691276,
+"k": "information",
+"v": "board",
+"street": "Bryce Canyon Multi-Use Path",
+"hn": null,
+"city": null,
+"state": "Utah"
+},
+{
+"name": "Bryce Canyon Pines RV Park",
+"lat": 37.7101815,
+"lon": -112.2166113,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Red Canyon Bicycle Trail",
+"hn": null,
+"city": null,
+"state": "Utah"
+}
+]
+},
+"98": {
+"nom": [
+{
+"name": "The view campground",
+"disp": "The view campground, Navajo Route 6435, Navajo County, Arizona, United States",
+"lat": "36.9852398",
+"lon": "-110.1140173",
+"cat": "tourism",
+"type": "camp_site",
+"addr": {
+"tourism": "The view campground",
+"road": "Navajo Route 6435",
+"county": "Navajo County",
+"state": "Arizona",
+"ISO3166-2-lvl4": "US-AZ",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "The view campground",
+"lat": 36.9852398,
+"lon": -110.1140173,
+"k": "tourism",
+"v": "camp_site",
+"street": "Navajo Route 6435",
+"hn": null,
+"city": null,
+"state": "Arizona"
+},
+{
+"name": "Registration The View Campground",
+"lat": 36.9856038,
+"lon": -110.114066,
+"k": "office",
+"v": "yes",
+"street": "Wildcat Trail access road",
+"hn": null,
+"city": null,
+"state": "Arizona"
+}
+]
+},
+"99": {
+"nom": [
+{
+"name": "Goulding's RV Park & Campgrounds",
+"disp": "Goulding's RV Park & Campgrounds, Canyon Trail, Goulding's, San Juan County, Utah, 84536, United States",
+"lat": "37.0067867",
+"lon": "-110.2153108",
+"cat": "tourism",
+"type": "camp_site",
+"addr": {
+"tourism": "Goulding's RV Park & Campgrounds",
+"road": "Canyon Trail",
+"village": "Goulding's",
+"county": "San Juan County",
+"state": "Utah",
+"ISO3166-2-lvl4": "US-UT",
+"postcode": "84536",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Goulding's RV Park & Campgrounds",
+"lat": 37.0067867,
+"lon": -110.2153108,
+"k": "tourism",
+"v": "camp_site",
+"street": "Rock Door Canyon Road",
+"hn": null,
+"city": "Goulding's",
+"state": "Utah"
+}
+]
+},
+"100": {
+"nom": [],
+"pho": [
+{
+"name": "Monument Valley KOA",
+"lat": 37.0173127,
+"lon": -110.1547468,
+"k": "tourism",
+"v": "caravan_site",
+"street": null,
+"hn": null,
+"city": "Monument Valley",
+"state": "UT"
+},
+{
+"name": "Skowhegan/Kennebec Valley KOA Journey",
+"lat": 44.7683732,
+"lon": -69.5422871,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Cabin Road",
+"hn": "18",
+"city": "Canaan",
+"state": "ME"
+},
+{
+"name": "Marienberg Monument",
+"lat": 50.3995103,
+"lon": 7.6378886,
+"k": "historic",
+"v": "memorial",
+"street": "Hillscheider Stra\u00dfe",
+"hn": null,
+"city": "Vallendar",
+"state": "Rheinland-Pfalz"
+},
+{
+"name": "Monument du Gb\u00e8k\u00e8",
+"lat": 7.6834594,
+"lon": -5.0316767,
+"k": "historic",
+"v": "monument",
+"street": "Route de B\u00e9oumi",
+"hn": null,
+"city": "Bouak\u00e9",
+"state": "Vall\u00e9e du Bandama"
+}
+]
+},
+"102": {
+"nom": [],
+"pho": [
+{
+"name": "Livingston RV Park & Campground",
+"lat": 45.6460683,
+"lon": -110.5757467,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Rogers Lane",
+"hn": null,
+"city": "Livingston",
+"state": "Montana"
+},
+{
+"name": "Helena Campground and RV Park",
+"lat": 46.6573602,
+"lon": -112.0241197,
+"k": "tourism",
+"v": "camp_site",
+"street": "Schaeffer Road",
+"hn": null,
+"city": null,
+"state": "Montana"
+},
+{
+"name": "Big Sky RV Park & Campground",
+"lat": 46.1346328,
+"lon": -112.9537545,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Washoe Park Road",
+"hn": null,
+"city": "Anaconda",
+"state": "Montana"
+},
+{
+"name": "Headwaters Campground and RV Park",
+"lat": 44.1050927,
+"lon": -110.6683469,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Headwaters Drive",
+"hn": null,
+"city": null,
+"state": "Wyoming"
+},
+{
+"name": "Headwaters Campground and RV Park",
+"lat": 44.1050739,
+"lon": -110.6681553,
+"k": "tourism",
+"v": "camp_site",
+"street": "Grassy Lake Road",
+"hn": "101",
+"city": null,
+"state": "Wyoming"
+},
+{
+"name": "Parkway RV Campground",
+"lat": 44.5148394,
+"lon": -109.0941351,
+"k": "tourism",
+"v": "caravan_site",
+"street": "Yellowstone Avenue",
+"hn": null,
+"city": "Cody",
+"state": "Wyoming"
+}
+]
+},
+"103": {
+"nom": [],
+"pho": []
+},
+"999": {
+"nom": [
+{
+"name": "Ghost Ranch",
+"disp": "Ghost Ranch, 280, Private Drive 1708, Abiquiu, Rio Arriba County, New Mexico, 87510, United States",
+"lat": "36.3393494",
+"lon": "-106.4690229",
+"cat": "tourism",
+"type": "attraction",
+"addr": {
+"tourism": "Ghost Ranch",
+"house_number": "280",
+"road": "Private Drive 1708",
+"village": "Abiquiu",
+"county": "Rio Arriba County",
+"state": "New Mexico",
+"ISO3166-2-lvl4": "US-NM",
+"postcode": "87510",
+"country": "United States",
+"country_code": "us"
+}
+}
+],
+"pho": [
+{
+"name": "Ghost Ranch",
+"lat": 36.3393494,
+"lon": -106.4690229,
+"k": "tourism",
+"v": "attraction",
+"street": "Private Drive 1708",
+"hn": "280",
+"city": "Abiquiu",
+"state": "NM"
+},
+{
+"name": "Ghost Ranch Tank",
+"lat": 36.3383771,
+"lon": -106.4691987,
+"k": "landuse",
+"v": "industrial",
+"street": "Ghost Ranch",
+"hn": null,
+"city": "Abiquiu",
+"state": "NM"
+},
+{
+"name": "Ghost Ranch CDT Alt",
+"lat": 36.3264921,
+"lon": -106.4894567,
+"k": "highway",
+"v": "path",
+"street": null,
+"hn": null,
+"city": null,
+"state": "New Mexico"
+},
+{
+"name": "Ghost Ranch CDT alt",
+"lat": 36.3576771,
+"lon": -106.44267,
+"k": "highway",
+"v": "path",
+"street": null,
+"hn": null,
+"city": null,
+"state": "New Mexico"
+},
+{
+"name": "Ghost Ranch Dining Hall",
+"lat": 36.3320811,
+"lon": -106.469813,
+"k": "amenity",
+"v": "fast_food",
+"street": "Private Drive 1708",
+"hn": null,
+"city": "Abiquiu",
+"state": "NM"
+},
+{
+"name": "Ghost Ranch Library",
+"lat": 36.3322611,
+"lon": -106.4707047,
+"k": "amenity",
+"v": "library",
+"street": "Private Drive 1708",
+"hn": null,
+"city": "Abiquiu",
+"state": "NM"
+}
+]
+}
+}
