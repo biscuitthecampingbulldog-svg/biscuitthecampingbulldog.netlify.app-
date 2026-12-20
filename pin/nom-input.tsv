@@ -1,0 +1,374 @@
+0	n	Blue Mountain Animal Clinic, Virginia
+1	n	Big Meadows Campground Shenandoah National Park, Virginia
+2	n	Spacious Skies Shenandoah Views, Virginia
+3	a	4253 US-211 , Luray, VA 22835
+3	n	Luray RV Resort on Shenandoah River, Virginia
+4	a	930 Campus Rd , Ithaca, NY 14850
+4	n	Cornell University Hospital for Animals, New York
+5	n	Spruce Row Campground & RV Park, New York
+6	a	1320 I-35 N Frontage Rd , New Braunfels, TX 78135
+6	n	Comal Pet Hospital, Texas
+7	a	280 N Business IH-35 , New Braunfels, TX 78135
+7	n	NB Animal Urgent Care, Texas
+8	n	Texas Hill Country Resort, Texas
+9	a	331 W Bearcat Dr , Salt Lake City, UT 84115
+9	n	MedVet Salt Lake City, Utah
+10	a	1094 S 300th W , Salt Lake City, UT 84115
+10	n	Lake City Veterinary Clinic, Utah
+11	a	2630 N Young Blvd, Chiefland, FL 32626
+11	n	Chiefland Animal Hospital, Florida
+12	a	2580 N Young Blvd , Chiefland, FL 32626
+12	n	Suwannee Valley Veterinary Clinic, Florida
+13	a	11650 NW 115th St, Chiefland, FL 32626
+13	n	Manatee Springs State Park, Florida
+14	n	Pine Knoll Veterinary Clinic, Wisconsin
+15	n	Wisconsin Dells KOA Holiday, Wisconsin
+16	n	Rocky Arbor State Park Campground, Wisconsin
+17	n	Yogi Bear’s Jellystone Park, Wisconsin
+18	a	4575 Spanish Valley Dr , Moab, UT 84532
+18	n	Moab Veterinary Clinic, Utah
+19	n	Moab RV and Glamping Resort, Utah
+20	n	Dead Horse Point State Park Kayenta Campground, Utah
+21	n	Union County Pet Hospital, Georgia
+22	n	Trackrock Campground & Cabins, Georgia
+23	n	Vogel State Park, Georgia
+24	a	247 Main St , Destin, FL 32541
+24	n	Emergency Veterinary Clinic Destin, Florida
+25	n	Henderson Beach State Park, Florida
+26	n	UW Veterinary Care, Wisconsin
+27	n	VEG Veterinary Emergency Group Madison, Wisconsin
+28	a	84 NM-518 , Las Vegas, NM 87701
+28	n	Las Vegas-San Miguel Veterinary Hospital, New Mexico
+29	a	100 Mills Ave, Las Vegas, NM 87701
+29	n	Animal Care Clinic, New Mexico
+30	n	Storrie Lake State Park, New Mexico
+31	a	3601 Central Ave NE , Albuquerque, NM 87110
+31	n	Route 66 Veterinary Emergency & Critical Care Center, New Mexico
+32	a	12400 Skyline Rd NE , Albuquerque, NM 87110
+32	n	Albuquerque KOA Journey, New Mexico
+33	a	2743 Brown Ave , Manche, NH 03103
+33	n	Veterinary Emergency Center of Manchester, New Hampshire
+34	a	2305 Brown Avenue, Manche, NH 03103
+34	n	UrgentVet Manchester, New Hampshire
+35	a	1245 SE 3rd St , Bend, OR 97703
+35	n	Bend Animal Emergency and Specialty Center, Oregon
+36	n	Bend Veterinary Clinic, Oregon
+37	a	365 Route 679, New Gretna, NJ 08224
+37	n	Timberline Lake Camping Resort, New Jersey
+38	n	Bass River State Forest, New Jersey
+39	a	600 Euclid Avenue , Lexington, KY 40502
+39	n	Chevy Chase Animal Clinic, Kentucky
+40	a	4089 Iron Works Pike, Lexington, KY 40502
+40	n	Kentucky Horse Park Campground, Kentucky
+41	a	275 Pearl Nix Pkwy , Gainesville, GA 30501
+41	n	Animal Emergency of Gainesville, Georgia
+42	a	1363 Thompson Bridge Rd , Gainesville, GA 30501
+42	n	Gainesville Veterinary Hospital, Georgia
+43	a	2715 Maricopa Ave , Lake Havasu City, AZ 86403
+43	n	Paws & Claws Animal Care, Arizona
+44	a	699 London Bridge Rd , Lake Havasu City, AZ 86403
+44	n	Lake Havasu State Park, Arizona
+45	n	Cattail Cove State Park, Arizona
+46	a	5520 N Nevada Ave , Colorado Springs, CO 80915
+46	n	Animal ER Care @ VSC, Colorado
+47	a	10520 White Diamond Point , Colorado Springs, CO 80915
+47	n	North Springs Veterinary Referral Center, Colorado
+48	a	230 Main Lodge Rd , Davis, WV 26260
+48	n	Canaan Valley Resort State Park, West Virginia
+49	a	1584 Blackwater Lodge Rd , Davis, WV 26260
+49	n	Blackwater Falls State Park, West Virginia
+50	n	North Campground Bryce Canyon National Park, Utah
+51	n	Sunset Campground Bryce Canyon National Park, Utah
+52	n	Ruby's Inn RV Park & Campground, Utah
+53	a	2476 W Highway 12 , Bryce Canyon, UT 84764
+53	n	Bryce Canyon Pines Campground, Utah
+54	a	944 W Cumberland Gap Pkwy , Corbin, KY 40701
+54	n	Corbin Animal Health & Wellness Center, Kentucky
+55	a	7351 KY-90 , Corbin, KY 40701
+55	n	Cumberland Falls State Resort Park Campground, Kentucky
+56	a	310 County Rd A, Black River Falls, WI 54615
+56	n	Northwood Vet Service, Wisconsin
+57	n	Country Pet Clinic, Wisconsin
+58	n	Castle Mound Campground Black River State Forest, Wisconsin
+59	a	1787 LA-6 , Natchitoches, LA 71457
+59	n	Natchitoches Animal Hospital, Louisiana
+60	a	128A South Dr, Natchitoches, LA 71457
+60	n	Good Hope Veterinary Hospital, Louisiana
+61	a	283 SE I-20 Access Rd, Monahans, TX 79756
+61	n	Out West Veterinary Services, Texas
+62	a	101 Park Road 41, Monahans, TX 79756
+62	n	Monahans Sandhills State Park, Texas
+63	a	2108 61st St , Galveston, TX 77551
+63	n	Galveston Veterinary Clinic, Texas
+64	n	Jamaica Beach RV Resort, Texas
+65	a	14901 FM 3005 , Galveston, TX 77551
+65	n	Galveston Island State Park, Texas
+66	a	2378 US Hwy 190 W , Jasper, TX 75951
+66	n	Lakes Area Veterinary Hospital, Texas
+67	a	468 TX-63 W , Jasper, TX 75951
+67	n	Jasper Animal Hospital, Texas
+68	a	7696 Sam Rayburn Pkwy , Jasper, TX 75951
+68	n	Mill Creek Park Sam Rayburn Reservoir, Texas
+69	a	5250 N Vine St, Hays, KS 67601
+69	n	Hillside Veterinary Clinic, Kansas
+70	n	Big Creek Veterinary Services, Kansas
+71	a	11072 Highway 9, Breckenridge, CO 80424
+71	n	Breckenridge Animal Clinic, Colorado
+72	a	16152 Highway 9, Breckenridge, CO 80424
+72	n	Farmer's Korner Veterinary Hospital, Colorado
+73	a	85 Revett Dr, Breckenridge, CO 80424
+73	n	Tiger Run RV Resort, Colorado
+74	a	1380 Northcrest Dr , Crescent City, CA 95531
+74	n	All Creatures Animal Hospital & Bird Clinic, California
+75	a	1590 Northcrest Dr , Crescent City, CA 95531
+75	n	Crescent Animal Medical Center, California
+76	n	Jedediah Smith Campground Redwood National & State Parks, California
+77	a	8701 146th Ave SW, Bowman, ND 58623
+77	n	Bowman Veterinary Clinic, North Dakota
+78	a	14420 86th St SW, Bowman, ND 58623
+78	n	Butte View Campground, North Dakota
+79	n	Leasburg Dam State Park, New Mexico
+80	n	Hacienda RV Resort, New Mexico
+81	n	Las Cruces KOA Holiday, New Mexico
+82	n	Elephant Butte Lake RV Resort, New Mexico
+83	a	48 Cedar Cove Rd , Elephant Butte, NM 87935
+83	n	Cedar Cove RV Park, New Mexico
+84	n	The View Campground, Utah
+85	n	Goulding's RV & Campground, Utah
+86	n	Monument Valley KOA Journey, Utah
+87	n	Fort Stevens State Park, Oregon
+88	n	Kampers West RV Park, Oregon
+89	a	91029 Hwy 140 W, Lakeview, OR (about 10 miles west) 97630
+89	n	Junipers Reservoir RV Resort, Oregon
+90	n	Goose Lake State Recreation Area, Oregon
+91	n	Pfeiffer Big Sur State Park Campground, California
+92	a	47200 CA-1 , Big Sur, CA 93920
+92	n	Fernwood Resort & Campground, California
+93	a	47000 Highway 1 , Big Sur, CA 93920
+93	n	Big Sur Campground & Cabins, California
+94	a	150 Welcome Dr , Bozeman, MT 59718
+94	n	Bozeman Campground & RV Park, Montana
+95	n	Chisholm & Hood Creek Campgrounds, Hyalite Reservoir, Montana
+96	a	210 Grayson Rd , Wytheville, VA 24382
+96	n	Wythe County Animal Clinic, Virginia
+97	a	231 KOA Rd, Wytheville, VA 24382
+97	n	Wytheville KOA Holiday, Virginia
+98	a	3602 E 7th St , Parkersburg, WV 26104
+98	n	Animal Veterinary Emergency, West Virginia
+99	a	3602 E 7th St, Parkersburg, WV 26104
+99	n	Parkersburg Veterinary Hospital, West Virginia
+100	a	8 Connor Road , Sylva, NC 28779
+100	n	Cope Creek Animal Hospital, North Carolina
+101	a	1307 Asheville Hwy , Sylva, NC 28779
+101	n	Sylva Animal Hospital, North Carolina
+102	a	629 Grandview Ave , Glasgow, KY 42141
+102	n	Veterinary Medical Center, Kentucky
+103	n	The Narrows Campground Corps of Engineers, Kentucky
+104	a	508 US-119, Pikeville, KY 41501
+104	n	East Kentucky Animal Clinic, Kentucky
+105	a	439 Hambley Blvd, Pikeville, KY 41501
+105	n	Animal Wellness Center, Kentucky
+106	a	1101 S Greer St , Cordele, GA 31015
+106	n	Cordele Animal Hospital, Georgia
+107	a	104 E 23rd Ave, Cordele, GA 31015
+107	n	Crisp County Animal Hospital, Georgia
+108	a	5341 N Socrum Loop Rd , Lakeland, FL 33809
+108	n	VETS ER: Veterinary Emergency Triage and Surgery, Florida
+109	a	16000 State Road 471 , Lakeland, FL 33809
+109	n	Colt Creek State Park, Florida
+110	a	3025 Dundee Rd , Winter Haven, FL 33884
+110	n	Veterinary Healthcare Associates, Florida
+111	a	7400 Cypress Gardens Blvd, Winter Haven, FL 33884
+111	n	Cypress Campground & RV Park, Florida
+112	a	15226 County Rd B , Hayward, WI 54843
+112	n	Hayward Animal Hospital, Wisconsin
+113	a	10186 State Hwy 27 , Hayward, WI 54843
+113	n	VCA Care Animal Clinic, Wisconsin
+114	a	1620 Means Dr, Platteville, WI 53818
+114	n	Family Pet Hospital, Wisconsin
+115	n	Mound View Park Campground, Wisconsin
+116	a	1337 Brookway Blvd, Brookhaven, MS 39601
+116	n	Animal Medical Center, Mississippi
+117	a	1096 Industrial Park Rd NE, Brookhaven, MS 39601
+117	n	Lincoln Civic Center RV Park, Mississippi
+118	a	1415 Highway 389, Starkville, MS 39759
+118	n	Smith Animal Hospital, Mississippi
+119	a	2661 County Lake Road, Starkville, MS 39759
+119	n	Starkville KOA Holiday, Mississippi
+120	a	1014 Chennault St, Morgan City, LA 70380
+120	n	Morgan City Veterinary Hospital, Louisiana
+121	a	2300 Hwy 70, Morgan City, LA 70380
+121	n	Lake End Park Campground, Louisiana
+122	a	4952 LA-22, Mandeville, LA 70471
+122	n	Animal Care Hospital, Louisiana
+123	a	3985 LA-59, Mandeville, LA 70471
+123	n	DeVun Veterinary Medical Hospital, Louisiana
+124	a	2750 Florida St, Mandeville, LA 70448
+124	n	Cypress Point Animal Hospital, Louisiana
+125	n	Fontainebleau State Park, Louisiana
+126	a	8202 N Loop 1604 W , San Antonio, TX 78201
+126	n	Mission Vet Specialty and Emergency, Texas
+127	n	North Star Animal Hospital, Texas
+128	a	3301 Woodlawn Blvd , Denison, TX 75020
+128	n	Grayson County Animal Emergency Clinic, Texas
+129	n	Eisenhower State Park, Texas
+130	a	2200 TX-340 Loop S , Waco, TX 76706
+130	n	Cottonwood Creek Veterinary Hospital, Texas
+131	a	3901 Jack Kultgen Fwy , Waco, TX 76706
+131	n	Waco Animal Emergency Clinic, Texas
+132	a	109 Industrial Cir (off US-287), Childress, TX 79201
+132	n	Childress Veterinary Hospital, Texas
+133	a	406 19th NW (Hwy 83 S), Childress, TX 79201
+133	n	Critter Care Vet Clinic, Texas
+134	a	1701 S Hwy 87, Dalhart, TX 79022
+134	n	Dalhart Animal Hospital, Texas
+135	a	1202 Liberal St, Dalhart, TX 79022
+135	n	Corral RV Park, Texas
+136	n	South Texas Veterinary Hospital, Texas
+137	a	5102 Bob Bullock Loop, Laredo, TX 78041
+137	n	Lake Casa Blanca International State Park, Texas
+138	a	6014 N Loop 256, Palestine, TX 75801
+138	n	Palestine Veterinary Hospital, Texas
+139	a	410 County Rd 148, Palestine, TX 75801
+139	n	Palestine RV Park, Texas
+140	a	201 N I-27, Plainview, TX 79072
+140	n	Animal Clinic of Plainview, Texas
+141	a	2000 S Columbia St, Plainview, TX 79072
+141	n	Ollie Liner Center RV Park, Texas
+142	a	1391 Business Hwy 71, Columbus, TX 78934
+142	n	Colorado Valley Veterinary Services, Texas
+143	a	1011 New World Dr, Columbus, TX 78934
+143	n	Columbus RV Park & Campground, Texas
+144	a	523 S Avenue C, Portales, NM 88130
+144	n	Caprock Veterinary Clinic, New Mexico
+145	a	1891 Oasis Rd, Portales, NM 88130
+145	n	Oasis State Park, New Mexico
+146	a	1805 S 46th St , Rogers, AR 72756
+146	n	VEG ER for Pets - Rogers, Arkansas
+147	n	Prairie Creek Park Corps of Engineers, Arkansas
+148	a	16274 Highway 66 , Mountain View, AR 72560
+148	n	Nixon Animal Hospital, Arkansas
+149	a	1900 W Main St , Mountain View, AR 72560
+149	n	Mountain View Animal Hospital, Arkansas
+150	a	2668 S Park Dr , Broken Bow, OK 74728
+150	n	Pratt Veterinary Services, Oklahoma
+151	a	4350 S Hwy 259A , Broken Bow, OK 74728
+151	n	Beavers Bend State Park, Oklahoma
+152	a	2835 SW 1060th Ave , Wilburton, OK 74578
+152	n	Forwoodson Vet Services, Oklahoma
+153	a	2084 NW 146th Rd , Wilburton, OK 74578
+153	n	Robbers Cave State Park, Oklahoma
+154	a	299 W Frontage Rd , Mancos, CO 81328
+154	n	Mancos Valley Veterinary Hospital, Colorado
+155	n	Morefield Campground Mesa Verde National Park, Colorado
+156	a	10195 Telephone Rd , Ventura, CA 93004
+156	n	The Animal Doctor, California
+157	a	10225 Telephone Rd , Ventura, CA 93004
+157	n	East Ventura Animal Hospital, California
+158	a	1997 Deer Creek Rd, Angels Camp, CA 95222
+158	n	Angels Camp Veterinary Hospital, California
+159	a	6503 Whittle Ranch Rd , Angels Camp, CA 95222
+159	n	Glory Hole Recreation Area New Melones Lake, California
+160	a	299 Main St, Che, CA 96020
+160	n	Chester Veterinary Clinic, California
+161	n	Almanor Campground Lassen National Forest, California
+162	a	408 W 3rd St, The Dalles, OR 97058
+162	n	The Dalles Veterinary Hospital, Oregon
+163	a	4330 River Trail Way , The Dalles, OR 97058
+163	n	Columbia Veterinary Hospital The Dalles, Oregon
+164	n	Pendleton Veterinary Clinic, Oregon
+165	n	Wildhorse Resort RV Park, Oregon
+166	a	137 WA-150 , Chelan, WA 98816
+166	n	Lake Chelan Veterinary Hospital, Washington
+167	a	619 W Manson Hwy , Chelan, WA 98816
+167	n	Lakeshore RV Park, Washington
+168	a	910 State Rte 20, Winthrop, WA 98862
+168	n	Methow Valley Veterinary Hospital, Washington
+169	a	316 Castle Ave, Winthrop, WA 98862
+169	n	Pine Near RV Park, Washington
+170	a	1800 Vantage Hwy, Ellensburg, WA 98926
+170	n	Ellensburg Animal Hospital, Washington
+171	a	2090 Vantage Hwy , Ellensburg, WA 98926
+171	n	Valley Veterinary Hospital, Washington
+172	a	741 E Riverside Dr, Omak, WA 98841
+172	n	Alpine Veterinary Clinic, Washington
+173	n	Carl Precht Memorial RV Park, Washington
+174	a	5051 US Highway 2 NW, Havre, MT 59501
+174	n	Bear Paw Veterinary Services, Montana
+175	a	39180 US Hwy 2 E, Havre, MT 59501
+175	n	Hansen Family Campground, Montana
+176	a	174 Sugar Factory Rd, Hardin, MT 59034
+176	n	Sugar Factory Veterinary Clinic, Montana
+177	a	2205 Hwy 47 N, Hardin, MT 59034
+177	n	Hardin KOA Journey, Montana
+178	a	4261 Highway 16 S, Plentywood, MT 59254
+178	n	Plentywood Veterinary Clinic, Montana
+179	n	Bolster Dam Campground, Montana
+180	a	3618 Howard Blvd, Columbus, NE 68601
+180	n	Pet Care Specialists, Nebraska
+181	n	Lake North Campground, Nebraska
+182	n	Devils Lake Animal Clinic, North Dakota
+183	a	152 S Duncan Rd , Devils Lake, ND 58301
+183	n	Grahams Island State Park, North Dakota
+184	n	Sheridan Animal Hospital Harvey clinic, North Dakota
+185	n	West Side Park, North Dakota
+186	a	2421 Vanocker Canyon Rd , Sturgis, SD 57785
+186	n	Sturgis Veterinary Hospital & Equine Center, South Dakota
+187	a	20250 Hwy 79 , Sturgis, SD 57785
+187	n	Bear Butte State Park, South Dakota
+188	a	5591 NY-86 , Wilmington, NY 12997
+188	n	Lake Placid / Whiteface Mtn. KOA Holiday, New York
+189	a	4953 NY-86 , Wilmington, NY 12997
+189	n	Wilmington Notch Campground NYS DEC, New York
+190	a	3200 SW 38th Ave , Ocala, FL 34471
+190	n	Ocala RV Camp Resort, Florida
+191	n	Silver Springs State Park, Florida
+192	a	80 KOA Way , Fredericksburg, TX 78624
+192	n	Fredericksburg KOA Resort, Texas
+193	n	Lady Bird Johnson Municipal Park RV Park, Texas
+194	a	16952 FM 170 East, Presidio, TX 79845
+194	n	Big Bend Ranch State Park Fort Leaton entrance, Texas
+195	a	17138 East FM 170, Presidio, TX 79845
+195	n	Loma Paloma RV Park, Texas
+196	n	Sanford-Yake Campground Lake Meredith NRA, Texas
+197	n	Fritch Fortress Campground Lake Meredith NRA, Texas
+198	a	2136 Will Rogers Dr , Santa Rosa, NM 88435
+198	n	Santa Rosa Campground & RV Park, New Mexico
+199	n	Santa Rosa Lake State Park, New Mexico
+200	n	Riana Campground Abiquiu Lake, Corps of Engineers, New Mexico
+201	a	280 Private Drive 1708, Abiquiu, NM 87510
+201	n	Ghost Ranch RV Camping, New Mexico
+202	a	42 Marina Way , Eagle Nest, NM 87718
+202	n	Eagle Nest Lake State Park, New Mexico
+203	a	28869 US-64 , Eagle Nest, NM 87718
+203	n	Cimarron Canyon State Park, New Mexico
+204	n	La Posa Long Term Visitor Area BLM, Arizona
+205	n	Road Runner BLM Camping Area Milepost 99, Arizona
+206	a	143 County Road 48, Grand Lake, CO 80447
+206	n	Grand Lake / Rocky Mountain National Park KOA Journey, Colorado
+207	a	1447 County Road 491, Grand Lake, CO 80447
+207	n	Winding River Resort, Colorado
+208	n	Thousand Lakes RV Park, Utah
+209	a	540 W Main St , Torrey, UT 84775
+209	n	Sand Creek RV Park & Campground, Utah
+210	n	Valley of Fire State Park Campgrounds, Nevada
+211	n	Lake Mead RV Village at Echo Bay, Nevada
+212	a	1225 W Hafen Ln , Mesquite, NV 89027
+212	n	Mesquite Trails RV Resort, Nevada
+213	n	Sun Resorts RV Park, Nevada
+214	a	165 S Dolliver St , Pismo Beach, CA 93449
+214	n	Pismo Coast Village RV Resort, California
+215	n	Pismo State Beach – North Beach Campground, California
+216	n	Sunset State Beach, California
+217	a	1186 San Andreas Rd , Watsonville, CA 95076
+217	n	Santa Cruz/Monterey Bay KOA Holiday, California
+218	n	Moose Creek Flat Campground, Montana
+219	n	Greek Creek Campground, Montana
+220	a	106 W Shore, St. Mary, MT 59417
+220	n	St. Mary / East Glacier KOA, Montana
+221	a	21 Red Eagle Rd, St. Mary, MT 59417
+221	n	Johnson's of St. Mary Campground & RV Park, Montana
+222	a	8800 Hutchins Drive, Cheyenne, WY 82007
+222	n	Cheyenne RV Resort, Wyoming
+223	a	51 I-25 Service Road East, Cheyenne, WY 82007
+223	n	Terry Bison Ranch Resort, Wyoming

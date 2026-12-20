@@ -1,0 +1,46 @@
+name: pin-lookup
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [pin/nom-input.tsv, pin/census-in.csv, .github/workflows/pin.yml]
+permissions:
+  contents: write
+concurrency: { group: pin, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Census batch
+        run: |
+          for t in 1 2 3; do
+            curl -sS --max-time 600 --form addressFile=@pin/census-in.csv --form benchmark=Public_AR_Current \
+              https://geocoding.geo.census.gov/geocoder/locations/addressbatch -o pin/census-out.csv && [ -s pin/census-out.csv ] && break
+            sleep 20
+          done
+          grep -c ',Match,' pin/census-out.csv || true
+      - name: OpenStreetMap lookups (1 per second)
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          out = {}
+          for line in open('pin/nom-input.tsv'):
+              line = line.rstrip('\n')
+              if not line: continue
+              pid, kind, q = line.split('\t')
+              url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode({'q': q, 'format': 'jsonv2', 'limit': 4, 'countrycodes': 'us', 'addressdetails': 1})
+              res = None
+              for t in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'biscuit-vet-finder-map-check/1.0 (GitHub Actions, one-off)'})
+                      res = json.load(urllib.request.urlopen(req, timeout=30)); break
+                  except Exception as e:
+                      print('retry', pid, kind, e); time.sleep(5)
+              out.setdefault(pid, {})[kind] = [{'lat': r['lat'], 'lon': r['lon'], 'name': r.get('name'), 'display': r.get('display_name'), 'cat': r.get('category'), 'type': r.get('type'), 'rank': r.get('place_rank'), 'addr': r.get('address', {})} for r in (res or [])]
+              time.sleep(1.2)
+          json.dump(out, open('pin/nom-out.json', 'w'), indent=0)
+          print('done', len(out))
+          PY
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add pin/census-out.csv pin/nom-out.json && git commit -m "Pin lookup results [skip ci]" && git pull --rebase -q && git push
