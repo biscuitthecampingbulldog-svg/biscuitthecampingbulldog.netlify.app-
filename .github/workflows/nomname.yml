@@ -1,0 +1,41 @@
+name: nominatim-name-lookup
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [sh/nom-in.json]
+permissions:
+  contents: write
+concurrency: { group: pin, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up places by name near their area (Nominatim and Photon)
+        timeout-minutes: 20
+        run: |
+          python3 -u - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          jobs = json.load(open('sh/nom-in.json'))
+          UA = {'User-Agent': 'biscuit-vet-finder-map-check/1.0 (GitHub Actions, one-off)'}
+          def get(u):
+              for t in range(3):
+                  try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))
+                  except Exception as e: print('retry', e); time.sleep(3)
+              return None
+          out = {}
+          for j in jobs:
+              d = 0.6
+              vb = '%f,%f,%f,%f' % (j['lng']-d, j['lat']+d, j['lng']+d, j['lat']-d)
+              q = urllib.parse.urlencode({'q': j['name'], 'format': 'jsonv2', 'viewbox': vb, 'bounded': 1, 'limit': 6, 'addressdetails': 1, 'extratags': 1})
+              n = get('https://nominatim.openstreetmap.org/search?' + q); time.sleep(1.2)
+              p = get('https://photon.komoot.io/api/?' + urllib.parse.urlencode({'q': j['name'], 'lat': j['lat'], 'lon': j['lng'], 'limit': 6})); time.sleep(0.5)
+              out[str(j['id'])] = {'nom': [{'name': x.get('name'), 'disp': x.get('display_name'), 'lat': x.get('lat'), 'lon': x.get('lon'), 'cat': x.get('category'), 'type': x.get('type'), 'addr': x.get('address')} for x in (n or [])],
+                                   'pho': [{'name': f['properties'].get('name'), 'lat': f['geometry']['coordinates'][1], 'lon': f['geometry']['coordinates'][0], 'k': f['properties'].get('osm_key'), 'v': f['properties'].get('osm_value'), 'street': f['properties'].get('street'), 'hn': f['properties'].get('housenumber'), 'city': f['properties'].get('city'), 'state': f['properties'].get('state')} for f in ((p or {}).get('features') or [])]}
+              print(j['id'], j['name'], len(out[str(j['id'])]['nom']), len(out[str(j['id'])]['pho']))
+              json.dump(out, open('sh/nom-name-out.json', 'w'), indent=0)
+          PY
+      - if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add sh/nom-name-out.json && git commit -m "Name lookup results [skip ci]" && git pull --rebase -q && git push
