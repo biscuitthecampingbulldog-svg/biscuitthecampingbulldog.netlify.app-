@@ -1,0 +1,41 @@
+name: pin-lookup-2
+on:
+  push:
+    branches: [claude/road-miles]
+    paths: [pin/nom-input2.tsv, .github/workflows/pin2.yml]
+permissions:
+  contents: write
+concurrency: { group: pin, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: OpenStreetMap lookups (1 per second)
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          out = {}
+          for line in open('pin/nom-input2.tsv'):
+              line = line.rstrip('\n')
+              if not line: continue
+              pid, kind, q = line.split('\t')
+              params = {'format': 'jsonv2', 'limit': 4, 'countrycodes': 'us', 'addressdetails': 1}
+              if kind == 's': params.update(json.loads(q))
+              else: params['q'] = q
+              url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(params)
+              res = None
+              for t in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'biscuit-vet-finder-map-check/1.0 (GitHub Actions, one-off)'})
+                      res = json.load(urllib.request.urlopen(req, timeout=30)); break
+                  except Exception as e:
+                      print('retry', pid, kind, e); time.sleep(5)
+              out.setdefault(pid, {})[kind] = [{'lat': r['lat'], 'lon': r['lon'], 'name': r.get('name'), 'display': r.get('display_name'), 'cat': r.get('category'), 'type': r.get('type'), 'rank': r.get('place_rank'), 'addr': r.get('address', {})} for r in (res or [])]
+              time.sleep(1.1)
+          json.dump(out, open('pin/nom-out2.json', 'w'), indent=0)
+          print('done', len(out))
+          PY
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add pin/nom-out2.json && git commit -m "Pin lookup results 2 [skip ci]" && git pull --rebase -q && git push
