@@ -12,38 +12,51 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: OpenStreetMap place lookups by name near each spot
+        timeout-minutes: 30
         run: |
-          python3 - <<'PY'
-          import json, time, urllib.request, urllib.parse
+          python3 -u - <<'PY'
+          import json, time, re, urllib.request, urllib.parse
           jobs = json.load(open('sh/ovp-in.json'))
+          groups = {}
+          for j in jobs: groups.setdefault(j['k'], []).append(j)
           out = {}
-          eps = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-          for j in jobs:
-              a = 'around:%d,%f,%f' % (j['r'], j['lat'], j['lng'])
-              if j.get('vets'):
-                  q = '[out:json][timeout:60];(nwr(%s)[amenity=veterinary];nwr(%s)[healthcare=veterinary];);out center tags;' % (a, a)
-              else:
-                  p = j['pat'].replace('"', '')
-                  q = '[out:json][timeout:60];nwr(%s)[name~"%s",i];out center tags;' % (a, p)
+          eps = ['https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']
+          n = 0
+          for k, js in groups.items():
+              parts = []
+              for j in js:
+                  a = 'around:%d,%f,%f' % (j['r'], j['lat'], j['lng'])
+                  if j.get('vets'):
+                      parts.append('nwr(%s)[amenity=veterinary];nwr(%s)[healthcare=veterinary];' % (a, a))
+                  else:
+                      parts.append('nwr(%s)[name~"%s",i];' % (a, j['pat'].replace('"', '')))
+              q = '[out:json][timeout:45];(' + ''.join(parts) + ');out center tags;'
               res = None
-              for t in range(4):
+              for t in range(3):
                   try:
                       data = urllib.parse.urlencode({'data': q}).encode()
-                      req = urllib.request.Request(eps[t % 2], data=data, headers={'User-Agent': 'biscuit-vet-finder-map-check/1.0 (GitHub Actions, one-off)'})
-                      res = json.load(urllib.request.urlopen(req, timeout=90)); break
+                      req = urllib.request.Request(eps[(n + t) % 3], data=data, headers={'User-Agent': 'biscuit-vet-finder-map-check/1.0 (GitHub Actions, one-off)'})
+                      res = json.load(urllib.request.urlopen(req, timeout=60)); break
                   except Exception as e:
-                      print('retry', j['id'], e); time.sleep(10)
+                      print('retry', k, e); time.sleep(5)
+              n += 1
               els = []
               for e in (res or {}).get('elements', []):
                   c = e.get('center') or {'lat': e.get('lat'), 'lon': e.get('lon')}
                   tg = e.get('tags', {})
-                  if not any(k in tg for k in ('amenity','tourism','leisure','shop','healthcare','office','building','landuse','boundary')): continue
-                  els.append({'t': e['type'], 'id': e['id'], 'lat': c.get('lat'), 'lon': c.get('lon'), 'tags': {k: v for k, v in tg.items() if k.startswith('addr') or k in ('name','amenity','tourism','leisure','shop','healthcare','website','phone','operator','boundary')}})
-              out[str(j['id'])] = {'ok': res is not None, 'els': els[:40]}
-              print(j['id'], j.get('pat', 'vets'), len(els))
-              time.sleep(2)
-          json.dump(out, open('sh/ovp-out.json', 'w'), indent=0)
+                  if not any(x in tg for x in ('amenity','tourism','leisure','shop','healthcare','office','building','landuse','boundary')): continue
+                  els.append({'t': e['type'], 'id': e['id'], 'lat': c.get('lat'), 'lon': c.get('lon'), 'tags': {x: v for x, v in tg.items() if x.startswith('addr') or x in ('name','amenity','tourism','leisure','shop','healthcare','website','phone','operator','boundary')}})
+              for j in js:
+                  if j.get('vets'):
+                      m = [e for e in els if e['tags'].get('amenity') == 'veterinary' or e['tags'].get('healthcare') == 'veterinary']
+                  else:
+                      m = [e for e in els if re.search(j['pat'], e['tags'].get('name', ''), re.I)]
+                  out[str(j['id'])] = {'ok': res is not None, 'els': m[:40]}
+              print(k, res is not None, len(els))
+              json.dump(out, open('sh/ovp-out.json', 'w'), indent=0)
+              time.sleep(1)
           PY
-      - run: |
+      - if: always()
+        run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add sh/ovp-out.json && git commit -m "Overpass lookup results [skip ci]" && git pull --rebase -q && git push
