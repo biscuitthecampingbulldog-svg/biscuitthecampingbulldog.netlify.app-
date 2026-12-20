@@ -27,7 +27,8 @@ else:
 need = set(); states = sorted({a['k'].split('|')[0] for a in ALL})
 for st in states:
     areas = [a for a in ALL if a['k'].split('|')[0] == st]
-    pts = [p for a in areas for p in [a['c']] + [q for q in a['d'] if mb(a['c'], q) <= CAP]]
+    cap = {'ND': 320}.get(st, CAP)  # Williston's nearest listed ER is in Billings, MT (2026-12-20)
+    pts = [p for a in areas for p in [a['c']] + [q for q in a['d'] if mb(a['c'], q) <= cap]]
     B = 0.3
     bb = [min(p[1] for p in pts) - B, min(p[0] for p in pts) - B, max(p[1] for p in pts) + B, max(p[0] for p in pts) + B]
     ids = [r['id'] for r in regs if r['bb'][0] <= bb[2] and r['bb'][2] >= bb[0] and r['bb'][1] <= bb[3] and r['bb'][3] >= bb[1]]
