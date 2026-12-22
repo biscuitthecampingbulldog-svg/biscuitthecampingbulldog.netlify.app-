@@ -6,10 +6,19 @@ putenv('PT_CACHE_DIR=' . __DIR__ . '/cache');
 require __DIR__ . '/../route-api.php';
 $routes = json_decode(file_get_contents(__DIR__ . '/routes.json'), true);
 $out = [];
+function get($u, $post = null) {
+    $ch = curl_init($u);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 180, CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_HTTPHEADER => ['User-Agent: BiscuitPawTrailsTest/1.0 (biscuit@biscuitthecampingbulldog.com)']]);
+    if ($post !== null) { curl_setopt($ch, CURLOPT_POST, true); curl_setopt($ch, CURLOPT_POSTFIELDS, $post); }
+    $b = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
+    fwrite(STDERR, "  GET " . substr($u, 0, 60) . " -> $code\n");
+    return $b === false ? null : json_decode($b, true);
+}
 function osrm($pts) {
     $c = implode(';', array_map(fn($p) => $p[1] . ',' . $p[0], $pts));
     $u = "https://router.project-osrm.org/route/v1/driving/$c?overview=full&geometries=geojson";
-    for ($i = 0; $i < 4; $i++) { $j = @json_decode(@file_get_contents($u), true); if (!empty($j['routes'])) break; sleep(5); }
+    for ($i = 0; $i < 4; $i++) { $j = get($u); if (!empty($j['routes'])) break; sleep(5); }
     return array_map(fn($x) => [$x[1], $x[0]], $j['routes'][0]['geometry']['coordinates']);
 }
 function overpass_line($pts) {
@@ -20,8 +29,7 @@ function overpass_line($pts) {
     $line = implode(',', array_map(fn($p) => round($p[0], 4) . ',' . round($p[1], 4), $th));
     $q = "[out:json][timeout:120];(nwr(around:9656,$line)[leisure=dog_park];);out center tags;";
     for ($i = 0; $i < 4; $i++) {
-        $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/x-www-form-urlencoded\r\nUser-Agent: BiscuitPawTrailsTest/1.0\r\n", 'content' => 'data=' . urlencode($q), 'timeout' => 180]]);
-        $j = @json_decode(@file_get_contents('https://overpass-api.de/api/interpreter', false, $ctx), true);
+        $j = get('https://overpass-api.de/api/interpreter', 'data=' . urlencode($q));
         if (isset($j['elements'])) break; sleep(20);
     }
     if (!isset($j['elements'])) return null;

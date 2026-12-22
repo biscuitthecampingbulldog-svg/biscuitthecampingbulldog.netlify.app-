@@ -222,6 +222,7 @@
       <label><input type="checkbox" name="show" value="weather" checked /> Weather alerts</label>
       <label><input type="checkbox" name="show" value="truck" /> Truck stops and rest areas</label>
       <label><input type="checkbox" name="show" value="rvtech" /> RV techs</label>
+      <label><input type="checkbox" name="show" value="dogpark" /> Dog parks</label>
     </div>
 
     <h2 style="margin-top:22px">Favorite stops and overnight stays</h2>
@@ -277,7 +278,7 @@
     <p>Steep hills come from openrouteservice too. It works out how steep each stretch is from map height data, so a grade can be a little off. Watch for steep grade signs, especially going downhill.</p>
     <p>The turn-by-turn directions list comes from the same route, so you can follow it or print it. It doesn't follow you as you drive, so keep it handy and check it at stops.</p>
     <p>Pet breaks are suggested about every 2½ hours of driving, at rest areas (and truck stops, if you ticked them) near those spots. The Nearest emergency vet button uses your phone's location if you allow it, and only on your phone.</p>
-    <p>The vets and overnight campgrounds come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts and the forecast where you're going come from the National Weather Service. Truck stops, rest areas and store stops come from OpenStreetMap, so some may be missing. Always call ahead, because hours and services change.</p>
+    <p>The vets and overnight campgrounds come from my own <a href="/vets">vet finder</a>, checked by hand. Weather alerts and the forecast where you're going come from the National Weather Service. Truck stops, rest areas, store stops and dog parks come from OpenStreetMap, so some may be missing. A place mapped as a dog park isn't always fenced or off-leash, so check the park's own page for its rules. Always call ahead, because hours and services change.</p>
     <p>Place search is Biscuit's own: it checks more than one map source and ranks the real places first — national parks and well-known towns beat streets that share their name. If a name could mean two different places, I'll ask which one you meant instead of guessing. If you type a street address I can't find, I'll say so and use the town, never a pin in the wrong town.</p>
   </div>
 
@@ -459,6 +460,7 @@
     vets: { name: 'Vets and emergency vets', color: '#A8352A' },
     truck: { name: 'Truck stops and rest areas', color: '#6E8BA8' },
     rvtech: { name: "RV techs (Biscuit's Pit Crew)", color: '#3C5A46' },
+    dogpark: { name: 'Dog parks', color: '#4E9A5B' },
     bucees: { name: "Buc-ee's", color: '#D9B36A', re: /buc-?ee/i },
     cracker: { name: 'Cracker Barrel', color: '#D9B36A', re: /cracker barrel/i },
     campingworld: { name: 'Camping World', color: '#D9B36A', re: /camping world/i },
@@ -466,6 +468,7 @@
     cabelas: { name: "Cabela's", color: '#D9B36A', re: /cabela/i },
     loves: { name: "Love's RV stops", color: '#D9B36A', re: /love'?s/i }
   };
+  var DOGPARK_NOTE = 'Dog parks come from OpenStreetMap, a map made by volunteers, so this list may miss some parks. Check the park\'s own page for fencing and leash rules before you let your pup loose.';
   function dirLink(lat, lng) { return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng; }
   function phoneLine(p) { return p ? '<div class="meta printonly">Phone: ' + esc(p) + '</div>' : ''; }
   function telLink(p) { var d = String(p || '').replace(/[^\d+]/g, ''); return d.length >= 10 ? 'tel:' + d : ''; }
@@ -656,6 +659,10 @@
         return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot</div>' + petLine(c) + phoneLine(c.phone) +
           '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') : '<div class="empty" style="padding-left:26px">None of my campgrounds are close to this spot. The stores above may let you stay; always ask the manager.</div>';
+      if (n.parks) list += n.parks.length ? n.parks.map(function (c) {
+        return '<div class="item" data-g="dogpark" style="padding-left:26px"><b><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4E9A5B;margin-right:6px"></span>Dog park: ' + esc(c.title) + '</b><div class="meta">' + esc(c.label || '') + (c.label ? ' · ' : '') + 'about ' + Math.max(1, Math.round(c.away)) + ' mi from that spot</div>' +
+          '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
+      }).join('') : '<div class="empty" style="padding-left:26px">No dog parks are on the map near this spot.</div>';
       return head + list;
     }).join('');
     return '<details class="grp" open><summary><span class="dot" style="background:#3C5A46"></span>Overnight stops at ' + Math.round(perDay) + ' miles a day<span class="n">' + nights.length + '</span></summary>' + body +
@@ -970,6 +977,8 @@
     if (wanted.rvtech) jobs.push(techsAlong(samples).then(function (l) { return { rvtech: l || [], fail: !l }; }));
     if (wanted.truck) { jobs.push(stopsAlong('truck', rid, samples)); jobs.push(stopsAlong('rest', rid, samples)); }
     ['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].forEach(function (k) { if (wanted[k]) jobs.push(stopsAlong(k, rid, samples)); });
+    var dogJob = wanted.dogpark ? stopsAlong('dogpark', rid, samples) : null;
+    if (dogJob) jobs.push(dogJob);
     var myRid = rid;
     extraMarkers.breaks = [];
     petBreaks(seconds, totalMi, samples, rid, !!wanted.truck).then(function (b) {
@@ -985,9 +994,20 @@
     var nightJob = perDay ? overnights(pts, perDay, totalMi) : Promise.resolve(null);
     nightJob.then(function (nights) {
       if (!nights) return;
+      /* dog parks near each night's stop, from the dog park search along the route */
+      return (dogJob ? dogJob.catch(function () { return null; }) : Promise.resolve(null)).then(function (d) {
+        if (d && !d.fail) nights.forEach(function (n) {
+          n.parks = d.items.map(function (it) { return { it: it, d: miles([n.lat, n.lng], [it.lat, it.lng]) }; }).filter(function (x) { return x.d <= 10; })
+            .sort(function (a, b) { return a.d - b.d; }).slice(0, 2).map(function (x) { x.it.away = x.d; return x.it; });
+        });
+        return nights;
+      });
+    }).then(function (nights) {
+      if (!nights || !last || last.rid !== myRid) return;
       $('nights').innerHTML = nightsHtml(nights, perDay);
       var mk = [];
       nights.forEach(function (n) { n.camps.forEach(function (c) { mk.push({ lat: c.lat, lng: c.lng, title: c.title, group: 'Day ' + n.day + ' overnight', color: '#3C5A46', big: '🏕️' }); }); });
+      nights.forEach(function (n) { (n.parks || []).forEach(function (c) { mk.push({ lat: c.lat, lng: c.lng, title: c.title, group: 'Dog park near day ' + n.day + ' overnight', color: '#4E9A5B', big: '🐾' }); }); });
       extraMarkers.nights = mk; safeMap(pts, allMarkers());
     });
     extraMarkers.hills = (hills || []).map(function (h) { return { lat: h.lat, lng: h.lng, title: hillTitle(h), group: 'About mile ' + h.at, color: '#E8853A' }; });
@@ -1003,13 +1023,14 @@
       if (wanted.truck) by.truck = dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })).slice(0, 40);
       var html = '', markers = [];
       if (weather) html += weatherHtml(weather);
-      var order = ['vets', 'rvtech', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
+      var order = ['vets', 'rvtech', 'dogpark', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];
       order.forEach(function (k) {
         if (!wanted[k]) return;
         var items = by[k];
         if (!items) { html += groupHtml(k, [], "I couldn't load these right now. Please try again later.", false); return; }
-        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : k === 'rvtech' ? 'No RV techs from my Pit Crew list sit close to this route.' : 'None found near this route.', k === 'vets');
-        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color, big: k === 'vets' ? '🩺' : '' }); });
+        html += groupHtml(k, items, k === 'vets' ? 'No vets from my vet finder sit close to this route. Check the vet finder for the nearest ones.' : k === 'rvtech' ? 'No RV techs from my Pit Crew list sit close to this route.' : k === 'dogpark' ? 'No dog parks are on the map close to this route.' : 'None found near this route.', k === 'vets');
+        if (k === 'dogpark') html += '<div class="note">' + DOGPARK_NOTE + '</div>';
+        items.forEach(function (it) { markers.push({ lat: it.lat, lng: it.lng, title: it.title, group: GROUPS[k].name, color: GROUPS[k].color, big: k === 'vets' ? '🩺' : k === 'dogpark' ? '🐾' : '' }); });
       });
       if (['bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'].some(function (k) { return wanted[k]; })) html += '<div class="note">Overnight stays: always call the store and ask the manager first. Rules change from store to store.</div>';
       if (failed) html += '<p class="hint">Some stops couldn\'t load just now. Planning again later may find more.</p>';
