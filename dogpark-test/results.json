@@ -3,17 +3,11 @@
         "route": "Atlanta GA to Lexington KY, overnight in Gatlinburg TN",
         "miles": 406,
         "samples": 15,
-        "secs": 13.9,
+        "secs": 15.4,
         "ok": true,
-        "detail": "photon 15/0",
-        "count": 26,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 15/0",
+        "count": 22,
         "items": [
-            [
-                "Smith & porter Apartments Dog Park",
-                "Smith & porter Apartments Dog Park, Atlanta, GA, USA",
-                33.74952,
-                -84.39903
-            ],
             [
                 "South Bend Dog Park",
                 "South Bend Dog Park, Atlanta, GA, USA",
@@ -37,12 +31,6 @@
                 "716 West Trinity Place, Decatur, GA, USA",
                 33.77178,
                 -84.30498
-            ],
-            [
-                "Townhouse Atlanta Dog Park",
-                "Townhouse Atlanta Dog Park, Atlanta, GA, USA",
-                33.76569,
-                -84.38392
             ],
             [
                 "Renaissance Park Large Dog Park",
@@ -69,22 +57,10 @@
                 -84.38586
             ],
             [
-                "Amli Arts Center Private Dog Park",
-                "Amli Arts Center Private Dog Park, Atlanta, GA, USA",
-                33.78923,
-                -84.38865
-            ],
-            [
                 "Atlantic Station Dog Park",
                 "Atlantic Station Dog Park, Atlanta, GA, USA",
                 33.79034,
                 -84.39904
-            ],
-            [
-                "Dog Park -  Aurther M. Blank Hospital",
-                "Dog Park -  Aurther M. Blank Hospital, North Druid Hills, GA, USA",
-                33.83042,
-                -84.32918
             ],
             [
                 "Rockbridge Dog Park",
@@ -5618,7 +5594,7 @@
         "samples": 3,
         "secs": 3.2,
         "ok": true,
-        "detail": "photon 3/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 3/0",
         "count": 3,
         "items": [
             [
@@ -6387,7 +6363,7 @@
         "samples": 9,
         "secs": 7.7,
         "ok": true,
-        "detail": "photon 9/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 9/0",
         "count": 7,
         "items": [
             [
@@ -7511,7 +7487,7 @@
         "samples": 6,
         "secs": 5.4,
         "ok": true,
-        "detail": "photon 6/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 6/0",
         "count": 11,
         "items": [
             [
@@ -7613,28 +7589,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 80,
-            "named": 16,
-            "names": [
-                "Saluda Dog Park",
-                "George Poston Dog Park",
-                "Lucky Dog Bark and Brew",
-                "Azalea Small Breed Dog Park",
-                "Azalea Large Breed Dog Park",
-                "Pets Own Place",
-                "Pet Station Dog Park",
-                "Bradley Station Dog Park",
-                "The Vineyards on Lake Wylie Dog Park",
-                "Trails to Tails Dog Park",
-                "9th Street Dog Park",
-                "Skiptown",
-                "Wagbar",
-                "Dog Run",
-                "Buncombe County Dog Park",
-                "Pringle Towns Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 35.5952,
@@ -8894,10 +8849,10 @@
         "route": "Orlando FL to Key West FL",
         "miles": 392,
         "samples": 14,
-        "secs": 11.8,
+        "secs": 11.7,
         "ok": true,
-        "detail": "photon 14/0",
-        "count": 21,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 14/0",
+        "count": 20,
         "items": [
             [
                 "Cornerstone Dog Park",
@@ -8964,12 +8919,6 @@
                 "Lake Ida Dog Park, Delray Beach, FL, USA",
                 26.48204,
                 -80.08382
-            ],
-            [
-                "Mizner Court Resident Dog Park",
-                "Mizner Court Resident Dog Park, Boca Raton, FL, USA",
-                26.40502,
-                -80.1228
             ],
             [
                 "Mizner Bark Dog Park",
@@ -11575,9 +11524,9 @@
         "route": "Bar Harbor ME to Boston MA",
         "miles": 264,
         "samples": 10,
-        "secs": 8.6,
+        "secs": 8.7,
         "ok": true,
-        "detail": "photon 10/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 10/0",
         "count": 36,
         "items": [
             [
@@ -14779,9 +14728,9 @@
         "route": "Chicago IL to Indianapolis IN",
         "miles": 181,
         "samples": 8,
-        "secs": 6.8,
+        "secs": 6.9,
         "ok": true,
-        "detail": "photon 8/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 8/0",
         "count": 19,
         "items": [
             [
@@ -14926,44 +14875,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 85,
-            "named": 32,
-            "names": [
-                "Old School Dog Park",
-                "Calumet Bark",
-                "Woof Lawn Dog Park",
-                "Belmont Harbor Dog Beach",
-                "Park No. 556",
-                "Wiggly Field Park",
-                "Fred Anderson Park",
-                "Ohio Place Dog Park",
-                "Grant Bark Park",
-                "Challenger Park",
-                "Park No. 569",
-                "Larrabee Dog Park",
-                "Jackson Bark",
-                "Hasan Park",
-                "Shamrock Dog Park",
-                "Broad Ripple Dog Park",
-                "Park No. 591",
-                "Park No. 592",
-                "D'Angelo Dog Park",
-                "Happy Hollow Dog Park",
-                "Kolodziej Dog Park",
-                "Walker Farms dog park",
-                "Overture Flats Dog Park",
-                "Cumberland Dog Park",
-                "Cumberland Dog Park",
-                "Perry Ferrini Dog Park",
-                "Crown Brewing",
-                "Prarie District Dog Park",
-                "The Dog Park at Immanuel",
-                "Dog Henge",
-                "Lathrop Dog Park",
-                "Clarendon Dog Friendly Area"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 41.8781,
@@ -16231,10 +16143,10 @@
         "route": "San Antonio TX to Austin TX",
         "miles": 79,
         "samples": 4,
-        "secs": 3.9,
+        "secs": 3.8,
         "ok": true,
-        "detail": "photon 4/0",
-        "count": 15,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 4/0",
+        "count": 14,
         "items": [
             [
                 "Woodlawn Lake Dog Park",
@@ -16303,12 +16215,6 @@
                 -97.78889
             ],
             [
-                "Tree Apartments Dog Park",
-                "Tree Apartments Dog Park, Austin, TX, USA",
-                30.22831,
-                -97.76652
-            ],
-            [
                 "Norwood Estate Dog Park",
                 "1009 Edgecliff Terrace, Austin, TX, USA",
                 30.24912,
@@ -16340,11 +16246,6 @@
                         "Norwood Estate Dog Park",
                         "1009 Edgecliff Terrace, Austin, TX, USA",
                         1.3
-                    ],
-                    [
-                        "Tree Apartments Dog Park",
-                        "Tree Apartments Dog Park, Austin, TX, USA",
-                        3
                     ],
                     [
                         "Barkton Creek Dog Park (& Detention Pawnd)",
@@ -17067,10 +16968,10 @@
         "route": "Amarillo TX to Albuquerque NM",
         "miles": 288,
         "samples": 11,
-        "secs": 9.1,
+        "secs": 9.2,
         "ok": true,
-        "detail": "photon 11/0",
-        "count": 11,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 11/0",
+        "count": 10,
         "items": [
             [
                 "Los Altos Dog Park",
@@ -17101,12 +17002,6 @@
                 "North Domingo Baca Small Dog Park, Albuquerque, NM, USA",
                 35.17963,
                 -106.56531
-            ],
-            [
-                "Villas del Cielo Dog Park",
-                "Villas del Cielo Dog Park, Albuquerque, NM, USA",
-                35.11903,
-                -106.59426
             ],
             [
                 "Santa Fe Village Dog Park",
@@ -17152,11 +17047,6 @@
                         "Coronado Dog Park",
                         "301 Mc Knight Avenue Northwest, Albuquerque, NM, USA",
                         1.4
-                    ],
-                    [
-                        "Villas del Cielo Dog Park",
-                        "Villas del Cielo Dog Park, Albuquerque, NM, USA",
-                        4
                     ],
                     [
                         "Tom Bolack Memorial Dog Park",
@@ -17206,7 +17096,28 @@
                 ]
             }
         ],
-        "overpass": null,
+        "overpass": {
+            "all": 32,
+            "named": 16,
+            "names": [
+                "Thompson Dog Park",
+                "Rio Grande Triangle",
+                "Ouray Off-leash Dog Park",
+                "Coronado Dog Park",
+                "K-9 Field",
+                "Tom Bolack Memorial Dog Park",
+                "USS Bullhead Dog Park",
+                "Villas del Cielo Dog Park",
+                "Westgate Dog Park",
+                "North Domingo Baca Dog Park",
+                "North Domingo Baca Small Dog Park",
+                "Santa Fe Villiage Dog Park",
+                "Off Leash Pet Area",
+                "Thompson Dog Park",
+                "Santa Fe Village Dog Park",
+                "Los Altos Dog Park"
+            ]
+        },
         "pts": [
             [
                 35.222,
@@ -18498,10 +18409,10 @@
         "route": "Denver CO to Moab UT",
         "miles": 354,
         "samples": 13,
-        "secs": 11.6,
+        "secs": 11.9,
         "ok": true,
-        "detail": "photon 13/0",
-        "count": 17,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 13/0",
+        "count": 16,
         "items": [
             [
                 "Benedict Park Place Dog Park",
@@ -18582,12 +18493,6 @@
                 -105.18735
             ],
             [
-                "Fox Hill Apartments Dog Park",
-                "Fox Hill Apartments Dog Park, Golden, CO, USA",
-                39.74253,
-                -105.19785
-            ],
-            [
                 "Forsberg Dog Park",
                 "Forsberg Dog Park, Lakewood, CO, USA",
                 39.67918,
@@ -18617,7 +18522,38 @@
                 "parks": []
             }
         ],
-        "overpass": null,
+        "overpass": {
+            "all": 50,
+            "named": 26,
+            "names": [
+                "Denver Beer Co.",
+                "Forsberg Dog Park",
+                "Lowry Dog Park",
+                "Fuller Dog Park",
+                "Stapleton Off-Leash Dog Park",
+                "Werlin Park",
+                "Benedict Park Place Dog Park",
+                "Berkeley Dog Park",
+                "Canyon View Dog Park",
+                "Bark Park",
+                "Northwest Greenbelt Off-Leash Dog Park",
+                "Carla Madison Dog Park",
+                "The Modern Apartments dog run",
+                "Midtown East Dog Park",
+                "Midtown Dog Park",
+                "Fox Hill Apartments Dog Park",
+                "Homer’s Run",
+                "Tony Grampsas Dog Park",
+                "Las Colonias Dog Park",
+                "Barnum Dog Park",
+                "Skiptown",
+                "Mountair Dog Park",
+                "Lakeview Towers/ Belmar Dog Park",
+                "Bark Park",
+                "Pet Exercise Area",
+                "Dog Run"
+            ]
+        },
         "pts": [
             [
                 39.7385,
@@ -22113,9 +22049,9 @@
         "route": "Flagstaff AZ to Grand Canyon Village AZ",
         "miles": 87,
         "samples": 4,
-        "secs": 3.9,
+        "secs": 3.8,
         "ok": true,
-        "detail": "photon 4/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 4/0",
         "count": 0,
         "items": [],
         "nameOnlyCount": 0,
@@ -22129,13 +22065,7 @@
                 "parks": []
             }
         ],
-        "overpass": {
-            "all": 2,
-            "named": 1,
-            "names": [
-                "Thorpe Bark Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 35.1983,
@@ -22693,7 +22623,7 @@
         "samples": 6,
         "secs": 5.4,
         "ok": true,
-        "detail": "photon 6/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 6/0",
         "count": 8,
         "items": [
             [
@@ -22762,24 +22692,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 35,
-            "named": 12,
-            "names": [
-                "Foothills Canine Academy Brenda Dreyer",
-                "PETsMART Dog Park",
-                "Hance Park Dog Park",
-                "Hance Park Dog Park",
-                "Esteban Dog Park",
-                "Paw Pup Park",
-                "Quartzsite Dog Park",
-                "Roscoe Dog Park",
-                "Small",
-                "Barketside Dog Park at Verrado",
-                "Large",
-                "Steele Indian School Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 33.4484,
@@ -23327,11 +23240,17 @@
         "route": "Rapid City SD to West Yellowstone MT",
         "miles": 549,
         "samples": 20,
-        "secs": 16.6,
+        "secs": 40.8,
         "ok": true,
-        "detail": "photon 20/0",
-        "count": 6,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 8] overpass 80/0",
+        "count": 8,
         "items": [
+            [
+                "Bar K-9",
+                "3306 Edwards Street, Rapid City, SD, USA",
+                44.09788,
+                -103.16081
+            ],
             [
                 "Wareing Motors Off-Leash Dog Park",
                 "1 Ford Place, Sturgis, SD, USA",
@@ -23340,33 +23259,39 @@
             ],
             [
                 "Heights Dog Park",
-                "Heights Dog Park, Billings, MT, USA",
-                45.82968,
-                -108.5258
+                "",
+                45.82967,
+                -108.52583
             ],
             [
                 "Park City Dog Park",
-                "Park City Dog Park, Park City, MT, USA",
-                45.63345,
-                -108.91742
+                "",
+                45.63339,
+                -108.9174
             ],
             [
                 "Moja Campbell Dog Park",
-                "Moja Campbell Dog Park, Livingston, MT, USA",
+                "",
                 45.66771,
-                -110.54044
+                -110.5406
+            ],
+            [
+                "Snowfill Recreation Area",
+                "",
+                45.72065,
+                -111.03264
             ],
             [
                 "Lewis & Bark Dog Park",
-                "Lewis & Bark Dog Park, Bozeman, MT, USA",
-                45.67686,
+                "",
+                45.6767,
                 -111.08224
             ],
             [
                 "Dog Park",
-                "Dog Park, Bozeman, MT, USA",
-                45.67424,
-                -111.08298
+                "",
+                45.67426,
+                -111.08292
             ]
         ],
         "nameOnlyCount": 0,
@@ -26365,10 +26290,10 @@
         "route": "Seattle WA to Portland OR",
         "miles": 174,
         "samples": 7,
-        "secs": 6.2,
+        "secs": 6.1,
         "ok": true,
-        "detail": "photon 7/0",
-        "count": 43,
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 7/0",
+        "count": 42,
         "items": [
             [
                 "Kinnear Dog Park",
@@ -26563,12 +26488,6 @@
                 -122.65558
             ],
             [
-                "Villas Dog Park",
-                "Villas Dog Park, Vancouver, WA, USA",
-                45.64043,
-                -122.54805
-            ],
-            [
                 "Clark County Dog Park",
                 "Clark County Dog Park, Vancouver, WA, USA",
                 45.61926,
@@ -26694,11 +26613,6 @@
                         10
                     ],
                     [
-                        "Villas Dog Park",
-                        "Villas Dog Park, Vancouver, WA, USA",
-                        10.7
-                    ],
-                    [
                         "Koles Landing Dog Park",
                         "Koles Landing Dog Park, Vancouver, WA, USA",
                         11.4
@@ -26706,84 +26620,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 171,
-            "named": 72,
-            "names": [
-                "I-5 Colonnade Off-Leash Area",
-                "Alberta Park Off-Leash Area",
-                "Pet Relief Area",
-                "Frazer Park off-leash dog area",
-                "Council Crest Off-Leash Area",
-                "Will Rogers Dog Friendly Park",
-                "Jose Rizal Dog Park",
-                "Regrade Park",
-                "Fernhill City Dog Park",
-                "East Delta Park Off-Leash Area",
-                "Cedar River Dog Park",
-                "Chambers Creek Dog Park",
-                "Genesee Dog Park",
-                "Woodland Park Off-Leash Dog Park",
-                "Arbor Lodge Park Off Leash Area",
-                "Wishire Off Leash Dog Park",
-                "Magnolia Manor Dog Park",
-                "Westcrest Small Dog Park",
-                "Westcrest Dog Park",
-                "Small Dog Area",
-                "Off-Leash Dog Area",
-                "South Lake Union Dog Park",
-                "Day 1 Dog Park",
-                "Wallace Park Off-Leash Area",
-                "Ike Memorial Dog Park",
-                "Off Leash Area",
-                "Gerhart Gardens Off-Leash Dog Park",
-                "Youngstown Flats Dog Run Feature",
-                "Dog Park",
-                "Blue Dog Pond - Dog Park",
-                "Fido's Indoor Dog Park",
-                "Chimney Dog Park",
-                "Normandale Park Off-Leash Area",
-                "Lucky Dog Park",
-                "Clark's Creek Dog Park",
-                "Fernhill Dogpark",
-                "Sacajawea Dog Park Off-Leash Area",
-                "Dog Run",
-                "Upper Dog Park",
-                "Small Dog Area",
-                "Lower Dog Park",
-                "Grandview Off-Leash Area",
-                "Kinnear Dog Park",
-                "Burien Toyota & Chevrolet Dog Park",
-                "Fort Steilacoom Dog Park",
-                "Clark County Dog Park",
-                "Ce Ce's Off-Leash Playground",
-                "Morrill Meadows Dog Park",
-                "Denny Substation Dog Park",
-                "Bark Park",
-                "Sellwood Dog Park",
-                "Dog Yard Bar",
-                "Koles Landing Dog Park",
-                "Castle Rock Dog Park",
-                "Jackie Husen Dog Run",
-                "South Waterfront Dog Park",
-                "Medina Park Off Leash Area",
-                "Villas Dog Park",
-                "Council Crest Off-Leash Area",
-                "Brentwood Dog Off-Leash Area",
-                "Off Leash Dog Park",
-                "Construction Site Dog Park",
-                "Swan Creek Off-Leash Dog Park",
-                "Growlerz Seattle",
-                "Wildwood Dog Park",
-                "Georgetown Flume Off-Leash Dog Park",
-                "McLane Off-Leash Dog Park",
-                "Mount Tabor Off-Leash Dog Area",
-                "French Lake Off-Lease Dog Park",
-                "5100 Summit Dog Park",
-                "Portland International Raceway Off Leash Area",
-                "Bark Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 47.6063,
