@@ -483,7 +483,7 @@ function pt_overpass_dogparks($pts) {
         $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
         $j = ($body === false || $code !== 200) ? null : json_decode($body, true);
-        $GLOBALS['pt_ov_log'][] = parse_url($ep, PHP_URL_HOST) . ' ' . $code . (isset($j['elements']) ? ' ' . count($j['elements']) : '') . (!empty($j['remark']) ? ' remark' : '');
+        $GLOBALS['pt_ov_log'][] = parse_url($ep, PHP_URL_HOST) . ' ' . $code . (isset($j['elements']) ? ' ' . count($j['elements']) : '') . (!empty($j['remark']) ? ' remark' : '') . (!isset($j['elements']) && is_string($body) ? ' "' . substr(preg_replace('/\s+/', ' ', strip_tags($body)), 0, 140) . '"' : '');
         if (!isset($j['elements']) || !empty($j['remark'])) continue;
         $out = [];
         foreach ($j['elements'] as $e) {

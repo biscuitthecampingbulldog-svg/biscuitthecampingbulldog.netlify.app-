@@ -65,7 +65,7 @@ foreach ($routes as $r) {
         usort($list, fn($a, $b) => $a[2] <=> $b[2]);
         $near[] = ['at' => $np, 'parks' => $list];
     }
-    $ov = overpass_line($pts);
+    $ov = getenv('OSM_COUNT') ? overpass_line($pts) : null;
     $out[] = ['route' => $r['name'], 'miles' => round($mi), 'samples' => count($samples), 'secs' => $secs,
         'ok' => $res['ok'] ?? false, 'detail' => $res['detail'] ?? '', 'count' => count($res['items'] ?? []),
         'items' => array_map(fn($i) => [$i['title'], $i['label'], round($i['lat'], 5), round($i['lng'], 5)], $res['items'] ?? []),
