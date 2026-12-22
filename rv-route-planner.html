@@ -486,7 +486,7 @@
     if (vetData) return Promise.resolve(vetData);
     return new Promise(function (res) {
       if (window.BISCUIT_VET_DATA) { vetData = window.BISCUIT_VET_DATA; return res(vetData); }
-      var s = document.createElement('script'); s.src = '/vet-data.js?v=20261215e'; s.async = true;
+      var s = document.createElement('script'); s.src = '/vet-data.js?v=20261222b'; s.async = true;
       s.onload = function () { vetData = window.BISCUIT_VET_DATA || { DATA: {} }; res(vetData); };
       s.onerror = function () { vetData = { DATA: {} }; res(vetData); };
       document.head.appendChild(s);
@@ -515,7 +515,7 @@
   function loadTechs() {
     if (techData) return Promise.resolve(techData);
     return new Promise(function (res) {
-      var s = document.createElement('script'); s.src = '/rv-tech-data.js?v=20261215b'; s.async = true;
+      var s = document.createElement('script'); s.src = '/rv-tech-data.js?v=20261222a'; s.async = true;
       s.onload = function () { techData = (window.BISCUIT_RV_TECH_DATA && window.BISCUIT_RV_TECH_DATA.TECHS) || []; res(techData); };
       s.onerror = function () { techData = null; res(null); };
       document.head.appendChild(s);

@@ -3575,7 +3575,7 @@ class Component extends DCLogic {
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
       if (!window.BISCUIT_ROAD) { const r = document.createElement('script'); r.src = 'road-miles.js?v=20261222a'; r.async = true; r.onload = () => this.setState({ roadReady: true }); document.head.appendChild(r); } /* driving miles for area pages, worked out ahead of time from OpenStreetMap (2026-12-19) */
-      s.src = 'vet-data.js?v=20261222a'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261222b'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
