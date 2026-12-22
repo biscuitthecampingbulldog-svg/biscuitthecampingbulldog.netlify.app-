@@ -6,9 +6,10 @@ putenv('PT_CACHE_DIR=' . __DIR__ . '/cache');
 require __DIR__ . '/../route-api.php';
 $routes = json_decode(file_get_contents(__DIR__ . '/routes.json'), true);
 $out = [];
-function get($u, $post = null) {
+$T0 = microtime(true);
+function get($u, $post = null, $to = 60) {
     $ch = curl_init($u);
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 180, CURLOPT_FOLLOWLOCATION => true,
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $to, CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_HTTPHEADER => ['User-Agent: BiscuitPawTrailsTest/1.0 (biscuit@biscuitthecampingbulldog.com)']]);
     if ($post !== null) { curl_setopt($ch, CURLOPT_POST, true); curl_setopt($ch, CURLOPT_POSTFIELDS, $post); }
     $b = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE); curl_close($ch);
@@ -28,9 +29,11 @@ function overpass_line($pts) {
     $th[] = end($pts);
     $line = implode(',', array_map(fn($p) => round($p[0], 4) . ',' . round($p[1], 4), $th));
     $q = "[out:json][timeout:120];(nwr(around:9656,$line)[leisure=dog_park];);out center tags;";
-    for ($i = 0; $i < 4; $i++) {
-        $j = get('https://overpass-api.de/api/interpreter', 'data=' . urlencode($q));
-        if (isset($j['elements'])) break; sleep(20);
+    global $T0;
+    if (microtime(true) - $T0 > 1500) return null; // keep the whole test under ~30 min
+    foreach (['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'] as $ep) {
+        $j = get($ep, 'data=' . urlencode($q), 75);
+        if (isset($j['elements'])) break;
     }
     if (!isset($j['elements'])) return null;
     $named = 0; $names = [];
@@ -69,6 +72,6 @@ foreach ($routes as $r) {
         'nameOnlyCount' => count($nameOnly), 'nameOnly' => array_values($nameOnly), 'near' => $near, 'overpass' => $ov,
         'pts' => array_map(fn($p) => [round($p[0], 4), round($p[1], 4)], array_values(array_filter($pts, fn($p, $k) => $k % 8 === 0, ARRAY_FILTER_USE_BOTH)))];
     fwrite(STDERR, $r['name'] . ': ' . count($res['items'] ?? []) . " parks, " . ($res['detail'] ?? '') . ", name-only " . count($nameOnly) . ", osm " . json_encode($ov ? [$ov['all'], $ov['named']] : null) . "\n");
+    file_put_contents(__DIR__ . '/results.json', json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     sleep(2);
 }
-file_put_contents(__DIR__ . '/results.json', json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
