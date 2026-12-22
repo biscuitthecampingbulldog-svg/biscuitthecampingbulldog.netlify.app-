@@ -383,6 +383,8 @@ const PT_ALONG_QUERIES = [
 /* Types searched by OpenStreetMap tag instead of by name, so a park called
  * "Bark Park" or "Paws Place" is found as long as it is mapped as a dog
  * park (Photon osm_tag filter; Nominatim answers "dog park" with that tag). */
+// Dog parks whose names say they're for residents or patients only
+const PT_DOGPARK_PRIVATE_RE = '/\\b(apartments?|apts|private|residents?|residential|residences|townhomes?|townhouses?|condos?|condominiums?|villas?|lofts|hospital)\\b/i';
 const PT_ALONG_TAGS = [
     'dogpark' => 'leisure:dog_park',
 ];
@@ -465,12 +467,14 @@ function pt_overpass_dogparks($pts) {
     }
     $th[] = $pts[count($pts) - 1];
     $line = implode(',', array_map(function ($p) { return round($p[0], 4) . ',' . round($p[1], 4); }, $th));
-    $q = '[out:json][timeout:60];nwr(around:9656,' . $line . ')[leisure=dog_park][name];out center tags;';
-    foreach (['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'] as $ep) {
+    // named dog parks only, and not ones the map marks as private or for customers only
+    $q = '[out:json][timeout:40];nwr(around:9656,' . $line . ')[leisure=dog_park][name][access!~"^(private|no|customers)$"];out center tags;';
+    $GLOBALS['pt_ov_log'] = [];
+    foreach (['https://overpass-api.de/api/interpreter' => 25, 'https://overpass.private.coffee/api/interpreter' => 45] as $ep => $wait) {
         $ch = curl_init($ep);
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 45,
+            CURLOPT_TIMEOUT => $wait,
             CURLOPT_POST => true,
             CURLOPT_POSTFIELDS => 'data=' . rawurlencode($q),
             CURLOPT_HTTPHEADER => ['User-Agent: ' . PT_UA],
@@ -478,8 +482,8 @@ function pt_overpass_dogparks($pts) {
         $body = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);
-        if ($body === false || $code !== 200) continue;
-        $j = json_decode($body, true);
+        $j = ($body === false || $code !== 200) ? null : json_decode($body, true);
+        $GLOBALS['pt_ov_log'][] = parse_url($ep, PHP_URL_HOST) . ' ' . $code . (isset($j['elements']) ? ' ' . count($j['elements']) : '') . (!empty($j['remark']) ? ' remark' : '');
         if (!isset($j['elements']) || !empty($j['remark'])) continue;
         $out = [];
         foreach ($j['elements'] as $e) {
@@ -534,6 +538,7 @@ function pt_do_along($t, $rid) {
     $found = [];  // dedupe key => ['item'=>, 'idx'=>]
     $consider = function ($c) use ($t, $pts, &$found) {
         if ($c['name'] === '' || !pt_along_accept($t, $c)) return;
+        if ($t === 'dogpark' && preg_match(PT_DOGPARK_PRIVATE_RE, $c['name'])) return;
         $key = pt_norm($c['name']) . '|' . round($c['lat'], 3) . '|' . round($c['lng'], 3);
         if (isset($found[$key])) return;
         // distance to the route itself (nearest polyline point)
@@ -613,7 +618,7 @@ function pt_do_along($t, $rid) {
         @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
     }
     $out = ['ok' => true, 'items' => $items];
-    $out['detail'] = $usedOverpass ? 'overpass ' . count($found) : 'photon ' . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
+    $out['detail'] = ($t === 'dogpark' ? '[' . implode('; ', $GLOBALS['pt_ov_log'] ?? []) . '] ' : '') . ($usedOverpass ? 'overpass ' . count($found) : 'photon ') . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
         . ($usedBackup ? ', backup ' . ($GLOBALS['pt_nom_ok'] ?? 0) . '/' . ($GLOBALS['pt_nom_fail'] ?? 0) : '');
     return $out;
 }
