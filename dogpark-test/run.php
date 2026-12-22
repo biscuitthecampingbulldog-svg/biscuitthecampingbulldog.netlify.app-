@@ -53,7 +53,7 @@ foreach ($routes as $r) {
     $samples = [$pts[0]]; $acc = 0;
     for ($i = 1; $i < count($pts); $i++) { $acc += pt_hav_mi($pts[$i-1][0], $pts[$i-1][1], $pts[$i][0], $pts[$i][1]); if ($acc >= 30) { $samples[] = $pts[$i]; $acc = 0; } }
     $samples[] = end($pts);
-    foreach ($samples as $s) foreach (pt_photon_candidates(pt_photon_near('dog park', $s[0], $s[1])) as $c) {
+    if (getenv('NAME_ONLY')) foreach ($samples as $s) foreach (pt_photon_candidates(pt_photon_near('dog park', $s[0], $s[1])) as $c) {
         if ($c['name'] === '' || !preg_match('/dog|bark|paw/i', $c['name'])) continue;
         $best = INF; foreach ($pts as $p) $best = min($best, pt_hav_mi($c['lat'], $c['lng'], $p[0], $p[1]));
         if ($best <= 6) $nameOnly[pt_norm($c['name']) . round($c['lat'], 3)] = $c['name'] . ' [' . $c['osm_key'] . '=' . $c['osm_value'] . ']';
