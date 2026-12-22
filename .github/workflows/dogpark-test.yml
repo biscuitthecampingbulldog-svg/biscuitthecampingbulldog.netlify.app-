@@ -1,0 +1,16 @@
+name: dogpark-test
+on:
+  push:
+    branches: [claude/dog-parks-preview]
+    paths: [dogpark-test/run.php, dogpark-test/routes.json, route-api.php, .github/workflows/dogpark-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -v && php dogpark-test/run.php
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add dogpark-test/results.json && git commit -m "Dog park test results [skip ci]" && git pull --rebase -q && git push

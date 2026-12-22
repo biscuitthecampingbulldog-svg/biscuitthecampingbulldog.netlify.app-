@@ -7,7 +7,7 @@
  *   ?a=status
  *   ?a=find&q=<place>&at=<lat,lng>          (at accepted, unused — see below)
  *   ?a=route&o=<lat,lng>&v=<lat,lng>&d=<lat,lng>&h=&w=&l=&wt=&lpg=&nf=&nt=
- *   ?a=along&t=<truck|rest|bucees|cracker|campingworld|basspro|cabelas|loves>&rid=<route id>
+ *   ?a=along&t=<truck|rest|bucees|cracker|campingworld|basspro|cabelas|loves|dogpark>&rid=<route id>
  *
  * a=find is backed by paw-search.php (Photon + Nominatim with local
  * re-ranking) instead of the old biased geocoder search. The response
@@ -377,6 +377,14 @@ const PT_ALONG_QUERIES = [
     'basspro' => ['Bass Pro Shops'],
     'cabelas' => ["Cabela's"],
     'loves' => ["Love's Travel Stop"],
+    'dogpark' => ['dog park'],
+];
+
+/* Types searched by OpenStreetMap tag instead of by name, so a park called
+ * "Bark Park" or "Paws Place" is found as long as it is mapped as a dog
+ * park (Photon osm_tag filter; Nominatim answers "dog park" with that tag). */
+const PT_ALONG_TAGS = [
+    'dogpark' => 'leisure:dog_park',
 ];
 
 const PT_ALONG_NAME_RE = [
@@ -388,14 +396,16 @@ const PT_ALONG_NAME_RE = [
     'basspro' => '/bass pro/i',
     'cabelas' => '/cabela/i',
     'loves' => '/love\'?s/i',
+    'dogpark' => '/dog|bark|paw|pup|canine|k-?9/i',
 ];
 
 /** Photon search biased to a point (proximity search for stops — bias is
  *  correct here; it is only destination search that must stay unbiased). */
-function pt_photon_near($query, $lat, $lng, $limit = 10) {
-    $url = 'https://photon.komoot.io/api/?' . http_build_query(
-        ['q' => $query, 'limit' => $limit, 'lang' => 'en',
-         'lat' => round($lat, 4), 'lon' => round($lng, 4)]);
+function pt_photon_near($query, $lat, $lng, $limit = 10, $tag = '') {
+    $params = ['q' => $query, 'limit' => $limit, 'lang' => 'en',
+               'lat' => round($lat, 4), 'lon' => round($lng, 4)];
+    if ($tag !== '') $params['osm_tag'] = $tag;
+    $url = 'https://photon.komoot.io/api/?' . http_build_query($params);
     try {
         $d = pt_fetch($url);
         $GLOBALS['pt_photon_ok'] = ($GLOBALS['pt_photon_ok'] ?? 0) + 1;
@@ -426,6 +436,10 @@ function pt_nominatim_box($query, $s, $w, $n, $e, $limit = 40) {
 function pt_along_accept($type, $c) {
     $k = $c['osm_key']; $v = $c['osm_value'];
     $nameMatch = preg_match(PT_ALONG_NAME_RE[$type], $c['name']) === 1;
+    if ($type === 'dogpark') {
+        // only places mapped as dog parks; the name alone is not enough
+        return $k === 'leisure' && $v === 'dog_park';
+    }
     if ($type === 'truck') {
         if ($k === 'highway' && $v === 'services') return true;
         if ($k === 'amenity' && $v === 'fuel') return true;
@@ -502,7 +516,8 @@ function pt_do_along($t, $rid) {
     $GLOBALS['pt_photon_ok'] = 0; $GLOBALS['pt_photon_fail'] = 0;
     foreach ($samples as $s) {
         foreach (PT_ALONG_QUERIES[$t] as $q) {
-            foreach (pt_photon_candidates(pt_photon_near($q, $s[0], $s[1])) as $c) $consider($c);
+            $tag = PT_ALONG_TAGS[$t] ?? '';
+            foreach (pt_photon_candidates(pt_photon_near($q, $s[0], $s[1], $tag !== '' ? 15 : 10, $tag)) as $c) $consider($c);
         }
         // Photon mostly not answering this server: stop asking it, use the backup
         if ($GLOBALS['pt_photon_fail'] >= 2 && $GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) break;

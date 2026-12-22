@@ -1,0 +1,16 @@
+[
+ {"name":"Atlanta GA to Lexington KY, overnight in Gatlinburg TN","pts":[[33.749,-84.388],[35.7143,-83.5102],[38.0406,-84.5037]],"near":[[35.7143,-83.5102]]},
+ {"name":"Knoxville TN to Gatlinburg TN","pts":[[35.9606,-83.9207],[35.7143,-83.5102]],"near":[[35.7143,-83.5102]]},
+ {"name":"Nashville TN to Memphis TN","pts":[[36.1627,-86.7816],[35.1495,-90.049]],"near":[[35.1495,-90.049]]},
+ {"name":"Asheville NC to Charlotte NC","pts":[[35.5951,-82.5515],[35.2271,-80.8431]],"near":[[35.2271,-80.8431]]},
+ {"name":"Orlando FL to Key West FL","pts":[[28.5384,-81.3789],[24.5551,-81.78]],"near":[[24.5551,-81.78]]},
+ {"name":"Bar Harbor ME to Boston MA","pts":[[44.3876,-68.2039],[42.3601,-71.0589]],"near":[[42.3601,-71.0589]]},
+ {"name":"Chicago IL to Indianapolis IN","pts":[[41.8781,-87.6298],[39.7684,-86.1581]],"near":[[39.7684,-86.1581]]},
+ {"name":"San Antonio TX to Austin TX","pts":[[29.4241,-98.4936],[30.2672,-97.7431]],"near":[[30.2672,-97.7431]]},
+ {"name":"Amarillo TX to Albuquerque NM","pts":[[35.222,-101.8313],[35.0844,-106.6504]],"near":[[35.0844,-106.6504]]},
+ {"name":"Denver CO to Moab UT","pts":[[39.7392,-104.9903],[38.5733,-109.5498]],"near":[[38.5733,-109.5498]]},
+ {"name":"Flagstaff AZ to Grand Canyon Village AZ","pts":[[35.1983,-111.6513],[36.0544,-112.1401]],"near":[[36.0544,-112.1401]]},
+ {"name":"Phoenix AZ to Quartzsite AZ","pts":[[33.4484,-112.074],[33.6639,-114.2299]],"near":[[33.6639,-114.2299]]},
+ {"name":"Rapid City SD to West Yellowstone MT","pts":[[44.0805,-103.231],[44.6621,-111.1041]],"near":[[44.6621,-111.1041]]},
+ {"name":"Seattle WA to Portland OR","pts":[[47.6062,-122.3321],[45.5152,-122.6784]],"near":[[45.5152,-122.6784]]}
+]
