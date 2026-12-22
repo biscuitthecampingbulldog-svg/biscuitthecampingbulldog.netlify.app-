@@ -3,9 +3,9 @@
         "route": "Atlanta GA to Lexington KY, overnight in Gatlinburg TN",
         "miles": 406,
         "samples": 15,
-        "secs": 15.4,
+        "secs": 14.4,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 15/0",
+        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 15/0",
         "count": 22,
         "items": [
             [
@@ -5592,9 +5592,9 @@
         "route": "Knoxville TN to Gatlinburg TN",
         "miles": 42,
         "samples": 3,
-        "secs": 3.2,
+        "secs": 27.4,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 3/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 3/0",
         "count": 3,
         "items": [
             [
@@ -5627,17 +5627,7 @@
                 "parks": []
             }
         ],
-        "overpass": {
-            "all": 12,
-            "named": 5,
-            "names": [
-                "university walk and society 865 dog park",
-                "PetSafe Dog Park",
-                "Victor Ashe Dog Park",
-                "The Bark Knoxville",
-                "Fountain City Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 35.9606,
@@ -6361,9 +6351,9 @@
         "route": "Nashville TN to Memphis TN",
         "miles": 212,
         "samples": 9,
-        "secs": 7.7,
+        "secs": 6.8,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 9/0",
+        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 9/0",
         "count": 7,
         "items": [
             [
@@ -7485,9 +7475,9 @@
         "route": "Asheville NC to Charlotte NC",
         "miles": 124,
         "samples": 6,
-        "secs": 5.4,
+        "secs": 29.6,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 6/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 6/0",
         "count": 11,
         "items": [
             [
@@ -8849,9 +8839,9 @@
         "route": "Orlando FL to Key West FL",
         "miles": 392,
         "samples": 14,
-        "secs": 11.7,
+        "secs": 36.4,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 14/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 14/0",
         "count": 20,
         "items": [
             [
@@ -11524,9 +11514,9 @@
         "route": "Bar Harbor ME to Boston MA",
         "miles": 264,
         "samples": 10,
-        "secs": 8.7,
+        "secs": 32.8,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 10/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 10/0",
         "count": 36,
         "items": [
             [
@@ -11863,64 +11853,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 105,
-            "named": 52,
-            "names": [
-                "Bark Place",
-                "Fort Williams Dog Park",
-                "Carleton Court Dog Park",
-                "Quarry Run Dog Park",
-                "Park-9 Dog Bar",
-                "York Dog Park",
-                "Park-9 Dog Bar",
-                "Beecher St Play Area",
-                "Sheepfold",
-                "Zero New Washington St Dog Park",
-                "Danehy Dog Park",
-                "Nunziato Field Dog Park",
-                "Pacific Street Dog Park",
-                "Joe Wex Dog Recreation Space",
-                "Mansfield Dog Park",
-                "Valley Street Dog Park",
-                "Bremen Street Dog Park",
-                "Thorndike Dog Park",
-                "Augusta Dog Park",
-                "Belfast Dog Park",
-                "Public Dog Park",
-                "Paws N Play Dog Park",
-                "Peter J. May Memorial Dog Park",
-                "Pemberton Street Dog Run",
-                "Lincoln Park Off-Leash Area",
-                "Westbrook Dog Park",
-                "Swampscott Dog Park",
-                "Ogunquit Dog Park",
-                "East First Street Dog Park",
-                "Trafton Dog Park",
-                "Barkland Avenue Dog Park",
-                "Merrymeeting Dog Park",
-                "Puddingstone Dog Park",
-                "Saco Dog Park",
-                "Melrose Dog Park",
-                "Dog Park @ The Track",
-                "Child Street Dog Park",
-                "Gardiner Dog Park",
-                "Amory Playground Green Dog Park",
-                "Larz Anderson Park Green Dog Park",
-                "Danvers Dog Park",
-                "RUFF North End",
-                "Fitzhenry Square Dog Park",
-                "Groveland Community Dog Park",
-                "Riverside Dog Park",
-                "Gray",
-                "Station Landing Dog Park",
-                "Bay Village Dog Park",
-                "Dog Park @ The Yard",
-                "Filippello Dog Park",
-                "Swan Street Park Dog Park",
-                "North Quincy Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 44.3876,
@@ -14728,9 +14661,9 @@
         "route": "Chicago IL to Indianapolis IN",
         "miles": 181,
         "samples": 8,
-        "secs": 6.9,
+        "secs": 30.9,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 8/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 8/0",
         "count": 19,
         "items": [
             [
@@ -16143,9 +16076,9 @@
         "route": "San Antonio TX to Austin TX",
         "miles": 79,
         "samples": 4,
-        "secs": 3.8,
+        "secs": 3.4,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 4/0",
+        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 4/0",
         "count": 14,
         "items": [
             [
@@ -16275,40 +16208,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 78,
-            "named": 28,
-            "names": [
-                "Banger’s Sausage House & Beer Garden",
-                "McAllister Dog Park",
-                "Yard Bar",
-                "Universal City Dog Park",
-                "Madison Square Dog Park",
-                "Quest Dog Park",
-                "Midtown Bark Park",
-                "Schertz Dog Park",
-                "Norwood Estate Dog Park",
-                "Tree Apartments Dog Park",
-                "Woodlawn Lake Dog Park",
-                "The Preserve at Travis Creek - Dog Park",
-                "Puppy Playland Dog Park",
-                "Yard Bar",
-                "Ridge Dog Park",
-                "Onion Creek Dog Park",
-                "Paw Park at Greenline",
-                "The Acre",
-                "Barkton Creek Dog Park (& Detention Pawnd)",
-                "Alamo Heights Dog Park",
-                "Double Creek Bark Park",
-                "The Watering Bowl",
-                "Neighbors",
-                "Hops and Hounds",
-                "Work & Woof",
-                "BARk House Social",
-                "The Acre",
-                "Flatz512 Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 29.4242,
@@ -16968,9 +16868,9 @@
         "route": "Amarillo TX to Albuquerque NM",
         "miles": 288,
         "samples": 11,
-        "secs": 9.2,
+        "secs": 32.8,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 11/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 11/0",
         "count": 10,
         "items": [
             [
@@ -17096,28 +16996,7 @@
                 ]
             }
         ],
-        "overpass": {
-            "all": 32,
-            "named": 16,
-            "names": [
-                "Thompson Dog Park",
-                "Rio Grande Triangle",
-                "Ouray Off-leash Dog Park",
-                "Coronado Dog Park",
-                "K-9 Field",
-                "Tom Bolack Memorial Dog Park",
-                "USS Bullhead Dog Park",
-                "Villas del Cielo Dog Park",
-                "Westgate Dog Park",
-                "North Domingo Baca Dog Park",
-                "North Domingo Baca Small Dog Park",
-                "Santa Fe Villiage Dog Park",
-                "Off Leash Pet Area",
-                "Thompson Dog Park",
-                "Santa Fe Village Dog Park",
-                "Los Altos Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 35.222,
@@ -18409,9 +18288,9 @@
         "route": "Denver CO to Moab UT",
         "miles": 354,
         "samples": 13,
-        "secs": 11.9,
+        "secs": 35.2,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 13/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 13/0",
         "count": 16,
         "items": [
             [
@@ -18522,38 +18401,7 @@
                 "parks": []
             }
         ],
-        "overpass": {
-            "all": 50,
-            "named": 26,
-            "names": [
-                "Denver Beer Co.",
-                "Forsberg Dog Park",
-                "Lowry Dog Park",
-                "Fuller Dog Park",
-                "Stapleton Off-Leash Dog Park",
-                "Werlin Park",
-                "Benedict Park Place Dog Park",
-                "Berkeley Dog Park",
-                "Canyon View Dog Park",
-                "Bark Park",
-                "Northwest Greenbelt Off-Leash Dog Park",
-                "Carla Madison Dog Park",
-                "The Modern Apartments dog run",
-                "Midtown East Dog Park",
-                "Midtown Dog Park",
-                "Fox Hill Apartments Dog Park",
-                "Homer’s Run",
-                "Tony Grampsas Dog Park",
-                "Las Colonias Dog Park",
-                "Barnum Dog Park",
-                "Skiptown",
-                "Mountair Dog Park",
-                "Lakeview Towers/ Belmar Dog Park",
-                "Bark Park",
-                "Pet Exercise Area",
-                "Dog Run"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 39.7385,
@@ -22049,9 +21897,9 @@
         "route": "Flagstaff AZ to Grand Canyon Village AZ",
         "miles": 87,
         "samples": 4,
-        "secs": 3.8,
+        "secs": 27.9,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 4/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 4/0",
         "count": 0,
         "items": [],
         "nameOnlyCount": 0,
@@ -22621,9 +22469,9 @@
         "route": "Phoenix AZ to Quartzsite AZ",
         "miles": 129,
         "samples": 6,
-        "secs": 5.4,
+        "secs": 29.2,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 6/0",
+        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 6/0",
         "count": 8,
         "items": [
             [
@@ -23240,17 +23088,11 @@
         "route": "Rapid City SD to West Yellowstone MT",
         "miles": 549,
         "samples": 20,
-        "secs": 40.8,
+        "secs": 15.3,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 8] overpass 80/0",
-        "count": 8,
+        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 19/1",
+        "count": 6,
         "items": [
-            [
-                "Bar K-9",
-                "3306 Edwards Street, Rapid City, SD, USA",
-                44.09788,
-                -103.16081
-            ],
             [
                 "Wareing Motors Off-Leash Dog Park",
                 "1 Ford Place, Sturgis, SD, USA",
@@ -23259,39 +23101,33 @@
             ],
             [
                 "Heights Dog Park",
-                "",
-                45.82967,
-                -108.52583
+                "Heights Dog Park, Billings, MT, USA",
+                45.82968,
+                -108.5258
             ],
             [
                 "Park City Dog Park",
-                "",
-                45.63339,
-                -108.9174
+                "Park City Dog Park, Park City, MT, USA",
+                45.63345,
+                -108.91742
             ],
             [
                 "Moja Campbell Dog Park",
-                "",
+                "Moja Campbell Dog Park, Livingston, MT, USA",
                 45.66771,
-                -110.5406
-            ],
-            [
-                "Snowfill Recreation Area",
-                "",
-                45.72065,
-                -111.03264
+                -110.54044
             ],
             [
                 "Lewis & Bark Dog Park",
-                "",
-                45.6767,
+                "Lewis & Bark Dog Park, Bozeman, MT, USA",
+                45.67686,
                 -111.08224
             ],
             [
                 "Dog Park",
-                "",
-                45.67426,
-                -111.08292
+                "Dog Park, Bozeman, MT, USA",
+                45.67424,
+                -111.08298
             ]
         ],
         "nameOnlyCount": 0,
@@ -23305,20 +23141,7 @@
                 "parks": []
             }
         ],
-        "overpass": {
-            "all": 36,
-            "named": 8,
-            "names": [
-                "Snowfill Recreation Area",
-                "Dog Park",
-                "Moja Campbell Dog Park",
-                "Heights Dog Park",
-                "Wareing Motors Off-Leash Dog Park",
-                "Park City Dog Park",
-                "Bar K-9",
-                "Lewis & Bark Dog Park"
-            ]
-        },
+        "overpass": null,
         "pts": [
             [
                 44.0805,
@@ -26290,9 +26113,9 @@
         "route": "Seattle WA to Portland OR",
         "miles": 174,
         "samples": 7,
-        "secs": 6.1,
+        "secs": 50,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200] photon 7/0",
+        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 0] photon 7/0",
         "count": 42,
         "items": [
             [
