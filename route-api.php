@@ -459,55 +459,6 @@ function pt_along_accept($type, $c) {
     return $nameMatch && $k !== 'highway' && $k !== 'place' && $k !== 'boundary';
 }
 
-/** Every named OpenStreetMap dog park within 6 miles of the route line, or null if Overpass didn't answer. */
-function pt_overpass_dogparks($pts) {
-    $th = []; $last = null;
-    foreach ($pts as $p) {
-        if (!$last || pt_hav_mi($last[0], $last[1], $p[0], $p[1]) > 3) { $th[] = $p; $last = $p; }
-    }
-    $th[] = $pts[count($pts) - 1];
-    $line = implode(',', array_map(function ($p) { return round($p[0], 4) . ',' . round($p[1], 4); }, $th));
-    // named dog parks only, and not ones the map marks as private or for customers only
-    $q = '[out:json][timeout:40];nwr(around:9656,' . $line . ')[leisure=dog_park][name][access!~"^(private|no|customers)$"];out center tags;';
-    $GLOBALS['pt_ov_log'] = [];
-    foreach (['https://overpass-api.de/api/interpreter' => 25, 'https://overpass.private.coffee/api/interpreter' => 45] as $ep => $wait) {
-        $ch = curl_init($ep);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => $wait,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => 'data=' . rawurlencode($q),
-            CURLOPT_HTTPHEADER => ['User-Agent: ' . PT_UA],
-        ]);
-        $body = curl_exec($ch);
-        $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
-        $j = ($body === false || $code !== 200) ? null : json_decode($body, true);
-        $GLOBALS['pt_ov_log'][] = parse_url($ep, PHP_URL_HOST) . ' ' . $code . (isset($j['elements']) ? ' ' . count($j['elements']) : '') . (!empty($j['remark']) ? ' remark' : '') . (!isset($j['elements']) && is_string($body) ? ' "' . substr(preg_replace('/\s+/', ' ', strip_tags($body)), 0, 140) . '"' : '');
-        if (!isset($j['elements']) || !empty($j['remark'])) continue;
-        $out = [];
-        foreach ($j['elements'] as $e) {
-            $tg = $e['tags'] ?? [];
-            $lat = $e['lat'] ?? ($e['center']['lat'] ?? null);
-            $lng = $e['lon'] ?? ($e['center']['lon'] ?? null);
-            if ($lat === null || $lng === null) continue;
-            $st = $tg['addr:state'] ?? '';
-            $out[] = [
-                'name' => trim($tg['name'] ?? ''),
-                'osm_key' => 'leisure', 'osm_value' => 'dog_park', 'type' => '', 'addrtype' => '',
-                'street' => $tg['addr:street'] ?? '', 'housenumber' => (string)($tg['addr:housenumber'] ?? ''),
-                'city' => $tg['addr:city'] ?? '', 'county' => '',
-                'state' => strlen($st) === 2 ? strtoupper($st) : (PT_STATE_ABBR[pt_norm($st)] ?? $st),
-                'postcode' => $tg['addr:postcode'] ?? '',
-                'lat' => (float)$lat, 'lng' => (float)$lng,
-                'importance' => null, 'source' => 'overpass',
-            ];
-        }
-        return $out;
-    }
-    return null;
-}
-
 function pt_do_along($t, $rid) {
     if (!isset(PT_ALONG_QUERIES[$t]) || !preg_match('/^[a-f0-9]{24}$/', (string)$rid)) {
         return pt_err('bad_input');
@@ -549,7 +500,8 @@ function pt_do_along($t, $rid) {
         }
         if ($best > 6) return;
         $item = pt_to_item($c, 80, 'place');
-        if ($c['source'] === 'overpass' && $c['city'] === '' && $c['state'] === '') $item['label'] = '';
+        // dog parks: the card already shows the name, so the line under it starts at the town
+        if ($t === 'dogpark' && strpos($item['label'], $item['title'] . ', ') === 0) $item['label'] = substr($item['label'], strlen($item['title']) + 2);
         $found[$key] = [
             'idx' => $bestIdx,
             'item' => [
@@ -567,18 +519,7 @@ function pt_do_along($t, $rid) {
     };
 
     $GLOBALS['pt_photon_ok'] = 0; $GLOBALS['pt_photon_fail'] = 0;
-    // Dog parks: one OpenStreetMap (Overpass) search along the whole route line.
-    // It finds every named place mapped as a dog park within 6 miles, which the
-    // per-stop place search misses. If Overpass doesn't answer, use the place search.
-    $usedOverpass = false;
-    if ($t === 'dogpark') {
-        $ov = pt_overpass_dogparks($pts);
-        if ($ov !== null) {
-            $usedOverpass = true;
-            foreach ($ov as $c) $consider($c);
-        }
-    }
-    if (!$usedOverpass) foreach ($samples as $s) {
+    foreach ($samples as $s) {
         foreach (PT_ALONG_QUERIES[$t] as $q) {
             $tag = PT_ALONG_TAGS[$t] ?? '';
             foreach (pt_photon_candidates(pt_photon_near($q, $s[0], $s[1], $tag !== '' ? 15 : 10, $tag)) as $c) $consider($c);
@@ -587,7 +528,7 @@ function pt_do_along($t, $rid) {
         if ($GLOBALS['pt_photon_fail'] >= 2 && $GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) break;
     }
     $usedBackup = false;
-    if (!$usedOverpass && $GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) {
+    if ($GLOBALS['pt_photon_fail'] > $GLOBALS['pt_photon_ok']) {
         // Backup: OpenStreetMap's Nominatim, one boxed search per stretch of road
         $usedBackup = true;
         $total = $cum[count($cum) - 1];
@@ -612,13 +553,13 @@ function pt_do_along($t, $rid) {
     $rows = array_values($found);
     usort($rows, function ($a, $b) { return $a['idx'] <=> $b['idx']; });
     $items = array_map(function ($r) { return $r['item']; }, array_slice($rows, 0, 60));
-    $lookupsFailed = $usedOverpass ? false : ($usedBackup ? (($GLOBALS['pt_nom_fail'] ?? 0) > 0) : ($GLOBALS['pt_photon_fail'] > 0));
+    $lookupsFailed = $usedBackup ? (($GLOBALS['pt_nom_fail'] ?? 0) > 0) : ($GLOBALS['pt_photon_fail'] > 0);
     // never keep an answer that may be missing stops because a map service didn't answer
     if (!$lookupsFailed) {
         @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
     }
     $out = ['ok' => true, 'items' => $items];
-    $out['detail'] = ($t === 'dogpark' ? '[' . implode('; ', $GLOBALS['pt_ov_log'] ?? []) . '] ' : '') . ($usedOverpass ? 'overpass ' . count($found) : 'photon ') . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
+    $out['detail'] = 'photon ' . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
         . ($usedBackup ? ', backup ' . ($GLOBALS['pt_nom_ok'] ?? 0) . '/' . ($GLOBALS['pt_nom_fail'] ?? 0) : '');
     return $out;
 }
