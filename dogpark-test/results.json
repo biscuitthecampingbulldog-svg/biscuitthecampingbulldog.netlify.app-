@@ -3,26 +3,26 @@
         "route": "Atlanta GA to Lexington KY, overnight in Gatlinburg TN",
         "miles": 406,
         "samples": 15,
-        "secs": 14.4,
+        "secs": 13.6,
         "ok": true,
-        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 15/0",
+        "detail": "photon 15/0",
         "count": 22,
         "items": [
             [
                 "South Bend Dog Park",
-                "South Bend Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.70015,
                 -84.38891
             ],
             [
                 "Kirkwood Dog Park",
-                "Kirkwood Dog Park, GA, USA",
+                "GA, USA",
                 33.75569,
                 -84.33124
             ],
             [
                 "Oakhurst Dog Park",
-                "Oakhurst Dog Park, Decatur, GA, USA",
+                "Decatur, GA, USA",
                 33.76026,
                 -84.31005
             ],
@@ -34,67 +34,67 @@
             ],
             [
                 "Renaissance Park Large Dog Park",
-                "Renaissance Park Large Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.76831,
                 -84.38098
             ],
             [
                 "Renaissance Park Small Dog Park",
-                "Renaissance Park Small Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.76824,
                 -84.38158
             ],
             [
                 "Axis Midtown Dog Park",
-                "Axis Midtown Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.77626,
                 -84.38255
             ],
             [
                 "Peachtree Walk Dog Park",
-                "Peachtree Walk Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.78442,
                 -84.38586
             ],
             [
                 "Atlantic Station Dog Park",
-                "Atlantic Station Dog Park, Atlanta, GA, USA",
+                "Atlanta, GA, USA",
                 33.79034,
                 -84.39904
             ],
             [
                 "Rockbridge Dog Park",
-                "Rockbridge Dog Park, Scottdale, GA, USA",
+                "Scottdale, GA, USA",
                 33.78327,
                 -84.24466
             ],
             [
                 "Milam Park Dog Park",
-                "Milam Park Dog Park, Scottdale, GA, USA",
+                "Scottdale, GA, USA",
                 33.80607,
                 -84.23162
             ],
             [
                 "Henderson Park Dog Park",
-                "Henderson Park Dog Park, Tucker, GA, USA",
+                "Tucker, GA, USA",
                 33.86826,
                 -84.22854
             ],
             [
                 "Midland Dog Park",
-                "Midland Dog Park, Gainesville, GA, USA",
+                "Gainesville, GA, USA",
                 34.29112,
                 -83.825
             ],
             [
                 "Sylva Dog Park",
-                "Sylva Dog Park, Sylva, NC, USA",
+                "Sylva, NC, USA",
                 35.37381,
                 -83.23153
             ],
             [
                 "Jackson County Dog Park",
-                "Jackson County Dog Park, Dillsboro, NC, USA",
+                "Dillsboro, NC, USA",
                 35.37158,
                 -83.26309
             ],
@@ -106,37 +106,37 @@
             ],
             [
                 "university walk and society 865 dog park",
-                "university walk and society 865 dog park, Knoxville, TN, USA",
+                "Knoxville, TN, USA",
                 35.95713,
                 -83.9432
             ],
             [
                 "Victor Ashe Dog Park",
-                "Victor Ashe Dog Park, Knoxville, TN, USA",
+                "Knoxville, TN, USA",
                 35.98261,
                 -83.99252
             ],
             [
                 "Carden Farm Dog Park",
-                "Carden Farm Dog Park, Clinton, TN, USA",
+                "Clinton, TN, USA",
                 36.09999,
                 -84.12809
             ],
             [
                 "Phoenix Park Dog Park",
-                "Phoenix Park Dog Park, Lexington, KY, USA",
+                "Lexington, KY, USA",
                 38.04565,
                 -84.49741
             ],
             [
                 "Wellington Dog Park",
-                "Wellington Dog Park, Lexington, KY, USA",
+                "Lexington, KY, USA",
                 38.00101,
                 -84.53896
             ],
             [
                 "Service Dog Park",
-                "Service Dog Park, Lexington, KY, USA",
+                "Lexington, KY, USA",
                 38.03476,
                 -84.50615
             ]
@@ -5592,20 +5592,20 @@
         "route": "Knoxville TN to Gatlinburg TN",
         "miles": 42,
         "samples": 3,
-        "secs": 27.4,
+        "secs": 2,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 3/0",
+        "detail": "photon 3/0",
         "count": 3,
         "items": [
             [
                 "university walk and society 865 dog park",
-                "university walk and society 865 dog park, Knoxville, TN, USA",
+                "Knoxville, TN, USA",
                 35.95713,
                 -83.9432
             ],
             [
                 "Victor Ashe Dog Park",
-                "Victor Ashe Dog Park, Knoxville, TN, USA",
+                "Knoxville, TN, USA",
                 35.98261,
                 -83.99252
             ],
@@ -6351,38 +6351,38 @@
         "route": "Nashville TN to Memphis TN",
         "miles": 212,
         "samples": 9,
-        "secs": 6.8,
+        "secs": 6.5,
         "ok": true,
-        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 9/0",
+        "detail": "photon 9/0",
         "count": 7,
         "items": [
             [
                 "Riverfront Dog Park",
-                "Riverfront Dog Park, Nashville, TN, USA",
+                "Nashville, TN, USA",
                 36.16105,
                 -86.7729
             ],
             [
                 "Shelby Dog Park",
-                "Shelby Dog Park, Nashville, TN, USA",
+                "Nashville, TN, USA",
                 36.17076,
                 -86.73363
             ],
             [
                 "Gazebo dog park",
-                "Gazebo dog park, Nashville, TN, USA",
+                "Nashville, TN, USA",
                 36.10462,
                 -86.7236
             ],
             [
                 "Shelby Farms Dog Park",
-                "Shelby Farms Dog Park, Memphis, TN, USA",
+                "Memphis, TN, USA",
                 35.14075,
                 -89.80987
             ],
             [
                 "The Outback Off-Leash Dog Park",
-                "The Outback Off-Leash Dog Park, Memphis, TN, USA",
+                "Memphis, TN, USA",
                 35.14102,
                 -89.81001
             ],
@@ -6394,7 +6394,7 @@
             ],
             [
                 "Central Bank Dog Park",
-                "Central Bank Dog Park, Memphis, TN, USA",
+                "Memphis, TN, USA",
                 35.13267,
                 -90.06108
             ]
@@ -6415,17 +6415,17 @@
                     ],
                     [
                         "Central Bank Dog Park",
-                        "Central Bank Dog Park, Memphis, TN, USA",
+                        "Memphis, TN, USA",
                         1.3
                     ],
                     [
                         "Shelby Farms Dog Park",
-                        "Shelby Farms Dog Park, Memphis, TN, USA",
+                        "Memphis, TN, USA",
                         13.5
                     ],
                     [
                         "The Outback Off-Leash Dog Park",
-                        "The Outback Off-Leash Dog Park, Memphis, TN, USA",
+                        "Memphis, TN, USA",
                         13.5
                     ]
                 ]
@@ -7475,20 +7475,20 @@
         "route": "Asheville NC to Charlotte NC",
         "miles": 124,
         "samples": 6,
-        "secs": 29.6,
+        "secs": 4.5,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 6/0",
+        "detail": "photon 6/0",
         "count": 11,
         "items": [
             [
                 "Azalea Small Breed Dog Park",
-                "Azalea Small Breed Dog Park, Asheville, NC, USA",
+                "Asheville, NC, USA",
                 35.57548,
                 -82.485
             ],
             [
                 "Azalea Large Breed Dog Park",
-                "Azalea Large Breed Dog Park, Asheville, NC, USA",
+                "Asheville, NC, USA",
                 35.57552,
                 -82.48419
             ],
@@ -7506,7 +7506,7 @@
             ],
             [
                 "Trails to Tails Dog Park",
-                "Trails to Tails Dog Park, Forest City, NC, USA",
+                "Forest City, NC, USA",
                 35.33168,
                 -81.86745
             ],
@@ -7524,19 +7524,19 @@
             ],
             [
                 "The Vineyards on Lake Wylie Dog Park",
-                "The Vineyards on Lake Wylie Dog Park, Catawba Colony, NC, USA",
+                "Catawba Colony, NC, USA",
                 35.22867,
                 -80.99608
             ],
             [
                 "Pringle Towns Dog Park",
-                "Pringle Towns Dog Park, Charlotte, NC, USA",
+                "Charlotte, NC, USA",
                 35.15628,
                 -80.96397
             ],
             [
                 "Pet Station Dog Park",
-                "Pet Station Dog Park, Charlotte, NC, USA",
+                "Charlotte, NC, USA",
                 35.14344,
                 -80.86432
             ],
@@ -7563,17 +7563,17 @@
                     ],
                     [
                         "Pet Station Dog Park",
-                        "Pet Station Dog Park, Charlotte, NC, USA",
+                        "Charlotte, NC, USA",
                         5.9
                     ],
                     [
                         "Pringle Towns Dog Park",
-                        "Pringle Towns Dog Park, Charlotte, NC, USA",
+                        "Charlotte, NC, USA",
                         8.4
                     ],
                     [
                         "The Vineyards on Lake Wylie Dog Park",
-                        "The Vineyards on Lake Wylie Dog Park, Catawba Colony, NC, USA",
+                        "Catawba Colony, NC, USA",
                         8.6
                     ]
                 ]
@@ -8839,20 +8839,20 @@
         "route": "Orlando FL to Key West FL",
         "miles": 392,
         "samples": 14,
-        "secs": 36.4,
+        "secs": 10.6,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 14/0",
+        "detail": "photon 14/0",
         "count": 20,
         "items": [
             [
                 "Cornerstone Dog Park",
-                "Cornerstone Dog Park, Orlando, FL, USA",
+                "Orlando, FL, USA",
                 28.51512,
                 -81.32868
             ],
             [
                 "San Mateo Crossings Dog Park",
-                "San Mateo Crossings Dog Park, Marydia, FL, USA",
+                "Marydia, FL, USA",
                 28.34295,
                 -81.39665
             ],
@@ -8864,7 +8864,7 @@
             ],
             [
                 "Savanah Dog Park",
-                "Savanah Dog Park, Fort Pierce, FL, USA",
+                "Fort Pierce, FL, USA",
                 27.39282,
                 -80.31257
             ],
@@ -8876,49 +8876,49 @@
             ],
             [
                 "Woodland Trails Large Dog Park",
-                "Woodland Trails Large Dog Park, Port Saint Lucie, FL, USA",
+                "Port Saint Lucie, FL, USA",
                 27.21135,
                 -80.39419
             ],
             [
                 "Woodland Trails Small Dog Park",
-                "Woodland Trails Small Dog Park, Port Saint Lucie, FL, USA",
+                "Port Saint Lucie, FL, USA",
                 27.21106,
                 -80.39419
             ],
             [
                 "Royal Sain3t George Dog Park",
-                "Royal Sain3t George Dog Park, West Palm Beach, FL, USA",
+                "West Palm Beach, FL, USA",
                 26.72531,
                 -80.09486
             ],
             [
                 "City Paws Dog Park",
-                "City Paws Dog Park, West Palm Beach, FL, USA",
+                "West Palm Beach, FL, USA",
                 26.70088,
                 -80.06041
             ],
             [
                 "Lake Woof Dog Park",
-                "Lake Woof Dog Park, FL, USA",
+                "FL, USA",
                 26.61033,
                 -80.07943
             ],
             [
                 "Lake Ida Dog Park",
-                "Lake Ida Dog Park, Delray Beach, FL, USA",
+                "Delray Beach, FL, USA",
                 26.48204,
                 -80.08382
             ],
             [
                 "Mizner Bark Dog Park",
-                "Mizner Bark Dog Park, Boca Raton, FL, USA",
+                "Boca Raton, FL, USA",
                 26.37877,
                 -80.11874
             ],
             [
                 "Canine Cove Dog Park",
-                "Canine Cove Dog Park, FL, USA",
+                "FL, USA",
                 26.36941,
                 -80.23618
             ],
@@ -8930,37 +8930,37 @@
             ],
             [
                 "Barkland Dog Park",
-                "Barkland Dog Park, Parkland, FL, USA",
+                "Parkland, FL, USA",
                 26.31018,
                 -80.24932
             ],
             [
                 "Woodville Dog Park",
-                "Woodville Dog Park, North Lauderdale, FL, USA",
+                "North Lauderdale, FL, USA",
                 26.20775,
                 -80.23906
             ],
             [
                 "Craig Rupp K-9 Dog Park",
-                "Craig Rupp K-9 Dog Park, Pembroke Pines, FL, USA",
+                "Pembroke Pines, FL, USA",
                 26.0168,
                 -80.27518
             ],
             [
                 "WEST KENDALL DISTRICT DOG PARK",
-                "WEST KENDALL DISTRICT DOG PARK, FL, USA",
+                "FL, USA",
                 25.66086,
                 -80.44933
             ],
             [
                 "Atlantico at Kendall Dog Park",
-                "Atlantico at Kendall Dog Park, FL, USA",
+                "FL, USA",
                 25.61116,
                 -80.41612
             ],
             [
                 "Higgs Beach Dog Park",
-                "Higgs Beach Dog Park, Key West, FL, USA",
+                "Key West, FL, USA",
                 24.54817,
                 -81.78563
             ]
@@ -8976,7 +8976,7 @@
                 "parks": [
                     [
                         "Higgs Beach Dog Park",
-                        "Higgs Beach Dog Park, Key West, FL, USA",
+                        "Key West, FL, USA",
                         0.6
                     ]
                 ]
@@ -11514,9 +11514,9 @@
         "route": "Bar Harbor ME to Boston MA",
         "miles": 264,
         "samples": 10,
-        "secs": 32.8,
+        "secs": 7.6,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 10/0",
+        "detail": "photon 10/0",
         "count": 36,
         "items": [
             [
@@ -11527,61 +11527,61 @@
             ],
             [
                 "Augusta Dog Park",
-                "Augusta Dog Park, Augusta, ME, USA",
+                "Augusta, ME, USA",
                 44.32408,
                 -69.77166
             ],
             [
                 "Gardiner Dog Park",
-                "Gardiner Dog Park, Gardiner, ME, USA",
+                "Gardiner, ME, USA",
                 44.22327,
                 -69.78509
             ],
             [
                 "Merrymeeting Dog Park",
-                "Merrymeeting Dog Park, Brunswick, ME, USA",
+                "Brunswick, ME, USA",
                 43.9202,
                 -69.95209
             ],
             [
                 "Quarry Run Dog Park",
-                "Quarry Run Dog Park, Portland, ME, USA",
+                "Portland, ME, USA",
                 43.69974,
                 -70.26116
             ],
             [
                 "Fort Williams Dog Park",
-                "Fort Williams Dog Park, Cape Elizabeth, ME, USA",
+                "Cape Elizabeth, ME, USA",
                 43.62164,
                 -70.21219
             ],
             [
                 "Valley Street Dog Park",
-                "Valley Street Dog Park, Portland, ME, USA",
+                "Portland, ME, USA",
                 43.64828,
                 -70.27714
             ],
             [
                 "Westbrook Dog Park",
-                "Westbrook Dog Park, Westbrook, ME, USA",
+                "Westbrook, ME, USA",
                 43.67718,
                 -70.35522
             ],
             [
                 "Public Dog Park",
-                "Public Dog Park, Old Orchard Beach, ME, USA",
+                "Old Orchard Beach, ME, USA",
                 43.51423,
                 -70.37822
             ],
             [
                 "Saco Dog Park",
-                "Saco Dog Park, Saco, ME, USA",
+                "Saco, ME, USA",
                 43.49716,
                 -70.4404
             ],
             [
                 "Ogunquit Dog Park",
-                "Ogunquit Dog Park, Ogunquit, ME, USA",
+                "Ogunquit, ME, USA",
                 43.25042,
                 -70.6172
             ],
@@ -11599,49 +11599,49 @@
             ],
             [
                 "Riverside Dog Park",
-                "Riverside Dog Park, Haverhill, MA, USA",
+                "Haverhill, MA, USA",
                 42.75955,
                 -71.04249
             ],
             [
                 "Danvers Dog Park",
-                "Danvers Dog Park, Danvers, MA, USA",
+                "Danvers, MA, USA",
                 42.57093,
                 -70.96391
             ],
             [
                 "Swampscott Dog Park",
-                "Swampscott Dog Park, Swampscott, MA, USA",
+                "Swampscott, MA, USA",
                 42.4854,
                 -70.91303
             ],
             [
                 "Barkland Avenue Dog Park",
-                "Barkland Avenue Dog Park, Lynn, MA, USA",
+                "Lynn, MA, USA",
                 42.48159,
                 -70.96574
             ],
             [
                 "Peter J. May Memorial Dog Park",
-                "Peter J. May Memorial Dog Park, Wakefield, MA, USA",
+                "Wakefield, MA, USA",
                 42.49603,
                 -71.0696
             ],
             [
                 "Melrose Dog Park",
-                "Melrose Dog Park, Melrose, MA, USA",
+                "Melrose, MA, USA",
                 42.46226,
                 -71.06503
             ],
             [
                 "Trafton Dog Park",
-                "Trafton Dog Park, Malden, MA, USA",
+                "Malden, MA, USA",
                 42.43726,
                 -71.04317
             ],
             [
                 "Paws N Play Dog Park",
-                "Paws N Play Dog Park, Revere, MA, USA",
+                "Revere, MA, USA",
                 42.42143,
                 -71.0268
             ],
@@ -11653,13 +11653,13 @@
             ],
             [
                 "Dog Park @ The Track",
-                "Dog Park @ The Track, Boston, MA, USA",
+                "Boston, MA, USA",
                 42.39205,
                 -71.00045
             ],
             [
                 "Swan Street Park Dog Park",
-                "Swan Street Park Dog Park, Everett, MA, USA",
+                "Everett, MA, USA",
                 42.413,
                 -71.05763
             ],
@@ -11671,13 +11671,13 @@
             ],
             [
                 "Station Landing Dog Park",
-                "Station Landing Dog Park, Medford, MA, USA",
+                "Medford, MA, USA",
                 42.40112,
                 -71.08159
             ],
             [
                 "Bremen Street Dog Park",
-                "Bremen Street Dog Park, Boston, MA, USA",
+                "Boston, MA, USA",
                 42.37251,
                 -71.0341
             ],
@@ -11689,7 +11689,7 @@
             ],
             [
                 "Child Street Dog Park",
-                "Child Street Dog Park, Cambridge, MA, USA",
+                "Cambridge, MA, USA",
                 42.37166,
                 -71.0723
             ],
@@ -11713,7 +11713,7 @@
             ],
             [
                 "Bay Village Dog Park",
-                "Bay Village Dog Park, Boston, MA, USA",
+                "Boston, MA, USA",
                 42.34978,
                 -71.06626
             ],
@@ -11725,13 +11725,13 @@
             ],
             [
                 "Amory Playground Green Dog Park",
-                "Amory Playground Green Dog Park, Brookline, MA, USA",
+                "Brookline, MA, USA",
                 42.34617,
                 -71.11303
             ],
             [
                 "Puddingstone Dog Park",
-                "Puddingstone Dog Park, Boston, MA, USA",
+                "Boston, MA, USA",
                 42.33204,
                 -71.10374
             ]
@@ -11747,12 +11747,12 @@
                 "parks": [
                     [
                         "Bay Village Dog Park",
-                        "Bay Village Dog Park, Boston, MA, USA",
+                        "Boston, MA, USA",
                         0.8
                     ],
                     [
                         "Child Street Dog Park",
-                        "Child Street Dog Park, Cambridge, MA, USA",
+                        "Cambridge, MA, USA",
                         1.1
                     ],
                     [
@@ -11762,7 +11762,7 @@
                     ],
                     [
                         "Bremen Street Dog Park",
-                        "Bremen Street Dog Park, Boston, MA, USA",
+                        "Boston, MA, USA",
                         1.5
                     ],
                     [
@@ -11787,17 +11787,17 @@
                     ],
                     [
                         "Amory Playground Green Dog Park",
-                        "Amory Playground Green Dog Park, Brookline, MA, USA",
+                        "Brookline, MA, USA",
                         2.9
                     ],
                     [
                         "Puddingstone Dog Park",
-                        "Puddingstone Dog Park, Boston, MA, USA",
+                        "Boston, MA, USA",
                         3
                     ],
                     [
                         "Station Landing Dog Park",
-                        "Station Landing Dog Park, Medford, MA, USA",
+                        "Medford, MA, USA",
                         3.1
                     ],
                     [
@@ -11807,12 +11807,12 @@
                     ],
                     [
                         "Dog Park @ The Track",
-                        "Dog Park @ The Track, Boston, MA, USA",
+                        "Boston, MA, USA",
                         3.7
                     ],
                     [
                         "Swan Street Park Dog Park",
-                        "Swan Street Park Dog Park, Everett, MA, USA",
+                        "Everett, MA, USA",
                         3.7
                     ],
                     [
@@ -11822,32 +11822,32 @@
                     ],
                     [
                         "Paws N Play Dog Park",
-                        "Paws N Play Dog Park, Revere, MA, USA",
+                        "Revere, MA, USA",
                         4.5
                     ],
                     [
                         "Trafton Dog Park",
-                        "Trafton Dog Park, Malden, MA, USA",
+                        "Malden, MA, USA",
                         5.4
                     ],
                     [
                         "Melrose Dog Park",
-                        "Melrose Dog Park, Melrose, MA, USA",
+                        "Melrose, MA, USA",
                         7.1
                     ],
                     [
                         "Peter J. May Memorial Dog Park",
-                        "Peter J. May Memorial Dog Park, Wakefield, MA, USA",
+                        "Wakefield, MA, USA",
                         9.4
                     ],
                     [
                         "Barkland Avenue Dog Park",
-                        "Barkland Avenue Dog Park, Lynn, MA, USA",
+                        "Lynn, MA, USA",
                         9.6
                     ],
                     [
                         "Swampscott Dog Park",
-                        "Swampscott Dog Park, Swampscott, MA, USA",
+                        "Swampscott, MA, USA",
                         11.4
                     ]
                 ]
@@ -14661,9 +14661,9 @@
         "route": "Chicago IL to Indianapolis IN",
         "miles": 181,
         "samples": 8,
-        "secs": 30.9,
+        "secs": 5.6,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 8/0",
+        "detail": "photon 8/0",
         "count": 19,
         "items": [
             [
@@ -14680,25 +14680,25 @@
             ],
             [
                 "Larrabee Dog Park",
-                "Larrabee Dog Park, North Chicago Township, IL, USA",
+                "North Chicago Township, IL, USA",
                 41.89435,
                 -87.64316
             ],
             [
                 "Lathrop Dog Park",
-                "Lathrop Dog Park, Lake View Township, IL, USA",
+                "Lake View Township, IL, USA",
                 41.93397,
                 -87.68364
             ],
             [
                 "D'Angelo Dog Park",
-                "D'Angelo Dog Park, Chicago, IL, USA",
+                "Chicago, IL, USA",
                 41.87594,
                 -87.63567
             ],
             [
                 "Prarie District Dog Park",
-                "Prarie District Dog Park, Chicago, IL, USA",
+                "Chicago, IL, USA",
                 41.85459,
                 -87.62006
             ],
@@ -14710,67 +14710,67 @@
             ],
             [
                 "Perry Ferrini Dog Park",
-                "Perry Ferrini Dog Park, Merrillville, IN, USA",
+                "Merrillville, IN, USA",
                 41.45286,
                 -87.39733
             ],
             [
                 "Kolodziej Dog Park",
-                "Kolodziej Dog Park, IN, USA",
+                "IN, USA",
                 41.39609,
                 -87.20887
             ],
             [
                 "Cumberland Dog Park",
-                "Cumberland Dog Park, West Lafayette, IN, USA",
+                "West Lafayette, IN, USA",
                 40.46787,
                 -86.91757
             ],
             [
                 "Cumberland Dog Park",
-                "Cumberland Dog Park, West Lafayette, IN, USA",
+                "West Lafayette, IN, USA",
                 40.4678,
                 -86.9164
             ],
             [
                 "Happy Hollow Dog Park",
-                "Happy Hollow Dog Park, West Lafayette, IN, USA",
+                "West Lafayette, IN, USA",
                 40.43687,
                 -86.89989
             ],
             [
                 "Shamrock Dog Park",
-                "Shamrock Dog Park, Lafayette, IN, USA",
+                "Lafayette, IN, USA",
                 40.40821,
                 -86.90344
             ],
             [
                 "Overture Flats Dog Park",
-                "Overture Flats Dog Park, Lafayette, IN, USA",
+                "Lafayette, IN, USA",
                 40.4207,
                 -86.81769
             ],
             [
                 "The Lebanon Dog Park",
-                "The Lebanon Dog Park, Lebanon, IN, USA",
+                "Lebanon, IN, USA",
                 40.03767,
                 -86.46015
             ],
             [
                 "Walker Farms dog park",
-                "Walker Farms dog park, IN, USA",
+                "IN, USA",
                 39.97566,
                 -86.34897
             ],
             [
                 "Broad Ripple Dog Park",
-                "Broad Ripple Dog Park, Washington Township, IN, USA",
+                "Washington Township, IN, USA",
                 39.86923,
                 -86.13204
             ],
             [
                 "Old School Dog Park",
-                "Old School Dog Park, Indianapolis, IN, USA",
+                "Indianapolis, IN, USA",
                 39.77972,
                 -86.14763
             ],
@@ -14792,7 +14792,7 @@
                 "parks": [
                     [
                         "Old School Dog Park",
-                        "Old School Dog Park, Indianapolis, IN, USA",
+                        "Indianapolis, IN, USA",
                         1
                     ],
                     [
@@ -14802,7 +14802,7 @@
                     ],
                     [
                         "Broad Ripple Dog Park",
-                        "Broad Ripple Dog Park, Washington Township, IN, USA",
+                        "Washington Township, IN, USA",
                         7.1
                     ]
                 ]
@@ -16076,44 +16076,44 @@
         "route": "San Antonio TX to Austin TX",
         "miles": 79,
         "samples": 4,
-        "secs": 3.4,
+        "secs": 2.7,
         "ok": true,
-        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 4/0",
+        "detail": "photon 4/0",
         "count": 14,
         "items": [
             [
                 "Woodlawn Lake Dog Park",
-                "Woodlawn Lake Dog Park, San Antonio, TX, USA",
+                "San Antonio, TX, USA",
                 29.44943,
                 -98.52825
             ],
             [
                 "Madison Square Dog Park",
-                "Madison Square Dog Park, San Antonio, TX, USA",
+                "San Antonio, TX, USA",
                 29.43462,
                 -98.49038
             ],
             [
                 "Alamo Heights Dog Park",
-                "Alamo Heights Dog Park, Alamo Heights, TX, USA",
+                "Alamo Heights, TX, USA",
                 29.48297,
                 -98.4767
             ],
             [
                 "McAllister Dog Park",
-                "McAllister Dog Park, San Antonio, TX, USA",
+                "San Antonio, TX, USA",
                 29.55053,
                 -98.44508
             ],
             [
                 "Universal City Dog Park",
-                "Universal City Dog Park, Universal City, TX, USA",
+                "Universal City, TX, USA",
                 29.56154,
                 -98.32425
             ],
             [
                 "Schertz Dog Park",
-                "Schertz Dog Park, Schertz, TX, USA",
+                "Schertz, TX, USA",
                 29.56684,
                 -98.26786
             ],
@@ -16125,25 +16125,25 @@
             ],
             [
                 "Flatz512 Dog Park",
-                "Flatz512 Dog Park, San Marcos, TX, USA",
+                "San Marcos, TX, USA",
                 29.83969,
                 -97.94002
             ],
             [
                 "Onion Creek Dog Park",
-                "Onion Creek Dog Park, Austin, TX, USA",
+                "Austin, TX, USA",
                 30.17213,
                 -97.74257
             ],
             [
                 "The Preserve at Travis Creek - Dog Park",
-                "The Preserve at Travis Creek - Dog Park, Austin, TX, USA",
+                "Austin, TX, USA",
                 30.24761,
                 -97.84366
             ],
             [
                 "Quest Dog Park",
-                "Quest Dog Park, Austin, TX, USA",
+                "Austin, TX, USA",
                 30.23263,
                 -97.78889
             ],
@@ -16155,13 +16155,13 @@
             ],
             [
                 "Ridge Dog Park",
-                "Ridge Dog Park, Austin, TX, USA",
+                "Austin, TX, USA",
                 30.35003,
                 -97.75305
             ],
             [
                 "Barkton Creek Dog Park (& Detention Pawnd)",
-                "Barkton Creek Dog Park (& Detention Pawnd), Austin, TX, USA",
+                "Austin, TX, USA",
                 30.25439,
                 -97.79803
             ]
@@ -16182,27 +16182,27 @@
                     ],
                     [
                         "Barkton Creek Dog Park (& Detention Pawnd)",
-                        "Barkton Creek Dog Park (& Detention Pawnd), Austin, TX, USA",
+                        "Austin, TX, USA",
                         3.4
                     ],
                     [
                         "Quest Dog Park",
-                        "Quest Dog Park, Austin, TX, USA",
+                        "Austin, TX, USA",
                         3.6
                     ],
                     [
                         "Ridge Dog Park",
-                        "Ridge Dog Park, Austin, TX, USA",
+                        "Austin, TX, USA",
                         5.8
                     ],
                     [
                         "The Preserve at Travis Creek - Dog Park",
-                        "The Preserve at Travis Creek - Dog Park, Austin, TX, USA",
+                        "Austin, TX, USA",
                         6.2
                     ],
                     [
                         "Onion Creek Dog Park",
-                        "Onion Creek Dog Park, Austin, TX, USA",
+                        "Austin, TX, USA",
                         6.6
                     ]
                 ]
@@ -16868,20 +16868,20 @@
         "route": "Amarillo TX to Albuquerque NM",
         "miles": 288,
         "samples": 11,
-        "secs": 32.8,
+        "secs": 7.9,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 11/0",
+        "detail": "photon 11/0",
         "count": 10,
         "items": [
             [
                 "Los Altos Dog Park",
-                "Los Altos Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.08633,
                 -106.53966
             ],
             [
                 "USS Bullhead Dog Park",
-                "USS Bullhead Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.05181,
                 -106.58122
             ],
@@ -16893,25 +16893,25 @@
             ],
             [
                 "North Domingo Baca Dog Park",
-                "North Domingo Baca Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.17957,
                 -106.56466
             ],
             [
                 "North Domingo Baca Small Dog Park",
-                "North Domingo Baca Small Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.17963,
                 -106.56531
             ],
             [
                 "Santa Fe Village Dog Park",
-                "Santa Fe Village Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.14924,
                 -106.71563
             ],
             [
                 "Santa Fe Villiage Dog Park",
-                "Santa Fe Villiage Dog Park, Albuquerque, NM, USA",
+                "Albuquerque, NM, USA",
                 35.14964,
                 -106.71586
             ],
@@ -16955,7 +16955,7 @@
                     ],
                     [
                         "USS Bullhead Dog Park",
-                        "USS Bullhead Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         4.5
                     ],
                     [
@@ -16965,12 +16965,12 @@
                     ],
                     [
                         "Santa Fe Village Dog Park",
-                        "Santa Fe Village Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         5.8
                     ],
                     [
                         "Santa Fe Villiage Dog Park",
-                        "Santa Fe Villiage Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         5.8
                     ],
                     [
@@ -16980,17 +16980,17 @@
                     ],
                     [
                         "Los Altos Dog Park",
-                        "Los Altos Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         6.3
                     ],
                     [
                         "North Domingo Baca Small Dog Park",
-                        "North Domingo Baca Small Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         8.1
                     ],
                     [
                         "North Domingo Baca Dog Park",
-                        "North Domingo Baca Dog Park, Albuquerque, NM, USA",
+                        "Albuquerque, NM, USA",
                         8.2
                     ]
                 ]
@@ -18288,68 +18288,68 @@
         "route": "Denver CO to Moab UT",
         "miles": 354,
         "samples": 13,
-        "secs": 35.2,
+        "secs": 10.9,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 13/0",
+        "detail": "photon 13/0",
         "count": 16,
         "items": [
             [
                 "Benedict Park Place Dog Park",
-                "Benedict Park Place Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.7502,
                 -104.97841
             ],
             [
                 "Carla Madison Dog Park",
-                "Carla Madison Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.74134,
                 -104.95879
             ],
             [
                 "Fuller Dog Park",
-                "Fuller Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.75762,
                 -104.96773
             ],
             [
                 "Stapleton Off-Leash Dog Park",
-                "Stapleton Off-Leash Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.74973,
                 -104.89775
             ],
             [
                 "Midtown East Dog Park",
-                "Midtown East Dog Park, Western Hills, CO, USA",
+                "Western Hills, CO, USA",
                 39.8196,
                 -105.00156
             ],
             [
                 "Midtown Dog Park",
-                "Midtown Dog Park, Westminster, CO, USA",
+                "Westminster, CO, USA",
                 39.81767,
                 -105.01606
             ],
             [
                 "Lowry Dog Park",
-                "Lowry Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.71869,
                 -104.88205
             ],
             [
                 "Northwest Greenbelt Off-Leash Dog Park",
-                "Northwest Greenbelt Off-Leash Dog Park, Englewood, CO, USA",
+                "Englewood, CO, USA",
                 39.66951,
                 -105.01338
             ],
             [
                 "Barnum Dog Park",
-                "Barnum Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.72392,
                 -105.03034
             ],
             [
                 "Berkeley Dog Park",
-                "Berkeley Dog Park, Denver, CO, USA",
+                "Denver, CO, USA",
                 39.78233,
                 -105.05258
             ],
@@ -18361,31 +18361,31 @@
             ],
             [
                 "Lakeview Towers/ Belmar Dog Park",
-                "Lakeview Towers/ Belmar Dog Park, Lakewood, CO, USA",
+                "Lakewood, CO, USA",
                 39.7045,
                 -105.07688
             ],
             [
                 "Tony Grampsas Dog Park",
-                "Tony Grampsas Dog Park, Golden, CO, USA",
+                "Golden, CO, USA",
                 39.77937,
                 -105.18735
             ],
             [
                 "Forsberg Dog Park",
-                "Forsberg Dog Park, Lakewood, CO, USA",
+                "Lakewood, CO, USA",
                 39.67918,
                 -105.16655
             ],
             [
                 "Las Colonias Dog Park",
-                "Las Colonias Dog Park, Grand Junction, CO, USA",
+                "Grand Junction, CO, USA",
                 39.0552,
                 -108.55115
             ],
             [
                 "Canyon View Dog Park",
-                "Canyon View Dog Park, Grand Junction, CO, USA",
+                "Grand Junction, CO, USA",
                 39.11335,
                 -108.60374
             ]
@@ -21897,9 +21897,9 @@
         "route": "Flagstaff AZ to Grand Canyon Village AZ",
         "miles": 87,
         "samples": 4,
-        "secs": 27.9,
+        "secs": 2.7,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 4/0",
+        "detail": "photon 4/0",
         "count": 0,
         "items": [],
         "nameOnlyCount": 0,
@@ -22469,38 +22469,38 @@
         "route": "Phoenix AZ to Quartzsite AZ",
         "miles": 129,
         "samples": 6,
-        "secs": 29.2,
+        "secs": 4.2,
         "ok": true,
-        "detail": "[overpass-api.de 0; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 6/0",
+        "detail": "photon 6/0",
         "count": 8,
         "items": [
             [
                 "Esteban Dog Park",
-                "Esteban Dog Park, Phoenix, AZ, USA",
+                "Phoenix, AZ, USA",
                 33.39801,
                 -112.00663
             ],
             [
                 "Steele Indian School Dog Park",
-                "Steele Indian School Dog Park, Phoenix, AZ, USA",
+                "Phoenix, AZ, USA",
                 33.50183,
                 -112.06758
             ],
             [
                 "Hance Park Dog Park",
-                "Hance Park Dog Park, Phoenix, AZ, USA",
+                "Phoenix, AZ, USA",
                 33.46241,
                 -112.07845
             ],
             [
                 "Hance Park Dog Park",
-                "Hance Park Dog Park, Phoenix, AZ, USA",
+                "Phoenix, AZ, USA",
                 33.46244,
                 -112.07961
             ],
             [
                 "PETsMART Dog Park",
-                "PETsMART Dog Park, Phoenix, AZ, USA",
+                "Phoenix, AZ, USA",
                 33.53225,
                 -112.10468
             ],
@@ -23088,9 +23088,9 @@
         "route": "Rapid City SD to West Yellowstone MT",
         "miles": 549,
         "samples": 20,
-        "secs": 15.3,
+        "secs": 15.5,
         "ok": true,
-        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 200 \" OSM3S Response The data included in this document is from www.openstreetmap.org. The data is made available under ODbL. Error: runtime erro\"] photon 19/1",
+        "detail": "photon 20/0",
         "count": 6,
         "items": [
             [
@@ -23101,31 +23101,31 @@
             ],
             [
                 "Heights Dog Park",
-                "Heights Dog Park, Billings, MT, USA",
+                "Billings, MT, USA",
                 45.82968,
                 -108.5258
             ],
             [
                 "Park City Dog Park",
-                "Park City Dog Park, Park City, MT, USA",
+                "Park City, MT, USA",
                 45.63345,
                 -108.91742
             ],
             [
                 "Moja Campbell Dog Park",
-                "Moja Campbell Dog Park, Livingston, MT, USA",
+                "Livingston, MT, USA",
                 45.66771,
                 -110.54044
             ],
             [
                 "Lewis & Bark Dog Park",
-                "Lewis & Bark Dog Park, Bozeman, MT, USA",
+                "Bozeman, MT, USA",
                 45.67686,
                 -111.08224
             ],
             [
                 "Dog Park",
-                "Dog Park, Bozeman, MT, USA",
+                "Bozeman, MT, USA",
                 45.67424,
                 -111.08298
             ]
@@ -26113,14 +26113,14 @@
         "route": "Seattle WA to Portland OR",
         "miles": 174,
         "samples": 7,
-        "secs": 50,
+        "secs": 4.9,
         "ok": true,
-        "detail": "[overpass-api.de 502 \"# 502 Gateway Timeout This Overpass API server is currently at capacity. All query workers are busy and the request queue is full. ## What t\"; overpass.private.coffee 0] photon 7/0",
+        "detail": "photon 7/0",
         "count": 42,
         "items": [
             [
                 "Kinnear Dog Park",
-                "Kinnear Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.6269,
                 -122.36762
             ],
@@ -26138,25 +26138,25 @@
             ],
             [
                 "Denny Substation Dog Park",
-                "Denny Substation Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.61915,
                 -122.3327
             ],
             [
                 "South Lake Union Dog Park",
-                "South Lake Union Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.61941,
                 -122.34109
             ],
             [
                 "Woodland Park Off-Leash Dog Park",
-                "Woodland Park Off-Leash Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.66992,
                 -122.34459
             ],
             [
                 "Construction Site Dog Park",
-                "Construction Site Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.60825,
                 -122.30344
             ],
@@ -26174,61 +26174,61 @@
             ],
             [
                 "Blue Dog Pond - Dog Park",
-                "Blue Dog Pond - Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.58888,
                 -122.2985
             ],
             [
                 "Genesee Dog Park",
-                "Genesee Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.56339,
                 -122.27671
             ],
             [
                 "Georgetown Flume Off-Leash Dog Park",
-                "Georgetown Flume Off-Leash Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.53848,
                 -122.31913
             ],
             [
                 "Westcrest Small Dog Park",
-                "Westcrest Small Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.52316,
                 -122.34281
             ],
             [
                 "Westcrest Dog Park",
-                "Westcrest Dog Park, Seattle, WA, USA",
+                "Seattle, WA, USA",
                 47.52465,
                 -122.3412
             ],
             [
                 "Reber Ranch Dog Park",
-                "Reber Ranch Dog Park, Kent, WA, USA",
+                "Kent, WA, USA",
                 47.34495,
                 -122.16532
             ],
             [
                 "French Lake Off-Lease Dog Park",
-                "French Lake Off-Lease Dog Park, Federal Way, WA, USA",
+                "Federal Way, WA, USA",
                 47.31934,
                 -122.33648
             ],
             [
                 "Clark's Creek Dog Park",
-                "Clark's Creek Dog Park, Puyallup, WA, USA",
+                "Puyallup, WA, USA",
                 47.1823,
                 -122.31947
             ],
             [
                 "Swan Creek Off-Leash Dog Park",
-                "Swan Creek Off-Leash Dog Park, Tacoma, WA, USA",
+                "Tacoma, WA, USA",
                 47.2135,
                 -122.39937
             ],
             [
                 "Off Leash Dog Park",
-                "Off Leash Dog Park, Tacoma, WA, USA",
+                "Tacoma, WA, USA",
                 47.30221,
                 -122.53245
             ],
@@ -26240,31 +26240,31 @@
             ],
             [
                 "Upper Dog Park",
-                "Upper Dog Park, Tacoma, WA, USA",
+                "Tacoma, WA, USA",
                 47.19796,
                 -122.4533
             ],
             [
                 "Lower Dog Park",
-                "Lower Dog Park, Tacoma, WA, USA",
+                "Tacoma, WA, USA",
                 47.1976,
                 -122.45455
             ],
             [
                 "5100 Summit Dog Park",
-                "5100 Summit Dog Park, Summit, WA, USA",
+                "Summit, WA, USA",
                 47.15615,
                 -122.36205
             ],
             [
                 "Chambers Creek Dog Park",
-                "Chambers Creek Dog Park, University Place, WA, USA",
+                "University Place, WA, USA",
                 47.20046,
                 -122.57847
             ],
             [
                 "Fort Steilacoom Dog Park",
-                "Fort Steilacoom Dog Park, Lakewood, WA, USA",
+                "Lakewood, WA, USA",
                 47.17179,
                 -122.55625
             ],
@@ -26276,79 +26276,79 @@
             ],
             [
                 "Castle Rock Dog Park",
-                "Castle Rock Dog Park, Castle Rock, WA, USA",
+                "Castle Rock, WA, USA",
                 46.27322,
                 -122.9142
             ],
             [
                 "Gerhart Gardens Off-Leash Dog Park",
-                "Gerhart Gardens Off-Leash Dog Park, Longview, WA, USA",
+                "Longview, WA, USA",
                 46.10864,
                 -122.89449
             ],
             [
                 "Dog Park",
-                "Dog Park, Columbia City, OR, USA",
+                "Columbia City, OR, USA",
                 45.89375,
                 -122.81109
             ],
             [
                 "Lucky Dog Park",
-                "Lucky Dog Park, Greater Brush Prairie, WA, USA",
+                "Greater Brush Prairie, WA, USA",
                 45.72855,
                 -122.56894
             ],
             [
                 "Koles Landing Dog Park",
-                "Koles Landing Dog Park, Vancouver, WA, USA",
+                "Vancouver, WA, USA",
                 45.67033,
                 -122.59797
             ],
             [
                 "Ike Memorial Dog Park",
-                "Ike Memorial Dog Park, Vancouver, WA, USA",
+                "Vancouver, WA, USA",
                 45.65865,
                 -122.65558
             ],
             [
                 "Clark County Dog Park",
-                "Clark County Dog Park, Vancouver, WA, USA",
+                "Vancouver, WA, USA",
                 45.61926,
                 -122.62491
             ],
             [
                 "Chimney Dog Park",
-                "Chimney Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.60675,
                 -122.75787
             ],
             [
                 "Fernhill City Dog Park",
-                "Fernhill City Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.56672,
                 -122.6226
             ],
             [
                 "Wishire Off Leash Dog Park",
-                "Wishire Off Leash Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.55297,
                 -122.62618
             ],
             [
                 "Sacajawea Dog Park Off-Leash Area",
-                "Sacajawea Dog Park Off-Leash Area, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.55978,
                 -122.58609
             ],
             [
                 "Frazer Park off-leash dog area",
-                "Frazer Park off-leash dog area, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.53062,
                 -122.61212
             ],
             [
                 "Off Leash Dog Park",
-                "Off Leash Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.48002,
                 -122.62548
             ],
@@ -26360,13 +26360,13 @@
             ],
             [
                 "South Waterfront Dog Park",
-                "South Waterfront Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.49801,
                 -122.6682
             ],
             [
                 "Sellwood Dog Park",
-                "Sellwood Dog Park, Portland, OR, USA",
+                "Portland, OR, USA",
                 45.46649,
                 -122.66343
             ]
@@ -26382,7 +26382,7 @@
                 "parks": [
                     [
                         "South Waterfront Dog Park",
-                        "South Waterfront Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         1.3
                     ],
                     [
@@ -26392,52 +26392,52 @@
                     ],
                     [
                         "Frazer Park off-leash dog area",
-                        "Frazer Park off-leash dog area, Portland, OR, USA",
+                        "Portland, OR, USA",
                         3.4
                     ],
                     [
                         "Sellwood Dog Park",
-                        "Sellwood Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         3.4
                     ],
                     [
                         "Off Leash Dog Park",
-                        "Off Leash Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         3.5
                     ],
                     [
                         "Wishire Off Leash Dog Park",
-                        "Wishire Off Leash Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         3.6
                     ],
                     [
                         "Fernhill City Dog Park",
-                        "Fernhill City Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         4.5
                     ],
                     [
                         "Sacajawea Dog Park Off-Leash Area",
-                        "Sacajawea Dog Park Off-Leash Area, Portland, OR, USA",
+                        "Portland, OR, USA",
                         5.4
                     ],
                     [
                         "Chimney Dog Park",
-                        "Chimney Dog Park, Portland, OR, USA",
+                        "Portland, OR, USA",
                         7.4
                     ],
                     [
                         "Clark County Dog Park",
-                        "Clark County Dog Park, Vancouver, WA, USA",
+                        "Vancouver, WA, USA",
                         7.6
                     ],
                     [
                         "Ike Memorial Dog Park",
-                        "Ike Memorial Dog Park, Vancouver, WA, USA",
+                        "Vancouver, WA, USA",
                         10
                     ],
                     [
                         "Koles Landing Dog Park",
-                        "Koles Landing Dog Park, Vancouver, WA, USA",
+                        "Vancouver, WA, USA",
                         11.4
                     ]
                 ]
