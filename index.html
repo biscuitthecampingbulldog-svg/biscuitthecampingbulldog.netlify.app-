@@ -807,7 +807,7 @@ a:hover{color:#A8352A}
         <div id="gear-menu" style="margin:22px 0 6px;background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:14px;scroll-margin-top:90px">
           <label for="gear-find" style="display:block;font:600 11px/1 Barlow,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#8A4A20;margin-bottom:10px">Find a product</label>
           <input id="gear-find" type="search" placeholder="Try leash, hose or solar" value="{{ gearQ }}" onChange="{{ onGearQ }}" autocomplete="off" style="width:100%;box-sizing:border-box;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#FFF9EE;border:1px solid rgba(26,23,18,.3);padding:14px" style-focus="outline:2px solid #8A4A20;outline-offset:1px">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <div class="gear-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
             <sc-for list="{{ gearChips }}" as="ch" hint-placeholder-count="10"><a sc-camel-href="{{ ch.href }}" style="font:600 14.5px/1 Barlow,sans-serif;color:#1A1712;background:#FFF9EE;border:1px solid rgba(26,23,18,.25);padding:11px 13px;text-decoration:none" style-hover="border-color:#8A4A20">{{ ch.label }} <span style="font-weight:400;color:#6B6152">{{ ch.count }}</span></a></sc-for>
             <a href="#gear-amazon-box" style="font:600 14.5px/1 Barlow,sans-serif;color:#1A1712;background:#FFF9EE;border:1px solid rgba(26,23,18,.25);padding:11px 13px;text-decoration:none" style-hover="border-color:#8A4A20">Shop on Amazon</a>
           </div>
@@ -1328,6 +1328,7 @@ a:hover{color:#A8352A}
             </div>
           </div>
           <div style="border:1px solid rgba(26,23,18,.2);background:#FFF9EE;padding:20px 22px;margin-top:22px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712">Leaving your pet in the camper on a cold day? Read <a href="/leaving-pet-in-rv" style="color:#8A4A20;font-weight:600">how we keep Biscuit safe when she stays home</a>, including what to do if the power goes out. Hot weather instead? See the <a href="/heat" style="color:#8A4A20;font-weight:600">heat guide</a>.</div>
+          <div data-biscuit="cold-gear" style="border:1px solid rgba(26,23,18,.2);background:#FFF9EE;padding:20px 22px;margin-top:14px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712">Getting the camper ready for winter? See the <a href="/winter-rv-gear-for-dogs" style="color:#8A4A20;font-weight:600">winter RV gear we use for Biscuit</a>. Two Xtreme Heaters keep our plumbing from freezing, one in the basement and one in a storage bay. Code BISCUIT takes 5 percent off at our <a href="https://biscuitthecampingbulldog.com/xtremeheaters/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600">Xtreme Heaters shop</a>.</div>
           <div style="border-top:1px solid rgba(26,23,18,.2);margin-top:30px;padding-top:24px;display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap">
             <span style="flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:#1A1712;border:2px solid #C6A15B;display:block">
               <img src="images/biscuit-about.jpg" alt="Biscuit, an English Bulldog service dog" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block" />
@@ -2110,6 +2111,13 @@ a:hover{color:#A8352A}
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Canada</a></li><li style="margin-top:6px"><a href="https://inspection.canada.ca/en/animal-health/terrestrial-animals/imports/import-policies/products-and-products/pet-food" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Canada&rsquo;s pet food rules</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Mexico</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/dogs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: bringing a dog into the U.S. (screwworm)</a></li><li style="margin-top:6px"><a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">CDC: dogs coming from Canada or Mexico</a></li></ul>
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Need a vet on the road? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, with 24-hour emergency vets near popular RV spots.</p>
+          <div data-biscuit="pack-box-border" style="border:2px solid #3C5A46;background:#FFF9EE;padding:24px 22px;margin-top:34px;max-width:620px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+            <div style="font:400 24px/1.15 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Get Biscuit&rsquo;s trail notes</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Pet travel tips, new vet finder areas and stories from the road by email. No spam, just bulldog snorts.</div>
+            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
+            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -2178,6 +2186,13 @@ a:hover{color:#A8352A}
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/Traveling_with_Cats.pdf" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">UC Davis vet school: traveling with cats</a></li><li style="margin-top:6px"><a href="https://vcahospitals.com/cascade/know-your-pet/road-trips-and-car-travel-with-your-cat" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">VCA Animal Hospitals: road trips with your cat</a></li><li style="margin-top:6px"><a href="https://petmd.com/cat/behavior/how-to-leash-train-cat" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">PetMD: how to leash train a cat</a></li><li style="margin-top:6px"><a href="https://www.animalhumanesociety.org/news/prevent-your-pet-door-dashing" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Animal Humane Society: stopping door dashing</a></li><li style="margin-top:6px"><a href="https://bestfriends.org/pet-care-resources/how-find-lost-cat-tips-pet-detective" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Best Friends Animal Society: how to find a lost cat</a></li><li style="margin-top:6px"><a href="https://www.aspca.org/pet-care/general-pet-care/finding-lost-pet" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">ASPCA: finding a lost pet</a></li><li style="margin-top:6px"><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">USDA: pets going to Canada</a></li><li style="margin-top:6px"><a href="https://www.cdc.gov/importation/bringing-an-animal-into-the-united-states/cats.html" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">CDC: bringing a cat into the U.S.</a></li></ul>
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Need a vet on the road? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, with 24-hour emergency vets near popular RV spots.</p>
+          <div data-biscuit="pack-box-cats" style="border:2px solid #3C5A46;background:#FFF9EE;padding:24px 22px;margin-top:34px;max-width:620px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+            <div style="font:400 24px/1.15 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Get Biscuit&rsquo;s trail notes</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Pet travel tips, new vet finder areas and stories from the road by email. No spam, just bulldog snorts.</div>
+            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
+            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -2268,6 +2283,13 @@ a:hover{color:#A8352A}
           <ul style="margin:12px 0 0;padding-left:20px;font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;max-width:66ch"><li style="margin-top:6px"><a href="https://thousandtrails.com/pet-friendly-campgrounds/pet-policies" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Thousand Trails pet policies</a></li><li style="margin-top:6px"><a href="https://koa.com/blog/how-to-find-a-pet-friendly-campground/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">KOA: how to find a pet-friendly campground</a></li><li style="margin-top:6px"><a href="https://koa.com/campgrounds/emmett/blog/dog-policy_f3794c68-3514-4a7f-9960-4c5eba98b4ca/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Emmett KOA dog policy</a></li><li style="margin-top:6px"><a href="https://rvcoutdoors.com/pets/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">RVC Outdoors pet rules</a></li><li style="margin-top:6px"><a href="https://www.campland.com/pet-policies/" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">Campland on the Bay pet policies</a></li><li style="margin-top:6px"><a href="https://www.ada.gov/resources/service-animals-faqs" target="_blank" rel="noopener" style="color:#8A4A20;font-weight:600;text-decoration:underline">ADA: service animal questions and answers</a></li></ul>
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Looking for a place to stay? Our <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> lists pet-friendly campgrounds next to the vets in each RV area, all 50 states and Canada. Visiting a national park? Here&rsquo;s <a href="/national-parks-with-dogs" style="color:#8A4A20;font-weight:600;text-decoration:underline">where dogs can go in 15 of them</a>.</p>
+          <div data-biscuit="pack-box-petrules" style="border:2px solid #3C5A46;background:#FFF9EE;padding:24px 22px;margin-top:34px;max-width:620px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+            <div style="font:400 24px/1.15 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Get Biscuit&rsquo;s trail notes</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Pet travel tips, new vet finder areas and stories from the road by email. No spam, just bulldog snorts.</div>
+            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
+            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -2288,6 +2310,10 @@ a:hover{color:#A8352A}
           </div>
         </div>
         <div style="padding:{{ secPad }}">
+          <div data-biscuit="towns-short" style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px;margin-bottom:16px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">The short version</div>
+            <ul style="margin:10px 0 0;padding-left:20px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>30 of the 77 towns</strong> have an emergency vet open 24/7 within 15 miles.</li><li style="margin-top:6px"><strong>16 towns</strong> are 15 to 40 miles from one.</li><li style="margin-top:6px"><strong>31 towns</strong> are more than 40 miles from one, so plan ahead there.</li><li style="margin-top:6px"><strong>Find your town</strong> in the ranking below, closest first.</li></ul>
+          </div>
           <div style="background:#EFE3CE;border:1px solid rgba(26,23,18,.2);padding:22px">
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">How we ranked them</div>
             <ul style="margin:10px 0 0;padding-left:20px;font:400 17px/1.55 Barlow,sans-serif;color:#1A1712"><li style="margin-top:6px"><strong>Ranked by distance</strong> from the middle of town to the closest emergency vet our vet finder lists as open 24/7. Closest first.</li><li style="margin-top:6px"><strong>Straight-line miles,</strong> so the drive is longer, sometimes much longer in the mountains.</li><li style="margin-top:6px"><strong>Part-time emergency clinics</strong> (nights and weekends, or an after-hours line) don&rsquo;t count as 24/7. When one is closer, we list it too.</li><li style="margin-top:6px"><strong>It only counts vets in our vet finder.</strong> Big cities often have more emergency vets than we list.</li></ul>
@@ -2384,6 +2410,13 @@ a:hover{color:#A8352A}
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Don&rsquo;t see your town? The <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, and it has a button that finds the emergency vets closest to where you are. Heading into a national park? See <a href="/national-parks-with-dogs" style="color:#8A4A20;font-weight:600;text-decoration:underline">national parks with your dog</a>. Building a pet first-aid kit for the long drives? Here&rsquo;s our <a href="/pet-first-aid-kit" style="color:#8A4A20;font-weight:600;text-decoration:underline">checklist</a>.</p>
           <p style="font:400 15px/1.55 Barlow,sans-serif;color:#6B6151;margin:16px 0 0;max-width:66ch">This list is a helper. Know of an emergency vet we&rsquo;re missing? Email <a href="mailto:biscuit@biscuitthecampingbulldog.com" style="color:#8A4A20;font-weight:600;text-decoration:underline">biscuit@biscuitthecampingbulldog.com</a> and mama and daddy will check it.</p>
+          <div data-biscuit="pack-box-towns" style="border:2px solid #3C5A46;background:#FFF9EE;padding:24px 22px;margin-top:34px;max-width:620px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+            <div style="font:400 24px/1.15 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Get Biscuit&rsquo;s trail notes</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Pet travel tips, new vet finder areas and stories from the road by email. No spam, just bulldog snorts.</div>
+            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
+            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -2440,6 +2473,13 @@ a:hover{color:#A8352A}
 
           <p style="font:400 16.5px/1.55 Barlow,sans-serif;color:#1A1712;margin:30px 0 0;max-width:66ch">Booking a private campground near a park? Our <a href="/campground-pet-rules" style="color:#8A4A20;font-weight:600;text-decoration:underline">campground pet rules</a> page lists the questions to ask before you book, the <a href="/vets" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet finder</a> covers all 50 states and Canada, and our <a href="/vet-ready-rv-towns" style="color:#8A4A20;font-weight:600;text-decoration:underline">vet-ready RV towns</a> list shows how far popular towns are from a 24-hour vet.</p>
           <p style="font:400 15px/1.55 Barlow,sans-serif;color:#6B6151;margin:16px 0 0;max-width:66ch">This page is a helper. The park&rsquo;s own page and its rangers have the final word.</p>
+          <div data-biscuit="pack-box-parks" style="border:2px solid #3C5A46;background:#FFF9EE;padding:24px 22px;margin-top:34px;max-width:620px">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+            <div style="font:400 24px/1.15 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Get Biscuit&rsquo;s trail notes</div>
+            <div style="font:400 17px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:10px">Pet travel tips, new vet finder areas and stories from the road by email. No spam, just bulldog snorts.</div>
+            <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:16px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:16px 14px" />
+            <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:18px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -2605,7 +2645,8 @@ a:hover{color:#A8352A}
             <div style="background:#F5ECDC;border:1px solid rgba(26,23,18,.2);padding:18px;display:flex;flex-direction:column;gap:8px;color:#1A1712"><span style="display:block;font:700 17px/1.3 Barlow,sans-serif">Zevo Flying Insect Trap</span><span style="display:block;font:400 15px/1.45 Barlow,sans-serif;color:#4A4234;flex:1">Catches flying insects indoors.</span><a href="https://www.amazon.com/dp/B07T869RNY?tag=biscuit-website-20" target="_blank" rel="noopener sponsored nofollow" style="display:block;text-align:center;background:#8A4A20;color:#FFF9EE;font:700 16px/1.2 Barlow,sans-serif;padding:13px 10px;text-decoration:none">See it on Amazon &rsaquo;</a></div>
           </div>
         </div>
-        <div style="font:400 13px/1.4 Barlow,sans-serif;color:#6B6152;margin-top:36px">As an Amazon Associate I earn from qualifying purchases.</div>
+        <a href="https://partners.biscuitthecampingbulldog.com/" target="_blank" rel="noopener" onclick="if(window.gtag){gtag('event','partners_shops_click',{'event_category':'affiliate','event_label':'shop_bottom'});}" data-biscuit="shop-partners-btn" style="display:block;text-align:center;margin-top:36px;background:#FFF9EE;color:#8A4A20;font:700 18px/1.3 Barlow,sans-serif;padding:16px 14px;text-decoration:none;border:2px solid #8A4A20" style-hover="background:#F3E6D0">Shop our partners&rsquo; stores &rsaquo;</a>
+        <div style="font:400 13px/1.4 Barlow,sans-serif;color:#6B6152;margin-top:20px">As an Amazon Associate I earn from qualifying purchases.</div>
       </div>
     </sc-if>
 
@@ -2725,6 +2766,14 @@ a:hover{color:#A8352A}
         <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">That first big trip is where my camping life really started. Now mama, daddy and I live in our camper full time in the Great Smoky Mountains of Tennessee, and I still love every new campground.</p>
         <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">Do you remember your pup&rsquo;s first camping trip? I&rsquo;d love to hear about it!</p>
         <a href="https://www.facebook.com/profile.php?id=61582414480969" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none">Tell me on Facebook &rsaquo;</a>
+        <div data-biscuit="story-end-first-trip" style="border:2px solid #3C5A46;background:#FFF9EE;padding:22px 20px;margin-top:30px;max-width:620px">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+          <div style="font:400 22px/1.2 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Want my next story?</div>
+          <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">New stories from the road, pet travel tips and gear picks by email. No spam, just bulldog snorts.</div>
+          <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:14px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:15px 14px" />
+          <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:17px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          <div style="border-top:1px solid rgba(26,23,18,.15);margin-top:18px;padding-top:14px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">Curious what we use on the road? <a href="/gear" style="color:#8A4A20;font-weight:700;text-decoration:underline">See Biscuit&rsquo;s partner gear and codes &rsaquo;</a></div>
+        </div>
       </div>
     </sc-if>
 
@@ -2834,6 +2883,14 @@ a:hover{color:#A8352A}
         <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">If your pup gets nervous at parades too, give them a little time to settle. I did, and I&rsquo;m so glad I stayed.</p>
         <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">Merry Christmas from Biscuit!</p>
         <a href="https://www.facebook.com/profile.php?id=61582414480969" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none">Tell me on Facebook &rsaquo;</a>
+        <div data-biscuit="story-end-parade" style="border:2px solid #3C5A46;background:#FFF9EE;padding:22px 20px;margin-top:30px;max-width:620px">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+          <div style="font:400 22px/1.2 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Want my next story?</div>
+          <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">New stories from the road, pet travel tips and gear picks by email. No spam, just bulldog snorts.</div>
+          <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:14px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:15px 14px" />
+          <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:17px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          <div style="border-top:1px solid rgba(26,23,18,.15);margin-top:18px;padding-top:14px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">Curious what we use on the road? <a href="/gear" style="color:#8A4A20;font-weight:700;text-decoration:underline">See Biscuit&rsquo;s partner gear and codes &rsaquo;</a></div>
+        </div>
       </div>
     </sc-if>
 
@@ -2858,6 +2915,14 @@ a:hover{color:#A8352A}
           <sc-if value="{{ p.t }}" hint-placeholder-val="{{ true }}"><p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">{{ p.text }}</p></sc-if>
         </sc-for>
         <a href="https://www.facebook.com/profile.php?id=61582414480969" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none">Tell me on Facebook &rsaquo;</a>
+        <div data-biscuit="story-end-buttons" style="border:2px solid #3C5A46;background:#FFF9EE;padding:22px 20px;margin-top:30px;max-width:620px">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+          <div style="font:400 22px/1.2 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Want my next story?</div>
+          <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">New stories from the road, pet travel tips and gear picks by email. No spam, just bulldog snorts.</div>
+          <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:14px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:15px 14px" />
+          <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:17px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          <div style="border-top:1px solid rgba(26,23,18,.15);margin-top:18px;padding-top:14px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">Curious what we use on the road? <a href="/gear" style="color:#8A4A20;font-weight:700;text-decoration:underline">See Biscuit&rsquo;s partner gear and codes &rsaquo;</a></div>
+        </div>
       </div>
     </sc-if>
 
@@ -2871,6 +2936,14 @@ a:hover{color:#A8352A}
           <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">{{ p.text }}</p>
         </sc-for>
         <a href="https://www.facebook.com/profile.php?id=61582414480969" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none">Tell me on Facebook &rsaquo;</a>
+        <div data-biscuit="story-end-old-camper" style="border:2px solid #3C5A46;background:#FFF9EE;padding:22px 20px;margin-top:30px;max-width:620px">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+          <div style="font:400 22px/1.2 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Want my next story?</div>
+          <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">New stories from the road, pet travel tips and gear picks by email. No spam, just bulldog snorts.</div>
+          <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:14px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:15px 14px" />
+          <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:17px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          <div style="border-top:1px solid rgba(26,23,18,.15);margin-top:18px;padding-top:14px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">Curious what we use on the road? <a href="/gear" style="color:#8A4A20;font-weight:700;text-decoration:underline">See Biscuit&rsquo;s partner gear and codes &rsaquo;</a></div>
+        </div>
       </div>
     </sc-if>
 
@@ -2884,6 +2957,14 @@ a:hover{color:#A8352A}
           <p style="font:400 17px/1.6 Barlow,sans-serif;color:#4A4234;margin:0 0 14px;max-width:66ch">{{ p.text }}</p>
         </sc-for>
         <a href="https://www.facebook.com/profile.php?id=61582414480969" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none">Tell me on Facebook &rsaquo;</a>
+        <div data-biscuit="story-end-sdm" style="border:2px solid #3C5A46;background:#FFF9EE;padding:22px 20px;margin-top:30px;max-width:620px">
+          <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C4707C">Join the pack</div>
+          <div style="font:400 22px/1.2 'Alfa Slab One',serif;color:#1A1712;margin-top:10px">Want my next story?</div>
+          <div style="font:400 16.5px/1.55 Barlow,sans-serif;color:#4A4234;margin-top:8px">New stories from the road, pet travel tips and gear picks by email. No spam, just bulldog snorts.</div>
+          <input type="email" placeholder="your email address" value="{{ email }}" onChange="{{ onEmail }}" style="width:100%;box-sizing:border-box;margin-top:14px;font:400 17px/1 Barlow,sans-serif;color:#1A1712;background:#F5ECDC;border:1px solid rgba(26,23,18,.25);padding:15px 14px" />
+          <button type="button" onClick="{{ subscribe }}" style="width:100%;margin-top:10px;background:#3C5A46;border:none;color:#F1EDE1;font:600 17px/1 Barlow,sans-serif;padding:17px 8px;cursor:pointer" style-hover="background:#324C3B">{{ subLabel }}</button>
+          <div style="border-top:1px solid rgba(26,23,18,.15);margin-top:18px;padding-top:14px;font:400 16px/1.5 Barlow,sans-serif;color:#1A1712">Curious what we use on the road? <a href="/gear" style="color:#8A4A20;font-weight:700;text-decoration:underline">See Biscuit&rsquo;s partner gear and codes &rsaquo;</a></div>
+        </div>
       </div>
     </sc-if>
 
@@ -3122,7 +3203,7 @@ a:hover{color:#A8352A}
         <h2 style="font:600 20px/1.3 Barlow,sans-serif;color:#1A1712;margin:34px 0 0">Who should skip it?</h2>
         <p style="font:400 {{ leadSize }}/1.6 Barlow,sans-serif;color:#1A1712;margin:20px 0 0">Check that it fits your camper&rsquo;s door before you buy. It worked great on our old camper, but it wouldn&rsquo;t fit properly on the door of our new one.</p>
         <p style="font:400 {{ leadSize }}/1.6 Barlow,sans-serif;color:#1A1712;margin:20px 0 0"><strong>Bottom line:</strong> A small upgrade we use every single day. 5 out of 5 paws.</p>
-        <div><a href="https://club.co/s/UW-J-NcpZXQtQ" target="_blank" rel="noopener sponsored nofollow" style="display:inline-block;background:#8A4A20;color:#FFF3E2;font:600 17px/1.2 Barlow,sans-serif;padding:16px 22px;text-decoration:none;margin-top:24px">Get 10% off with code BISCUIT &rsaquo;</a></div>
+        <div><a href="https://club.co/s/UW-J-NcpZXQtQ" target="_blank" rel="noopener sponsored nofollow" style="display:inline-block;background:#8A4A20;color:#FFF3E2;font:600 17px/1.2 Barlow,sans-serif;padding:16px 22px;text-decoration:none;margin-top:24px">Get 10% off with code BISCUIT &rsaquo;</a> <a href="https://rvlock.biscuitthecampingbulldog.com/" target="_blank" rel="noopener" data-biscuit="rvlock-shop-btn" style="display:inline-block;background:transparent;color:#8A4A20;border:2px solid #8A4A20;font:600 17px/1.2 Barlow,sans-serif;padding:14px 20px;text-decoration:none;margin-top:24px">See all RVLock items &rsaquo;</a></div>
         </div>
 </sc-if>
 
@@ -4573,7 +4654,7 @@ if (isZip || isPostal) {
       { from: 'FXW', brand: 'FXW', name: 'FXW Dog Playpen', note: 'The dog playpen we set up at campsites.', review: true, href: 'https://www.amazon.com/dp/B08MF1XBZW?tag=biscuit-website-20' },
       { from: 'Xtreme Heaters', name: 'Xtreme Heaters', note: 'Two of these keep our camper\u2019s plumbing from freezing. Mama and daddy put the Large 800W in the basement mechanical bay and the Small 400W in a storage bay, and both are running.', code: 'BISCUIT', codeWhat: 'takes 5 percent off.', href: 'https://xtremeheaters.com/?ref=Biscuit' },
       { from: 'Starlink', name: 'Starlink', note: 'The internet service we use on both the camper and the truck.', offer: 'New customers who order through this link on a Residential or Roam plan get $150 after their first two full billing cycles (about two months of service).', href: 'https://starlink.com/?referral=RC-DF-10033680-10691-84&app_source=share' },
-      { from: 'Veritas Vans', brand: 'Veritas Vans', name: 'Veritas Vans Starlink Mini Mount', note: 'The Starlink Mini mount we use on the truck.', photoFile: 'pick-veritas-mini-mount.jpg', photoAlt: 'Starlink Mini on its Veritas Vans mount on the roof of our truck', cta: 'Shop the Mount \u203a', href: 'https://veritasvans.com/product/starlink-mini-mount/ref/profile-php/essential-p?bundle=travel-essentials' },
+      { from: 'Veritas Vans', brand: 'Veritas Vans', name: 'Veritas Vans Starlink Mini Mount', note: 'The Starlink Mini mount we use on the truck.', photoFile: 'pick-veritas-mini-mount.jpg', photoAlt: 'Starlink Mini on its Veritas Vans mount on the roof of our truck', cta: 'Shop the Mount \u203a', href: 'https://veritasvans.com/product/starlink-mini-mount/ref/profile-php/website-mini' },
       { from: 'Veritas Vans', brand: 'Veritas Vans', name: 'Veritas Vans Starlink Mini Dish', note: 'The Starlink Mini dish itself.', photoFile: 'pick-veritas-mini-dish.jpg', photoAlt: 'Our Starlink Mini dish', cta: 'Shop the Dish \u203a', href: 'https://veritasvans.com/product/starlink-mini-dish/ref/profile-php' },
       { brand: 'BLUETTI', name: 'BLUETTI Power Stations', note: 'Portable power stations for off-grid camping.', photoFile: 'bluetti-ac180-power-station-2026.jpg', photoAlt: 'BLUETTI AC180 portable power station (BLUETTI product photo)', honest: 'Honest note: we haven\u2019t tried it yet, but we will soon.', code: 'Biscuit5', codeWhat: 'takes 5 percent off sitewide (not accessories or flash-sale items).', href: 'https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3103812&ued=https%3A%2F%2Fwww.bluettipower.com' },
       /* Power Queen (Awin 97025): listed partner entry from Muse, Jeffrey approved 12/16/26. Not in our rig; copy is Muse's wording, plus "At this time" (Jeffrey 12/16/26). Image = Power Queen's own logo from ipowerqueen.com (Muse 12/16, Jeffrey's yes 12/21). */
@@ -4910,9 +4991,9 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
 <script>
 /* Jump buttons (Shop and Gear sections): scroll to that section on the same page (added 2026-10-04; all # links since 2026-10-26 because of the <base> tag). */
 document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href^="#"]'):null;if(!a)return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){ev.preventDefault();t.scrollIntoView({block:"start"});}});
-</script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}@media (max-width:779px){html{scroll-padding-bottom:100px}}</style>
+</script><style>#biscuit-top{position:fixed;right:20px;bottom:94px;z-index:8998;width:48px;height:48px;border-radius:50%;background:#1A1712;color:#EFE0C4;border:2px solid #FFFFFF;box-shadow:0 3px 10px rgba(26,23,18,.35);display:none;flex-direction:column;align-items:center;justify-content:center;font:700 18px/1 Barlow,sans-serif;cursor:pointer;padding:0}#biscuit-top span{font:600 10px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}#biscuit-top.on{display:flex}@media (min-width:780px){#biscuit-top{right:24px;bottom:24px}}@media print{#biscuit-top{display:none!important}}@media (max-width:779px){html{scroll-padding-bottom:100px}.gear-chips{padding-right:72px}}</style>
 <script>/* Back to top button on long pages (added 2026-12-05) */(function(){try{var b=document.createElement('button');b.type='button';b.id='biscuit-top';b.setAttribute('aria-label','Back to top');b.innerHTML='&#8593;<span>Top</span>';b.onclick=function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};document.body.appendChild(b);var t=0,ly=window.scrollY,up=false;function chk(){t=0;var y=window.scrollY;if(y<ly-8)up=true;else if(y>ly+8)up=false;ly=y;var on=y>window.innerHeight*1.5&&(up||window.innerWidth>=780);b.className=on?'on':''}window.addEventListener('scroll',function(){if(!t)t=setTimeout(chk,120)},{passive:true});chk()}catch(e){}})();</script>
-<script defer src="/home-front.js?v=20261222a"></script>
+<script defer src="/home-front.js?v=20261224a"></script>
 
 </body>
 </html>

@@ -37,6 +37,8 @@ RewriteRule ^eco-worthy-battery-review/?$ /reviews [R=301,L]
 # /giveaway is the Veritas Mini Mount giveaway page from Jan 5, 2027 (page.php sends it home before then).
 RewriteRule ^necto-drawing(/|\.html)?$ / [R=301,L]
 RewriteRule ^giveaway\.html$ /giveaway [R=301,L]
+# /subscribe had no page (Muse audit, Dec 24 2026): send it to the Join the Pack box on the home page
+RewriteRule ^subscribe/?$ /#join-the-pack [R=301,NE,L]
 # Paw Trails (route planner, Campfire's rebuild) back live 2026-12-10 evening at Jeffrey's go. It asks /route-api.php for places and routes.
 RewriteRule ^rv-route-planner/?$ /rv-route-planner.html [L]
 # Biscuit's Pit Crew (RV tech finder) back live 2026-12-11 at Jeffrey's go ("Make it active").
