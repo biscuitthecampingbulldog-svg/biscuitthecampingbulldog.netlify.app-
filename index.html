@@ -4512,10 +4512,16 @@ if (isZip || isPostal) {
 
     const nav = [
       /* Menu swap (Muse's audit, agreed Dec 24 2026): the four season guides fold into one Weather guides link
-         (/pet-weather-safety links all four); Start Here and Join the Pack added. 15 items -> 14. */
-      ['home', 'Home'], ['startHere', 'Start Here'], ['vets', 'Vets'], ['routes', 'Paw Trails'], ['techs', 'Biscuit\u2019s Pit Crew'], ['gear', 'Gear'], ['shop', 'Shop'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['weather', 'Weather Guides'], ['petAlone', 'Pet in RV'], ['about', 'About'], ['pack', 'Join the Pack']
+         (/pet-weather-safety links all four); Start Here and Join the Pack added. 15 items -> 14. Dec 24: Amazon Storefront added after Shop (Jeffrey: "Add it to the menu too"), 15 items. */
+      ['home', 'Home'], ['startHere', 'Start Here'], ['vets', 'Vets'], ['routes', 'Paw Trails'], ['techs', 'Biscuit\u2019s Pit Crew'], ['gear', 'Gear'], ['shop', 'Shop'], ['storefront', 'Amazon Storefront'], ['reviews', 'Reviews'], ['stories', 'Stories'], ['papers', 'Pet Papers'], ['weather', 'Weather Guides'], ['petAlone', 'Pet in RV'], ['about', 'About'], ['pack', 'Join the Pack']
     ].map(([key, label]) => ({
-      label, go: key === 'routes' ? () => { location.href = '/rv-route-planner'; } : key === 'techs' ? () => { location.href = '/rv-tech-finder'; } : key === 'pack' ? () => {
+      label, go: key === 'storefront' ? () => {
+        /* Amazon storefront in the menu (Jeffrey asked Dec 24 2026): opens Amazon in a new tab, same click event as the storefront buttons. */
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'affiliate_click', { partner: 'Amazon', link_url: 'https://www.amazon.com/shop/biscuit0b5', product: 'Amazon Storefront', page_path: location.pathname }); } catch (x) {}
+        this.setState({ menuOpen: false });
+        var w = window.open('https://www.amazon.com/shop/biscuit0b5', '_blank', 'noopener');
+        if (!w) location.href = 'https://www.amazon.com/shop/biscuit0b5';
+      } : key === 'routes' ? () => { location.href = '/rv-route-planner'; } : key === 'techs' ? () => { location.href = '/rv-tech-finder'; } : key === 'pack' ? () => {
         var el = (typeof document !== 'undefined') && document.getElementById('join-the-pack');
         if (el && location.pathname === '/') { this.setState({ menuOpen: false }); try { history.replaceState(history.state, '', '/#join-the-pack'); } catch (x) {} el.scrollIntoView({ block: 'start' }); }
         else location.href = '/#join-the-pack';
