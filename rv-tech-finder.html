@@ -98,6 +98,8 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
   ul.plain{margin:6px 0 0 18px;padding:0;font-size:16px;line-height:1.5}
+  ul.plain.pc{margin:0 14px 12px 32px}
+  ul.plain.pc li{margin-bottom:6px}
   /* "Request an update" form (Dec 14, 2026) */
   .fixbtn{background:none;border:0;padding:0;color:#E8C98A;text-decoration:underline;font:400 14px Barlow,sans-serif;cursor:pointer;margin-top:6px;display:inline-block;text-align:left}
   .rq-wrap{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px 40px}
@@ -141,6 +143,48 @@
 
   <div class="signs"><b>Safe first</b><p>If you're broken down on the road, get your people and pets well off the road first. On a highway, call 911 or the highway patrol if you're in danger. Then call a tech.</p></div>
 
+  <!-- "Broken down with pets?" checklist (Dec 18, 2026, idea 9). Facts checked against AVMA, Cornell, Red Cross, CDC and CPSC pages. -->
+  <div class="card" id="pets-checklist">
+    <h2>Broken down with pets?</h2>
+    <p>When our camper breaks, mama and daddy look after me first, then call the tech. Tap a part to open it.</p>
+    <details class="grp"><summary><span class="dot" style="background:#A8352A"></span>AC out on a hot day</summary>
+      <ul class="plain pc">
+        <li>Get pets out of the hot camper. Go somewhere with air conditioning, like your truck with the AC running and you inside with us.</li>
+        <li>Shade, cool drinking water and a fan help while you wait.</li>
+        <li>Short-nosed dogs like me (bulldogs and pugs) overheat faster. So do older and overweight dogs.</li>
+        <li><b>Signs of heat stress:</b> heavy panting, drooling, restlessness, wobbly walking, odd gum or tongue color, vomiting or collapse. Wet your pet with cool water, keep them in front of a fan or AC, and get to a vet now. My <a href="/vets">vet finder</a> shows the nearest one.</li>
+      </ul>
+    </details>
+    <details class="grp"><summary><span class="dot" style="background:#2E4A5C"></span>Furnace out on a cold night</summary>
+      <ul class="plain pc">
+        <li>Pile on blankets, and put a sweater or coat on short-coated dogs like me.</li>
+        <li>Space heaters can burn a pet or get knocked over and start a fire. Keep one where we can't bump it, and never leave us alone with it running.</li>
+        <li>Never heat the camper with the gas stove or oven. It can fill the camper with carbon monoxide. Make sure your carbon monoxide alarm works.</li>
+        <li><b>Signs a pet is too cold:</b> shivering, whining, acting anxious, moving slower than usual or not moving. Warm them up and call a vet.</li>
+      </ul>
+    </details>
+    <details class="grp"><summary><span class="dot" style="background:#C6A15B"></span>What to tell the tech on the phone</summary>
+      <ul class="plain pc">
+        <li>Where you are: campground name, site number and town.</li>
+        <li>Your camper's year, make and model.</li>
+        <li>What's broken and what it's doing (the AC runs but won't cool, the furnace clicks but won't light).</li>
+        <li>How you're powered: 30 amp, 50 amp or generator.</li>
+        <li>That pets are inside and how hot or cold the camper is, so they know it's urgent.</li>
+      </ul>
+    </details>
+    <details class="grp"><summary><span class="dot" style="background:#3C5A46"></span>Questions to ask before they come</summary>
+      <ul class="plain pc">
+        <li>When can you get here?</li>
+        <li>Do you work on my camper's brand, and on ACs and furnaces?</li>
+        <li>What's your trip fee, and how do you charge for the work?</li>
+        <li>Do you take emergency calls?</li>
+        <li>What kind of payment do you take?</li>
+        <li>When they arrive, put me in my crate or a closed room, or take me for a walk. Doors stay open while they work, and a nervous dog can slip out.</li>
+      </ul>
+    </details>
+    <p style="margin:12px 0 0;font-size:16px">More weather tips: my <a href="/pet-weather-safety">pet weather safety page</a>.</p>
+  </div>
+
   <div class="card">
     <h2>Need more choices?</h2>
     <p>These free directories list more RV techs:</p>
@@ -174,6 +218,8 @@
   </form>
   <div class="bpk-msg" role="status" style="font:600 14.5px/1.4 Barlow,Arial,sans-serif;color:#3C5A46;margin-top:8px"></div>
 </div>
+<!-- Gear line under the Pack box (Muse, Dec 24 2026) -->
+<p data-biscuit="tool-gear-line" style="max-width:560px;margin:14px auto 0;text-align:center;font:700 16px/1.4 Barlow,Arial,sans-serif"><a href="/gear" style="color:#8A4A20;text-decoration:underline">See the gear Biscuit uses on the road &rsaquo;</a></p>
 <script>
 /* Join the Pack form (audit fix, Dec 24 2026): same MailerLite list as the main site's Join the Pack box */
 document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.classList||!f.classList.contains('bpk-form'))return;e.preventDefault();

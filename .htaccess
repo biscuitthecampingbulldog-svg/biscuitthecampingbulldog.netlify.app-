@@ -38,6 +38,9 @@ RewriteRule ^eco-worthy-battery-review/?$ /reviews [R=301,L]
 RewriteRule ^necto-drawing(/|\.html)?$ / [R=301,L]
 RewriteRule ^giveaway\.html$ /giveaway [R=301,L]
 # /subscribe had no page (Muse audit, Dec 24 2026): send it to the Join the Pack box on the home page
+# Extra text after /subscribe (like ?utm_source=...) goes before the # so the page still scrolls to the signup (Muse, Dec 24 2026)
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^subscribe/?$ /?%{QUERY_STRING}#join-the-pack [R=301,NE,L]
 RewriteRule ^subscribe/?$ /#join-the-pack [R=301,NE,L]
 # Paw Trails (route planner, Campfire's rebuild) back live 2026-12-10 evening at Jeffrey's go. It asks /route-api.php for places and routes.
 RewriteRule ^rv-route-planner/?$ /rv-route-planner.html [L]
