@@ -846,7 +846,11 @@ function pt_place_search($query) {
                     if (($c1['importance'] ?? null) !== null && ($rc['importance'] ?? null) !== null) {
                         $impGap = abs($c1['importance'] - $rc['importance']);
                     }
-                    if (($s1 - $rs) <= 10 && ($impGap === null || $impGap < 0.17)) {
+                    // A close race between a US town and a Canadian one
+                    // (Vancouver WA / Vancouver BC) always asks, so a
+                    // US trip is never quietly sent across the border.
+                    $xBorder = (($c1['country'] ?? 'US') !== ($rc['country'] ?? 'US'));
+                    if (($s1 - $rs) <= 10 && ($xBorder || $impGap === null || $impGap < 0.17)) {
                         $amb = []; $seenStates = [];
                         foreach ($locScored as $e) {
                             if (isset($seenStates[$e['c']['state']])) continue;
