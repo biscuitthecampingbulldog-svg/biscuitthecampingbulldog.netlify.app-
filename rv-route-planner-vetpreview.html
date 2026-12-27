@@ -538,14 +538,19 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
     }
     return picked;
   }
-  function routeMiles(samples) {
-    var t = 0;
-    for (var i = 1; i < samples.length; i++) t += miles(samples[i - 1], samples[i]);
-    return t;
-  }
   function vetsAlong(samples) {
     return loadVets().then(function (vd) {
-      var out = [], seen = {}, byPhone = {};
+      var out = [], seen = {}, byPhone = {}, byStreet = {};
+      /* miles from the start at each route point, so vets are spread by miles driven */
+      var cum = [0];
+      for (var ci = 1; ci < samples.length; ci++) cum.push(cum[ci - 1] + miles(samples[ci - 1], samples[ci]));
+      var total = cum[cum.length - 1] || 1;
+      function streetKey(v) {
+        var st = String(v.where || '').split('\u00b7')[0].split(/,\s*[A-Z][a-z][a-z ]*,?\s*[A-Z]{2}\b/)[0];
+        st = st.toLowerCase().replace(/\b(suite|ste|unit)\b/g, '').replace(/[^a-z0-9]/g, '');
+        var w = String(v.name || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').split(/\s+/)[0];
+        return st.length > 4 ? st + '|' + w : '';
+      }
       Object.keys(vd.DATA || {}).forEach(function (st) {
         (vd.DATA[st] || []).forEach(function (v) {
           if (typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
@@ -553,17 +558,21 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
           /* the same clinic saved under two spellings (same phone, same spot) shows once */
           var digits = String(v.phone || '').replace(/\D/g, '');
           if (digits.length >= 10 && (byPhone[digits] || []).some(function (q) { return miles(q, [v.lat, v.lng]) < 0.3; })) return;
+          /* ...or the same clinic saved with two phone numbers (same street address, same spot) */
+          var sk = streetKey(v);
+          if (sk && (byStreet[sk] || []).some(function (q) { return miles(q, [v.lat, v.lng]) < 0.3; })) return;
           var n = nearRoute([v.lat, v.lng], samples);
           var em = /24|emergency/i.test(v.tag || '');
           if (n.off <= (em ? 25 : 10)) {
             seen[key] = 1;
             if (digits.length >= 10) (byPhone[digits] = byPhone[digits] || []).push([v.lat, v.lng]);
-            out.push({ title: v.name, label: v.where, phone: v.phone, lat: v.lat, lng: v.lng, tag: em ? (v.tag === 'Open 24/7' ? 'Open 24/7' : 'Emergency') : '', off: n.off, along: n.along, em: em });
+            if (sk) (byStreet[sk] = byStreet[sk] || []).push([v.lat, v.lng]);
+            out.push({ title: v.name, label: v.where, phone: v.phone, lat: v.lat, lng: v.lng, tag: em ? (v.tag === 'Open 24/7' ? 'Open 24/7' : 'Emergency') : '', off: n.off, along: cum[n.idx] / total, em: em });
           }
         });
       });
       /* 15 of each on trips up to about 1,500 miles; one more of each per 100 miles past that */
-      var cap = Math.max(15, Math.ceil(routeMiles(samples) / 100));
+      var cap = Math.max(15, Math.ceil(total / 100));
       var ems = out.filter(function (x) { return x.em; }), regs = out.filter(function (x) { return !x.em; });
       return spreadPick(ems, cap).concat(spreadPick(regs, cap)).sort(function (a, b) { return a.along - b.along; });
     });
