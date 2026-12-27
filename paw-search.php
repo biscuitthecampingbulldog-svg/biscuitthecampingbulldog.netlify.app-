@@ -71,6 +71,54 @@ const PT_STATE_ABBR = [
     'district of columbia' => 'DC',
 ];
 
+/* Added Dec 27 (Claude, Muse's ask): Canadian provinces and territories,
+ * so Paw Trails finds Canadian towns ("Winnipeg, MB", "Banff AB"). */
+const PT_PROVINCE_ABBR = [
+    'alberta' => 'AB', 'british columbia' => 'BC', 'manitoba' => 'MB',
+    'new brunswick' => 'NB', 'newfoundland and labrador' => 'NL',
+    'newfoundland' => 'NL', 'nova scotia' => 'NS',
+    'northwest territories' => 'NT', 'nunavut' => 'NU', 'ontario' => 'ON',
+    'prince edward island' => 'PE', 'quebec' => 'QC', 'saskatchewan' => 'SK',
+    'yukon' => 'YT', 'yukon territory' => 'YT',
+];
+
+/** US state or Canadian province name -> 2-letter code (else unchanged). */
+function pt_region_abbr($name) {
+    $n = pt_norm($name);
+    return PT_STATE_ABBR[$n] ?? (PT_PROVINCE_ABBR[$n] ?? $name);
+}
+
+/** Only US and Canadian places are searched. */
+function pt_country_ok($code, $name) {
+    $code = strtoupper((string)$code);
+    if ($code !== '') return $code === 'US' || $code === 'CA';
+    return $name === '' || $name === 'United States' || $name === 'Canada';
+}
+
+function pt_country_code($code, $name) {
+    $code = strtoupper((string)$code);
+    if ($code === 'US' || $code === 'CA') return $code;
+    return $name === 'Canada' ? 'CA' : 'US';
+}
+
+/** Fold accents so "Montréal" and "Québec" compare like "Montreal". */
+function pt_fold($s) {
+    static $map = null;
+    if ($map === null) {
+        $map = [];
+        $groups = ['a' => 'àáâäãåā', 'A' => 'ÀÁÂÄÃÅĀ', 'c' => 'çč', 'C' => 'ÇČ',
+            'e' => 'èéêëē', 'E' => 'ÈÉÊËĒ', 'i' => 'ìíîïī', 'I' => 'ÌÍÎÏĪ',
+            'n' => 'ñ', 'N' => 'Ñ', 'o' => 'òóôöõøō', 'O' => 'ÒÓÔÖÕØŌ',
+            'u' => 'ùúûüū', 'U' => 'ÙÚÛÜŪ', 'y' => 'ýÿ', 'Y' => 'Ý'];
+        foreach ($groups as $to => $chars) {
+            foreach (preg_split('//u', $chars, -1, PREG_SPLIT_NO_EMPTY) as $ch) $map[$ch] = $to;
+        }
+        $map['œ'] = 'oe'; $map['Œ'] = 'Oe'; $map['æ'] = 'ae'; $map['Æ'] = 'Ae'; $map['ß'] = 'ss';
+        $map['’'] = "'"; $map['‘'] = "'";
+    }
+    return strtr((string)$s, $map);
+}
+
 const PT_PARK_WORDS = ['national park', 'state park', 'national monument',
     'national recreation area', 'national forest', 'state forest',
     'national preserve', 'national seashore', 'national lakeshore',
@@ -154,7 +202,7 @@ function pt_photon($query, $limit = 15) {
 function pt_nominatim($query, $limit = 8) {
     $url = 'https://nominatim.openstreetmap.org/search?' . http_build_query(
         ['q' => $query, 'format' => 'jsonv2', 'limit' => $limit,
-         'addressdetails' => 1, 'countrycodes' => 'us']);
+         'addressdetails' => 1, 'countrycodes' => 'us,ca']);
     try {
         return pt_fetch($url, 1.05);
     } catch (Exception $e) {
@@ -251,7 +299,7 @@ function pt_census($query, $info) {
             'state' => strtoupper($comp['state'] ?? ''),
             'postcode' => $comp['zip'] ?? '',
             'lat' => (float)$coords['y'], 'lng' => (float)$coords['x'],
-            'importance' => null, 'source' => 'census',
+            'importance' => null, 'source' => 'census', 'country' => 'US',
         ];
     }
     return $out;
@@ -265,7 +313,7 @@ const PT_ORDINALS = ['first' => '1', 'second' => '2', 'third' => '3',
     'twelfth' => '12'];
 
 function pt_norm($s) {
-    $s = strtolower($s ?? '');
+    $s = strtolower(pt_fold($s ?? ''));
     $s = preg_replace('/(\d+)(st|nd|rd|th)\b/', '$1', $s);   // 5th -> 5
     $s = preg_replace('/[^a-z0-9 ]/', ' ', $s);
     $toks = [];
@@ -281,11 +329,21 @@ function pt_parse_query($q) {
     $raw = trim($q);
     $info = ['raw' => $raw, 'state' => null, 'housenumber' => null,
              'city' => null, 'street' => null];
-    $abbrSet = array_flip(array_values(PT_STATE_ABBR));
+    $abbrSet = array_flip(array_merge(array_values(PT_STATE_ABBR), array_values(PT_PROVINCE_ABBR)));
+    $provSet = array_flip(array_values(PT_PROVINCE_ABBR));
     if (preg_match('/,\s*([A-Za-z]{2})\s*$/', $raw, $m, PREG_OFFSET_CAPTURE)
         && isset($abbrSet[strtoupper($m[1][0])])) {
         $info['state'] = strtoupper($m[1][0]);
         $raw = trim(substr($raw, 0, $m[0][1]));
+    } elseif (preg_match('/,\s*([A-Za-z ]+)\s*$/', $raw, $m, PREG_OFFSET_CAPTURE)
+        && isset(PT_PROVINCE_ABBR[pt_norm($m[1][0])])) {
+        $info['state'] = PT_PROVINCE_ABBR[pt_norm($m[1][0])];
+        $raw = trim(substr($raw, 0, $m[0][1]));
+    } elseif (preg_match('/\S\s+([A-Za-z]{2})\s*$/', $raw, $m, PREG_OFFSET_CAPTURE)
+        && isset($provSet[strtoupper($m[1][0])])) {
+        // "Toronto ON", "Banff AB": a trailing province code with no comma.
+        $info['state'] = strtoupper($m[1][0]);
+        $raw = trim(substr($raw, 0, $m[1][1]));
     } elseif (preg_match('/,\s*([A-Za-z ]+)\s*$/', $raw, $m, PREG_OFFSET_CAPTURE)
         && isset(PT_STATE_ABBR[pt_norm($m[1][0])])) {
         $info['state'] = PT_STATE_ABBR[pt_norm($m[1][0])];
@@ -360,7 +418,8 @@ function pt_photon_candidates($features) {
         $coords = $f['geometry']['coordinates'] ?? [null, null];
         if ($coords[0] === null) continue;
         $country = $p['country'] ?? '';
-        if ($country !== '' && $country !== 'United States') continue;
+        $cc = $p['countrycode'] ?? '';
+        if (!pt_country_ok($cc, $country)) continue;
         $state = $p['state'] ?? '';
         $out[] = [
             'name' => $p['name'] ?? '',
@@ -372,10 +431,11 @@ function pt_photon_candidates($features) {
             'housenumber' => (string)($p['housenumber'] ?? ''),
             'city' => ($p['city'] ?? '') !== '' ? $p['city'] : ($p['district'] ?? ''),
             'county' => $p['county'] ?? '',
-            'state' => PT_STATE_ABBR[pt_norm($state)] ?? $state,
+            'state' => pt_region_abbr($state),
             'postcode' => $p['postcode'] ?? '',
             'lat' => $coords[1], 'lng' => $coords[0],
             'importance' => null, 'source' => 'photon',
+            'country' => pt_country_code($cc, $country),
         ];
     }
     return $out;
@@ -389,7 +449,9 @@ function pt_nominatim_candidates($rows) {
         if ($name === '') {
             $name = trim(explode(',', $r['display_name'] ?? '')[0]);
         }
-        $state = $addr['state'] ?? '';
+        $state = $addr['state'] ?? ($addr['territory'] ?? '');
+        $ncc = strtoupper($addr['country_code'] ?? '');
+        if (!pt_country_ok($ncc, '')) continue;
         $city = '';
         foreach (['city', 'town', 'village', 'hamlet'] as $k) {
             if (!empty($addr[$k])) { $city = $addr[$k]; break; }
@@ -404,10 +466,11 @@ function pt_nominatim_candidates($rows) {
             'housenumber' => (string)($addr['house_number'] ?? ''),
             'city' => $city,
             'county' => $addr['county'] ?? '',
-            'state' => PT_STATE_ABBR[pt_norm($state)] ?? $state,
+            'state' => pt_region_abbr($state),
             'postcode' => $addr['postcode'] ?? '',
             'lat' => (float)$r['lat'], 'lng' => (float)$r['lon'],
             'importance' => $r['importance'] ?? null, 'source' => 'nominatim',
+            'country' => pt_country_code($ncc, ''),
         ];
     }
     return $out;
@@ -564,7 +627,7 @@ function pt_label_for($c) {
     $city = $c['city'];
     if ($city !== '' && pt_norm($city) !== pt_norm($c['name'])) $bits[] = $city;
     if ($c['state'] !== '') $bits[] = $c['state'];
-    $bits[] = 'USA';
+    $bits[] = (($c['country'] ?? 'US') === 'CA') ? 'Canada' : 'USA';
     return implode(', ', $bits);
 }
 
@@ -577,7 +640,7 @@ function pt_to_item($c, $score, $level) {
         'lng' => pt_pyround_dp($c['lng'], 6),
         'kind' => trim($c['osm_key'] . '/' . $c['osm_value'], '/'),
         'state' => $c['state'], 'level' => $level, 'score' => $score,
-        'source' => $c['source'],
+        'source' => $c['source'], 'country' => $c['country'] ?? 'US',
     ];
 }
 
@@ -783,7 +846,11 @@ function pt_place_search($query) {
                     if (($c1['importance'] ?? null) !== null && ($rc['importance'] ?? null) !== null) {
                         $impGap = abs($c1['importance'] - $rc['importance']);
                     }
-                    if (($s1 - $rs) <= 10 && ($impGap === null || $impGap < 0.17)) {
+                    // A close race between a US town and a Canadian one
+                    // (Vancouver WA / Vancouver BC) always asks, so a
+                    // US trip is never quietly sent across the border.
+                    $xBorder = (($c1['country'] ?? 'US') !== ($rc['country'] ?? 'US'));
+                    if (($s1 - $rs) <= 10 && ($xBorder || $impGap === null || $impGap < 0.17)) {
                         $amb = []; $seenStates = [];
                         foreach ($locScored as $e) {
                             if (isset($seenStates[$e['c']['state']])) continue;

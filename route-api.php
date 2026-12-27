@@ -93,7 +93,7 @@ function pt_layer_for($item) {
 function pt_compat($item) {
     if ($item === null) return null;
     $item['st'] = $item['state'];
-    $item['cc'] = 'USA';
+    $item['cc'] = (($item['country'] ?? 'US') === 'CA') ? 'CAN' : 'USA';
     $item['layer'] = pt_layer_for($item);
     $item['phone'] = '';
     $item['conf'] = round(max(0, min(100, $item['score'])) / 100, 2);
