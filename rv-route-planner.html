@@ -515,7 +515,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
     if (vetData) return Promise.resolve(vetData);
     return new Promise(function (res) {
       if (window.BISCUIT_VET_DATA) { vetData = window.BISCUIT_VET_DATA; return res(vetData); }
-      var s = document.createElement('script'); s.src = '/vet-data.js?v=20261229a'; s.async = true;
+      var s = document.createElement('script'); s.src = '/vet-data.js?v=20261229b'; s.async = true;
       s.onload = function () { vetData = window.BISCUIT_VET_DATA || { DATA: {} }; res(vetData); };
       s.onerror = function () { vetData = { DATA: {} }; res(vetData); };
       document.head.appendChild(s);
