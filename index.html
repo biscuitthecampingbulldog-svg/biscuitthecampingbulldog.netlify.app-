@@ -1114,6 +1114,13 @@ a:hover{color:#A8352A}
             </div>
           </div>
         </sc-if>
+        <sc-if value="{{ campGap }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
+            <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3C5A46">Where to stay</div>
+            <h2 style="font:400 {{ h2Size }}/1.1 'Alfa Slab One',serif;color:#1A1712;margin:13px 0 0;text-wrap:pretty">No pet-friendly campgrounds on Kauai</h2>
+            <div style="font:400 16px/1.5 Barlow,sans-serif;color:#4A4234;margin-top:9px;max-width:62ch">{{ campGapNote }}</div>
+          </div>
+        </sc-if>
         <sc-if value="{{ hasStateParks }}" hint-placeholder-val="{{ true }}">
           <div style="margin-top:44px;padding-top:30px;border-top:1px solid rgba(26,23,18,.2)">
             <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">Where to stay</div>
@@ -3847,7 +3854,7 @@ class Component extends DCLogic {
       if (window.BISCUIT_VET_DATA) { apply(); return; }
       const s = document.createElement('script');
       if (!window.BISCUIT_ROAD) { const r = document.createElement('script'); r.src = 'road-miles.js?v=20261229a'; r.async = true; r.onload = () => this.setState({ roadReady: true }); document.head.appendChild(r); } /* driving miles for area pages, worked out ahead of time from OpenStreetMap (2026-12-19) */
-      s.src = 'vet-data.js?v=20261230a'; /* bump this version after every vet-data.js update so visitors get the new data */
+      s.src = 'vet-data.js?v=20261230b'; /* bump this version after every vet-data.js update so visitors get the new data */
       s.onload = apply;
       s.onerror = () => { this.setState({ vetDataReady: true, vetDataError: true }); resolve(); };
       document.head.appendChild(s);
@@ -4576,6 +4583,9 @@ if (isZip || isPostal) {
     const hasCamps = camps.length > 0;
     const hasPetCamps = petCamps.length > 0;
     const hasStateParks = stateParks.length > 0;
+    /* Kauai (2026-12-30, Muse's ask, Jeffrey's yes): no public campground there allows pets or RVs (county rules and Hawaii State Parks rules, checked Dec 30), so say why instead of a blank section. */
+    const campGap = !hideList && !hasCamps && !!uPt && isleOf(uPt) === 'Kauai';
+    const campGapNote = 'Kauai\u2019s public campgrounds don\u2019t allow pets or RVs. The county\u2019s camping rules ban animals in the camping areas and don\u2019t allow camping in vehicles, and Hawaii\u2019s state park campgrounds don\u2019t allow pets and aren\u2019t set up for campers, vans or trailers. We couldn\u2019t find a private RV park on the island either, so plan a pet-friendly rental.';
 
     const wx = this.state.wx;
     const WX = { temp: '', band: '', color: '#1A1712', advice: '', stamp: '' };
@@ -4866,7 +4876,7 @@ if (isZip || isPostal) {
     return {
       ...erBar, caChips, hasCaChips, isCaPlace: place.country === 'CA', isQcPlace: place.key === 'QC', parksWord: place.country === 'CA' ? 'Provincial and national parks' : 'State and national parks',
       hhVetBox: hasCamps && place.key !== 'HI', /* no Harvest Hosts box in Hawaii: we couldn't confirm hosts there */ hhWhere: (() => { const pn = (isZip || isPostal) ? 'near ' + (qName || (isZip ? 'ZIP ' + vetQ : 'postal code ' + postalQ)) : vetQ ? '' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state; return pn || 'near where you\u2019re headed'; })(), hhCode: Date.now() < Date.parse('2027-01-13T00:00:00-05:00') ? 'BISCUIT30' : 'BISCUIT20', hhCodeWhat: Date.now() < Date.parse('2027-01-13T00:00:00-05:00') ? 'for 30% off your first year of any membership (holiday deal, until Jan 12).' : 'for 20% off a membership.', /* Harvest Hosts vet finder box (2026-12-19) */
-      views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
+      views, nav, vets, camps, hasCamps, petCamps, hasPetCamps, stateParks, hasStateParks, campGap, campGapNote, noVetMatches, vetDataLoading, vetLoadingText: locatingNow ? (this.state.emergOnly ? 'Finding your location to show the nearest 24-hour vets\u2026 If your phone asks, tap Allow.' : 'Finding your location\u2026 If your phone asks, tap Allow.') : noStateYet ? 'Tap your state above (or type a town) and I\u2019ll show its vets and pet-friendly campgrounds.' : 'Loading the vet directory\u2026', stateChips, picks: LIVE_PICKS, pendingPicks: PENDING_PICKS, amazonExtras: AMAZON_EXTRAS, hasAmazonExtras: AMAZON_EXTRAS.length > 0, gearCards: GEAR_CARDS, gearSections: GEAR_SECTIONS, gearChips: GEAR_CHIPS, gearQ: this.state.gearQ || '', onGearQ: (e) => this.setState({ gearQ: e.target.value }), gearNoMatch: GEAR_SECTIONS.length === 0, gearRowWrap: 'nowrap', gearRowBtnPad: phone ? '10px 11px' : '12px 12px', gearRowBtnText: phone ? 'Amazon \u203A' : 'See it on Amazon \u203A', homePicks: HOME_PICKS, gearAmazon: GEAR_AMAZON,
       vetTotals: this.vetTotals || '', hasVetTotals: !!this.vetTotals && this.state.vetDataReady,
       searchNote, hasSearchNote: !!searchNote && !hideList,
       placeNear: (isZip || isPostal) ? 'near ' + (qName || (isZip ? 'ZIP ' + vetQ : 'postal code ' + postalQ)) : vetQ ? 'matching \u201c' + this.state.vetQuery.trim() + '\u201d' : areaPick ? 'near ' + areaPick : (this.state.loc === 'asking' || this.state.locSource === 'none' || (!!this.state.userPt && this.state.emergOnly && !vetQ && !this.state.area && this.state.locSource !== 'picked')) ? 'near you' : 'in ' + place.state,
