@@ -2,6 +2,18 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Test page | Biscuit the Camping Bulldog</title>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#E7DCC7;font-family:Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.lbl{font:700 14px Barlow,sans-serif;background:#1A1712;color:#EFE0C4;padding:10px 20px}</style></head><body>
+<script>
+/* ?frames=1 shows this test page at real phone widths inside frames (the test browser can't go narrower than 500px). */
+if(/frames=1/.test(location.search)){document.addEventListener('DOMContentLoaded',function(){
+var W=[360,390,412],out='';
+W.forEach(function(w){out+='<div class="lbl">'+w+'px wide: tools section</div><iframe data-w="'+w+'" data-mode="tools" style="display:block;width:'+w+'px;height:1700px;border:2px solid #1A1712;background:#fff" src="/preview-home-front.html?f='+w+'t"></iframe>';
+out+='<div class="lbl">'+w+'px wide: Pit Crew button behind the QR button</div><iframe data-w="'+w+'" data-mode="qr" style="display:block;width:'+w+'px;height:300px;border:2px solid #1A1712;background:#fff" src="/preview-home-front.html?f='+w+'q"></iframe>';});
+out+='<div class="lbl">360px wide: Start here step 5</div><iframe data-mode="sh" style="display:block;width:360px;height:420px;border:2px solid #1A1712;background:#fff" src="/preview-home-front.html?f=sh"></iframe>';
+document.body.innerHTML=out;
+[].forEach.call(document.querySelectorAll('iframe'),function(f){f.addEventListener('load',function(){setTimeout(function(){var d=f.contentDocument,win=f.contentWindow,m=f.getAttribute('data-mode');
+var el=m==='tools'?d.querySelector('.nf-home .tools'):m==='qr'?d.querySelector('.nf-home a[href="/rv-tech-finder"]'):d.querySelector('.nf-sh .step.last');if(!el)return;
+var r=el.getBoundingClientRect();if(m==='qr'){win.scrollTo(0,win.scrollY+r.bottom-(win.innerHeight-22)+0);}else{win.scrollTo(0,win.scrollY+r.top-10);}},1500);});});});}
+</script>
 <div class="lbl">Test copy of the home page (Dec 31 button change). Not the live page.</div>
 <div id="nf-slot"></div>
 <div class="lbl">Start here page</div>
