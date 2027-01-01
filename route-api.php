@@ -138,6 +138,8 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000) {
     if ($rig['nf']) $avoid[] = 'ferries';
     if ($rig['nt']) $avoid[] = 'tollways';
     if ($avoid) $options['avoid_features'] = $avoid;
+    $wa = pt_winter_avoid();
+    if ($wa !== null) $options['avoid_polygons'] = $wa;
     $body = [
         'coordinates' => $orsCoords,
         'instructions' => true,
@@ -447,6 +449,45 @@ function pt_winter_doors($pt, $out) {
  *  gated 1.5 mi west of the St. Mary Visitor Center on the east side.
  *  Grand Canyon: Highway 67 to the North Rim is closed from about Dec 1 to May 15.
  *  Returns where to go instead, or null. */
+/**
+ * Small squares over mountain roads that close for winter, for openrouteservice
+ * to route around. Its map data doesn't know all of them: Jan 1 2027 it sent
+ * Red Lodge to Cooke City over the 9 mi of US 212 east of Cooke City, which is
+ * closed to cars in winter (snowmobiles only, Yellowstone's road page). Each
+ * square is kept small (openrouteservice refuses big ones) and sits on one
+ * closed road only. Returns a GeoJSON MultiPolygon or null.
+ */
+function pt_winter_avoid() {
+    $md = (int)date('n') * 100 + (int)date('j');
+    $sq = [];
+    $box = function ($s, $w, $n, $e) { return [[[$w, $s], [$e, $s], [$e, $n], [$w, $n], [$w, $s]]]; };
+    if ($md >= 1101 || $md <= 514) $sq[] = $box(44.960, -109.880, 45.000, -109.800);   // US 212 Cooke City to Pilot Creek
+    if ($md >= 1015 || $md <= 524) $sq[] = $box(44.940, -109.520, 45.000, -109.420);   // Beartooth Pass
+    if ($md >= 1101 || $md <= 430) {                                                    // Yellowstone roads closed to cars
+        $sq[] = $box(44.620, -110.900, 44.670, -110.820);   // West Entrance road near Madison
+        $sq[] = $box(44.440, -110.180, 44.490, -110.100);   // East Entrance road, Sylvan Pass
+        $sq[] = $box(44.150, -110.720, 44.250, -110.620);   // South Entrance road
+        $sq[] = $box(44.790, -110.760, 44.850, -110.700);   // Mammoth to Norris
+        $sq[] = $box(44.760, -110.480, 44.810, -110.410);   // Tower to Canyon, Dunraven Pass
+    }
+    return $sq ? ['type' => 'MultiPolygon', 'coordinates' => $sq] : null;
+}
+
+/** Notice for a winter closure the route was sent around, when a point is near it. */
+function pt_winter_notes($coords) {
+    $md = (int)date('n') * 100 + (int)date('j');
+    $out = [];
+    if ($md >= 1101 || $md <= 514) {
+        foreach ($coords as $c) {
+            if (pt_hav_mi($c[0], $c[1], 45.0205, -109.9329) < 20) {
+                $out[] = ['code' => 'winterRoad', 'title' => 'In winter, US 212 from Cooke City east to Pilot Creek is closed to cars (snowmobiles only), and the Beartooth Highway is closed too. So this route to or from Cooke City uses the road through Yellowstone from the North Entrance in Gardiner, the only road there open in winter.'];
+                break;
+            }
+        }
+    }
+    return $out;
+}
+
 function pt_winter_move($pt) {
     $md = (int)date('n') * 100 + (int)date('j');
     [$la, $ln] = $pt;
@@ -455,7 +496,7 @@ function pt_winter_move($pt) {
                 'why' => $why, 'winter' => true];
     };
     if ($md >= 1101 || $md <= 430) {
-        if ($la > 44.13 && $la < 44.87 && $ln > -111.05 && $ln < -109.83) {
+        if ($la > 44.13 && $la < 44.87 && $ln > -111.05 && $ln < -110.00) {
             return $mk('the North Entrance in Gardiner, MT', 45.0295, -110.7088,
                 'Most Yellowstone roads are closed to cars from Nov 1 to late April. The road from the North Entrance stays open.');
         }
@@ -484,6 +525,8 @@ function pt_ors_car($coords, $key) {
         'instructions' => true, 'language' => 'en',
         'radiuses' => array_fill(0, count($coords), 5000),
     ];
+    $wa = pt_winter_avoid();
+    if ($wa !== null) $body['options'] = ['avoid_polygons' => $wa];
     $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson');
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 40,
@@ -598,7 +641,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w5'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w6'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -657,6 +700,7 @@ function pt_do_route($g) {
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
+    foreach (pt_winter_notes($coords) as $wn) $parsed['notices'][] = $wn;
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
