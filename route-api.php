@@ -146,8 +146,9 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         'language' => 'en',
         'elevation' => true,
         // Only names openrouteservice accepts (an unknown name makes it refuse the whole route).
-        'extra_info' => ['steepness', 'countryinfo', 'waytype',
-                         'roadaccessrestrictions', 'tollways'],
+        'extra_info' => empty($GLOBALS['pt_no_wc'])
+            ? ['steepness', 'countryinfo', 'waytype', 'waycategory', 'roadaccessrestrictions', 'tollways']
+            : ['steepness', 'countryinfo', 'waytype', 'roadaccessrestrictions', 'tollways'],
         // Look up to 5 km for a road from each point, as the old verified planner did.
         'radiuses' => array_fill(0, count($orsCoords), $radius),
         'options' => $options,
@@ -176,6 +177,10 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     if ($code < 200 || $code >= 300 || !isset($data['features'][0])) {
         $ec = $data['error']['code'] ?? null;
         // Too much closed-road area for the map service: try again with only the nearest closures.
+        if (empty($GLOBALS['pt_no_wc']) && preg_match('/extra_info|waycategory/i', $GLOBALS['pt_ors_msg'])) {
+            $GLOBALS['pt_no_wc'] = true;  // the map service didn't take the way categories: ask again without them
+            return pt_ors_request($coords, $rig, $key, $radius, $capKm2);
+        }
         if ($wa !== null && $capKm2 === 0 && preg_match('/polygon|area|extent/i', $GLOBALS['pt_ors_msg'])) {
             return pt_ors_request($coords, $rig, $key, $radius, 180);
         }
@@ -220,7 +225,7 @@ function pt_smooth_ele($ele, $cum, $i) {
     return $vals[intdiv(count($vals), 2)];
 }
 
-function pt_hills($coords, $steepValues, $totalMeters, $ele = null) {
+function pt_hills($coords, $steepValues, $totalMeters, $ele = null, $wayCat = null) {
     if ($steepValues === null) return null;
     $n = count($coords);
     $cum = [0.0];
@@ -231,9 +236,27 @@ function pt_hills($coords, $steepValues, $totalMeters, $ele = null) {
     $totalMi = $totalMeters / 1609.344;
     $hills = [];
     $run = null;  // ['sign'=>, 'lvl'=>, 'from'=>idx, 'len'=>meters]
-    $flush = function () use (&$run, &$hills, $cum, $coords, $totalMi, $ele) {
+    // How much of a stretch is in a tunnel (bit 32) or on a freeway (bit 1), from the map's way categories.
+    $share = function ($from, $to, $bit) use ($wayCat, $cum) {
+        if ($wayCat === null || $to <= $from) return 0.0;
+        $in = 0.0;
+        foreach ($wayCat as $seg) {
+            if (!(((int)$seg[2]) & $bit)) continue;
+            $a = max($from, (int)$seg[0]); $b = min($to, (int)$seg[1]);
+            if ($b > $a) $in += $cum[$b] - $cum[$a];
+        }
+        $len = $cum[$to] - $cum[$from];
+        return $len > 0 ? $in / $len : 0.0;
+    };
+    $flush = function () use (&$run, &$hills, $cum, $coords, $totalMi, $ele, $share) {
         if ($run === null) return;
         $lenMi = $run['len'] / 1609.344;
+        // Map heights measure the mountain above a tunnel, not the road in it (Jan 1 2027:
+        // I-70 at the Hanging Lake Tunnel in Glenwood Canyon showed a 16%+ grade).
+        if ($share($run['from'], $run['to'], 32) > 0.3) { $run = null; return; }
+        // Freeways and major highways (the map's "highway" class) are built no steeper than
+        // about 7 to 8%, so a stretch of them the heights call steeper shows as 7 to 10% at most.
+        if ($run['lvl'] > 3 && $share($run['from'], $run['to'], 1) > 0.5) $run['lvl'] = 3;
         // Check the grade against the smoothed heights at both ends of the stretch
         // (at least 0.2 mi apart). Keep the map's grade only when the heights agree.
         if ($ele !== null && $run['len'] > 0) {
@@ -327,7 +350,7 @@ function pt_parse_ors($feature, $rig) {
         }
     }
 
-    $hills = pt_hills($coords, pt_extra_values($props, ['steepness']), $meters, $ele);
+    $hills = pt_hills($coords, pt_extra_values($props, ['steepness']), $meters, $ele, pt_extra_values($props, ['waycategory']));
 
     $notices = [];
     foreach (($props['warnings'] ?? []) as $w) {
@@ -733,7 +756,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w8'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w9'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
