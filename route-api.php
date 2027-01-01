@@ -147,7 +147,7 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         'elevation' => true,
         // Only names openrouteservice accepts (an unknown name makes it refuse the whole route).
         'extra_info' => empty($GLOBALS['pt_no_wc'])
-            ? ['steepness', 'countryinfo', 'waytype', 'waycategory', 'roadaccessrestrictions', 'tollways']
+            ? ['steepness', 'countryinfo', 'waytype', 'waycategory', 'roadaccessrestrictions', 'tollways', 'surface']
             : ['steepness', 'countryinfo', 'waytype', 'roadaccessrestrictions', 'tollways'],
         // Look up to 5 km for a road from each point, as the old verified planner did.
         'radiuses' => array_fill(0, count($orsCoords), $radius),
@@ -199,7 +199,87 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
  * closed road, the part around it (under 140 km) is planned again with the closure
  * and put in its place. Jan 1 2027: Cosby, TN to Yellowstone said "too long".
  */
+/**
+ * Plan the route, then keep it off dirt and gravel. Jan 1 2027: Sacramento to Yosemite Valley went
+ * over Bull Creek Road and Old Yosemite Coulterville Road, a dirt Forest Service road with 4WD
+ * climbs that is closed Dec 15 to Apr 15. Any stretch of 1 mi or more that the map marks unpaved,
+ * away from the two ends, gets a small square the route has to go around. If the way around is
+ * much longer or there is none, the first route stays with a plain warning.
+ */
 function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
+    $GLOBALS['pt_dirt_boxes'] = [];
+    $GLOBALS['pt_dirt_note'] = null;
+    [$f, $err] = pt_ors_plan($coords, $rig, $key, $radius, $capKm2);
+    if ($err !== null) return [$f, $err];
+    $firstRuns = pt_dirt_runs($f);
+    if (!$firstRuns) return [$f, null];
+    $best = $f; $runs = $firstRuns;
+    for ($round = 0; $round < 3 && $runs; $round++) {
+        foreach ($runs as $r) {
+            $la = $r['mid'][0]; $ln = $r['mid'][1];
+            $GLOBALS['pt_dirt_boxes'][] = ['box' => [$la - 0.006, $ln - 0.008, $la + 0.006, $ln + 0.008], 'on' => true, 'note' => null, 'dirt' => 1];
+        }
+        [$g, $e2] = pt_ors_plan($coords, $rig, $key, $radius, $capKm2);
+        $d0 = $f['properties']['summary']['distance'] ?? 0;
+        if ($e2 !== null || !$g || ($g['properties']['summary']['distance'] ?? 0) > $d0 * 1.5 + 30000) { $best = null; break; }
+        $best = $g;
+        $runs = pt_dirt_runs($g);
+    }
+    if ($best !== null && !$runs) {
+        $names = [];
+        foreach ($firstRuns as $r) if ($r['name'] !== '' && !in_array($r['name'], $names)) $names[] = $r['name'];
+        $mi = 0; foreach ($firstRuns as $r) $mi += $r['mi'];
+        $GLOBALS['pt_dirt_note'] = 'The map offered a shorter way over about ' . max(1, (int)round($mi)) . ' mi of dirt or gravel road'
+            . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '') . ', so this route stays on paved roads instead.';
+        return [$best, null];
+    }
+    // No paved way that isn't much longer: keep the first route and say where it leaves the pavement.
+    $GLOBALS['pt_dirt_boxes'] = [];
+    $names = []; $mi = 0;
+    foreach ($firstRuns as $r) { $mi += $r['mi']; if ($r['name'] !== '' && !in_array($r['name'], $names)) $names[] = $r['name']; }
+    $GLOBALS['pt_dirt_note'] = 'About ' . max(1, (int)round($mi)) . ' mi of this route is on dirt or gravel road'
+        . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '')
+        . ', as the map shows it. Check that road\'s conditions before you take a big rig on it.';
+    return [$f, null];
+}
+
+/** Stretches of 1 mi or more that the map marks unpaved, more than 2 mi from either end of the trip. */
+function pt_dirt_runs($f) {
+    $vals = $f['properties']['extras']['surface']['values'] ?? [];
+    $geo = $f['geometry']['coordinates'] ?? [];
+    $n = count($geo);
+    if (!$vals || $n < 2) return [];
+    $cum = [0.0];
+    for ($i = 1; $i < $n; $i++) $cum[$i] = $cum[$i - 1] + pt_hav_mi($geo[$i - 1][1], $geo[$i - 1][0], $geo[$i][1], $geo[$i][0]);
+    $tot = $cum[$n - 1];
+    $unpaved = [2, 8, 9, 10, 11, 12, 15, 16, 17, 18];
+    $spans = [];
+    foreach ($vals as $v) {
+        if (!in_array((int)$v[2], $unpaved, true)) continue;
+        $a = max(0, min($n - 1, (int)$v[0])); $b = max(0, min($n - 1, (int)$v[1]));
+        if ($spans && $a <= $spans[count($spans) - 1][1] + 1) $spans[count($spans) - 1][1] = $b;
+        else $spans[] = [$a, $b];
+    }
+    $steps = [];
+    foreach (($f['properties']['segments'] ?? []) as $seg) foreach (($seg['steps'] ?? []) as $st) $steps[] = $st;
+    $out = [];
+    foreach ($spans as [$a, $b]) {
+        $mi = $cum[$b] - $cum[$a];
+        if ($mi < 1 || $cum[$a] < 2 || $tot - $cum[$b] < 2) continue;
+        $half = $cum[$a] + $mi / 2; $m = $a;
+        while ($m < $b && $cum[$m] < $half) $m++;
+        $name = '';
+        foreach ($steps as $st) {
+            $w = $st['way_points'] ?? [0, 0];
+            if ($w[0] <= $m && $w[1] >= $m) { $name = trim((string)($st['name'] ?? '')); break; }
+        }
+        if ($name === '-') $name = '';
+        $out[] = ['mi' => $mi, 'mid' => [(float)$geo[$m][1], (float)$geo[$m][0]], 'name' => $name];
+    }
+    return $out;
+}
+
+function pt_ors_plan($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     $hFt = $rig['h_m'] / 0.3048;
     $approxKm = 0.0;
     for ($i = 1; $i < count($coords); $i++) $approxKm += pt_hav_mi($coords[$i - 1][0], $coords[$i - 1][1], $coords[$i][0], $coords[$i][1]) * 1.609344;
@@ -651,7 +731,7 @@ function pt_closures_for($coords, $hFt = 0) {
     $s = 90; $n = -90; $w = 180; $e = -180;
     foreach ($coords as $c) { $s = min($s, $c[0]); $n = max($n, $c[0]); $w = min($w, $c[1]); $e = max($e, $c[1]); }
     $out = [];
-    foreach (pt_road_closures($hFt) as $cl) {
+    foreach (array_merge(pt_road_closures($hFt), $GLOBALS['pt_dirt_boxes'] ?? []) as $cl) {
         if (!$cl['on']) continue;
         [$bs, $bw, $bn, $be] = $cl['box'];
         $cla = ($bs + $bn) / 2; $cln = ($bw + $be) / 2;
@@ -881,7 +961,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w11'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w12'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -949,6 +1029,7 @@ function pt_do_route($g) {
     }
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
     foreach (pt_winter_notes($coords, $parsed['pts'], $rig['h_m'] / 0.3048, $origCoords) as $wn) $parsed['notices'][] = $wn;
+    if (!empty($GLOBALS['pt_dirt_note'])) $parsed['notices'][] = ['code' => 'winterRoad', 'title' => $GLOBALS['pt_dirt_note']];
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
