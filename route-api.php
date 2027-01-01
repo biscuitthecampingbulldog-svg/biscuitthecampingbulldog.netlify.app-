@@ -932,7 +932,7 @@ function pt_do_along($t, $rid) {
     }
     $routeFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (!is_file($routeFile)) return pt_err('no_answer');
-    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along5-' . $t . '.json';
+    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along6-' . $t . '.json';
     if (is_file($alongFile) && (time() - filemtime($alongFile)) < PT_ROUTE_TTL) {
         $cached = json_decode(file_get_contents($alongFile), true);
         if (isset($cached['items'])) return ['ok' => true, 'items' => $cached['items']];
@@ -970,8 +970,9 @@ function pt_do_along($t, $rid) {
         }
         if ($best > 6) return;
         $item = pt_to_item($c, 80, 'place');
-        // dog parks: the card already shows the name, so the line under it starts at the town
-        if ($t === 'dogpark' && strpos($item['label'], $item['title'] . ', ') === 0) $item['label'] = substr($item['label'], strlen($item['title']) + 2);
+        // every stop card already shows the name, so the line under it starts at the town
+        // (Jan 1 2027: a pet break read "CDOT Rest Area: No Name · CDOT Rest Area: No Name, CO, USA")
+        if (strpos($item['label'], $item['title'] . ', ') === 0) $item['label'] = substr($item['label'], strlen($item['title']) + 2);
         $found[$key] = [
             'idx' => $bestIdx,
             'item' => [
