@@ -547,13 +547,13 @@ function pt_winter_avoid($coords = [], $hFt = 0, $capKm2 = 0) {
 }
 
 /** Notices for closures the route was sent around, when the route passes near them. */
-function pt_winter_notes($coords, $pts = [], $hFt = 0) {
+function pt_winter_notes($coords, $pts = [], $hFt = 0, $orig = []) {
     $md = (int)date('n') * 100 + (int)date('j');
     $out = [];
     if ($md >= 1101 || $md <= 514) {
-        foreach ($coords as $c) {
+        foreach (array_merge($coords, $orig) as $c) {
             if (pt_hav_mi($c[0], $c[1], 45.0205, -109.9329) < 20) {
-                $out[] = ['code' => 'winterRoad', 'title' => 'In winter, US 212 from Cooke City east to Pilot Creek is closed to cars (snowmobiles only), and the Beartooth Highway is closed too. So this route to or from Cooke City uses the road through Yellowstone from the North Entrance in Gardiner, the only road there open in winter.'];
+                $out[] = ['code' => 'winterRoad', 'title' => 'In winter, the 9 miles of road from Cooke City east to Pilot Creek are closed to wheeled vehicles (snowmobiles only), and the Beartooth Highway is closed too. So the only road to Cooke City in winter comes through Yellowstone from the North Entrance in Gardiner.'];
                 break;
             }
         }
@@ -581,6 +581,12 @@ function pt_winter_move($pt) {
         return ['name' => $name, 'lat' => $lat, 'lng' => $lng, 'd' => pt_hav_mi($la, $ln, $lat, $lng), 'k' => 0,
                 'why' => $why, 'winter' => true];
     };
+    if (($md >= 1101 || $md <= 514) && $la > 44.85 && $la < 45.08 && $ln > -110.69 && $ln < -109.85) {
+        // Mammoth to Cooke City: open to cars all winter, but the big-rig map has no road there.
+        $e = $mk('the North Entrance in Gardiner, MT', 45.0295, -110.7088, null);
+        $e['nemap'] = true; unset($e['winter']);
+        return $e;
+    }
     if ($md >= 1101 || $md <= 430) {
         if ($la > 44.13 && $la < 44.87 && $ln > -111.05 && $ln < -110.00) {
             return $mk('the North Entrance in Gardiner, MT', 45.0295, -110.7088,
@@ -727,7 +733,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w7'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w8'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -739,6 +745,7 @@ function pt_do_route($g) {
     if ($key === null) return pt_err('not_ready');
     $coords = $v !== null ? [$o, $v, $d] : [$o, $d];
     $moved = [];
+    $origCoords = $coords;
     foreach ($coords as $i => $c) {
         $wm = pt_winter_move($c);
         if ($wm !== null) { $coords[$i] = [$wm['lat'], $wm['lng']]; $moved[$i] = $wm; }
@@ -781,12 +788,19 @@ function pt_do_route($g) {
     $parsed = pt_parse_ors($feature, $rig);
     foreach ($moved as $idx => $alt) {
         $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
+        if (!empty($alt['nemap'])) {
+            $parsed['notices'][] = ['code' => 'movedPoint', 'title' => 'Big-rig roads on the map stop at the North Entrance in Gardiner, MT, so this route '
+                . ($idx === 0 ? 'starts' : 'ends') . ' there, about ' . max(1, (int)round($alt['d'])) . ' mi from ' . $what . '. '
+                . 'The road from Gardiner through Mammoth and Tower Junction to Cooke City is the one Yellowstone road open to regular vehicles all winter, '
+                . 'but it isn\'t marked open to big trucks on the map, so I couldn\'t check it for your rig. Follow the posted signs there.'];
+            continue;
+        }
         $parsed['notices'][] = ['code' => 'movedPoint', 'title' => (!empty($alt['winter']) ? 'The park roads to ' . $what . ' are closed for winter' : 'Big-rig roads don\'t reach the exact spot for ' . $what)
             . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
-    foreach (pt_winter_notes($coords, $parsed['pts'], $rig['h_m'] / 0.3048) as $wn) $parsed['notices'][] = $wn;
+    foreach (pt_winter_notes($coords, $parsed['pts'], $rig['h_m'] / 0.3048, $origCoords) as $wn) $parsed['notices'][] = $wn;
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
