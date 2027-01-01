@@ -881,7 +881,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w10'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w11'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -938,13 +938,13 @@ function pt_do_route($g) {
         $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
         if (!empty($alt['nemap'])) {
             $parsed['notices'][] = ['code' => 'movedPoint', 'title' => 'Big-rig roads on the map stop at the North Entrance in Gardiner, MT, so this route '
-                . ($idx === 0 ? 'starts' : 'ends') . ' there, about ' . max(1, (int)round($alt['d'])) . ' mi from ' . $what . '. '
+                . ($idx === 0 ? 'starts' : 'ends') . ' there, about ' . max(1, (int)round($alt['d'])) . ' mi in a straight line from ' . $what . '. '
                 . 'The road from Gardiner through Mammoth and Tower Junction to Cooke City is the one Yellowstone road open to regular vehicles all winter, '
                 . 'but it isn\'t marked open to big trucks on the map, so I couldn\'t check it for your rig. Follow the posted signs there.'];
             continue;
         }
         $parsed['notices'][] = ['code' => 'movedPoint', 'title' => (!empty($alt['winter']) ? 'The park roads to ' . $what . ' are closed for winter' : 'Big-rig roads don\'t reach the exact spot for ' . $what)
-            . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'
+            . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it in a straight line.'
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
