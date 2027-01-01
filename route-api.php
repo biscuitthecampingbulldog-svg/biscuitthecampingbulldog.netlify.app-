@@ -388,7 +388,7 @@ function pt_park_doors($pt, $other) {
                                 'k' => pt_hav_mi($other[0], $other[1], $pd[1], $pd[2])];
     }
     if ($out) {
-        usort($out, function ($a, $b) { return ($a['k'] + $a['d']) <=> ($b['k'] + $b['d']); });
+        usort($out, function ($a, $b) { return (2 * $a['d'] + $a['k']) <=> (2 * $b['d'] + $b['k']); });
         return array_slice(pt_winter_doors($pt, $out), 0, 4);
     }
     $cands = [];
@@ -411,8 +411,9 @@ function pt_park_doors($pt, $other) {
         $out[] = ['name' => $c['name'], 'lat' => (float)$c['lat'], 'lng' => (float)$c['lng'], 'd' => $d,
                   'k' => pt_hav_mi($other[0], $other[1], $c['lat'], $c['lng'])];
     }
-    // nearest to the park spot and to the side you come from, both counted
-    usort($out, function ($a, $b) { return ($a['k'] + $a['d']) <=> ($b['k'] + $b['d']); });
+    // nearest to the park spot first, then the side you come from (Jan 1 2027: counting both the
+    // same sent Knoxville to Smokies trips to a visitor center in Knoxville, 31 mi from the park)
+    usort($out, function ($a, $b) { return (2 * $a['d'] + $a['k']) <=> (2 * $b['d'] + $b['k']); });
     return array_slice(pt_winter_doors($pt, $out), 0, 4);
 }
 
@@ -467,7 +468,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w2'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w3'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
