@@ -610,7 +610,13 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
   var alongCache = {};
   function stopsAlong(key, rid, samples) {
     var ck = rid + key;
-    if (!alongCache[ck]) alongCache[ck] = api({ a: 'along', t: key, rid: rid });
+    /* when the map service skipped part of the trip, ask once more a few seconds later;
+       the parts it already answered come back at once */
+    if (!alongCache[ck]) alongCache[ck] = api({ a: 'along', t: key, rid: rid }).then(function (j) {
+      if (!j || !j.partial) return j;
+      return new Promise(function (r) { setTimeout(r, 4000); }).then(function () { return api({ a: 'along', t: key, rid: rid }); })
+        .then(function (j2) { return (j2 && j2.ok && j2.items.length >= j.items.length) ? j2 : j; });
+    });
     return alongCache[ck].then(function (j) {
       if (!j.ok) return { key: key, items: [], fail: true };
       var re = (GROUPS[key] || {}).re, seen = {};
@@ -1149,7 +1155,9 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
         else if (x.key === 'truck' || x.key === 'rest') { truck = truck.concat(x.items); if (x.fail) failed = true; }
         else if (x.key) { by[x.key] = x.items; if (x.fail) failed = true; }
       });
-      if (wanted.truck) by.truck = dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })).slice(0, 40);
+      /* 40 stops on trips up to 2,000 miles, one more per 50 miles past that, spread over the whole
+         trip (Jan 1 2027: a 2,000-mile trip listed only the first 40, none past Nebraska) */
+      if (wanted.truck) by.truck = spreadPick(dedupeNear(truck.sort(function (a, b) { return a.along - b.along; })), Math.max(40, Math.ceil((totalMi || 0) / 50))).sort(function (a, b) { return a.along - b.along; });
       var html = '', markers = [];
       if (weather) html += weatherHtml(weather);
       var order = ['vets', 'rvtech', 'dogpark', 'truck', 'bucees', 'cracker', 'campingworld', 'basspro', 'cabelas', 'loves'];

@@ -560,14 +560,17 @@ function pt_nominatim_box($query, $s, $w, $n, $e, $limit = 40) {
         ['q' => $query, 'format' => 'jsonv2', 'limit' => $limit,
          'addressdetails' => 1, 'countrycodes' => 'us', 'bounded' => 1,
          'viewbox' => round($w, 4) . ',' . round($n, 4) . ',' . round($e, 4) . ',' . round($s, 4)]);
-    try {
-        $d = pt_fetch($url, 1.05);
-        $GLOBALS['pt_nom_ok'] = ($GLOBALS['pt_nom_ok'] ?? 0) + 1;
-        return is_array($d) ? $d : [];
-    } catch (Exception $e) {
-        $GLOBALS['pt_nom_fail'] = ($GLOBALS['pt_nom_fail'] ?? 0) + 1;
-        return [];
+    // one second try after a short pause: the service turns away bursts
+    for ($try = 0; $try < 2; $try++) {
+        try {
+            $d = pt_fetch($url, $try ? 2.5 : 1.05);
+            $GLOBALS['pt_nom_ok'] = ($GLOBALS['pt_nom_ok'] ?? 0) + 1;
+            return is_array($d) ? $d : [];
+        } catch (Exception $e) {
+        }
     }
+    $GLOBALS['pt_nom_fail'] = ($GLOBALS['pt_nom_fail'] ?? 0) + 1;
+    return [];
 }
 
 function pt_along_accept($type, $c) {
@@ -711,6 +714,8 @@ function pt_do_along($t, $rid) {
         @file_put_contents($alongFile, json_encode(['ts' => time(), 'items' => $items]));
     }
     $out = ['ok' => true, 'items' => $items];
+    // tell the page some stretches went unsearched, so it can ask once more
+    if ($lookupsFailed) $out['partial'] = true;
     $out['detail'] = 'photon ' . $GLOBALS['pt_photon_ok'] . '/' . $GLOBALS['pt_photon_fail']
         . ($usedBackup ? ', backup ' . ($GLOBALS['pt_nom_ok'] ?? 0) . '/' . ($GLOBALS['pt_nom_fail'] ?? 0) : '');
     return $out;

@@ -164,7 +164,14 @@ function pt_fetch($url, $throttle = 0.0) {
         if ($data !== null) return $data;
     }
     $timeFile = $dir . '/.lastfetch';
+    $lock = null;
     if ($throttle) {
+        // One throttled call at a time across every visitor's request: stop lists
+        // for one trip are asked for side by side, and calls that left together
+        // were turned away by the map service (Jan 1 2027: western rest areas and
+        // dog parks missing on a 2,000-mile trip).
+        $lock = @fopen($dir . '/.fetchlock', 'c');
+        if ($lock) flock($lock, LOCK_EX);
         $last = is_file($timeFile) ? (float)file_get_contents($timeFile) : 0.0;
         $wait = $throttle - (microtime(true) - $last);
         if ($wait > 0) usleep((int)($wait * 1000000));
@@ -178,10 +185,12 @@ function pt_fetch($url, $throttle = 0.0) {
     $body = curl_exec($ch);
     $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
     curl_close($ch);
+    if ($throttle) @file_put_contents($timeFile, (string)microtime(true));
+    if ($lock) { flock($lock, LOCK_UN); fclose($lock); }
     if ($body === false || $code < 200 || $code >= 300) {
         throw new Exception('fetch failed: ' . $code);
     }
-    @file_put_contents($timeFile, (string)microtime(true));
+    if (!$throttle) @file_put_contents($timeFile, (string)microtime(true));
     $data = json_decode($body, true);
     if ($data === null) throw new Exception('bad json');
     @file_put_contents($path, $body);
