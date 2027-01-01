@@ -209,18 +209,25 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
 function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     $GLOBALS['pt_dirt_boxes'] = [];
     $GLOBALS['pt_dirt_note'] = null;
+    $GLOBALS['pt_dirt_dbg'] = [];
     [$f, $err] = pt_ors_plan($coords, $rig, $key, $radius, $capKm2);
     if ($err !== null) return [$f, $err];
     $firstRuns = pt_dirt_runs($f);
     if (!$firstRuns) return [$f, null];
     $best = $f; $runs = $firstRuns;
     for ($round = 0; $round < 3 && $runs; $round++) {
+        // A square every mile along each dirt stretch, so the route can't slip past one square
+        // on the same road (Jan 1: one square in the middle of Old Yosemite Coulterville Road wasn't enough).
         foreach ($runs as $r) {
-            $la = $r['mid'][0]; $ln = $r['mid'][1];
-            $GLOBALS['pt_dirt_boxes'][] = ['box' => [$la - 0.006, $ln - 0.008, $la + 0.006, $ln + 0.008], 'on' => true, 'note' => null, 'dirt' => 1];
+            foreach ($r['pts'] as [$la, $ln]) {
+                $GLOBALS['pt_dirt_boxes'][] = ['box' => [$la - 0.006, $ln - 0.008, $la + 0.006, $ln + 0.008], 'on' => true, 'note' => null, 'dirt' => 1];
+            }
         }
         [$g, $e2] = pt_ors_plan($coords, $rig, $key, $radius, $capKm2);
         $d0 = $f['properties']['summary']['distance'] ?? 0;
+        $GLOBALS['pt_dirt_dbg'][] = ['round' => $round, 'boxes' => count($GLOBALS['pt_dirt_boxes']), 'err' => $e2,
+            'diag' => $GLOBALS['pt_ors_diag'] ?? '', 'msg' => substr((string)($GLOBALS['pt_ors_msg'] ?? ''), 0, 200),
+            'd0' => $d0, 'd' => $g['properties']['summary']['distance'] ?? null, 'runs' => $g ? count(pt_dirt_runs($g)) : null];
         if ($e2 !== null || !$g || ($g['properties']['summary']['distance'] ?? 0) > $d0 * 1.5 + 30000) { $best = null; break; }
         $best = $g;
         $runs = pt_dirt_runs($g);
@@ -274,7 +281,12 @@ function pt_dirt_runs($f) {
             if ($w[0] <= $m && $w[1] >= $m) { $name = trim((string)($st['name'] ?? '')); break; }
         }
         if ($name === '-') $name = '';
-        $out[] = ['mi' => $mi, 'mid' => [(float)$geo[$m][1], (float)$geo[$m][0]], 'name' => $name];
+        $pts = []; $next = $cum[$a] + 0.5;
+        for ($i = $a; $i <= $b && count($pts) < 20; $i++) {
+            if ($cum[$i] >= $next) { $pts[] = [(float)$geo[$i][1], (float)$geo[$i][0]]; $next = $cum[$i] + 1.0; }
+        }
+        if (!$pts) $pts[] = [(float)$geo[$m][1], (float)$geo[$m][0]];
+        $out[] = ['mi' => $mi, 'mid' => [(float)$geo[$m][1], (float)$geo[$m][0]], 'name' => $name, 'pts' => $pts];
     }
     return $out;
 }
@@ -961,7 +973,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w12'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w13'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -1033,6 +1045,7 @@ function pt_do_route($g) {
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
+    if (!empty($_GET['dbg']) && !empty($GLOBALS['pt_dirt_dbg'])) $response['dirtdbg'] = $GLOBALS['pt_dirt_dbg'];
     return $response;
 }
 
