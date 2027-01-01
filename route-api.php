@@ -440,6 +440,41 @@ function pt_winter_doors($pt, $out) {
     return $out;
 }
 
+/** Spots inside a park whose roads close to cars for the winter, even though a road
+ *  reaches them on the map (Park Service pages, checked Jan 1, 2027):
+ *  Yellowstone: roads inside the park close Nov 1 to late April, except Gardiner-Mammoth-Cooke City.
+ *  Glacier: Going-to-the-Sun Road is plowed only from West Glacier to Lake McDonald Lodge, and is
+ *  gated 1.5 mi west of the St. Mary Visitor Center on the east side.
+ *  Grand Canyon: Highway 67 to the North Rim is closed from about Dec 1 to May 15.
+ *  Returns where to go instead, or null. */
+function pt_winter_move($pt) {
+    $md = (int)date('n') * 100 + (int)date('j');
+    [$la, $ln] = $pt;
+    $mk = function ($name, $lat, $lng, $why) use ($la, $ln) {
+        return ['name' => $name, 'lat' => $lat, 'lng' => $lng, 'd' => pt_hav_mi($la, $ln, $lat, $lng), 'k' => 0,
+                'why' => $why, 'winter' => true];
+    };
+    if ($md >= 1101 || $md <= 430) {
+        if ($la > 44.13 && $la < 44.87 && $ln > -111.05 && $ln < -109.83) {
+            return $mk('the North Entrance in Gardiner, MT', 45.0295, -110.7088,
+                'Most Yellowstone roads are closed to cars from Nov 1 to late April. The road from the North Entrance stays open.');
+        }
+        if ($la > 48.625 && $la < 48.80 && $ln > -113.95 && $ln < -113.70) {
+            return $mk('Apgar Visitor Center', 48.5231, -113.9885,
+                'In winter, Going-to-the-Sun Road is open only from West Glacier to Lake McDonald Lodge.');
+        }
+        if ($la > 48.62 && $la < 48.75 && $ln >= -113.70 && $ln < -113.47) {
+            return $mk('Saint Mary Visitor Center', 48.7473, -113.4390,
+                'In winter, Going-to-the-Sun Road is closed 1.5 mi west of the St. Mary Visitor Center.');
+        }
+    }
+    if (($md >= 1201 || $md <= 514) && $la > 36.15 && $la < 36.70 && $ln > -112.25 && $ln < -111.95) {
+        return $mk('Grand Canyon Visitor Center (South Rim)', 36.0591, -112.1093,
+            'The road to the North Rim is closed from about Dec 1 to May 15.');
+    }
+    return null;
+}
+
 function pt_do_route($g) {
     $o = pt_parse_latlng($g['o'] ?? null);
     $d = pt_parse_latlng($g['d'] ?? null);
@@ -468,7 +503,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w3'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w4'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -479,6 +514,11 @@ function pt_do_route($g) {
     $key = pt_ors_key();
     if ($key === null) return pt_err('not_ready');
     $coords = $v !== null ? [$o, $v, $d] : [$o, $d];
+    $moved = [];
+    foreach ($coords as $i => $c) {
+        $wm = pt_winter_move($c);
+        if ($wm !== null) { $coords[$i] = [$wm['lat'], $wm['lng']]; $moved[$i] = $wm; }
+    }
     [$feature, $err] = pt_ors_request($coords, $rig, $key);
     // Error 2010: no road within 5 km of a point (the middle of a big park,
     // like Yellowstone). Try again letting it look farther for the nearest road.
@@ -489,7 +529,6 @@ function pt_do_route($g) {
     // Still no road near a point: it's inside a big park where the roads are closed
     // to big rigs (Yellowstone, Zion, Grand Canyon, the Smokies, Glacier). Route to the
     // park's nearest visitor center or entrance instead, on the side you come from.
-    $moved = [];
     for ($tries = 0; $tries < 2 && $err !== null && preg_match('/error 2010$/', $GLOBALS['pt_ors_diag'] ?? ''); $tries++) {
         $idx = count($coords) - 1;
         if (preg_match('/coordinate (\d+)/', $GLOBALS['pt_ors_msg'] ?? '', $mm) && (int)$mm[1] < count($coords)) $idx = (int)$mm[1];
@@ -516,7 +555,7 @@ function pt_do_route($g) {
     $last = count($coords) - 1;
     foreach ($moved as $idx => $alt) {
         $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
-        $parsed['notices'][] = ['code' => 'movedPoint', 'title' => 'Big-rig roads don\'t reach the exact spot for ' . $what
+        $parsed['notices'][] = ['code' => 'movedPoint', 'title' => (!empty($alt['winter']) ? 'The park roads to ' . $what . ' are closed for winter' : 'Big-rig roads don\'t reach the exact spot for ' . $what)
             . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
