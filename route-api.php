@@ -370,7 +370,30 @@ function pt_park_doors($pt, $other) {
     }
     // nearest to the park spot and to the side you come from, both counted
     usort($out, function ($a, $b) { return ($a['k'] + $a['d']) <=> ($b['k'] + $b['d']); });
-    return array_slice($out, 0, 4);
+    return array_slice(pt_winter_doors($pt, $out), 0, 4);
+}
+
+/** Park entrances that are closed to cars in winter (Park Service road pages, checked Jan 1, 2027).
+ *  Yellowstone: most roads and the West, South and East entrances close Nov 1; only the road from the
+ *  North Entrance (Gardiner) to the Northeast Entrance stays open, and the Beartooth Highway east of it
+ *  is closed until late May, so winter trips go to the North Entrance. Roads reopen in late April.
+ *  Grand Canyon: Highway 67 to the North Rim closes by Dec 1 and the gate stays shut until May 15. */
+function pt_winter_doors($pt, $out) {
+    $md = (int)date('n') * 100 + (int)date('j');
+    if (pt_hav_mi($pt[0], $pt[1], 44.6, -110.5) < 70 && ($md >= 1101 || $md <= 430)) {
+        $gate = [45.0295, -110.7088];  // Roosevelt Arch, North Entrance, Gardiner MT
+        return [['name' => 'the North Entrance in Gardiner, MT', 'lat' => $gate[0], 'lng' => $gate[1],
+                 'd' => pt_hav_mi($pt[0], $pt[1], $gate[0], $gate[1]), 'k' => 0,
+                 'why' => 'Most Yellowstone roads are closed to cars from Nov 1 to late April. The road from the North Entrance stays open.']];
+    }
+    if (pt_hav_mi($pt[0], $pt[1], 36.1, -112.1) < 60 && ($md >= 1201 || $md <= 514)) {
+        $keep = [];
+        foreach ($out as $o) if ($o['lat'] < 36.12) $keep[] = $o;
+        if (count($keep) < count($out)) foreach ($keep as &$o) $o['why'] = 'The road to the North Rim is closed from about Dec 1 to May 15.';
+        unset($o);
+        return $keep;
+    }
+    return $out;
 }
 
 function pt_do_route($g) {
@@ -401,7 +424,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w2'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -450,7 +473,8 @@ function pt_do_route($g) {
     foreach ($moved as $idx => $alt) {
         $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
         $parsed['notices'][] = ['code' => 'movedPoint', 'title' => 'Big-rig roads don\'t reach the exact spot for ' . $what
-            . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'];
+            . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'
+            . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
