@@ -242,6 +242,25 @@ function pt_hills($coords, $steepValues, $totalMeters, $ele = null) {
                 if ($lvl === 0 || ($eb - $ea > 0 ? 1 : -1) !== $run['sign']) { $run = null; return; }
                 $run['lvl'] = min($run['lvl'], $lvl);
             }
+            // Also check a wider stretch (at least 0.5 mi) around the hill. Map heights
+            // in canyons and road cuts can jump for a short way (I-80 east of Laramie
+            // showed "10 to 16%" where the real grade is about 5%). Real steep grades
+            // stay steep over the longer stretch.
+            if ($run !== null) {
+                $w = max(800, $run['len']);
+                $mid = ($cum[$run['from']] + $cum[$run['to']]) / 2;
+                $a = $run['from']; $b = $run['to'];
+                while ($a > 0 && $cum[$a] > $mid - $w / 2) $a--;
+                while ($b < count($cum) - 1 && $cum[$b] < $mid + $w / 2) $b++;
+                $ea = pt_smooth_ele($ele, $cum, $a); $eb = pt_smooth_ele($ele, $cum, $b);
+                $span = $cum[$b] - $cum[$a];
+                if ($ea !== null && $eb !== null && $span >= 400) {
+                    $g = abs($eb - $ea) / $span * 100;
+                    $lvl = $g >= 16 ? 5 : ($g >= 10 ? 4 : ($g >= 7 ? 3 : 0));
+                    if ($lvl === 0 || ($eb - $ea > 0 ? 1 : -1) !== $run['sign']) { $run = null; return; }
+                    $run['lvl'] = min($run['lvl'], $lvl);
+                }
+            }
         }
         if (($run['lvl'] >= 4 && $lenMi >= 0.1) || ($run['lvl'] === 3 && $lenMi >= 0.25)) {
             $startMi = $cum[$run['from']] / 1609.344;
