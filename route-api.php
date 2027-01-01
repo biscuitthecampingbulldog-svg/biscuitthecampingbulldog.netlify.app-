@@ -168,6 +168,7 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000) {
     if ($resp === false) { $GLOBALS['pt_ors_diag'] = 'no reply'; return [null, 'no_answer']; }
     $data = json_decode($resp, true);
     $GLOBALS['pt_ors_diag'] = 'http ' . $code . (isset($data['error']['code']) ? ', error ' . (int)$data['error']['code'] : '');
+    $GLOBALS['pt_ors_msg'] = is_string($data['error']['message'] ?? null) ? $data['error']['message'] : '';
     if ($code === 403) return [null, 'key_problem'];
     if ($code === 429) return [null, 'busy'];
     if ($code < 200 || $code >= 300 || !isset($data['features'][0])) {
@@ -194,7 +195,26 @@ function pt_extra_values($props, $names) {
  * A hill is a run of same-sign segments with |band| >= 3 that is at
  * least 0.25 mi long, or |band| >= 4 for at least 0.1 mi.
  */
-function pt_hills($coords, $steepValues, $totalMeters) {
+/**
+ * Height at a point of the route, smoothed: the middle value of the heights
+ * within about 0.15 mi each way. Map height data dips into the valley under a
+ * bridge and jumps at cliffs beside the road; a middle value ignores a short
+ * dip or jump like that but keeps a real hill (Jan 1 2027: I-24 at Clarksville,
+ * I-15 in the Virgin River Gorge and US-20 in Idaho were called 16%+ grades).
+ */
+function pt_smooth_ele($ele, $cum, $i) {
+    if ($ele === null || !isset($ele[$i])) return null;
+    $win = 240;  // meters each way
+    $vals = [];
+    $n = count($ele);
+    for ($j = $i; $j >= 0 && $cum[$i] - $cum[$j] <= $win; $j--) if ($ele[$j] !== null) $vals[] = $ele[$j];
+    for ($j = $i + 1; $j < $n && $cum[$j] - $cum[$i] <= $win; $j++) if ($ele[$j] !== null) $vals[] = $ele[$j];
+    if (!$vals) return null;
+    sort($vals);
+    return $vals[intdiv(count($vals), 2)];
+}
+
+function pt_hills($coords, $steepValues, $totalMeters, $ele = null) {
     if ($steepValues === null) return null;
     $n = count($coords);
     $cum = [0.0];
@@ -205,9 +225,24 @@ function pt_hills($coords, $steepValues, $totalMeters) {
     $totalMi = $totalMeters / 1609.344;
     $hills = [];
     $run = null;  // ['sign'=>, 'lvl'=>, 'from'=>idx, 'len'=>meters]
-    $flush = function () use (&$run, &$hills, $cum, $coords, $totalMi) {
+    $flush = function () use (&$run, &$hills, $cum, $coords, $totalMi, $ele) {
         if ($run === null) return;
         $lenMi = $run['len'] / 1609.344;
+        // Check the grade against the smoothed heights at both ends of the stretch
+        // (at least 0.2 mi apart). Keep the map's grade only when the heights agree.
+        if ($ele !== null && $run['len'] > 0) {
+            $a = $run['from']; $b = $run['to'];
+            while ($b < count($cum) - 1 && $cum[$b] - $cum[$a] < 320) $b++;
+            while ($a > 0 && $cum[$b] - $cum[$a] < 320) $a--;
+            $ea = pt_smooth_ele($ele, $cum, $a); $eb = pt_smooth_ele($ele, $cum, $b);
+            $span = $cum[$b] - $cum[$a];
+            if ($ea !== null && $eb !== null && $span > 0) {
+                $g = abs($eb - $ea) / $span * 100;
+                $lvl = $g >= 16 ? 5 : ($g >= 10 ? 4 : ($g >= 7 ? 3 : 0));
+                if ($lvl === 0 || ($eb - $ea > 0 ? 1 : -1) !== $run['sign']) { $run = null; return; }
+                $run['lvl'] = min($run['lvl'], $lvl);
+            }
+        }
         if (($run['lvl'] >= 4 && $lenMi >= 0.1) || ($run['lvl'] === 3 && $lenMi >= 0.25)) {
             $startMi = $cum[$run['from']] / 1609.344;
             $hills[] = [
@@ -232,9 +267,10 @@ function pt_hills($coords, $steepValues, $totalMeters) {
         if ($run !== null && $run['sign'] === $sign) {
             $run['lvl'] = max($run['lvl'], abs($val));
             $run['len'] += $segLen;
+            $run['to'] = $to;
         } else {
             $flush();
-            $run = ['sign' => $sign, 'lvl' => abs($val), 'from' => $from, 'len' => $segLen];
+            $run = ['sign' => $sign, 'lvl' => abs($val), 'from' => $from, 'to' => $to, 'len' => $segLen];
         }
     }
     $flush();
@@ -246,7 +282,9 @@ function pt_parse_ors($feature, $rig) {
     $props = $feature['properties'] ?? [];
     $rawCoords = $feature['geometry']['coordinates'] ?? [];
     $coords = [];  // [lat, lng] pairs, full resolution
-    foreach ($rawCoords as $c) $coords[] = [(float)$c[1], (float)$c[0]];
+    $ele = [];     // height in meters at each point (the route asks for elevation)
+    foreach ($rawCoords as $c) { $coords[] = [(float)$c[1], (float)$c[0]]; $ele[] = isset($c[2]) ? (float)$c[2] : null; }
+    if (!array_filter($ele, function ($e) { return $e !== null; })) $ele = null;
     $meters = $props['summary']['distance'] ?? 0;
     $seconds = $props['summary']['duration'] ?? 0;
 
@@ -264,7 +302,7 @@ function pt_parse_ors($feature, $rig) {
         }
     }
 
-    $hills = pt_hills($coords, pt_extra_values($props, ['steepness']), $meters);
+    $hills = pt_hills($coords, pt_extra_values($props, ['steepness']), $meters, $ele);
 
     $notices = [];
     foreach (($props['warnings'] ?? []) as $w) {
@@ -305,6 +343,34 @@ function pt_parse_ors($feature, $rig) {
     return ['pts' => $pts, 'meters' => $meters, 'seconds' => $seconds,
             'steps' => $steps, 'hills' => $hills, 'notices' => $notices,
             'countries' => $countries];
+}
+
+/** Visitor centers and entrances within about 45 mi of a point that has no road,
+ *  best first: close to the spot and on the side you come from. */
+function pt_park_doors($pt, $other) {
+    $cands = [];
+    foreach (['visitor center', 'park entrance'] as $q) {
+        foreach (pt_photon_candidates(pt_photon_near($q, $pt[0], $pt[1], 15)) as $c) $cands[] = $c;
+    }
+    if (!$cands) {
+        $pad = 0.6;
+        foreach (pt_nominatim_candidates(pt_nominatim_box('visitor center', $pt[0] - $pad, $pt[1] - $pad, $pt[0] + $pad, $pt[1] + $pad, 20)) as $c) $cands[] = $c;
+    }
+    $out = [];
+    foreach ($cands as $c) {
+        if (($c['name'] ?? '') === '' || !is_numeric($c['lat']) || !is_numeric($c['lng'])) continue;
+        $info = ($c['osm_key'] === 'tourism' && $c['osm_value'] === 'information');
+        if (!$info && !preg_match('/visitor (center|centre)|entrance|welcome center/i', $c['name'])) continue;
+        if ($c['osm_key'] === 'highway' || $c['osm_key'] === 'boundary') continue;
+        $d = pt_hav_mi($pt[0], $pt[1], $c['lat'], $c['lng']);
+        if ($d > 45) continue;
+        foreach ($out as $o) if (pt_hav_mi($o['lat'], $o['lng'], $c['lat'], $c['lng']) < 1) continue 2;
+        $out[] = ['name' => $c['name'], 'lat' => (float)$c['lat'], 'lng' => (float)$c['lng'], 'd' => $d,
+                  'k' => pt_hav_mi($other[0], $other[1], $c['lat'], $c['lng'])];
+    }
+    // nearest to the park spot and to the side you come from, both counted
+    usort($out, function ($a, $b) { return ($a['k'] + $a['d']) <=> ($b['k'] + $b['d']); });
+    return array_slice($out, 0, 4);
 }
 
 function pt_do_route($g) {
@@ -353,6 +419,26 @@ function pt_do_route($g) {
         if ($err === null || !preg_match('/error 20(10|03)$/', $GLOBALS['pt_ors_diag'] ?? '')) break;
         [$feature, $err] = pt_ors_request($coords, $rig, $key, $wider);
     }
+    // Still no road near a point: it's inside a big park where the roads are closed
+    // to big rigs (Yellowstone, Zion, Grand Canyon, the Smokies, Glacier). Route to the
+    // park's nearest visitor center or entrance instead, on the side you come from.
+    $moved = [];
+    for ($tries = 0; $tries < 2 && $err !== null && preg_match('/error 2010$/', $GLOBALS['pt_ors_diag'] ?? ''); $tries++) {
+        $idx = count($coords) - 1;
+        if (preg_match('/coordinate (\d+)/', $GLOBALS['pt_ors_msg'] ?? '', $mm) && (int)$mm[1] < count($coords)) $idx = (int)$mm[1];
+        if (isset($moved[$idx])) break;
+        $other = $idx === 0 ? $coords[count($coords) - 1] : $coords[0];
+        $fixed = false;
+        foreach (pt_park_doors($coords[$idx], $other) as $alt) {
+            $try = $coords; $try[$idx] = [$alt['lat'], $alt['lng']];
+            [$f2, $e2] = pt_ors_request($try, $rig, $key);
+            if ($e2 === null) { $feature = $f2; $err = null; $coords = $try; $moved[$idx] = $alt; $fixed = true; break; }
+            if (!preg_match('/error 2010$/', $GLOBALS['pt_ors_diag'] ?? '')) { $err = $e2; break; }
+            // a different point may be the one without a road now
+            if (preg_match('/coordinate (\d+)/', $GLOBALS['pt_ors_msg'] ?? '', $m2) && (int)$m2[1] !== $idx) { $coords = $try; $moved[$idx] = $alt; $fixed = true; $err = $e2; break; }
+        }
+        if (!$fixed) break;
+    }
     if ($err !== null) {
         $e = pt_err($err);
         if (!empty($GLOBALS['pt_ors_diag'])) $e['detail'] = $GLOBALS['pt_ors_diag'];
@@ -360,6 +446,12 @@ function pt_do_route($g) {
     }
 
     $parsed = pt_parse_ors($feature, $rig);
+    $last = count($coords) - 1;
+    foreach ($moved as $idx => $alt) {
+        $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
+        $parsed['notices'][] = ['code' => 'movedPoint', 'title' => 'Big-rig roads don\'t reach the exact spot for ' . $what
+            . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'];
+    }
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
@@ -465,7 +557,7 @@ function pt_do_along($t, $rid) {
     }
     $routeFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (!is_file($routeFile)) return pt_err('no_answer');
-    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along3-' . $t . '.json';
+    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along4-' . $t . '.json';
     if (is_file($alongFile) && (time() - filemtime($alongFile)) < PT_ROUTE_TTL) {
         $cached = json_decode(file_get_contents($alongFile), true);
         if (isset($cached['items'])) return ['ok' => true, 'items' => $cached['items']];
@@ -552,7 +644,24 @@ function pt_do_along($t, $rid) {
     }
     $rows = array_values($found);
     usort($rows, function ($a, $b) { return $a['idx'] <=> $b['idx']; });
-    $items = array_map(function ($r) { return $r['item']; }, array_slice($rows, 0, 60));
+    // Keep stops from the whole trip, not just its first part (Jan 1 2027: on a
+    // 2,000-mile trip the first 60 dog parks and rest areas all came before mile 600).
+    $cap = max(60, (int)ceil($cum[count($cum) - 1] / 8));
+    if (count($rows) > $cap) {
+        $bins = [];
+        $tot = max(1e-9, $cum[count($cum) - 1]);
+        foreach ($rows as $r) $bins[min($cap - 1, (int)floor($cum[$r['idx']] / $tot * $cap))][] = $r;
+        ksort($bins);
+        $keep = [];
+        for ($round = 0; count($keep) < $cap; $round++) {
+            $any = false;
+            foreach ($bins as $b) { if (isset($b[$round]) && count($keep) < $cap) { $keep[] = $b[$round]; $any = true; } }
+            if (!$any) break;
+        }
+        usort($keep, function ($a, $b) { return $a['idx'] <=> $b['idx']; });
+        $rows = $keep;
+    }
+    $items = array_map(function ($r) { return $r['item']; }, $rows);
     $lookupsFailed = $usedBackup ? (($GLOBALS['pt_nom_fail'] ?? 0) > 0) : ($GLOBALS['pt_photon_fail'] > 0);
     // never keep an answer that may be missing stops because a map service didn't answer
     if (!$lookupsFailed) {

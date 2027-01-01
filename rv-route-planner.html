@@ -591,16 +591,20 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
   function techsAlong(samples) {
     return loadTechs().then(function (list) {
       if (!list) return null;
-      var out = [];
+      var out = [], cum = [0];
+      for (var ci = 1; ci < samples.length; ci++) cum.push(cum[ci - 1] + miles(samples[ci - 1], samples[ci]));
+      var total = cum[cum.length - 1] || 1;
       list.forEach(function (t) {
         if (typeof t.lat !== 'number' || typeof t.lng !== 'number') return;
         var mob = t.group === 'mobile', n = nearRoute([t.lat, t.lng], samples);
         if (n.off > (mob ? 30 : 5)) return;
         var where = [t.town, t.state].filter(Boolean).join(', ');
-        out.push({ title: t.name, label: (mob ? 'Mobile tech, comes to you' + (where ? ', based in ' + where : '') : 'RV repair shop' + (where ? ', ' + where : '')), phone: t.phone ? String(t.phone).split(/[\/;,]| or /)[0] : '', lat: t.lat, lng: t.lng, tag: t.emergency === 'yes' ? 'Emergency' : '', off: n.off, along: n.along, noDir: mob, mob: mob });
+        out.push({ title: t.name, label: (mob ? 'Mobile tech, comes to you' + (where ? ', based in ' + where : '') : 'RV repair shop' + (where ? ', ' + where : '')), phone: t.phone ? String(t.phone).split(/[\/;,]| or /)[0] : '', lat: t.lat, lng: t.lng, tag: t.emergency === 'yes' ? 'Emergency' : '', off: n.off, along: cum[n.idx] / total, noDir: mob, mob: mob });
       });
-      out.sort(function (a, b) { return a.along - b.along; });
-      return out.filter(function (x) { return x.mob; }).slice(0, 15).concat(out.filter(function (x) { return !x.mob; }).slice(0, 15)).sort(function (a, b) { return a.along - b.along; });
+      /* 15 of each on trips up to about 1,500 miles, one more of each per 100 miles past that,
+         spread by miles driven like the vets (Jan 1 2027: a 2,000-mile trip listed none past Lincoln, NE) */
+      var cap = Math.max(15, Math.ceil(total / 100));
+      return spreadPick(out.filter(function (x) { return x.mob; }), cap).concat(spreadPick(out.filter(function (x) { return !x.mob; }), cap)).sort(function (a, b) { return a.along - b.along; });
     });
   }
   var alongCache = {};
@@ -658,7 +662,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
   };
   function noticesHtml(list) {
     var msgs = {};
-    (list || []).forEach(function (n) { var m = NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
+    (list || []).forEach(function (n) { var m = n.code === 'movedPoint' ? n.title : NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
     var keys = Object.keys(msgs);
     return keys.map(function (m) { return '<div class="warnbox">' + esc(m) + '</div>'; }).join('');
   }
@@ -681,18 +685,78 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
 
   /* ---------- overnight helper: campgrounds near the end of each day's drive ---------- */
   /* Pet-friendly campgrounds get a paw print and come first (Jeffrey, Dec 15 2026). pets: 'yes' | 'some' | unknown, from the vet finder's checked pet rules. */
+  var MRE = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+  var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  var RANGE = MRE + '\\s*(\\d{1,2})?(?:st|nd|rd|th)?\\s*(?:-|\\u2013|\\u2014|to|through|thru|until)\\s*' + MRE + '\\s*(\\d{1,2})?\\b';
+  var SEASON_RE = [
+  new RegExp('\\bopens?\\s+(?:about\\s+|from\\s+|roughly\\s+|approximately\\s+|seasonally,?\\s+|season\\s+)?' + RANGE, 'i'),
+  new RegExp('^\\s*(?:open\\s+)?(?:camping\\s+)?season(?:al)?\\s*[:(,]?\\s*(?:about\\s+|is\\s+)?' + RANGE, 'i'),
+  new RegExp('^\\s*' + RANGE, 'i')
+  ];
+  var UNTIL_RE = new RegExp('\\b(?:closed|closes)\\b[^.;]*?\\b(?:until|reopens?|reopening|opens)\\s+(?:on\\s+|in\\s+|about\\s+)?' + MRE + '\\s*(\\d{1,2})?(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?', 'i');
+  var NOT_CAMP_RE = /\b(renovation|only some|some sites|water|shower|dump|store|office|pool|restroom|bathhouse|loop|cabins?|lodge|marina|restaurant|gate|day use|hookups? (?:off|shut))\b/i;
+  var YEAR_RE = /\b(open (?:all year|year[- ]round|every day of the year)|year[- ]round|stays open in winter|open in winter|open all winter|winter camping|open through the winter)\b/i;
+  /* Seasonal campgrounds: read the open dates from the vet finder's facts, so a campground
+     that's closed for the season isn't offered as tonight's stop (Jan 1 2027: Madison and
+     Bridge Bay in Yellowstone, Red Rock RV Park and Lake Barkley were offered in January). */
+  function sentenceOf(f, part) { var parts = String(f).split(/\.\s+/); for (var i = 0; i < parts.length; i++) if (parts[i].indexOf(part) >= 0) return parts[i].replace(/\.\s*$/, ''); return String(f).replace(/\.\s*$/, ''); }
+  function seasonOf(c, now) {
+  var facts = (c.facts || []).concat(c.note ? [c.note] : []), i, f, m;
+  for (i = 0; i < facts.length; i++) {
+    f = String(facts[i]);
+    m = f.match(UNTIL_RE);
+    if (m && !NOT_CAMP_RE.test(f)) {
+      var yr = m[3] ? +m[3] : now.getFullYear(), d = new Date(yr, MON[m[1].slice(0, 3).toLowerCase()], m[2] ? +m[2] : 1);
+      if (!m[3] && d < now) d.setFullYear(yr + 1);
+      return { closedNow: d > now, text: f };
+    }
+  }
+  for (i = 0; i < facts.length; i++) {
+    f = String(facts[i]);
+    if (YEAR_RE.test(f)) return { closedNow: false, text: f };
+    if (NOT_CAMP_RE.test(f.replace(/\b(pets? allowed at all sites|all sites)\b/ig, ''))) continue;
+    for (var k = 0; k < SEASON_RE.length; k++) {
+      m = f.match(SEASON_RE[k]);
+      if (!m) continue;
+      var a = MON[m[1].slice(0, 3).toLowerCase()] * 100 + (m[2] ? +m[2] : 1), b = MON[m[3].slice(0, 3).toLowerCase()] * 100 + (m[4] ? +m[4] : 31);
+      var t = now.getMonth() * 100 + now.getDate();
+      var open = a <= b ? (t >= a && t <= b) : (t >= a || t <= b);
+      return { closedNow: !open, text: f };
+    }
+  }
+  return null;
+  }
+  var campsCache = null;
   function campsAll(vd) {
-    var camps = [], seen = {};
+    if (campsCache && campsCache.vd === vd) return campsCache.list;
+    var camps = [], seen = {}, grid = {}, now = new Date();
     Object.keys(vd.CAMPS || {}).forEach(function (st) {
       (vd.CAMPS[st] || []).forEach(function (c) {
         if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-        var ph = String(c.phone || '').replace(/\D/g, ''), k = (ph.length >= 10 && !/^8(00|33|44|55|66|77|88)/.test(ph) ? ph + '|' + c.name.slice(0, 12) : c.name + '|' + c.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1; camps.push(c);
+        var ph = String(c.phone || '').replace(/\D/g, ''), k = (ph.length >= 10 && !/^8(00|33|44|55|66|77|88)/.test(ph) ? ph + '|' + c.name.slice(0, 12) : c.name + '|' + c.phone).toLowerCase(); if (seen[k]) return; seen[k] = 1;
+        /* the same park saved twice under a longer name at the same spot (Lake Barkley State Resort Park
+           and "... Campground") shows once; the card with checked pet rules wins */
+        var nm = String(c.name).toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+(campground|camping|rv park)$/, '');
+        var gy = Math.round(c.lat * 10), gx = Math.round(c.lng * 10);
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+          var cell = grid[(gy + dy) + ',' + (gx + dx)] || [];
+          for (var q = 0; q < cell.length; q++) {
+            var o = camps[cell[q]], on = o._nm;
+            if ((on === nm || on.indexOf(nm + ' ') === 0 || nm.indexOf(on + ' ') === 0) && miles([o.lat, o.lng], [c.lat, c.lng]) < 0.5) { if (petRank(c) < petRank(o)) { var r = withSeason(c, now); r._nm = on; camps[cell[q]] = r; } return; }
+          }
+        }
+        var w = withSeason(c, now); if (w === c) { w = {}; for (var kk in c) w[kk] = c[kk]; } w._nm = nm;
+        (grid[gy + ',' + gx] = grid[gy + ',' + gx] || []).push(camps.length);
+        camps.push(w);
       });
     });
+    campsCache = { vd: vd, list: camps };
     return camps;
   }
+  function withSeason(c, now) { var s = seasonOf(c, now); if (!s) return c; var o = {}; for (var k in c) o[k] = c[k]; o.closedNow = s.closedNow; o.season = s.text; return o; }
   function petRank(c) { return c.pets === 'yes' ? 0 : c.pets === 'some' ? 1 : 2; }
-  function campItem(c, d) { return { title: c.name, label: c.where, phone: c.phone, lat: c.lat, lng: c.lng, tag: c.tag === 'State Park' ? 'State park' : c.tag === 'National Park' ? 'National park' : c.tag === 'Provincial Park' ? 'Provincial park' : '', pets: c.pets || '', away: d }; }
+  function campItem(c, d) { return { title: c.name, label: c.where, phone: c.phone, lat: c.lat, lng: c.lng, tag: c.tag === 'State Park' ? 'State park' : c.tag === 'National Park' ? 'National park' : c.tag === 'Provincial Park' ? 'Provincial park' : '', pets: c.pets || '', away: d, closedNow: !!c.closedNow, season: c.season || '' }; }
+  function seasonLine(c) { return c.closedNow ? '<div class="meta petq">Closed for the season right now. The vet finder lists: ' + esc(c.season) + '.</div>' : ''; }
   function petBadge(c) { return c.pets === 'yes' ? '<span class="paw" title="Pets welcome here">🐾 Pet friendly</span>' : c.pets === 'some' ? '<span class="paw some" title="Pets allowed with limits">🐾 Pet rules vary</span>' : ''; }
   function petLine(c) { return c.pets === 'some' ? '<div class="meta petq">Pets are allowed with limits here (some sites, loops or breeds). Call to check before you book.</div>' : c.pets ? '' : '<div class="meta petq">I haven\'t confirmed the pet rules here yet. Call to ask before you book.</div>'; }
   function overnights(pts, perDay, totalMi) {
@@ -705,7 +769,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
         var target = day * perDay / scale, idx = 0;
         while (idx < cum.length - 1 && cum[idx] < target) idx++;
         var spot = pts[idx];
-        var near = camps.map(function (c) { return { c: c, d: miles(spot, [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 40; })
+        var near = camps.map(function (c) { return { c: c, d: miles(spot, [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 40 && !x.c.closedNow; })
           .sort(function (a, b) { return (petRank(a.c) - petRank(b.c)) || (a.d - b.d); }).slice(0, 3)
           .map(function (x) { return campItem(x.c, x.d); });
         out.push({ day: day, mile: Math.round(day * perDay), lat: spot[0], lng: spot[1], camps: near });
@@ -739,11 +803,11 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
     loadVets().then(function (vd) {
       if (!last || last.to !== mine) return;
       var list = campsAll(vd).map(function (c) { return { c: c, d: miles([to.lat, to.lng], [c.lat, c.lng]) }; }).filter(function (x) { return x.d <= 35; })
-        .sort(function (a, b) { return (petRank(a.c) - petRank(b.c)) || (a.d - b.d); }).slice(0, 6).map(function (x) { return campItem(x.c, x.d); });
-      var paws = list.filter(function (c) { return c.pets === 'yes'; }).length;
+        .sort(function (a, b) { return ((a.c.closedNow ? 1 : 0) - (b.c.closedNow ? 1 : 0)) || (petRank(a.c) - petRank(b.c)) || (a.d - b.d); }).slice(0, 6).map(function (x) { return campItem(x.c, x.d); });
+      var paws = list.filter(function (c) { return c.pets === 'yes' && !c.closedNow; }).length;
       var body = list.length ? list.map(function (c) {
         var tel = telLink(c.phone);
-        return '<div class="item" data-g="near"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.max(1, Math.round(c.away)) + ' mi from ' + esc(mine.title || 'there') + '</div>' + petLine(c) + phoneLine(c.phone) +
+        return '<div class="item" data-g="near"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.max(1, Math.round(c.away)) + ' mi from ' + esc(mine.title || 'there') + '</div>' + seasonLine(c) + petLine(c) + phoneLine(c.phone) +
           '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') + '<div class="empty">🐾 means I checked that pets are welcome there. Rules can change, so always call ahead. More campgrounds are in my <a href="/vets">vet finder</a>.</div>'
         : '<div class="empty">None of my checked campgrounds are within 35 miles of where you\'re going yet. I add more every week. The <a href="/vets">vet finder</a> shows the closest ones by state.</div>';
@@ -804,7 +868,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
     var hours = seconds / 3600;
     if (!(hours >= 2.75)) return Promise.resolve({ short: true });
     var targets = [];
-    for (var k = 1; k <= 12; k++) { if (hours - k * 2.5 >= 0.5) targets.push(k * 2.5); }
+    for (var k = 1; k <= 24; k++) { if (hours - k * 2.5 >= 0.5) targets.push(k * 2.5); }
     if (!targets.length) return Promise.resolve({ short: true });
     var cum = [0];
     for (var i = 1; i < samples.length; i++) cum[i] = cum[i - 1] + miles(samples[i - 1], samples[i]);
@@ -1024,7 +1088,8 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
     }).catch(function (code) {
       done();
       if (code && typeof code === 'object') { if (window.console) console.error(code); code = 'no_answer'; }
-      ev('route_error', { code: String(code || 'no_answer') });
+      if (code === 'ambiguous') ev('route_pick_place');
+      else { ev('route_error', { code: String(code || 'no_answer') }); ev('route_error_' + String(code || 'no_answer').replace(/[^a-z_]/g, '').slice(0, 20)); }
       if (code === 'not_found') showErr("I couldn't find that place. Try adding the town or state, like \"Cades Cove, TN\".");
       else showErr(SAY[code] || SAY.no_answer);
       if (code === 'not_ready') $('soon').classList.remove('hidden');
