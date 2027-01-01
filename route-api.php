@@ -120,7 +120,7 @@ function pt_do_find($q) {
 
 /* ------------------------------------------------------------- routing */
 
-function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
+function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     // $coords: list of [lat, lng]; ORS wants [lng, lat].
     $orsCoords = array_map(function ($p) { return [$p[1], $p[0]]; }, $coords);
     $restrictions = [
@@ -138,7 +138,7 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     if ($rig['nf']) $avoid[] = 'ferries';
     if ($rig['nt']) $avoid[] = 'tollways';
     if ($avoid) $options['avoid_features'] = $avoid;
-    $wa = pt_winter_avoid($coords, $rig['h_m'] / 0.3048, $capKm2);
+    $wa = empty($GLOBALS['pt_no_avoid']) ? pt_winter_avoid($coords, $rig['h_m'] / 0.3048, $capKm2) : null;
     if ($wa !== null) $options['avoid_polygons'] = $wa;
     $body = [
         'coordinates' => $orsCoords,
@@ -179,10 +179,10 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         // Too much closed-road area for the map service: try again with only the nearest closures.
         if (empty($GLOBALS['pt_no_wc']) && preg_match('/extra_info|waycategory/i', $GLOBALS['pt_ors_msg'])) {
             $GLOBALS['pt_no_wc'] = true;  // the map service didn't take the way categories: ask again without them
-            return pt_ors_request($coords, $rig, $key, $radius, $capKm2);
+            return pt_ors_call($coords, $rig, $key, $radius, $capKm2);
         }
         if ($wa !== null && $capKm2 === 0 && preg_match('/polygon|area|extent/i', $GLOBALS['pt_ors_msg'])) {
-            return pt_ors_request($coords, $rig, $key, $radius, 180);
+            return pt_ors_call($coords, $rig, $key, $radius, 180);
         }
         if ($ec === 2009) return [null, 'no_route'];
         if ($ec === 2003 || $ec === 2004) return [null, 'too_far'];
@@ -190,6 +190,129 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         return [null, 'no_answer'];
     }
     return [$data['features'][0], null];
+}
+
+/**
+ * A route, kept off the winter-closed roads. The map service takes closed-road
+ * areas only on trips under 150 km in a straight line (error 2004 otherwise), so a
+ * longer trip near a closure is planned without them; if that route goes through a
+ * closed road, the part around it (under 140 km) is planned again with the closure
+ * and put in its place. Jan 1 2027: Cosby, TN to Yellowstone said "too long".
+ */
+function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
+    $hFt = $rig['h_m'] / 0.3048;
+    $approxKm = 0.0;
+    for ($i = 1; $i < count($coords); $i++) $approxKm += pt_hav_mi($coords[$i - 1][0], $coords[$i - 1][1], $coords[$i][0], $coords[$i][1]) * 1.609344;
+    $closures = pt_closures_for($coords, $hFt);
+    if (!$closures || $approxKm < 140) {
+        $r = pt_ors_call($coords, $rig, $key, $radius, $capKm2);
+        if ($r[1] !== 'too_far' || !$closures) return $r;
+    }
+    $GLOBALS['pt_no_avoid'] = true;
+    [$f, $err] = pt_ors_call($coords, $rig, $key, $radius, $capKm2);
+    unset($GLOBALS['pt_no_avoid']);
+    if ($err !== null) return [null, $err];
+    for ($round = 0; $round < 6; $round++) {
+        $geo = $f['geometry']['coordinates'];
+        $n = count($geo);
+        $hit = null;
+        foreach ($closures as $cl) {
+            [$bs, $bw, $bn, $be] = $cl['box'];
+            for ($i = 0; $i < $n; $i++) {
+                if ($geo[$i][1] > $bs && $geo[$i][1] < $bn && $geo[$i][0] > $bw && $geo[$i][0] < $be) {
+                    if ($hit === null || $i < $hit[0]) {
+                        $j = $i;
+                        while ($j + 1 < $n && $geo[$j + 1][1] > $bs && $geo[$j + 1][1] < $bn && $geo[$j + 1][0] > $bw && $geo[$j + 1][0] < $be) $j++;
+                        $hit = [$i, $j, ($bs + $bn) / 2, ($bw + $be) / 2];
+                    }
+                    break;
+                }
+            }
+        }
+        if ($hit === null) return [$f, null];
+        [$i0, $i1, $cla, $cln] = $hit;
+        $km = function ($a, $b) use ($geo) { return pt_hav_mi($geo[$a][1], $geo[$a][0], $geo[$b][1], $geo[$b][0]) * 1.609344; };
+        $toBox = function ($a) use ($geo, $cla, $cln) { return pt_hav_mi($geo[$a][1], $geo[$a][0], $cla, $cln) * 1.609344; };
+        if ($toBox($n - 1) <= 125) {
+            $iC = $n - 1; $iA = $i0;
+            while ($iA > 0 && $km($iA - 1, $iC) <= 135) $iA--;
+        } elseif ($toBox(0) <= 125) {
+            $iA = 0; $iC = $i1;
+            while ($iC < $n - 1 && $km($iA, $iC + 1) <= 135) $iC++;
+        } else {
+            $iA = $i0; $iC = $i1;
+            while ($iA > 0 && $toBox($iA - 1) <= 65) $iA--;
+            while ($iC < $n - 1 && $toBox($iC + 1) <= 65) $iC++;
+        }
+        if ($iA === $i0 && $iA > 0) $iA--;        // start and end the part outside the closed road
+        if ($iC === $i1 && $iC < $n - 1) $iC++;
+        // keep any stop of the trip that falls inside the part planned again
+        $part = [[(float)$geo[$iA][1], (float)$geo[$iA][0]]];
+        foreach (($f['properties']['way_points'] ?? []) as $wpi) {
+            if ($wpi > $iA && $wpi < $iC) $part[] = [(float)$geo[$wpi][1], (float)$geo[$wpi][0]];
+        }
+        $part[] = [(float)$geo[$iC][1], (float)$geo[$iC][0]];
+        if ($iA === 0) $part[0] = $coords[0];
+        if ($iC === $n - 1) $part[count($part) - 1] = $coords[count($coords) - 1];
+        [$d, $e2] = pt_ors_call($part, $rig, $key, $radius, $capKm2);
+        if ($e2 !== null) return [null, $e2 === 'no_route' ? 'no_route' : 'too_far'];
+        $f = pt_stitch($f, $iA, $d, $iC);
+    }
+    return [null, 'too_far'];  // still through a closed road: say so rather than send it
+}
+
+/** Route $f with its points $iA..$iC replaced by the route $d. */
+function pt_stitch($f, $iA, $d, $iC) {
+    $gf = $f['geometry']['coordinates']; $gd = $d['geometry']['coordinates'];
+    $nF = count($gf); $nD = count($gd);
+    $len = function ($g, $a, $b) { $m = 0.0; for ($i = $a + 1; $i <= $b; $i++) $m += pt_hav_mi($g[$i - 1][1], $g[$i - 1][0], $g[$i][1], $g[$i][0]); return $m; };
+    $tot = max(1e-9, $len($gf, 0, $nF - 1));
+    $headShare = $len($gf, 0, $iA) / $tot;
+    $tailShare = $len($gf, $iC, $nF - 1) / $tot;
+    $tailMap = function ($i) use ($iA, $iC, $nD) { return $i - $iC + $iA + $nD - 1; };
+    $geo = array_merge(array_slice($gf, 0, $iA), $gd, array_slice($gf, $iC + 1));
+    $pf = $f['properties']; $pd = $d['properties'];
+    $extras = [];
+    foreach (($pf['extras'] ?? []) as $name => $ex) {
+        if (!isset($pd['extras'][$name]['values'])) continue;
+        $vals = [];
+        foreach ($ex['values'] as $v) if ($v[0] < $iA) $vals[] = [$v[0], min($v[1], $iA), $v[2]];
+        foreach ($pd['extras'][$name]['values'] as $v) $vals[] = [$v[0] + $iA, $v[1] + $iA, $v[2]];
+        foreach ($ex['values'] as $v) if ($v[1] > $iC) $vals[] = [$tailMap(max($v[0], $iC)), $tailMap($v[1]), $v[2]];
+        $extras[$name] = ['values' => $vals];
+    }
+    $steps = [];
+    foreach (($pf['segments'] ?? []) as $seg) foreach (($seg['steps'] ?? []) as $st) {
+        $w = $st['way_points'] ?? [0, 0];
+        if ($w[0] < $iA) { $st['way_points'] = [$w[0], min($w[1], $iA)]; $steps[] = $st; }
+    }
+    $dsteps = [];
+    foreach (($pd['segments'] ?? []) as $seg) foreach (($seg['steps'] ?? []) as $st) {
+        $w = $st['way_points'] ?? [0, 0];
+        $st['way_points'] = [$w[0] + $iA, $w[1] + $iA];
+        $dsteps[] = $st;
+    }
+    if ($iC < $nF - 1 && $dsteps && (int)($dsteps[count($dsteps) - 1]['type'] ?? -1) === 10) array_pop($dsteps);  // "arrive" in the middle
+    $steps = array_merge($steps, $dsteps);
+    foreach (($pf['segments'] ?? []) as $seg) foreach (($seg['steps'] ?? []) as $st) {
+        $w = $st['way_points'] ?? [0, 0];
+        if ($w[1] > $iC || ($w[0] >= $iC && $w[0] === $w[1] && $iC < $nF - 1)) { $st['way_points'] = [$tailMap(max($w[0], $iC)), $tailMap($w[1])]; $steps[] = $st; }
+    }
+    $dist = ($pf['summary']['distance'] ?? 0) * ($headShare + $tailShare) + ($pd['summary']['distance'] ?? 0);
+    $dur = ($pf['summary']['duration'] ?? 0) * ($headShare + $tailShare) + ($pd['summary']['duration'] ?? 0);
+    $wps = [];
+    foreach (($pf['way_points'] ?? []) as $w) { if ($w <= $iA) $wps[] = $w; elseif ($w >= $iC) $wps[] = $tailMap($w); }
+    foreach (($pd['way_points'] ?? []) as $k => $w) if ($k > 0 && $k < count($pd['way_points']) - 1) $wps[] = $w + $iA;
+    sort($wps);
+    $pf['extras'] = $extras;
+    $pf['segments'] = [['distance' => $dist, 'duration' => $dur, 'steps' => $steps]];
+    $pf['summary'] = ['distance' => $dist, 'duration' => $dur];
+    $pf['way_points'] = $wps;
+    $pf['warnings'] = array_merge($pf['warnings'] ?? [], $pd['warnings'] ?? []);
+    $f['geometry']['coordinates'] = $geo;
+    $f['properties'] = $pf;
+    unset($f['bbox']);
+    return $f;
 }
 
 /** Values of an ORS "extras" block, tolerating key spelling variants. */
@@ -640,7 +763,9 @@ function pt_ors_car($coords, $key) {
         'instructions' => true, 'language' => 'en',
         'radiuses' => array_fill(0, count($coords), 5000),
     ];
-    $wa = pt_winter_avoid($coords);
+    $km = 0.0;
+    for ($i = 1; $i < count($coords); $i++) $km += pt_hav_mi($coords[$i - 1][0], $coords[$i - 1][1], $coords[$i][0], $coords[$i][1]) * 1.609344;
+    $wa = $km < 140 ? pt_winter_avoid($coords) : null;  // the map service takes closed-road areas only on shorter trips
     if ($wa !== null) $body['options'] = ['avoid_polygons' => $wa];
     $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson');
     curl_setopt_array($ch, [
@@ -756,7 +881,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w9'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w10'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
