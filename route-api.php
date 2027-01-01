@@ -799,13 +799,15 @@ function pt_road_closures($hFt = 0) {
         ['box' => [40.455, -121.520, 40.485, -121.480], 'on' => $in(1115, 615),
          'note' => 'The road through Lassen Volcanic National Park is closed for winter between the Kohm Yah-mah-nee Visitor Center and Manzanita Lake, so this route doesn\'t go through the park. You can drive to either end.'],
         // Sierra Nevada passes that Caltrans closes for winter (Nov 20 and Nov 23, 2026 notices)
-        ['box' => [37.890, -119.300, 37.950, -119.220], 'on' => $in(1115, 615), 'r' => 15,
-         'note' => 'Tioga Road (CA 120 over Tioga Pass, from the Lee Vining gate into Yosemite) is closed for winter, so this route doesn\'t use it. It usually opens again in late May or June.'],
-        ['box' => [38.300, -119.680, 38.360, -119.600], 'on' => $in(1115, 531), 'r' => 15,
+        ['box' => [37.890, -119.300, 37.950, -119.220], 'on' => $in(1115, 615), 'r' => 6, 'rEnd' => 30,
+         'note' => 'Tioga Road (CA 120 across Yosemite over Tioga Pass, from Crane Flat to the Lee Vining gate) is closed for winter, so this route doesn\'t use it. It usually opens again in late May or June.'],
+        // Tioga Road inside the park: NPS closes it from Tuolumne Grove to the Tioga Pass Entrance in winter
+        ['box' => [37.790, -119.620, 37.860, -119.400], 'on' => $in(1115, 615), 'note' => null],
+        ['box' => [38.300, -119.680, 38.360, -119.600], 'on' => $in(1115, 531), 'r' => 4, 'rEnd' => 30,
          'note' => 'Sonora Pass (CA 108) is closed for winter, so this route doesn\'t use it.'],
-        ['box' => [38.520, -119.840, 38.570, -119.780], 'on' => $in(1115, 531), 'r' => 15,
+        ['box' => [38.520, -119.840, 38.570, -119.780], 'on' => $in(1115, 531), 'r' => 4, 'rEnd' => 30,
          'note' => 'Ebbetts Pass (CA 4) is closed for winter, so this route doesn\'t use it.'],
-        ['box' => [38.655, -119.660, 38.685, -119.600], 'on' => $in(1115, 531), 'r' => 15,
+        ['box' => [38.655, -119.660, 38.685, -119.600], 'on' => $in(1115, 531), 'r' => 4, 'rEnd' => 30,
          'note' => 'Monitor Pass (CA 89) is closed for winter, so this route doesn\'t use it.'],
         // Crater Lake: North Entrance Road
         ['box' => [43.020, -122.150, 43.060, -122.070], 'on' => $in(1101, 630),
@@ -875,6 +877,19 @@ function pt_winter_notes($coords, $pts = [], $hFt = 0, $orig = []) {
     foreach (pt_closures_for($coords, $hFt) as $cl) {
         if ($cl['note'] === null || isset($seen[$cl['note']])) continue;
         $cla = ($cl['box'][0] + $cl['box'][2]) / 2; $cln = ($cl['box'][1] + $cl['box'][3]) / 2;
+        if (isset($cl['rEnd']) && count($coords) >= 2) {
+            // A trip that starts or ends near the pass and would go over it on the direct line.
+            $o = $coords[0]; $d = $coords[count($coords) - 1];
+            $via = pt_hav_mi($o[0], $o[1], $cla, $cln) + pt_hav_mi($cla, $cln, $d[0], $d[1]);
+            $direct = $via <= pt_hav_mi($o[0], $o[1], $d[0], $d[1]) * 1.15 + 5;
+            foreach ($direct ? array_merge($coords, $orig) : [] as $c) {
+                if (pt_hav_mi($c[0], $c[1], $cla, $cln) < $cl['rEnd']) {
+                    $out[] = ['code' => 'winterRoad', 'title' => $cl['note']];
+                    $seen[$cl['note']] = 1;
+                    continue 2;
+                }
+            }
+        }
         $step = max(1, (int)floor(count($pts) / 400));
         for ($i = 0; $i < count($pts); $i += $step) {
             if (pt_hav_mi($pts[$i][0], $pts[$i][1], $cla, $cln) < ($cl['r'] ?? 25)) {
@@ -1051,7 +1066,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w17'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w18'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
