@@ -366,7 +366,31 @@ function pt_parse_ors($feature, $rig) {
 
 /** Visitor centers and entrances within about 45 mi of a point that has no road,
  *  best first: close to the spot and on the side you come from. */
+/* Main visitor centers of big parks whose middle has no big-rig road (the parks where December
+ * 2026 trips failed), so a trip there works even when the place-search services are down.
+ * Spots checked on OpenStreetMap, Jan 1, 2027. */
+const PT_PARK_DOORS = [
+    ['Grand Canyon Visitor Center (South Rim)', 36.0591, -112.1093],
+    ['Desert View Visitor Center (Grand Canyon)', 36.0418, -111.8271],
+    ['Sugarlands Visitor Center', 35.6857, -83.5366],
+    ['Oconaluftee Visitor Center', 35.5131, -83.3061],
+    ['Apgar Visitor Center', 48.5231, -113.9885],
+    ['Saint Mary Visitor Center', 48.7473, -113.4390],
+    ['Zion Canyon Visitor Center', 37.2001, -112.9869],
+    ['West Yellowstone Visitor Center', 44.6583, -111.0993],
+];
+
 function pt_park_doors($pt, $other) {
+    $out = [];
+    foreach (PT_PARK_DOORS as $pd) {
+        $d = pt_hav_mi($pt[0], $pt[1], $pd[1], $pd[2]);
+        if ($d <= 45) $out[] = ['name' => $pd[0], 'lat' => $pd[1], 'lng' => $pd[2], 'd' => $d,
+                                'k' => pt_hav_mi($other[0], $other[1], $pd[1], $pd[2])];
+    }
+    if ($out) {
+        usort($out, function ($a, $b) { return ($a['k'] + $a['d']) <=> ($b['k'] + $b['d']); });
+        return array_slice(pt_winter_doors($pt, $out), 0, 4);
+    }
     $cands = [];
     foreach (['visitor center', 'park entrance'] as $q) {
         foreach (pt_photon_candidates(pt_photon_near($q, $pt[0], $pt[1], 15)) as $c) $cands[] = $c;
