@@ -475,6 +475,101 @@ function pt_winter_move($pt) {
     return null;
 }
 
+/** Plain car route (no rig limits) through the same points. Used only to find
+ *  the last stretch into a place that big-rig roads on the map don't reach.
+ *  Returns ['pts' => [[lat,lng],...], 'steps' => [[name, fromIdx], ...]] or null. */
+function pt_ors_car($coords, $key) {
+    $body = [
+        'coordinates' => array_map(function ($p) { return [$p[1], $p[0]]; }, $coords),
+        'instructions' => true, 'language' => 'en',
+        'radiuses' => array_fill(0, count($coords), 5000),
+    ];
+    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 40,
+        CURLOPT_HTTPHEADER => ['Authorization: ' . $key, 'Content-Type: application/json',
+                               'Accept: application/json, application/geo+json'],
+        CURLOPT_POSTFIELDS => json_encode($body),
+    ]);
+    $resp = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($resp === false || $code < 200 || $code >= 300) return null;
+    $data = json_decode($resp, true);
+    $f = $data['features'][0] ?? null;
+    if (!$f || empty($f['geometry']['coordinates'])) return null;
+    $pts = array_map(function ($c) { return [(float)$c[1], (float)$c[0]]; }, $f['geometry']['coordinates']);
+    $steps = [];
+    foreach (($f['properties']['segments'] ?? []) as $seg) {
+        foreach (($seg['steps'] ?? []) as $st) {
+            $steps[] = [(string)($st['name'] ?? ''), (int)($st['way_points'][0] ?? 0)];
+        }
+    }
+    return ['pts' => $pts, 'steps' => $steps];
+}
+
+/**
+ * When a route stops well short of where you're going (the last roads aren't open
+ * to big trucks on the map), openrouteservice ends it on whatever big-rig road is
+ * closest in a straight line, which can be a steep side street. Jan 1 2027: the
+ * route to Sugarlands Visitor Center in the Smokies ended up Ski Mountain Road and
+ * Zurich Drive in Gatlinburg. Instead, end the route where it leaves the normal way
+ * in (found with a plain car route) and say how far is left and on which roads.
+ * Returns [feature, notice] ($feature unchanged when nothing better is found).
+ */
+function pt_short_end($feature, $coords, $rig, $key, $destName) {
+    $geo = $feature['geometry']['coordinates'] ?? [];
+    $n = count($geo);
+    if ($n < 2) return [$feature, null];
+    $d = $coords[count($coords) - 1];
+    $e = [(float)$geo[$n - 1][1], (float)$geo[$n - 1][0]];
+    $gap = pt_hav_mi($e[0], $e[1], $d[0], $d[1]);
+    if ($gap < 0.6) return [$feature, null];
+    $generic = ['code' => 'shortEnd', 'title' => 'Big-rig roads on the map stop about ' . max(1, (int)round($gap))
+        . ' mi from ' . $destName . ', so this route ends there. Check the last stretch and the posted signs before you drive it.'];
+    $car = pt_ors_car($coords, $key);
+    if ($car === null) return [$feature, $generic];
+    // big-rig route points near the destination (the last 40 mi of it)
+    $near = [];
+    for ($i = $n - 1; $i >= 0; $i--) {
+        $p = [(float)$geo[$i][1], (float)$geo[$i][0]];
+        if (pt_hav_mi($p[0], $p[1], $d[0], $d[1]) > 40) break;
+        $near[] = $p;
+    }
+    $cp = $car['pts'];
+    $m = count($cp);
+    $j = -1;
+    for ($k = $m - 1; $k >= 0; $k--) {
+        if (pt_hav_mi($cp[$k][0], $cp[$k][1], $d[0], $d[1]) > 25) break;
+        foreach ($near as $p) {
+            if (pt_hav_mi($cp[$k][0], $cp[$k][1], $p[0], $p[1]) < 0.03) { $j = $k; break 2; }
+        }
+    }
+    if ($j < 0) return [$feature, $generic];
+    $left = 0.0;
+    for ($k = $j + 1; $k < $m; $k++) $left += pt_hav_mi($cp[$k - 1][0], $cp[$k - 1][1], $cp[$k][0], $cp[$k][1]);
+    if ($left < 0.3 || $left > 20) return [$feature, $generic];
+    $names = [];
+    foreach ($car['steps'] as $i => $st) {
+        $nextFrom = $car['steps'][$i + 1][1] ?? $m;
+        if ($nextFrom <= $j || $st[0] === '' || $st[0] === '-') continue;
+        foreach (explode(',', $st[0]) as $nm) { $nm = trim($nm); if ($nm !== '' && !in_array($nm, $names, true) && count($names) < 3) $names[] = $nm; }
+    }
+    $s = $cp[$j];
+    $try = $coords; $try[count($try) - 1] = $s;
+    if (pt_hav_mi($s[0], $s[1], $e[0], $e[1]) > 0.1) {
+        [$f2, $e2] = pt_ors_request($try, $rig, $key);
+        if ($e2 !== null) return [$feature, $generic];
+        $feature = $f2;
+    }
+    $mi = $left < 1 ? 'less than a mile' : 'about ' . (int)round($left) . ' mi';
+    $on = '';
+    if ($names) $on = count($names) === 1 ? $names[0] : implode(', ', array_slice($names, 0, -1)) . ' and ' . $names[count($names) - 1];
+    return [$feature, ['code' => 'shortEnd', 'title' => 'Big-rig roads on the map stop short of ' . $destName
+        . ', so this route ends ' . $mi . ' before it. The last stretch' . ($on !== '' ? ', on ' . $on . ',' : '')
+        . ' isn\'t marked open to big trucks on the map, so I couldn\'t check it for your rig. Follow the posted signs there.']];
+}
+
 function pt_do_route($g) {
     $o = pt_parse_latlng($g['o'] ?? null);
     $d = pt_parse_latlng($g['d'] ?? null);
@@ -503,7 +598,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w4'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w5'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -551,14 +646,17 @@ function pt_do_route($g) {
         return $e;
     }
 
-    $parsed = pt_parse_ors($feature, $rig);
     $last = count($coords) - 1;
+    [$feature, $shortNote] = pt_short_end($feature, $coords, $rig, $key,
+        isset($moved[$last]) ? $moved[$last]['name'] : 'where you\'re going');
+    $parsed = pt_parse_ors($feature, $rig);
     foreach ($moved as $idx => $alt) {
         $what = $idx === 0 ? 'where you start' : ($idx === $last ? 'where you\'re going' : 'your stop');
         $parsed['notices'][] = ['code' => 'movedPoint', 'title' => (!empty($alt['winter']) ? 'The park roads to ' . $what . ' are closed for winter' : 'Big-rig roads don\'t reach the exact spot for ' . $what)
             . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it.'
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
     }
+    if ($shortNote !== null) $parsed['notices'][] = $shortNote;
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
     @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));

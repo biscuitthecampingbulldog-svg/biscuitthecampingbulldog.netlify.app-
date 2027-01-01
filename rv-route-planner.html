@@ -668,7 +668,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
   };
   function noticesHtml(list) {
     var msgs = {};
-    (list || []).forEach(function (n) { var m = n.code === 'movedPoint' ? n.title : NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
+    (list || []).forEach(function (n) { var m = (n.code === 'movedPoint' || n.code === 'shortEnd') ? n.title : NOTICE[n.code]; if (m === '') return; msgs[m || 'Part of this route has a warning: ' + (n.title || n.code) + '. Check the roads before you go.'] = 1; });
     var keys = Object.keys(msgs);
     return keys.map(function (m) { return '<div class="warnbox">' + esc(m) + '</div>'; }).join('');
   }
