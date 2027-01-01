@@ -277,7 +277,12 @@ function pt_dirt_stop_short($coords, $rig, $key, $firstRuns) {
             }
             return false;
         };
-        foreach ([4, 10, 18, 28] as $back) {
+        $carNames = [];
+        foreach ($car['steps'] as $st) { if ($st[0] !== '' && $st[0] !== '-' && !in_array($st[0], $carNames, true)) $carNames[] = $st[0]; }
+        $GLOBALS['pt_dirt_dbg'][] = ['car_mi' => (int)round($tot), 'car_roads' => array_slice($carNames, -8)];
+        // Jan 1 2027: from Lee Vining in winter the normal car way in is CA 140 and El Portal Road,
+        // which the map doesn't open to big trucks for the last ~30 mi, so look farther back too.
+        foreach ([4, 10, 18, 28, 40, 55, 75] as $back) {
             if ($tot - $back < 5) break;
             $k = $m - 1;
             while ($k > 0 && $tot - $fromStart[$k] < $back) $k--;
@@ -1037,7 +1042,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w15'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w16'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
