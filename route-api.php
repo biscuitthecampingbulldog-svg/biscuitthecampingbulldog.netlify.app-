@@ -667,7 +667,7 @@ function pt_do_along($t, $rid) {
     }
     $routeFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (!is_file($routeFile)) return pt_err('no_answer');
-    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along4-' . $t . '.json';
+    $alongFile = pt_route_cache_dir() . '/' . $rid . '-along5-' . $t . '.json';
     if (is_file($alongFile) && (time() - filemtime($alongFile)) < PT_ROUTE_TTL) {
         $cached = json_decode(file_get_contents($alongFile), true);
         if (isset($cached['items'])) return ['ok' => true, 'items' => $cached['items']];
@@ -691,6 +691,9 @@ function pt_do_along($t, $rid) {
     $found = [];  // dedupe key => ['item'=>, 'idx'=>]
     $consider = function ($c) use ($t, $pts, &$found) {
         if ($c['name'] === '' || !pt_along_accept($t, $c)) return;
+        // a place with no name of its own (Jan 1 2027: an unnamed gas station showed as
+        // pet break "Outer Road, Odessa, MO") isn't a stop we can point anyone to
+        if (!empty($c['noname'])) return;
         if ($t === 'dogpark' && preg_match(PT_DOGPARK_PRIVATE_RE, $c['name'])) return;
         $key = pt_norm($c['name']) . '|' . round($c['lat'], 3) . '|' . round($c['lng'], 3);
         if (isset($found[$key])) return;

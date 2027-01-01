@@ -455,7 +455,8 @@ function pt_nominatim_candidates($rows) {
     foreach ($rows as $r) {
         $addr = $r['address'] ?? [];
         $name = trim($r['name'] ?? '');
-        if ($name === '') {
+        $noName = $name === '';
+        if ($noName) {
             $name = trim(explode(',', $r['display_name'] ?? '')[0]);
         }
         $state = $addr['state'] ?? ($addr['territory'] ?? '');
@@ -480,6 +481,8 @@ function pt_nominatim_candidates($rows) {
             'lat' => (float)$r['lat'], 'lng' => (float)$r['lon'],
             'importance' => $r['importance'] ?? null, 'source' => 'nominatim',
             'country' => pt_country_code($ncc, ''),
+            // true when the place has no name of its own and the road name stands in for it
+            'noname' => $noName,
         ];
     }
     return $out;
