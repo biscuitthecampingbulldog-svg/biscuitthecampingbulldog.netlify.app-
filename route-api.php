@@ -209,6 +209,7 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
 function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     $GLOBALS['pt_dirt_boxes'] = [];
     $GLOBALS['pt_dirt_note'] = null;
+    $GLOBALS['pt_dirt_end'] = null;
     $GLOBALS['pt_dirt_dbg'] = [];
     [$f, $err] = pt_ors_plan($coords, $rig, $key, $radius, $capKm2);
     if ($err !== null) return [$f, $err];
@@ -297,6 +298,15 @@ function pt_dirt_stop_short($coords, $rig, $key, $firstRuns) {
         $GLOBALS['pt_dirt_note'] = 'The only big-rig way the map shows for the last part goes over about ' . max(1, (int)round($mi))
             . ' mi of dirt or gravel road' . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '')
             . ', so this route leaves that road out and stays on paved roads.';
+        // how far the normal way in goes on past the new end, and on which roads
+        $names2 = [];
+        foreach ($car['steps'] as $i => $st) {
+            $nextFrom = $car['steps'][$i + 1][1] ?? $m;
+            if ($nextFrom <= $k || $st[0] === '' || $st[0] === '-') continue;
+            foreach (explode(',', $st[0]) as $nm) { $nm = trim($nm); if ($nm !== '' && !in_array($nm, $names2, true) && count($names2) < 3) $names2[] = $nm; }
+        }
+        $GLOBALS['pt_dirt_end'] = ['mi' => max(1, (int)round($tot - $fromStart[$k])), 'dirtMi' => max(1, (int)round($mi)),
+            'dirt' => array_slice($names, 0, 2), 'roads' => $names2];
     }
     return $out;
 }
@@ -984,9 +994,10 @@ function pt_short_end($feature, $coords, $rig, $key, $destName) {
     $s = $cp[$j];
     $try = $coords; $try[count($try) - 1] = $s;
     if (pt_hav_mi($s[0], $s[1], $e[0], $e[1]) > 0.1) {
-        $keepNote = $GLOBALS['pt_dirt_note'] ?? null;
+        $keepNote = $GLOBALS['pt_dirt_note'] ?? null; $keepEnd = $GLOBALS['pt_dirt_end'] ?? null;
         [$f2, $e2] = pt_ors_request($try, $rig, $key);
         if (empty($GLOBALS['pt_dirt_note'])) $GLOBALS['pt_dirt_note'] = $keepNote;
+        if (empty($GLOBALS['pt_dirt_end'])) $GLOBALS['pt_dirt_end'] = $keepEnd;
         if ($e2 !== null) return [$feature, $generic];
         $feature = $f2;
     }
@@ -1026,7 +1037,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w14'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w15'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -1091,6 +1102,19 @@ function pt_do_route($g) {
         $parsed['notices'][] = ['code' => 'movedPoint', 'title' => (!empty($alt['winter']) ? 'The park roads to ' . $what . ' are closed for winter' : 'Big-rig roads don\'t reach the exact spot for ' . $what)
             . ', so this route goes to ' . $alt['name'] . ', about ' . max(1, (int)round($alt['d'])) . ' mi from it in a straight line.'
             . (isset($alt['why']) ? ' ' . $alt['why'] : '')];
+    }
+    // Route stopped short because the only big-rig way in was a dirt road: one note that
+    // says so, with road miles left and the road names (Jan 1 2027, Yosemite Valley).
+    if (!empty($GLOBALS['pt_dirt_end'])) {
+        $de = $GLOBALS['pt_dirt_end'];
+        $dn = isset($moved[$last]) ? $moved[$last]['name'] : 'where you\'re going';
+        $on = '';
+        if ($de['roads']) $on = count($de['roads']) === 1 ? $de['roads'][0] : implode(', ', array_slice($de['roads'], 0, -1)) . ' and ' . $de['roads'][count($de['roads']) - 1];
+        $shortNote = ['code' => 'shortEnd', 'title' => 'The only big-rig way in that the map shows goes over about ' . $de['dirtMi']
+            . ' mi of dirt or gravel road' . ($de['dirt'] ? ' (' . implode(', ', $de['dirt']) . ')' : '')
+            . ', so this route leaves that road out and stops short of ' . $dn . ', on paved road about ' . $de['mi'] . ' mi by road before it. The last stretch'
+            . ($on !== '' ? ', on ' . $on . ',' : '') . ' isn\'t marked open to big trucks on the map, so I couldn\'t check it for your rig. Follow the posted signs there.'];
+        $GLOBALS['pt_dirt_note'] = null;
     }
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
     foreach (pt_winter_notes($coords, $parsed['pts'], $rig['h_m'] / 0.3048, $origCoords) as $wn) $parsed['notices'][] = $wn;
