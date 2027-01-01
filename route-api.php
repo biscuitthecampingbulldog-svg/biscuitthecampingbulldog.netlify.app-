@@ -214,7 +214,7 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     if ($err !== null) return [$f, $err];
     $firstRuns = pt_dirt_runs($f);
     if (!$firstRuns) return [$f, null];
-    $best = $f; $runs = $firstRuns;
+    $best = $f; $runs = $firstRuns; $lastErr = null;
     for ($round = 0; $round < 3 && $runs; $round++) {
         // A square every mile along each dirt stretch, so the route can't slip past one square
         // on the same road (Jan 1: one square in the middle of Old Yosemite Coulterville Road wasn't enough).
@@ -228,7 +228,7 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         $GLOBALS['pt_dirt_dbg'][] = ['round' => $round, 'boxes' => count($GLOBALS['pt_dirt_boxes']), 'err' => $e2,
             'diag' => $GLOBALS['pt_ors_diag'] ?? '', 'msg' => substr((string)($GLOBALS['pt_ors_msg'] ?? ''), 0, 200),
             'd0' => $d0, 'd' => $g['properties']['summary']['distance'] ?? null, 'runs' => $g ? count(pt_dirt_runs($g)) : null];
-        if ($e2 !== null || !$g || ($g['properties']['summary']['distance'] ?? 0) > $d0 * 1.5 + 30000) { $best = null; break; }
+        if ($e2 !== null || !$g || ($g['properties']['summary']['distance'] ?? 0) > $d0 * 1.5 + 30000) { $best = null; $lastErr = $e2; break; }
         $best = $g;
         $runs = pt_dirt_runs($g);
     }
@@ -240,6 +240,14 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
             . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '') . ', so this route stays on paved roads instead.';
         return [$best, null];
     }
+    // No big-rig way at all without the dirt road: the paved roads in are closed to big trucks on the map
+    // (Jan 1 2027: every paved road into Yosemite Valley, so the only big-rig way the map had was Old Yosemite
+    // Coulterville Road). Stop short on paved roads instead, at the last point of the normal car way in that a
+    // big rig can reach; the short-end notice then says how far is left and on which roads.
+    if ($lastErr === 'no_route' && empty($GLOBALS['pt_dirt_probe'])) {
+        $short = pt_dirt_stop_short($coords, $rig, $key, $firstRuns);
+        if ($short !== null) return [$short, null];
+    }
     // No paved way that isn't much longer: keep the first route and say where it leaves the pavement.
     $GLOBALS['pt_dirt_boxes'] = [];
     $names = []; $mi = 0;
@@ -248,6 +256,49 @@ function pt_ors_request($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '')
         . ', as the map shows it. Check that road\'s conditions before you take a big rig on it.';
     return [$f, null];
+}
+
+/** Route to the last point of the plain car way in that a big rig can reach without the dirt stretches
+ *  (dirt squares stay in place). Returns the feature, or null. */
+function pt_dirt_stop_short($coords, $rig, $key, $firstRuns) {
+    $GLOBALS['pt_dirt_probe'] = 1;
+    $out = null;
+    $car = pt_ors_car($coords, $key);
+    if ($car !== null && count($car['pts']) > 1) {
+        $cp = $car['pts']; $m = count($cp);
+        $fromStart = [0.0];
+        for ($k = 1; $k < $m; $k++) $fromStart[$k] = $fromStart[$k - 1] + pt_hav_mi($cp[$k - 1][0], $cp[$k - 1][1], $cp[$k][0], $cp[$k][1]);
+        $tot = $fromStart[$m - 1];
+        $inDirt = function ($p) {
+            foreach (($GLOBALS['pt_dirt_boxes'] ?? []) as $b) {
+                [$bs, $bw, $bn, $be] = $b['box'];
+                if ($p[0] > $bs - 0.01 && $p[0] < $bn + 0.01 && $p[1] > $bw - 0.015 && $p[1] < $be + 0.015) return true;
+            }
+            return false;
+        };
+        foreach ([4, 10, 18, 28] as $back) {
+            if ($tot - $back < 5) break;
+            $k = $m - 1;
+            while ($k > 0 && $tot - $fromStart[$k] < $back) $k--;
+            if ($inDirt($cp[$k])) continue;
+            $try = $coords; $try[count($try) - 1] = $cp[$k];
+            [$g, $e] = pt_ors_plan($try, $rig, $key, 1500);
+            $GLOBALS['pt_dirt_dbg'][] = ['probe' => $back, 'err' => $e, 'diag' => $GLOBALS['pt_ors_diag'] ?? '',
+                'd' => $g['properties']['summary']['distance'] ?? null, 'runs' => $g ? count(pt_dirt_runs($g)) : null];
+            if ($e === null && $g && !pt_dirt_runs($g)
+                && ($g['properties']['summary']['distance'] ?? 0) <= $fromStart[$k] * 1609.344 * 1.5 + 30000) { $out = $g; break; }
+            if ($e !== null && $e !== 'no_route') break;
+        }
+    }
+    unset($GLOBALS['pt_dirt_probe']);
+    if ($out !== null) {
+        $names = []; $mi = 0;
+        foreach ($firstRuns as $r) { $mi += $r['mi']; if ($r['name'] !== '' && !in_array($r['name'], $names)) $names[] = $r['name']; }
+        $GLOBALS['pt_dirt_note'] = 'The only big-rig way the map shows for the last part goes over about ' . max(1, (int)round($mi))
+            . ' mi of dirt or gravel road' . ($names ? ' (' . implode(', ', array_slice($names, 0, 2)) . ')' : '')
+            . ', so this route leaves that road out and stays on paved roads.';
+    }
+    return $out;
 }
 
 /** Stretches of 1 mi or more that the map marks unpaved, more than 2 mi from either end of the trip. */
@@ -933,7 +984,9 @@ function pt_short_end($feature, $coords, $rig, $key, $destName) {
     $s = $cp[$j];
     $try = $coords; $try[count($try) - 1] = $s;
     if (pt_hav_mi($s[0], $s[1], $e[0], $e[1]) > 0.1) {
+        $keepNote = $GLOBALS['pt_dirt_note'] ?? null;
         [$f2, $e2] = pt_ors_request($try, $rig, $key);
+        if (empty($GLOBALS['pt_dirt_note'])) $GLOBALS['pt_dirt_note'] = $keepNote;
         if ($e2 !== null) return [$feature, $generic];
         $feature = $f2;
     }
@@ -973,7 +1026,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w13'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w14'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
