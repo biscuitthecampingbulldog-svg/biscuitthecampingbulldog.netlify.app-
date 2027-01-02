@@ -3688,6 +3688,25 @@ a:hover{color:#A8352A}
       </div>
     </sc-if>
 
+    <sc-if value="{{ showKeep }}" hint-placeholder-val="{{ false }}">
+      <div data-biscuit="keep-reading" style="padding:{{ secPad }};padding-top:10px">
+        <div style="font:600 11.5px/1 Barlow,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8A4A20">More from Biscuit</div>
+        <h2 style="font:400 28px/1.1 'Alfa Slab One',serif;color:#1A1712;margin:10px 0 0">Keep reading</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px">
+          <sc-for list="{{ keepCards }}" as="k" hint-placeholder-count="3">
+            <a href="{{ k.href }}" style="display:block;border:1px solid rgba(26,23,18,.2);background:#F5ECDC;text-decoration:none;color:#1A1712" style-hover="border-color:#8A4A20">
+              {{ k.photo }}
+              <div style="padding:14px 16px 16px">
+                <div style="font:600 11px/1 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A4A20">{{ k.kind }}</div>
+                <div style="font:600 18px/1.25 Barlow,sans-serif;color:#1A1712;margin-top:8px">{{ k.title }}</div>
+                <div style="font:600 15px/1 Barlow,sans-serif;color:#3C5A46;margin-top:12px">Read it &rsaquo;</div>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ showPageShare }}" hint-placeholder-val="{{ true }}">
       <div style="padding:{{ secPad }};padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;border-top:1px solid rgba(26,23,18,.12)"><span style="font:400 16px/1.45 Barlow,sans-serif;color:#4A4234">Know an RVer with a pet who&rsquo;d like this?</span><button type="button" onClick="{{ sharePage }}" aria-label="Share this page" style="margin:0;width:{{ stripBtnW }};box-sizing:border-box;justify-content:center;background:transparent;border:1px solid rgba(26,23,18,.28);color:#1A1712;font:600 14.5px/1 Barlow,sans-serif;padding:{{ stripSharePad }};cursor:pointer;display:inline-flex;align-items:center;gap:9px" style-hover="background:#EFE3CE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg><span>{{ shareLabel }}</span></button></div>
     </sc-if>
@@ -4734,6 +4753,69 @@ if (isZip || isPostal) {
     const caChips = this.PLACES.map(chipFor).filter((c, i) => this.PLACES[i].country === 'CA' && (this.DATA[this.PLACES[i].key] || []).length > 0);
     const hasCaChips = caChips.length > 0;
 
+    const KEEP_INFO = {
+      fdStory: ['Story', 'Why I switched to The Farmer\u2019s Dog', 'story-farmers-dog-biscuits-pack-2026.jpg', 'A pack of The Farmer\u2019s Dog food with Biscuit\u2019s name on it'],
+      buttonsStory: ['Story', 'Too many buttons: mama and daddy vs. the new camper', 'story-fireplace-nap-2026.jpg', 'Biscuit napping by the fireplace in the new camper'],
+      oldCamperStory: ['Story', 'Goodbye, old camper', 'story-cades-cove-bear-2026.jpg', 'A black bear on the Cades Cove loop road, seen from Biscuit\u2019s truck'],
+      sdmStory: ['Story', 'My nose knows: what this service dog does', 'adv-service-dog-biscuit.jpg', 'Biscuit, a diabetic alert service dog'],
+      firstTripStory: ['Story', 'My first major camping trip', 'story-first-trip-lake-2025.jpg', 'Biscuit at Douglas Lake on her first big trip'],
+      heat: ['Guide', 'How hot is too hot for your pet?', 'biscuit-about.jpg', 'Biscuit, an English Bulldog'],
+      cold: ['Guide', 'How cold is too cold for your pet?', 'start-here-biscuit-nap-2026.jpg', 'Biscuit napping'],
+      weather: ['Guide', 'Weather safety for pets, season by season', 'adv-sunrise.jpg', 'Sunrise over a misty Cades Cove field'],
+      petAlone: ['Guide', 'Leaving your pet in the RV', 'story-solitude-and-reflection-2026.jpg', 'Our new camper parked next to our old one'],
+      winterGear: ['Guide', 'Winter RV gear for dogs', 'picks/camco-heated-hose-2026.jpg', 'Our heated drinking water hose at our campsite'],
+      winterKit: ['Guide', 'Biscuit\u2019s Winter Kit', 'picks/pick-veritas-mini-mount.jpg', 'Our Starlink Mini on its Veritas mount on our truck'],
+      papers: ['Guide', 'Keep your pet\u2019s papers where I keep mine', 'biscuit-about-2.jpg', 'Biscuit, an English Bulldog'],
+      border: ['Guide', 'Crossing the border with your dog or cat', 'adv-roadtrip.jpg', 'Biscuit looking out the window on a mountain drive'],
+      petRules: ['Guide', 'Campground pet rules: will they take my dog?', 'review-fxw-fence-upright.jpg', 'Biscuit\u2019s campsite fence'],
+      towns: ['Guide', 'How far is the nearest 24-hour vet?', 'story-solitude-fall-site-2026.jpg', 'Biscuit\u2019s camper at a fall campsite'],
+      parks: ['Guide', 'Can my dog go there? National parks with dogs', 'adv-wildlife.jpg', 'A black bear in the woods near our campsite'],
+      checklist: ['Guide', 'Pet camping and RV packing checklist', 'story-first-trip-crate-2025.jpg', 'Biscuit as a puppy asleep in her crate in the truck'],
+      fxwReview: ['Review', 'FXW Dog Fence review', 'fxw-step-adapter-solitude-2026.jpg', 'The FXW fence step adapter at Biscuit\u2019s camper'],
+      nectoReview: ['Review', 'Necto temperature monitor review', 'picks/pick-necto.jpg', 'The Necto temperature monitor in Biscuit\u2019s camper'],
+      victronReview: ['Review', 'Victron battery monitor review', 'reviews/victron-battery-bay-new-camper.jpg', 'The battery bay in Biscuit\u2019s camper'],
+      waterstopReview: ['Review', 'Blu WATERSTOP review', 'reviews/waterstop-leak-puck.jpg', 'The WATERSTOP and a leak puck in Biscuit\u2019s camper'],
+      goveeSwap: ['Review', 'Why we swapped our Govee leak alarm', 'reviews/waterstop-water-bay.jpg', 'The water bay in Biscuit\u2019s camper'],
+      primervReview: ['Review', 'Prime RV tank treatment review', 'reviews/prime-rv-gray-tank-bottle.jpg', 'Prime RV tank treatment at Biscuit\u2019s camper'],
+      gravityReview: ['Review', 'Prime RV Gravity sewer hose review', 'reviews/prime-rv-gravity-hose-kit.jpg', 'The Prime RV Gravity sewer hose kit'],
+    };
+    const KEEP_MAP = {
+      fdStory: ['buttonsStory', 'firstTripStory', 'nectoReview'],
+      buttonsStory: ['oldCamperStory', 'fdStory', 'victronReview'],
+      oldCamperStory: ['buttonsStory', 'firstTripStory', 'parks'],
+      sdmStory: ['fdStory', 'firstTripStory', 'petRules'],
+      firstTripStory: ['oldCamperStory', 'sdmStory', 'parks'],
+      paradeStory: ['fdStory', 'buttonsStory', 'sdmStory'],
+      heat: ['weather', 'towns', 'sdmStory'],
+      cold: ['winterKit', 'weather', 'nectoReview'],
+      weather: ['towns', 'parks', 'sdmStory'],
+      petAlone: ['weather', 'fxwReview', 'sdmStory'],
+      winterGear: ['winterKit', 'weather', 'buttonsStory'],
+      winterKit: ['weather', 'buttonsStory', 'gravityReview'],
+      papers: ['towns', 'petRules', 'parks'],
+      border: ['parks', 'towns', 'checklist'],
+      petRules: ['towns', 'papers', 'firstTripStory'],
+      towns: ['petRules', 'papers', 'checklist'],
+      parks: ['oldCamperStory', 'fxwReview', 'checklist'],
+      cats: ['checklist', 'weather', 'petRules'],
+      checklist: ['papers', 'firstTripStory', 'fxwReview'],
+      firstAid: ['towns', 'checklist', 'papers'],
+      spring: ['parks', 'petRules', 'checklist'],
+      fall: ['weather', 'parks', 'winterGear'],
+      fxwReview: ['parks', 'nectoReview', 'firstTripStory'],
+      nectoReview: ['heat', 'cold', 'fxwReview'],
+      rvlockReview: ['buttonsStory', 'victronReview', 'waterstopReview'],
+      victronReview: ['buttonsStory', 'waterstopReview', 'gravityReview'],
+      bluReview: ['primervReview', 'gravityReview', 'victronReview'],
+      waterstopReview: ['gravityReview', 'primervReview', 'buttonsStory'],
+      goveeSwap: ['primervReview', 'nectoReview', 'victronReview'],
+      primervReview: ['gravityReview', 'victronReview', 'goveeSwap'],
+      gravityReview: ['primervReview', 'victronReview', 'waterstopReview']
+    };
+    const KEEP_READING = (p) => (KEEP_MAP[p] || []).filter((k) => k !== p && KEEP_INFO[k] && PAGE_PATHS[k]).map((k) => {
+      const i = KEEP_INFO[k];
+      return { key: k, kind: i[0], title: i[1], href: PAGE_PATHS[k], photo: React.createElement('img', { src: '/images/' + i[2], alt: i[3], loading: 'lazy', style: { width: '100%', height: 170, objectFit: 'cover', display: 'block' } }) };
+    });
     const ADVENTURES = [
         { img: 'images/adv-service-dog-biscuit.jpg', alt: 'Biscuit standing on a big rock in her red service dog harness, looking at the camera', title: 'My Nose Knows: What This Service Dog Actually Does', body: 'People see the vest and think I\u2019m playing dress-up. I am not. \uD83D\uDC3E', story: true },
         { img: 'images/adv-campsite.jpg', alt: 'Biscuit relaxing on her camp cot at the campsite', title: 'Campsite Life', body: 'Full-time RV living in some of the most beautiful mountains in America. Campfire optional, wrinkles mandatory.', href: '/fxw-dog-fence-review', linkLabel: 'See my campsite fence \u203a' },
@@ -5183,6 +5265,7 @@ goFxwReviewTop: () => { this.go('fxwReview')(); try { window.scrollTo(0, 0); } c
         { label: 'Pinterest \u00b7 @biscuitthecampingbulldog', href: 'https://www.pinterest.com/biscuitthecampingbulldog/' }
       ],
       adventures: ADVENTURES,
+      keepCards: KEEP_READING(p), showKeep: KEEP_READING(p).length > 0,
       storyOpen: !!this.state.storyOpen, storyParas: STORY_PARAS, story2Paras: STORY2_PARAS, story3A: STORY3A, story3B: STORY3B, story3C: STORY3C, closeStory: () => this.setState({ storyOpen: false }),
 
       steps: [
