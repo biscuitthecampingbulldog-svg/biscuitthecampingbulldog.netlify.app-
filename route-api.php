@@ -752,6 +752,9 @@ const PT_PARK_DOORS = [
     ['Saint Mary Visitor Center', 48.7473, -113.4390],
     ['Zion Canyon Visitor Center', 37.2001, -112.9869],
     ['West Yellowstone Visitor Center', 44.6583, -111.0993],
+    // Jan 2 2027: the map names the Valley's old visitor center building "Yosemite Exploration Center", so the
+    // search for a visitor center found nothing and "Yosemite National Park" trips failed. NPS: Welcome Center in Yosemite Village, open all year.
+    ['Yosemite Village in Yosemite Valley', 37.7487, -119.5872],
 ];
 
 function pt_park_doors($pt, $other) {
@@ -1121,7 +1124,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w21'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w22'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
