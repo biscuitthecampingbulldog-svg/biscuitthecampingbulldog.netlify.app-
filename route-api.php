@@ -802,7 +802,7 @@ function pt_road_closures($hFt = 0) {
         ['box' => [37.890, -119.300, 37.950, -119.220], 'on' => $in(1115, 615), 'r' => 6, 'rEnd' => 30,
          'note' => 'Tioga Road (CA 120 across Yosemite over Tioga Pass, from Crane Flat to the Lee Vining gate) is closed for winter, so this route doesn\'t use it. It usually opens again in late May or June.'],
         // Tioga Road inside the park: NPS closes it from Tuolumne Grove to the Tioga Pass Entrance in winter
-        ['box' => [37.790, -119.620, 37.860, -119.400], 'on' => $in(1115, 615), 'note' => null],
+        ['box' => [37.790, -119.560, 37.840, -119.500], 'on' => $in(1115, 615), 'note' => null],
         ['box' => [38.300, -119.680, 38.360, -119.600], 'on' => $in(1115, 531), 'r' => 4, 'rEnd' => 30,
          'note' => 'Sonora Pass (CA 108) is closed for winter, so this route doesn\'t use it.'],
         ['box' => [38.520, -119.840, 38.570, -119.780], 'on' => $in(1115, 531), 'r' => 4, 'rEnd' => 30,
@@ -1066,7 +1066,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w18'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w19'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
