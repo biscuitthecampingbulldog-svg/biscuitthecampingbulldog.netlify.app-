@@ -120,6 +120,37 @@ function pt_do_find($q) {
 
 /* ------------------------------------------------------------- routing */
 
+/**
+ * One call to the map service. Jan 2 2027: when the map service said "busy" (too many calls in a
+ * minute, as when two trips are planned at once), Sacramento to Yosemite Valley fell back to the
+ * dirt-road route instead of stopping short on paved road. So wait and ask again, up to two more
+ * times; if it is still busy, mark the trip so its answer isn't kept for the next visitor.
+ */
+function pt_ors_post($profile, $key, $body, $timeout) {
+    $resp = false; $code = 0;
+    foreach ([0, 3, 6] as $wait) {
+        if ($wait) sleep($wait);
+        $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/' . $profile . '/geojson');
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_TIMEOUT => $timeout,
+            CURLOPT_HTTPHEADER => [
+                'Authorization: ' . $key,
+                'Content-Type: application/json',
+                'Accept: application/json, application/geo+json',  // the geojson address refuses plain json (406, error 2007)
+            ],
+            CURLOPT_POSTFIELDS => json_encode($body),
+        ]);
+        $resp = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        if ($code !== 429) return [$resp, $code];
+    }
+    $GLOBALS['pt_ors_busy'] = true;
+    return [$resp, $code];
+}
+
 function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     // $coords: list of [lat, lng]; ORS wants [lng, lat].
     $orsCoords = array_map(function ($p) { return [$p[1], $p[0]]; }, $coords);
@@ -153,21 +184,7 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         'radiuses' => array_fill(0, count($orsCoords), $radius),
         'options' => $options,
     ];
-    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST => true,
-        CURLOPT_TIMEOUT => 60,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: ' . $key,
-            'Content-Type: application/json',
-            'Accept: application/json, application/geo+json',  // the geojson address refuses plain json (406, error 2007)
-        ],
-        CURLOPT_POSTFIELDS => json_encode($body),
-    ]);
-    $resp = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    [$resp, $code] = pt_ors_post('driving-hgv', $key, $body, 60);
     if ($resp === false) { $GLOBALS['pt_ors_diag'] = 'no reply'; return [null, 'no_answer']; }
     $data = json_decode($resp, true);
     $GLOBALS['pt_ors_diag'] = 'http ' . $code . (isset($data['error']['code']) ? ', error ' . (int)$data['error']['code'] : '');
@@ -996,16 +1013,7 @@ function pt_ors_car($coords, $key) {
     for ($i = 1; $i < count($coords); $i++) $km += pt_hav_mi($coords[$i - 1][0], $coords[$i - 1][1], $coords[$i][0], $coords[$i][1]) * 1.609344;
     $wa = $km < 140 ? pt_winter_avoid($coords) : null;  // the map service takes closed-road areas only on shorter trips
     if ($wa !== null) $body['options'] = ['avoid_polygons' => $wa];
-    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 40,
-        CURLOPT_HTTPHEADER => ['Authorization: ' . $key, 'Content-Type: application/json',
-                               'Accept: application/json, application/geo+json'],
-        CURLOPT_POSTFIELDS => json_encode($body),
-    ]);
-    $resp = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    [$resp, $code] = pt_ors_post('driving-car', $key, $body, 40);
     if ($resp === false || $code < 200 || $code >= 300) return null;
     $data = json_decode($resp, true);
     $f = $data['features'][0] ?? null;
@@ -1113,7 +1121,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w20'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w21'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -1206,7 +1214,7 @@ function pt_do_route($g) {
     }
     if ($inYose) $parsed['notices'][] = ['code' => 'winterRoad', 'title' => 'Yosemite\'s park roads have their own size limits: Big Oak Flat Road (Highway 120 from the west) 45 ft for a single vehicle; El Portal Road (Highway 140) 45 ft for a single vehicle or 60 ft combined, and 13 ft tall; Wawona Road (Highway 41) 45 ft for a single vehicle. Check the Park Service\'s vehicle restrictions page before you go.'];
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
-    @file_put_contents($cacheFile, json_encode(
+    if (empty($GLOBALS['pt_ors_busy'])) @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
     if (!empty($_GET['dbg']) && !empty($GLOBALS['pt_dirt_dbg'])) $response['dirtdbg'] = $GLOBALS['pt_dirt_dbg'];
     return $response;
