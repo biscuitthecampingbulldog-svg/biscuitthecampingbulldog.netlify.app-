@@ -120,6 +120,37 @@ function pt_do_find($q) {
 
 /* ------------------------------------------------------------- routing */
 
+/**
+ * One call to the map service. Jan 2 2027: when the map service said "busy" (too many calls in a
+ * minute, as when two trips are planned at once), Sacramento to Yosemite Valley fell back to the
+ * dirt-road route instead of stopping short on paved road. So wait and ask again, up to two more
+ * times; if it is still busy, mark the trip so its answer isn't kept for the next visitor.
+ */
+function pt_ors_post($profile, $key, $body, $timeout) {
+    $resp = false; $code = 0;
+    foreach ([0, 3, 6] as $wait) {
+        if ($wait) sleep($wait);
+        $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/' . $profile . '/geojson');
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_POST => true,
+            CURLOPT_TIMEOUT => $timeout,
+            CURLOPT_HTTPHEADER => [
+                'Authorization: ' . $key,
+                'Content-Type: application/json',
+                'Accept: application/json, application/geo+json',  // the geojson address refuses plain json (406, error 2007)
+            ],
+            CURLOPT_POSTFIELDS => json_encode($body),
+        ]);
+        $resp = curl_exec($ch);
+        $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        curl_close($ch);
+        if ($code !== 429) return [$resp, $code];
+    }
+    $GLOBALS['pt_ors_busy'] = true;
+    return [$resp, $code];
+}
+
 function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
     // $coords: list of [lat, lng]; ORS wants [lng, lat].
     $orsCoords = array_map(function ($p) { return [$p[1], $p[0]]; }, $coords);
@@ -153,21 +184,7 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
         'radiuses' => array_fill(0, count($orsCoords), $radius),
         'options' => $options,
     ];
-    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-hgv/geojson');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_POST => true,
-        CURLOPT_TIMEOUT => 60,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: ' . $key,
-            'Content-Type: application/json',
-            'Accept: application/json, application/geo+json',  // the geojson address refuses plain json (406, error 2007)
-        ],
-        CURLOPT_POSTFIELDS => json_encode($body),
-    ]);
-    $resp = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    [$resp, $code] = pt_ors_post('driving-hgv', $key, $body, 60);
     if ($resp === false) { $GLOBALS['pt_ors_diag'] = 'no reply'; return [null, 'no_answer']; }
     $data = json_decode($resp, true);
     $GLOBALS['pt_ors_diag'] = 'http ' . $code . (isset($data['error']['code']) ? ', error ' . (int)$data['error']['code'] : '');
@@ -199,6 +216,53 @@ function pt_ors_call($coords, $rig, $key, $radius = 5000, $capKm2 = 0) {
  * closed road, the part around it (under 140 km) is planned again with the closure
  * and put in its place. Jan 1 2027: Cosby, TN to Yellowstone said "too long".
  */
+/* Propane and the Eisenhower Tunnel (Jan 2 2027, Muse's answer, checked on 2 CCR 601-8-3.02 and PHMSA's
+ * hazmat FAQ): Colorado sends only vehicles hauling placarded quantities of hazardous materials over
+ * Loveland Pass, and an RV's own propane for its own use isn't a placarded load. The map service's
+ * hazmat setting kept "Propane on board" trips off I-70 at the tunnel and sent them over the
+ * 11,990 ft pass. When a propane trip goes over Loveland Pass, plan it again without that setting;
+ * use the new route only if it goes through the tunnel and every tunnel it adds is that one. */
+const PT_LOVELAND_BOX = [39.645, -105.885, 39.672, -105.866];   // US 6 over the pass (south of I-70)
+const PT_EJMT_BOX = [39.674, -105.940, 39.684, -105.905];       // I-70 in the Eisenhower-Johnson tunnels
+function pt_feat_in_box($f, $b) {
+    foreach (($f['geometry']['coordinates'] ?? []) as $p) {
+        if ($p[1] > $b[0] && $p[1] < $b[2] && $p[0] > $b[1] && $p[0] < $b[3]) return true;
+    }
+    return false;
+}
+function pt_tunnel_mids($f) {
+    $wc = pt_extra_values($f['properties'] ?? [], ['waycategory']);
+    if ($wc === null) return null;
+    $g = $f['geometry']['coordinates']; $out = [];
+    foreach ($wc as $seg) {
+        if (!(((int)$seg[2]) & 32)) continue;
+        $m = intdiv((int)$seg[0] + (int)$seg[1], 2);
+        if (isset($g[$m])) $out[] = [(float)$g[$m][1], (float)$g[$m][0], (int)$seg[0], (int)$seg[1]];
+    }
+    return $out;
+}
+function pt_propane_ejmt($fB, $coords, $rig, $key) {
+    if (empty($rig['lpg']) || !pt_feat_in_box($fB, PT_LOVELAND_BOX)) return null;
+    $tB = pt_tunnel_mids($fB);
+    if ($tB === null) return null;
+    $keep = [];
+    foreach (['pt_dirt_boxes', 'pt_dirt_note', 'pt_dirt_end', 'pt_dirt_dbg', 'pt_ors_diag', 'pt_ors_msg'] as $gk) $keep[$gk] = $GLOBALS[$gk] ?? null;
+    $undo = function () use ($keep) { foreach ($keep as $gk => $gv) $GLOBALS[$gk] = $gv; return null; };
+    $r0 = $rig; $r0['lpg'] = 0;
+    [$fA, $eA] = pt_ors_request($coords, $r0, $key);
+    if ($eA !== null || !pt_feat_in_box($fA, PT_EJMT_BOX) || pt_feat_in_box($fA, PT_LOVELAND_BOX)) return $undo();
+    $tA = pt_tunnel_mids($fA);
+    if ($tA === null) return $undo();
+    $b = PT_EJMT_BOX;
+    foreach ($tA as [$la, $ln]) {
+        if ($la > $b[0] && $la < $b[2] && $ln > $b[1] && $ln < $b[3]) continue;
+        $same = false;
+        foreach ($tB as [$lb, $nb]) { if (pt_hav_mi($la, $ln, $lb, $nb) < 0.6) { $same = true; break; } }
+        if (!$same) return $undo();   // another tunnel the propane setting had kept this trip out of
+    }
+    return $fA;
+}
+
 /**
  * Plan the route, then keep it off dirt and gravel. Jan 1 2027: Sacramento to Yosemite Valley went
  * over Bull Creek Road and Old Yosemite Coulterville Road, a dirt Forest Service road with 4WD
@@ -949,16 +1013,7 @@ function pt_ors_car($coords, $key) {
     for ($i = 1; $i < count($coords); $i++) $km += pt_hav_mi($coords[$i - 1][0], $coords[$i - 1][1], $coords[$i][0], $coords[$i][1]) * 1.609344;
     $wa = $km < 140 ? pt_winter_avoid($coords) : null;  // the map service takes closed-road areas only on shorter trips
     if ($wa !== null) $body['options'] = ['avoid_polygons' => $wa];
-    $ch = curl_init('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson');
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_TIMEOUT => 40,
-        CURLOPT_HTTPHEADER => ['Authorization: ' . $key, 'Content-Type: application/json',
-                               'Accept: application/json, application/geo+json'],
-        CURLOPT_POSTFIELDS => json_encode($body),
-    ]);
-    $resp = curl_exec($ch);
-    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    [$resp, $code] = pt_ors_post('driving-car', $key, $body, 40);
     if ($resp === false || $code < 200 || $code >= 300) return null;
     $data = json_decode($resp, true);
     $f = $data['features'][0] ?? null;
@@ -1066,7 +1121,7 @@ function pt_do_route($g) {
     if ($legMi > 2600) return pt_err('too_far');
 
     $params = [$o, $v, $d, $g['h'], $g['w'], $g['l'], $g['wt'],
-               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w19'];
+               $rig['lpg'] ? 1 : 0, $rig['nf'] ? 1 : 0, $rig['nt'] ? 1 : 0, 'w21'];
     $rid = substr(sha1(json_encode($params)), 0, 24);
     $cacheFile = pt_route_cache_dir() . '/' . $rid . '.json';
     if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < PT_ROUTE_TTL) {
@@ -1115,6 +1170,8 @@ function pt_do_route($g) {
         return $e;
     }
 
+    $ejmt = pt_propane_ejmt($feature, $coords, $rig, $key);
+    if ($ejmt !== null) $feature = $ejmt;
     $last = count($coords) - 1;
     [$feature, $shortNote] = pt_short_end($feature, $coords, $rig, $key,
         isset($moved[$last]) ? $moved[$last]['name'] : 'where you\'re going');
@@ -1148,8 +1205,16 @@ function pt_do_route($g) {
     if ($shortNote !== null) $parsed['notices'][] = $shortNote;
     foreach (pt_winter_notes($coords, $parsed['pts'], $rig['h_m'] / 0.3048, $origCoords) as $wn) $parsed['notices'][] = $wn;
     if (!empty($GLOBALS['pt_dirt_note'])) $parsed['notices'][] = ['code' => 'winterRoad', 'title' => $GLOBALS['pt_dirt_note']];
+    if ($ejmt !== null) $parsed['notices'][] = ['code' => 'winterRoad', 'title' => 'This route goes through the Eisenhower Tunnel on I-70. Colorado sends only trucks hauling placarded hazardous materials over Loveland Pass, and an RV\'s own propane tanks don\'t count, so your rig can use the tunnel.'];
+    // Yosemite's own size limits on its park roads (NPS Vehicle Restrictions page, checked Jan 2 2027). Note only.
+    $yoseBox = [37.49, -119.89, 38.19, -119.20];
+    $inYose = false;
+    foreach (array_merge($origCoords, $parsed['pts']) as $yp) {
+        if ($yp[0] > $yoseBox[0] && $yp[0] < $yoseBox[2] && $yp[1] > $yoseBox[1] && $yp[1] < $yoseBox[3]) { $inYose = true; break; }
+    }
+    if ($inYose) $parsed['notices'][] = ['code' => 'winterRoad', 'title' => 'Yosemite\'s park roads have their own size limits: Big Oak Flat Road (Highway 120 from the west) 45 ft for a single vehicle; El Portal Road (Highway 140) 45 ft for a single vehicle or 60 ft combined, and 13 ft tall; Wawona Road (Highway 41) 45 ft for a single vehicle. Check the Park Service\'s vehicle restrictions page before you go.'];
     $response = array_merge(['ok' => true, 'rid' => $rid], $parsed);
-    @file_put_contents($cacheFile, json_encode(
+    if (empty($GLOBALS['pt_ors_busy'])) @file_put_contents($cacheFile, json_encode(
         ['ts' => time(), 'response' => $response]));
     if (!empty($_GET['dbg']) && !empty($GLOBALS['pt_dirt_dbg'])) $response['dirtdbg'] = $GLOBALS['pt_dirt_dbg'];
     return $response;

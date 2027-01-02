@@ -790,11 +790,11 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
         '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + n.lat.toFixed(5) + ',' + n.lng.toFixed(5) + '">See where</a></div></div>';
       var list = n.camps.length ? n.camps.map(function (c) {
         var tel = telLink(c.phone);
-        return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot</div>' + petLine(c) + phoneLine(c.phone) +
+        return '<div class="item" data-g="overnight" style="padding-left:26px"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.round(c.away) + ' mi from that spot in a straight line</div>' + petLine(c) + phoneLine(c.phone) +
           '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') : '<div class="empty" style="padding-left:26px">None of my campgrounds are close to this spot. The stores above may let you stay; always ask the manager.</div>';
       if (n.parks) list += n.parks.length ? n.parks.map(function (c) {
-        return '<div class="item" data-g="dogpark" style="padding-left:26px"><b><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4E9A5B;margin-right:6px"></span>Dog park: ' + esc(c.title) + '</b><div class="meta">' + esc(c.label || '') + (c.label ? ' · ' : '') + 'about ' + Math.max(1, Math.round(c.away)) + ' mi from that spot</div>' +
+        return '<div class="item" data-g="dogpark" style="padding-left:26px"><b><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4E9A5B;margin-right:6px"></span>Dog park: ' + esc(c.title) + '</b><div class="meta">' + esc(c.label || '') + (c.label ? ' · ' : '') + 'about ' + Math.max(1, Math.round(c.away)) + ' mi from that spot in a straight line</div>' +
           '<div class="row"><a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') : '<div class="empty" style="padding-left:26px">No dog parks are on the map near this spot.</div>';
       return head + list;
@@ -813,7 +813,7 @@ msg.textContent='You\u2019re on the list! Welcome to the Pack.';btn.textContent=
       var paws = list.filter(function (c) { return c.pets === 'yes' && !c.closedNow; }).length;
       var body = list.length ? list.map(function (c) {
         var tel = telLink(c.phone);
-        return '<div class="item" data-g="near"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.max(1, Math.round(c.away)) + ' mi from ' + esc(mine.title || 'there') + '</div>' + seasonLine(c) + petLine(c) + phoneLine(c.phone) +
+        return '<div class="item" data-g="near"><b>' + esc(c.title) + petBadge(c) + (c.tag ? '<span class="tag" style="background:#3C5A46">' + esc(c.tag) + '</span>' : '') + '</b><div class="meta">' + esc(c.label || '') + ' · about ' + Math.max(1, Math.round(c.away)) + ' mi from ' + esc(mine.title || 'there') + ' in a straight line</div>' + seasonLine(c) + petLine(c) + phoneLine(c.phone) +
           '<div class="row">' + (tel ? '<a class="btn gold small" href="' + tel + '">Call</a>' : '') + '<a class="btn ghost small" target="_blank" rel="noopener" href="' + dirLink(c.lat, c.lng) + '">Directions</a></div></div>';
       }).join('') + '<div class="empty">🐾 means I checked that pets are welcome there. Rules can change, so always call ahead. More campgrounds are in my <a href="/vets">vet finder</a>.</div>'
         : '<div class="empty">None of my checked campgrounds are within 35 miles of where you\'re going yet. I add more every week. The <a href="/vets">vet finder</a> shows the closest ones by state.</div>';
