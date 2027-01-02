@@ -692,6 +692,8 @@ a:hover{color:#A8352A}
                   <div style="font:600 19px/1.2 Barlow,sans-serif;color:#1A1712">{{ a.title }}</div>
                   <div style="font:400 15.5px/1.45 Barlow,sans-serif;color:#7A6E5B;margin-top:6px">{{ a.body }}</div>
                   <sc-if value="{{ a.hasStory }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ a.toggleStory }}" style="margin-top:12px;background:#3C5A46;border:none;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;cursor:pointer" style-hover="background:#324C3B">{{ a.storyLabel }}</button></sc-if>
+                  <sc-if value="{{ a.hasOut }}" hint-placeholder-val="{{ false }}"><a href="{{ a.href }}" target="_blank" rel="noopener sponsored nofollow" style="display:inline-block;margin-top:12px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none" style-hover="background:#324C3B">{{ a.linkLabel }}</a></sc-if>
+                  <sc-if value="{{ a.hasIn }}" hint-placeholder-val="{{ false }}"><a href="{{ a.href }}" style="display:inline-block;margin-top:12px;background:#3C5A46;color:#F1EDE1;font:600 15px/1 Barlow,sans-serif;padding:12px 16px;text-decoration:none" style-hover="background:#324C3B">{{ a.linkLabel }}</a></sc-if>
                 </div>
               </div>
             </sc-for>
@@ -4690,16 +4692,18 @@ if (isZip || isPostal) {
 
     const ADVENTURES = [
         { img: 'images/adv-service-dog-biscuit.jpg', alt: 'Biscuit standing on a big rock in her red service dog harness, looking at the camera', title: 'My Nose Knows: What This Service Dog Actually Does', body: 'People see the vest and think I\u2019m playing dress-up. I am not. \uD83D\uDC3E', story: true },
-        { img: 'images/adv-campsite.jpg', alt: 'Biscuit relaxing on her camp cot at the campsite', title: 'Campsite Life', body: 'Full-time RV living in some of the most beautiful mountains in America. Campfire optional, wrinkles mandatory.' },
-        { img: 'images/adv-wildlife.jpg', alt: 'A black bear spotted in the woods near our campsite', title: 'Wildlife Watching', body: 'Black bear, deer, turkey, and all the magnificent critters of the Great Smoky Mountain National Park. I watch from a distance, and they give a nod back.' },
-        { img: 'images/adv-ebike-biscuit-web.jpg', alt: 'Biscuit sitting in front of the e-bikes and her bike trailer at the campsite', title: 'E-Bike Rides', body: 'Cruising through Cades Cove and beyond on two wheels. Wind in my wrinkles!' },
-        { img: 'images/adv-sunrise.jpg', alt: 'Sunrise over the mountains across a misty Cades Cove field', title: 'Smoky Sunrises', body: 'Nothing beats a mountain sunrise with my nose in the air and a campfire crackling nearby.' },
-        { img: 'images/adv-connected-starlink-web2.jpg', alt: 'Two e-bikes parked on the grass with the Starlink Mini mounted on the rear rack', title: 'Connected Anywhere', body: 'Staying online in the backcountry with Starlink Mini \u2014 even the deepest hollows have WiFi now!' },
-        { img: 'images/adv-roadtrip.jpg', alt: 'Biscuit looking out the car window on a mountain drive', title: 'RV Road Trips', body: 'Always on the move, always finding the next perfect campsite. Tennessee is just the beginning.' }
+        { img: 'images/adv-campsite.jpg', alt: 'Biscuit relaxing on her camp cot at the campsite', title: 'Campsite Life', body: 'Full-time RV living in some of the most beautiful mountains in America. Campfire optional, wrinkles mandatory.', href: '/fxw-dog-fence-review', linkLabel: 'See my campsite fence \u203a' },
+        { img: 'images/adv-wildlife.jpg', alt: 'A black bear spotted in the woods near our campsite', title: 'Wildlife Watching', body: 'Black bear, deer, turkey, and all the magnificent critters of the Great Smoky Mountain National Park. I watch from a distance, and they give a nod back.', href: '/national-parks-with-dogs', linkLabel: 'Where dogs can go in the parks \u203a' },
+        { img: 'images/adv-ebike-biscuit-web.jpg', alt: 'Biscuit sitting in front of the e-bikes and her bike trailer at the campsite', title: 'E-Bike Rides', body: 'Cruising through Cades Cove and beyond on two wheels. Wind in my wrinkles!', href: 'https://cravot.com/discount/biscuit10?redirect=%2Fproducts%2Fcravot-cyberrack-s2-hitch-bike-rack-2-receiver-300-lbs-capacity', out: true, linkLabel: 'Our bike rack, code biscuit10 \u203a' },
+        { img: 'images/adv-sunrise.jpg', alt: 'Sunrise over the mountains across a misty Cades Cove field', title: 'Smoky Sunrises', body: 'Nothing beats a mountain sunrise with my nose in the air and a campfire crackling nearby.', href: '/stories', linkLabel: 'Read my stories \u203a' },
+        { img: 'images/adv-connected-starlink-web2.jpg', alt: 'Two e-bikes parked on the grass with the Starlink Mini mounted on the rear rack', title: 'Connected Anywhere', body: 'Staying online in the backcountry with Starlink Mini \u2014 even the deepest hollows have WiFi now!', href: 'https://starlink.com/?referral=RC-DF-10033680-10691-84&app_source=share', out: true, linkLabel: 'Get Starlink \u203a' },
+        { img: 'images/adv-roadtrip.jpg', alt: 'Biscuit looking out the car window on a mountain drive', title: 'RV Road Trips', body: 'Always on the move, always finding the next perfect campsite. Tennessee is just the beginning.', href: '/rv-route-planner', linkLabel: 'Plan a trip with Paw Trails \u203a' }
       ].map(a => ({
       ...a,
       photo: React.createElement('img', { src: a.img, alt: a.alt, loading: 'lazy', style: { width: '100%', height: 200, objectFit: 'cover', display: 'block' } }),
       hasStory: !!a.story,
+      hasOut: !!(a.href && a.out),
+      hasIn: !!(a.href && !a.out), /* Jan 2 2027: each Adventure card leads somewhere (Jeffrey's "Fix it all") */
       storyLabel: 'Read my story \u203a',
       toggleStory: () => { this.go('sdmStory')(); try { window.scrollTo(0, 0); } catch (e) {} }
     }));
